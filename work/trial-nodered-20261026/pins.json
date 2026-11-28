@@ -1,0 +1,17 @@
+{
+  "candidate_slice": "work/history-s3b2-20261026",
+  "candidate_hashes": {
+    "runner/run.mjs": "472dbf8d7b9665a17b2b2703bea0d39fc69de8b855eb1db4b6b81384b3ee2db2",
+    "nodes/history-writer.cjs": "d6d2f89c64c7f2133ed978304332627373f8fe4d19a23beb0a46d3bb7179d23f",
+    "flow/test-flow.json": "6188c540f499e5607b4bdca307e8191372b51280eebb8bc7241e6276f215f5aa",
+    "flow/schema.sql": "4953dccd33b050c332af00949d20d021c15bba863cfb7676d71bddfc49d4a87c",
+    "flow/build-flow.mjs": "13c6f7bcfae6063b3fd2c607cc59f52bc96f6f0afe6065d5a957da7577c1fea4",
+    "package.json": "62b61f86551078648124e503edb74bc5c079fd1238f45d3fb69801db9eb71f62",
+    "package-lock.json": "58c637700f2f7917fe4aadf748472c36c5ea7a4dbab39df0a0121b0c3ca85210",
+    "S3B2_MANIFEST.sha256": "ec0059b9ff575fdcbbe49ace47fed4698b4066e207a0fdc8bf161d267f112b7e"
+  },
+  "workspace_hashes": {
+    "nodered/mypet-flow.json": "e99dea6991a177fc7eec6ebf3a48bf66d815a2be2fe55cbef1bb44b561c6fb23",
+    "firmware/pet_feeder_esp32/src/main.cpp": "36c00fff99ce5d68d7b59ee0f848acc4d59f9fc881e6fa0eb0bf0883464a8d07"
+  }
+}

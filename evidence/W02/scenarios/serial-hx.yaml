@@ -1,0 +1,14 @@
+name: 'S1 serial h and x commands'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - delay: 1200ms
+  - write-serial: 'h'
+  - wait-serial: 'HELP click HC-SR04'
+  - write-serial: 'x'
+  - wait-serial: 'TEST forceSensorFault=true'
+  - wait-serial: 'EVENT sensor_fault'
+  - write-serial: 'x'
+  - wait-serial: 'TEST forceSensorFault=false'
+  - delay: 1200ms

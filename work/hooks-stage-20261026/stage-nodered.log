@@ -1,0 +1,255 @@
+26 Oct 09:36:56 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:36:56 - [info] Node-RED version: v5.0.8
+26 Oct 09:36:56 - [info] Node.js  version: v24.21.0
+26 Oct 09:36:56 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:36:56 - [info] Loading palette nodes
+26 Oct 09:36:56 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:36:56 - [info] Settings file  : /data/settings.js
+26 Oct 09:36:56 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:36:56 - [info] User directory : /data
+26 Oct 09:36:56 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:36:56 - [info] Flows file     : /data/flows.json
+26 Oct 09:36:56 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:36:56 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:36:56 - [info] Starting flows
+26 Oct 09:36:56 - [info] Started flows
+26 Oct 09:36:56 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:36:56 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:38:21 - [info] Stopping flows
+26 Oct 09:38:21 - [info] [mqtt-broker:stage broker (anonymous)] Disconnected from broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:38:21 - [info] Stopped flows
+26 Oct 09:38:22 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:38:22 - [info] Node-RED version: v5.0.8
+26 Oct 09:38:22 - [info] Node.js  version: v24.21.0
+26 Oct 09:38:22 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:38:22 - [info] Loading palette nodes
+26 Oct 09:38:22 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:38:22 - [info] Settings file  : /data/settings.js
+26 Oct 09:38:22 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:38:22 - [info] User directory : /data
+26 Oct 09:38:22 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:38:22 - [info] Flows file     : /data/flows.json
+26 Oct 09:38:22 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:38:22 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:38:22 - [info] Starting flows
+26 Oct 09:38:22 - [info] Started flows
+26 Oct 09:38:22 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:38:22 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:39:04 - [info] Stopping flows
+26 Oct 09:39:04 - [info] [mqtt-broker:stage broker (anonymous)] Disconnected from broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:39:04 - [info] Stopped flows
+26 Oct 09:39:05 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:39:05 - [info] Node-RED version: v5.0.8
+26 Oct 09:39:05 - [info] Node.js  version: v24.21.0
+26 Oct 09:39:05 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:39:05 - [info] Loading palette nodes
+26 Oct 09:39:06 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:39:06 - [info] Settings file  : /data/settings.js
+26 Oct 09:39:06 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:39:06 - [info] User directory : /data
+26 Oct 09:39:06 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:39:06 - [info] Flows file     : /data/flows.json
+26 Oct 09:39:06 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:39:06 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:39:06 - [info] Starting flows
+26 Oct 09:39:06 - [info] Started flows
+26 Oct 09:39:06 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:39:06 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:39:50 - [info] [mqtt-broker:stage broker (anonymous)] Disconnected from broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:39:50 - [info] Stopping flows
+26 Oct 09:39:52 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:39:52 - [info] Node-RED version: v5.0.8
+26 Oct 09:39:52 - [info] Node.js  version: v24.21.0
+26 Oct 09:39:52 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:39:52 - [info] Loading palette nodes
+26 Oct 09:39:52 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:39:52 - [info] Settings file  : /data/settings.js
+26 Oct 09:39:52 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:39:52 - [info] User directory : /data
+26 Oct 09:39:52 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:39:52 - [info] Flows file     : /data/flows.json
+26 Oct 09:39:52 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:39:52 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:39:52 - [info] Starting flows
+26 Oct 09:39:52 - [info] Started flows
+26 Oct 09:39:52 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:39:52 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:40:35 - [info] Stopping flows
+26 Oct 09:40:35 - [info] [mqtt-broker:stage broker (anonymous)] Disconnected from broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:40:35 - [info] Stopped flows
+26 Oct 09:40:35 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:40:35 - [info] Node-RED version: v5.0.8
+26 Oct 09:40:35 - [info] Node.js  version: v24.21.0
+26 Oct 09:40:35 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:40:35 - [info] Loading palette nodes
+26 Oct 09:40:36 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:40:36 - [info] Settings file  : /data/settings.js
+26 Oct 09:40:36 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:40:36 - [info] User directory : /data
+26 Oct 09:40:36 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:40:36 - [info] Flows file     : /data/flows.json
+26 Oct 09:40:36 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:40:36 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:40:36 - [info] Starting flows
+26 Oct 09:40:36 - [info] Started flows
+26 Oct 09:40:36 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:40:36 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:40:53 - [info] [debug:stage cmd received] 
+{
+  requestId: 'mvp2gnjb31enf7',
+  action: 'feed',
+  source: 'schedule',
+  issuedAt: 1793007653159,
+  ttlMs: 30000
+}
+26 Oct 09:40:53 - [info] [debug:stage-debug-fn0] 
+{ requestId: 'mvp2gnjb31enf7', status: 'accepted' }
+26 Oct 09:40:54 - [info] [debug:stage-debug-fn1] 
+{
+  requestId: 'mvp2gnjb31enf7',
+  status: 'completed',
+  mass: { status: 'ok', netDeltaG: 9 },
+  accessMode: 'supervised'
+}
+26 Oct 09:41:13 - [info] [debug:stage cmd received] 
+{
+  requestId: 'mvp2h2y9s691lv',
+  action: 'feed',
+  source: 'schedule',
+  issuedAt: 1793007673137,
+  ttlMs: 30000
+}
+26 Oct 09:41:13 - [info] [debug:stage-debug-fn0] 
+{ requestId: 'mvp2h2y9s691lv', status: 'accepted' }
+26 Oct 09:42:53 - [info] Stopping flows
+26 Oct 09:42:53 - [info] [mqtt-broker:stage broker (anonymous)] Disconnected from broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:42:53 - [info] Stopped flows
+26 Oct 09:42:55 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:42:55 - [info] Node-RED version: v5.0.8
+26 Oct 09:42:55 - [info] Node.js  version: v24.21.0
+26 Oct 09:42:55 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:42:55 - [info] Loading palette nodes
+26 Oct 09:42:55 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:42:55 - [info] Settings file  : /data/settings.js
+26 Oct 09:42:55 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:42:55 - [info] User directory : /data
+26 Oct 09:42:55 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:42:55 - [info] Flows file     : /data/flows.json
+26 Oct 09:42:55 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:42:55 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:42:55 - [info] Starting flows
+26 Oct 09:42:55 - [info] Started flows
+26 Oct 09:42:56 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:42:56 - [info] [mqtt-broker:stage broker (anonymous)] Connected to broker: stage-nodered-01@mqtt://mypet-mqtt-stage:1883
+26 Oct 09:43:14 - [info] [debug:stage cmd received] 
+{
+  requestId: 'mvp2jov7t3yzs8',
+  action: 'feed',
+  source: 'schedule',
+  issuedAt: 1793007794851,
+  ttlMs: 30000
+}
+26 Oct 09:43:14 - [info] [debug:stage-debug-fn0] 
+{ requestId: 'mvp2jov7t3yzs8', status: 'accepted' }
+26 Oct 09:43:15 - [info] [debug:stage-debug-fn1] 
+{
+  requestId: 'mvp2jov7t3yzs8',
+  status: 'rejected',
+  reason: 'stage reject'
+}

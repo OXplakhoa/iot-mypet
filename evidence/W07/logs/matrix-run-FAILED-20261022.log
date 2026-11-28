@@ -1,0 +1,25 @@
+== isolated broker matrix ==
+project=mypet-onb-66603-1792691566 container=mypet-onb-66603-1792691566 port=61294
+PASS  provision ca exit 0 (0)
+PASS  provision server-cert exit 0 (0)
+PASS  provision users exit 0 (0)
+PASS  private passwd exists
+PASS  private health.opts exists
+PASS  the isolated compose points at the disposable private root
+PASS  the isolated compose binds a separate loopback port
+PASS  compose config exit 0 (0)
+PASS  compose up exit 0 (0)
+PASS  the isolated broker became healthy (1)
+FAIL  the acceptance matrix has no failing case (expected='0' actual='2')
+PASS  the retained negative control ran
+PASS  the cross-device isolation case ran
+PASS  the matrix skipped no destructive case
+PASS  backup exit 0 (0)
+PASS  the archive exists
+PASS  the retained marker is visible before the restore (1)
+FAIL  restore exit 0 (the restore verifies itself) (expected='0' actual='1')
+FAIL  the restore reports that it verified itself (missing 'RESTORE OK' in: ERROR: the archive contains no data)
+FAIL  the retained marker is gone after the restore (expected='0' actual='1')
+
+---- harness: 20 case(s), 4 failure(s)
+EXIT=1

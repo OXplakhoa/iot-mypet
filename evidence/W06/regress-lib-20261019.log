@@ -1,0 +1,14 @@
+--- R1: empty stdin -> ask_pw returns 2 promptly (not hang)
+ERROR: input exhausted while reading password for 'ghost1'
+REGRESSION-PASS  R1 EOF->2 (exit=2)
+--- R2: opts_for without cached password -> error, no file
+ERROR: no cached password for 'ghost2' (call ask_pw first)
+REGRESSION-PASS  R2 uncached->error exit=1, no file
+--- R3: cached password -> opts file has expected structure
+REGRESSION-PASS  R3 opts file structure OK
+--- R4: subshell assignment does not leak to parent (why parent prompting)
+REGRESSION-PASS  R4 subshell does not leak
+--- R5: short input (1 line, 2 users) -> first OK, second EOF=2
+ERROR: input exhausted while reading password for 'second5'
+REGRESSION-PASS  R5 partial input handled
+--- summary: RPASS=5 RFAIL=0

@@ -1,0 +1,38 @@
+PASS valid online/fresh enables buttons
+PASS fresh level preserved
+PASS presentation updates never carry feed payload
+PASS empty blocks and has no numeric reading
+PASS offline disables feed
+PASS status stale disables feed
+PASS telemetry stale disables feed
+PASS retained disables feed
+PASS invalid sensor disables feed
+PASS zero disables feed
+PASS out of range disables feed
+PASS fault disables feed
+PASS feeding disables feed
+PASS pending disables feed
+PASS unknown disables feed
+PASS numeric chart adapter extracts level
+PASS chart drops invalid sensor
+PASS chart drops malformed payload
+PASS buttons do not pass through presentation messages
+PASS feed remains connected only to guarded builder
+PASS schedule does not claim Telegram delivery
+PASS history text is escaped Angular interpolation
+PASS unknown resolution does not publish to MQTT
+PASS all wire targets exist
+PASS no embedded Telegram token in export
+SUMMARY UI 25 PASS / 0 FAIL
+PASS backend missing telemetry blocks scheduled command
+PASS backend stale telemetry blocks scheduled command
+PASS backend retained telemetry blocks scheduled command
+PASS backend invalid sensor blocks scheduled command
+PASS backend invalid range blocks scheduled command
+PASS backend sensor fault blocks scheduled command
+PASS backend feeding blocks scheduled command
+PASS backend low food blocks scheduled command
+PASS backend permits valid schedule
+PASS model honors explicit status invalidation
+PASS already resolved cannot enable resolution button
+FINAL UI 36 PASS / 0 FAIL

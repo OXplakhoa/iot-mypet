@@ -1,0 +1,8 @@
+iotmypet27/feeder01/status {"state": "online", "msgSeq": 2, "uptimeS": 0}
+iotmypet27/feeder01/telemetry {"distanceCm": 6.7, "levelPct": 85.0, "sensorValid": true, "lowFood": false, "state": "IDLE", "msgSeq": 3, "uptimeS": 0}
+iotmypet27/feeder01/status {"state": "online", "msgSeq": 4, "uptimeS": 0}
+iotmypet27/feeder01/telemetry {"distanceCm": 6.7, "levelPct": 85.0, "sensorValid": true, "lowFood": false, "state": "IDLE", "msgSeq": 5, "uptimeS": 0}
+iotmypet27/feeder01/status {"state": "online", "msgSeq": 6, "uptimeS": 2}
+iotmypet27/feeder01/telemetry {"distanceCm": 6.7, "levelPct": 85.0, "sensorValid": true, "lowFood": false, "state": "IDLE", "msgSeq": 7, "uptimeS": 2}
+iotmypet27/feeder01/status {"state": "online", "msgSeq": 8, "uptimeS": 4}
+iotmypet27/feeder01/telemetry {"distanceCm": 6.7, "levelPct": 85.0, "sensorValid": true, "lowFood": false, "state": "IDLE", "msgSeq": 9, "uptimeS": 4}

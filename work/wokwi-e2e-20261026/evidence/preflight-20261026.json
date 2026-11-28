@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "broker": {
+    "host": "localhost",
+    "port": 8883,
+    "tls": true,
+    "ca_sha256": "e033a5ba81926bcd229fbf2e1444c71d12e83222c510e90aee414320a328be1b"
+  },
+  "accounts": [
+    {
+      "name": "testcmd",
+      "ok": true,
+      "topic": "iotmypet27/testbed/feederT1/telemetry",
+      "error": null
+    },
+    {
+      "name": "observer",
+      "ok": true,
+      "topic": "iotmypet27/#",
+      "error": null
+    },
+    {
+      "name": "feedertest",
+      "ok": true,
+      "topic": "iotmypet27/testbed/feederT1/cmd",
+      "error": null
+    }
+  ],
+  "published": false
+}

@@ -1,0 +1,25 @@
+== mqtt-test.sh production guard (P3-3 / F-14) ==
+   guard script: /Users/khoado/Documents/ChatGPT/IoT_MyPet/mosquitto/scripts/mqtt-test.sh
+PASS  the production target is refused with a non-zero exit (exit=2) (yes)
+PASS  the refusal names the override flag
+PASS  the refusal names the ownership condition
+PASS  the refusal prints the isolated command line
+PASS  with the override flag a non-disposable target is still refused (exit=2) (yes)
+PASS  the ownership check is real: the disposable label is required
+PASS  the production container name is refused
+PASS  the guard refuses before any password is read (no)
+PASS  no destructive case was started (yes)
+PASS  the guard accepts a fake disposable container owned by this run (1)
+PASS  the accepted target produces no refusal reason ()
+PASS  the guard refuses a fake container without the disposable label (0)
+PASS  the refusal names the missing disposable label
+PASS  a compose project mismatch is refused
+PASS  the production container name is refused
+PASS  the production private root is refused
+PASS  the guard decision function has no docker side effect (0)
+PASS  the help text names the override flag
+PASS  the help text warns about the SIGKILL case
+PASS  the help text warns that the broker cannot send its Last Will
+PASS  the help text warns about the restart case
+
+---- harness: 21 case(s), 0 failure(s)

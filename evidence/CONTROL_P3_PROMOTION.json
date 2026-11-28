@@ -1,0 +1,95 @@
+{
+ "artifact": "Port A P3 polish promotion to production",
+ "at": "2026-10-27T14:13:29+0700",
+ "reviews": {
+  "independent": "REVIEW_P3.md PASS WITH INFO — candidate may be promoted; P3-1..P3-4 closed; no P1/P2"
+ },
+ "candidate": {
+  "path": "work/portA-p3-20261027/flows-p3.json",
+  "sha256": "ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421",
+  "nodes": 132
+ },
+ "base_before": {
+  "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+  "nodes": 132
+ },
+ "production_after": {
+  "flows_sha256": "ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421",
+  "nodes": 132,
+  "workspace_copy": "work/hooks-stage-20261026/real-flows-range-ui-fixed-p3.json"
+ },
+ "backup": {
+  "dir": "/Users/khoado/IoT_MyPet_backups/portA-p3-20261027-141146",
+  "flows": "flows-3012a90f-before-p3.json",
+  "flows_cred.json": true,
+  "settings.js": true,
+  "package.json": true,
+  "history_before_p3.sqlite": true
+ },
+ "changed_ids": [
+  "fn-hist-range-query",
+  "fn-hist-ui-result",
+  "ui-hist-daily",
+  "ui-hist-hourly",
+  "ui-hist-error",
+  "ui-hist-today",
+  "ui-hist-week",
+  "mp-theme"
+ ],
+ "runtime": {
+  "container": "iot-nodered",
+  "health": "healthy",
+  "ui_http": 200,
+  "settings_http": 401,
+  "mqtt": "Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883",
+  "db": {
+   "commands": 2,
+   "cycles": 2,
+   "rows": [
+    "mvq8hfzp9nc8rt rejected",
+    "mvq8kebbsuvpi6 completed"
+   ]
+  },
+  "history_batch": "batch 2 complete, daily rows=1, hourly rows=1"
+ },
+ "render_prod": {
+  "1row_1440": {
+   "cardH": 210,
+   "contentH": 204,
+   "footVisible": true,
+   "overflowPx": -5,
+   "scroll": "161/159"
+  },
+  "1row_390": {
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "cardH": 176,
+   "footVisible": true
+  }
+ },
+ "screenshots": {
+  "prod_1440": "056b5f8b3c3720f84b948b9e8cfd6b5aba6846e206e0a055cdd482e5d36f9a6c",
+  "prod_390": "ebc7cff875da3ee8ad1c171ee8e80466bb9b8c27275ab3dcaa5185aaae2d874c",
+  "prod_range_1440": "88c4d5ae5faf5f19fd1f7106de9b7467192d4b3dd67b44618151bb54f4466b87"
+ },
+ "control_evidence": "evidence/CONTROL_P3_STAGE.json",
+ "not_proven": [
+  "new E2E feed cycle after the UI change",
+  "real hardware grams/HX711",
+  "manual acceptance"
+ ],
+ "next": "Port B candidate must rebase onto ce146205 before any migration/promotion",
+ "prod_range_mode": {
+  "summary": [
+   "Trong khoảng: 1 cữ · — · thiếu 1",
+   "Khoảng đã chọn: 1 cữ · — · thiếu 1 · trễ 0"
+  ],
+  "hourly": "Theo giờ bị ẩn cho khoảng >48 giờ. Chọn khoảng ≤48 giờ để xem.",
+  "hourlyEmptyBlocks": 0,
+  "statusText": ""
+ },
+ "manifest": {
+  "path": "work/portA-p3-20261027/P3_MANIFEST.sha256",
+  "check": "31/31 OK, 0 FAILED (Control ran shasum -c from repo root)"
+ }
+}

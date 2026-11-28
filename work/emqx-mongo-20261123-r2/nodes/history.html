@@ -1,0 +1,38 @@
+<script type="text/javascript">
+(function () {
+    function store() { return { type: 'mypet-mongo-store', required: true }; }
+    RED.nodes.registerType('mypet-mongo-store', {
+        category: 'config',
+        defaults: { name: {value: 'MyPet Atlas'} },
+        label: function () { return this.name || 'MyPet Atlas'; }
+    });
+    RED.nodes.registerType('mypet-history-writer-mongo', {
+        category: 'storage',
+        color: '#d8bfd8',
+        defaults: { name: {value: ''}, store: store() },
+        inputs: 1, outputs: 2, icon: 'db.svg',
+        label: function () { return this.name || 'MyPet Mongo history'; }
+    });
+    RED.nodes.registerType('mypet-mongo-feed-gate', {
+        category: 'function',
+        color: '#e4d9bb',
+        defaults: {name: {value: ''}, store: store(), broker: {type: 'mqtt-broker', required: true}, cloud: {value: true}},
+        inputs: 1, outputs: 4, icon: 'bridge.svg',
+        label: function () { return this.name || 'MyPet Mongo feed gate'; }
+    });
+}());
+</script>
+<script type="text/html" data-template-name="mypet-mongo-store">
+    <div class="form-row"><label for="node-config-input-name">Name</label><input id="node-config-input-name"></div>
+    <p>Connection and journal settings come from the runtime environment.</p>
+</script>
+<script type="text/html" data-template-name="mypet-history-writer-mongo">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name"></div>
+    <div class="form-row"><label for="node-input-store">Store</label><input id="node-input-store"></div>
+</script>
+<script type="text/html" data-template-name="mypet-mongo-feed-gate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name"></div>
+    <div class="form-row"><label for="node-input-store">Store</label><input id="node-input-store"></div>
+    <div class="form-row"><label for="node-input-broker">Broker</label><input id="node-input-broker"></div>
+    <div class="form-row"><label for="node-input-cloud">EMQX</label><input type="checkbox" id="node-input-cloud"></div>
+</script>

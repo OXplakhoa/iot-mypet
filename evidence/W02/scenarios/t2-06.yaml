@@ -1,0 +1,22 @@
+name: 'T2-06 feed cycle at 15cm'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 15
+  - delay: 2000ms
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 1
+  - wait-serial: 'ACTION accepted'
+  - delay: 200ms
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 0
+  - wait-serial: 'ACTION completed servo=closed'
+  - wait-serial: '"state":"IDLE"'

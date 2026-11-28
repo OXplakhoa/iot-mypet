@@ -1,0 +1,58 @@
+# MyPet role matrix — restrictive production roles + isolated testbed.
+# Semantics: NO anonymous (enforced in mosquitto.conf). A missing rule = deny.
+# `testpub`/`feedertest`/`testcmd` live ONLY under iotmypet27/testbed/ and
+# iotmypet27/debug/; they can never touch the production feeder01 tree.
+
+# Liveness probe only. May publish the single ping topic, nothing else.
+user healthcheck
+topic write iotmypet27/health/ping
+
+# Production device. Own subtree only: publish uplink, subscribe its cmd.
+# NOTE: no rule for .../cmd publish -> device can never issue a feed command.
+# No rule outside feeder01 -> cannot impersonate any other device.
+user feeder01
+topic write iotmypet27/feeder01/telemetry
+topic write iotmypet27/feeder01/event
+topic write iotmypet27/feeder01/ack
+topic write iotmypet27/feeder01/status
+topic read iotmypet27/feeder01/cmd
+
+# Node-RED. Subscribes production uplink, publishes feed commands.
+# Deliberately NO publish right on iotmypet27/debug/# (Control decision pending);
+# diagnostics, if ever allowed, go through a separate reviewed change.
+user nodered
+topic read iotmypet27/feeder01/telemetry
+topic read iotmypet27/feeder01/event
+topic read iotmypet27/feeder01/ack
+topic read iotmypet27/feeder01/status
+topic write iotmypet27/feeder01/cmd
+
+# Ordinary CLI inspection. Read-only on the whole project tree.
+# No publish rule at all -> every publish attempt is denied (tested).
+user observer
+topic read iotmypet27/#
+
+# Restricted live-fire publisher for deliberate command tests.
+# Debug tree only; enabled only when needed (revoke/disable otherwise).
+user testpub
+topic readwrite iotmypet27/debug/#
+
+# Isolated test feeder + its dedicated command publisher, for later
+# command/retained/reconnect tests WITHOUT touching production feeder01.
+# feederT2 is a SECOND isolated tree used only by the cross-device isolation
+# test: testcmd may PUBLISH into it, but NO account may READ it, so a
+# subscriber that subscribes there receives nothing (F-07). The SUBACK is still
+# granted - the denial happens at delivery time.
+user feedertest
+topic write iotmypet27/testbed/feederT1/telemetry
+topic write iotmypet27/testbed/feederT1/event
+topic write iotmypet27/testbed/feederT1/ack
+topic write iotmypet27/testbed/feederT1/status
+topic write iotmypet27/testbed/feederT1/lwt
+topic read iotmypet27/testbed/feederT1/cmd
+
+user testcmd
+topic write iotmypet27/testbed/feederT1/cmd
+topic write iotmypet27/testbed/feederT2/cmd
+topic read iotmypet27/testbed/feederT1/ack
+topic read iotmypet27/testbed/feederT1/status

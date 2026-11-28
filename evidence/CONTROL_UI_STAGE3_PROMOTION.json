@@ -1,0 +1,50 @@
+{
+  "event": "promote UI Stage 3 (Mun) + DATEFIX r2",
+  "date_local": "2026-11-17 11:10 +07",
+  "approved_by": "user in chat 17/11: 'Promote ngay'",
+  "previous_production_flow": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+  "deployed_flow": "b9fad7c8346d164bb619c1589a2785d939e1fd1adfacaf6de6ce9f184fd99ddc",
+  "expected_flow": "b9fad7c8346d164bb619c1589a2785d939e1fd1adfacaf6de6ce9f184fd99ddc",
+  "match": true,
+  "source": "work/ui-stage3-20261116-r2/flows-stage3.json",
+  "review": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_STAGE3_R2.md (PASS WITH INFO)",
+  "writer_module": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272 (unchanged)",
+  "schema": "unchanged, no migration",
+  "method": "containers stopped; backup via docker cp; docker cp candidate to /data/flows.json; chown 1000:1000; start mypet-mqtt then iot-nodered",
+  "backup": {
+    "dir": "/Users/khoado/IoT_MyPet_backups/ui-stage3-20261117-111006",
+    "files": [
+      "flows-before-stage3.json (9602245e…)",
+      "flows_cred.json",
+      "settings.js",
+      "history-before-stage3.sqlite (81cd4a80…)",
+      "mypet-history-writer.js (68e75261…)"
+    ]
+  },
+  "rollback": "stop iot-nodered; docker cp <backup>/flows-before-stage3.json iot-nodered:/data/flows.json; chown 1000:1000; start",
+  "checks": {
+    "ui_http": 200,
+    "settings_http": 401,
+    "broker": "healthy, Node-RED connected mqtts://mypet-mqtt:8883",
+    "sqlite": "opened ok",
+    "history_batches": "1,2,3 complete",
+    "browser_console": "only known loading.html 404 and ngTouch warning"
+  },
+  "observed_ui": {
+    "desktop_1440": "renders Stage 3; device offline so hero 'Máy đang mất kết nối', feed disabled, hopper 80% Cũ, calendar 7 days all 'Không có ghi nhận' (no cycles since 27/10)",
+    "mobile_390": "content clipped on the right inside the dashboard group; feeder canvas area blank in screenshot; needs a follow-up slice"
+  },
+  "not_proven": [
+    "device online, real feed command and ACK",
+    "Telegram round trip",
+    "grams",
+    "per-socket click reply in a real browser click",
+    "user manual acceptance"
+  ],
+  "open_findings": [
+    "S3R2-F1 P3 rejected_after_timeout label",
+    "S3R2-F2 P3 / now observed on real dashboard: mobile 390 clipped",
+    "totals show 'Chưa cân' on days with no record; bowl label 'Chưa cân' wraps large",
+    "legacy test.mosquitto.org broker still connects"
+  ]
+}

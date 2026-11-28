@@ -1,0 +1,24 @@
+=== Stage 3 isolated staging evidence (22/10/2026) ===
+producer: evidence/W07/test-staging.sh --keep (disposable project/container/network/volume)
+
+--- desktop viewport 1440x1000 ---
+80 % | IDLE | LIVE . seq 51 . uptime 201s | event low_food_enter (lvl 18.2) | ACK mviennldyjwqlm -> completed (ok) | device online (uptime 200s, seq 50)
+history rows: cmd -> ack -> event -> blocked -> stale
+
+--- phone viewport 390x844 ---
+innerWidth=390 scrollWidth=390 horizontalOverflow=false
+
+--- dashboard button -> broker command (observed by an independent subscriber) ---
+iotmypet27/feeder01/cmd {"requestId":"mviennldyjwqlm","action":"feed","source":"manual","issuedAt":1792604871985,"ttlMs":30000}
+Timed out
+
+--- CLOCK scheduler proof: one-minute cron deployed, no button involved ---
+iotmypet27/feeder01/cmd {"requestId":"mvjaznyfmf0cs3","action":"feed","source":"schedule","issuedAt":1792659180041,"ttlMs":30000}
+Timed out
+
+--- screenshots ---
+total 216
+drwxr-xr-x@  4 khoado  staff    128 Oct 22 15:51 .
+drwxr-xr-x@ 13 khoado  staff    416 Oct 22 15:49 ..
+-rw-r--r--@  1 khoado  staff  69719 Oct 22 15:51 staging-dashboard-desktop.png
+-rw-r--r--@  1 khoado  staff  35059 Oct 22 15:51 staging-dashboard-phone-390x844.png

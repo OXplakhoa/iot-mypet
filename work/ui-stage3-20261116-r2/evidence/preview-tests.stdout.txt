@@ -1,0 +1,13 @@
+PASS preview controller boots with template scope
+PASS sample scale
+PASS sample no-scale
+PASS sample offline
+PASS sample progress
+PASS sample timeout
+PASS calendar rows scale
+PASS calendar rows no-scale
+PASS calendar rows offline
+PASS calendar rows progress
+PASS calendar rows timeout
+PASS real AngularJS interpolate evaluates hero bindings
+PREVIEW: 12 PASS / 0 FAIL

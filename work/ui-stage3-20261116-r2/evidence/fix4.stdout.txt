@@ -1,0 +1,42 @@
+PASS wiring: every new node exists once, on a real tab or group
+PASS wiring: s3-template only to s3-dispatch, never forwards inputs or stores outputs
+PASS wiring: s3-dispatch outputs are fn-build-cmd, fn-resolve, range link, nothing
+PASS wiring: inputs of fn-build-cmd are exactly schedules, Telegram and s3-dispatch
+PASS wiring: out-cmd fed only by fn-build-cmd output 0; base fed it from fn-build-cmd output 0 too
+PASS wiring: fn-build-cmd func byte-identical; wires = base minus removed widgets plus s3-correlate on output 2 only
+PASS wiring: s3-correlate fed only by fn-build-cmd output 2, outputs only to s3-template, same flow context as s3-dispatch
+PASS wiring: the only way from the page to out-cmd/MQTT/Telegram/ledger is through fn-build-cmd, fn-resolve or the range query
+PASS wiring: s3-correlate output reaches only s3-template, and the template sends only from user handlers (never from $watch)
+PASS wiring: links are symmetric (range and history)
+PASS wiring: s3-history fed only by fn-hist-ui-result output 6, outputs only to its link
+PASS wiring: s3-template inputs are model, resolve options, history link and s3-correlate
+PASS wiring: tg-*, MQTT, broker, hist-sql/writer/router, schedules, link ledger nodes byte-identical to base
+PASS S3-R2: message into fn-build-cmd is {topic,payload} only (plus runtime _msgid), token kept beside it
+PASS S3-R2: requestId created by fn-build-cmd comes back tied to the token
+PASS S3-R2: concurrent Telegram feed issued first -> click blocked, block reason goes to the click token; Telegram output ignored
+PASS S3-R2: every fn-build-cmd block reason maps to owner-voice Vietnamese, never "xả"
+PASS S3-R2: token map is bounded (20 entries, 120 s)
+PASS S3-R2: test-schedule, resolve and range messages are unchanged from the base widgets
+PASS S3-R2: template script never reads the clock for correlation (no Date.now / new Date / issuedAt / lastCmd)
+PASS S3-R2: browser clock skew -5 s -> same progress, follows only its requestId
+PASS S3-R2: browser clock skew 0 s -> same progress, follows only its requestId
+PASS S3-R2: browser clock skew 5 s -> same progress, follows only its requestId
+PASS S3-R2: blocked click while a Telegram feed completes shows the block reason, no "Đã cho ăn", no animation
+PASS S3-R2: completion already in pending before the requestId arrives is still recognised
+PASS S3-R2: no answer within 15 s (page timer) -> honest message; late answer then ignored
+PASS S3-R2: rejected and timeout outcomes never animate
+PASS S3-R2: button disabled while waiting for the token answer
+PASS S3-R1: real chain fn-hist-query -> fn-hist-ui-result start -> s3-history keeps the last complete batch
+PASS S3-R1: stall timer does not fire an error when the batch completed
+PASS S3-R1: template keeps days, today sentence and bowl when a loading/error message has no rows
+PASS S3-R1: switching 7->30 keeps the 7-day rows with a short note until the 30-day batch is ready
+PASS S3-R1: first load with no previous batch shows "Đang tải…" (nothing to hold)
+PASS S3-R1: calendar label shows the range of the rows on screen
+PASS S3-R3: "Hôm nay" counts only records at or before now
+PASS S3-R4: every stored status has an honest label; "Lỡ bữa" only for scheduled refusals
+PASS S3-R5: writer error shows a short error line, with and without a previous batch
+PASS S3-R5: writer silent for 20 s -> error line instead of endless "Đang tải…"
+PASS S3-R7 and outline: dense rows 28 px, template height 33, "Chưa tới" outline uses the darker grey
+PASS copy rules: no "xả" anywhere in new nodes; required words present
+PASS delta vs reviewed 3eeb7ce9…: only the declared FIX4 nodes differ
+FIX4: 41 PASS / 0 FAIL

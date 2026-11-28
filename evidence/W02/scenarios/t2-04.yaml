@@ -1,0 +1,20 @@
+name: 'T2-04 reject feed at 24cm'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 24
+  - delay: 2000ms
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 1
+  - wait-serial: 'ACTION rejected reason=food_level_at_or_below_5_percent'
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 0
+  - delay: 1000ms

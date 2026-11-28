@@ -1,0 +1,5138 @@
+24 Oct 03:32:53 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:32:53 - [info] Node-RED version: v5.0.8
+24 Oct 03:32:53 - [info] Node.js  version: v24.21.0
+24 Oct 03:32:53 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:32:53 - [info] Loading palette nodes
+24 Oct 03:32:54 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:32:54 - [info] Settings file  : /data/settings.js
+24 Oct 03:32:54 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:32:54 - [info] User directory : /data
+24 Oct 03:32:54 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:32:54 - [info] Flows file     : /data/flows.json
+24 Oct 03:32:54 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:32:54 - [warn] Encrypted credentials not found
+24 Oct 03:32:54 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:32:54 - [info] Starting flows
+24 Oct 03:32:54 - [info] Started flows
+24 Oct 03:32:56 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:32:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.23', relhumidity: '30.94' }
+}
+24 Oct 03:32:59 - [info] [debug:parsed debug] 
+{ temp: 20.23, humid: 30.94 }
+24 Oct 03:33:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.84' }
+}
+24 Oct 03:33:03 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.84 }
+24 Oct 03:33:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.86' }
+}
+24 Oct 03:33:08 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.86 }
+24 Oct 03:33:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.97', relhumidity: '30.74' }
+}
+24 Oct 03:33:13 - [info] [debug:parsed debug] 
+{ temp: 20.97, humid: 30.74 }
+24 Oct 03:33:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.85' }
+}
+24 Oct 03:33:18 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.85 }
+24 Oct 03:33:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.57' }
+}
+24 Oct 03:33:23 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.57 }
+24 Oct 03:33:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.67' }
+}
+24 Oct 03:33:28 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.67 }
+24 Oct 03:33:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.92' }
+}
+24 Oct 03:33:34 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.92 }
+24 Oct 03:33:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.31' }
+}
+24 Oct 03:33:38 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.31 }
+24 Oct 03:33:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.01' }
+}
+24 Oct 03:33:43 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.01 }
+24 Oct 03:33:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.74' }
+}
+24 Oct 03:33:48 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.74 }
+24 Oct 03:33:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.97', relhumidity: '30.88' }
+}
+24 Oct 03:33:53 - [info] [debug:parsed debug] 
+{ temp: 20.97, humid: 30.88 }
+24 Oct 03:33:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.55' }
+}
+24 Oct 03:33:59 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.55 }
+24 Oct 03:34:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.76', relhumidity: '30.81' }
+}
+24 Oct 03:34:03 - [info] [debug:parsed debug] 
+{ temp: 20.76, humid: 30.81 }
+24 Oct 03:34:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.09' }
+}
+24 Oct 03:34:08 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.09 }
+24 Oct 03:34:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.47' }
+}
+24 Oct 03:34:13 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.47 }
+24 Oct 03:34:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.22' }
+}
+24 Oct 03:34:18 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.22 }
+24 Oct 03:34:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.61', relhumidity: '30.29' }
+}
+24 Oct 03:34:23 - [info] [debug:parsed debug] 
+{ temp: 20.61, humid: 30.29 }
+24 Oct 03:34:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.51', relhumidity: '30.47' }
+}
+24 Oct 03:34:28 - [info] [debug:parsed debug] 
+{ temp: 20.51, humid: 30.47 }
+24 Oct 03:34:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.83' }
+}
+24 Oct 03:34:33 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.83 }
+24 Oct 03:34:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.51', relhumidity: '30.80' }
+}
+24 Oct 03:34:38 - [info] [debug:parsed debug] 
+{ temp: 20.51, humid: 30.8 }
+24 Oct 03:34:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.13' }
+}
+24 Oct 03:34:43 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.13 }
+24 Oct 03:34:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.05' }
+}
+24 Oct 03:34:49 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.05 }
+24 Oct 03:34:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.53' }
+}
+24 Oct 03:34:53 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.53 }
+24 Oct 03:34:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.02' }
+}
+24 Oct 03:34:59 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.02 }
+24 Oct 03:35:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.68' }
+}
+24 Oct 03:35:03 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.68 }
+24 Oct 03:35:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.13', relhumidity: '30.47' }
+}
+24 Oct 03:35:08 - [info] [debug:parsed debug] 
+{ temp: 20.13, humid: 30.47 }
+24 Oct 03:35:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.17' }
+}
+24 Oct 03:35:13 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.17 }
+24 Oct 03:35:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.69' }
+}
+24 Oct 03:35:18 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.69 }
+24 Oct 03:35:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.83' }
+}
+24 Oct 03:35:23 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.83 }
+24 Oct 03:35:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.13', relhumidity: '30.25' }
+}
+24 Oct 03:35:28 - [info] [debug:parsed debug] 
+{ temp: 20.13, humid: 30.25 }
+24 Oct 03:35:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.95' }
+}
+24 Oct 03:35:33 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.95 }
+24 Oct 03:35:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.36' }
+}
+24 Oct 03:35:38 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.36 }
+24 Oct 03:35:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.87' }
+}
+24 Oct 03:35:43 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.87 }
+24 Oct 03:35:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.38' }
+}
+24 Oct 03:35:48 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.38 }
+24 Oct 03:35:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.86' }
+}
+24 Oct 03:35:53 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.86 }
+24 Oct 03:35:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.95' }
+}
+24 Oct 03:35:58 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.95 }
+24 Oct 03:36:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.10', relhumidity: '30.24' }
+}
+24 Oct 03:36:03 - [info] [debug:parsed debug] 
+{ temp: 20.1, humid: 30.24 }
+24 Oct 03:36:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.61' }
+}
+24 Oct 03:36:08 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.61 }
+24 Oct 03:36:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.96' }
+}
+24 Oct 03:36:13 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.96 }
+24 Oct 03:36:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.61', relhumidity: '30.76' }
+}
+24 Oct 03:36:18 - [info] [debug:parsed debug] 
+{ temp: 20.61, humid: 30.76 }
+24 Oct 03:36:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.32' }
+}
+24 Oct 03:36:23 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.32 }
+24 Oct 03:36:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.75', relhumidity: '30.83' }
+}
+24 Oct 03:36:28 - [info] [debug:parsed debug] 
+{ temp: 20.75, humid: 30.83 }
+24 Oct 03:36:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.48', relhumidity: '30.69' }
+}
+24 Oct 03:36:33 - [info] [debug:parsed debug] 
+{ temp: 20.48, humid: 30.69 }
+24 Oct 03:36:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.71' }
+}
+24 Oct 03:36:38 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.71 }
+24 Oct 03:36:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '31.00' }
+}
+24 Oct 03:36:43 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 31 }
+24 Oct 03:36:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.33' }
+}
+24 Oct 03:36:48 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.33 }
+24 Oct 03:36:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.14' }
+}
+24 Oct 03:36:53 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.14 }
+24 Oct 03:36:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.98' }
+}
+24 Oct 03:36:58 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.98 }
+24 Oct 03:37:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.50' }
+}
+24 Oct 03:37:03 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.5 }
+24 Oct 03:37:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.00', relhumidity: '30.17' }
+}
+24 Oct 03:37:08 - [info] [debug:parsed debug] 
+{ temp: 20, humid: 30.17 }
+24 Oct 03:37:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.04' }
+}
+24 Oct 03:37:13 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.04 }
+24 Oct 03:37:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.72' }
+}
+24 Oct 03:37:18 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.72 }
+24 Oct 03:37:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.37' }
+}
+24 Oct 03:37:23 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.37 }
+24 Oct 03:37:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.61' }
+}
+24 Oct 03:37:28 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.61 }
+24 Oct 03:37:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.04' }
+}
+24 Oct 03:37:33 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.04 }
+24 Oct 03:37:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.74' }
+}
+24 Oct 03:37:38 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.74 }
+24 Oct 03:37:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.23' }
+}
+24 Oct 03:37:43 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.23 }
+24 Oct 03:37:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.97', relhumidity: '30.62' }
+}
+24 Oct 03:37:48 - [info] [debug:parsed debug] 
+{ temp: 20.97, humid: 30.62 }
+24 Oct 03:37:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.32' }
+}
+24 Oct 03:37:53 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.32 }
+24 Oct 03:37:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.75', relhumidity: '30.35' }
+}
+24 Oct 03:37:58 - [info] [debug:parsed debug] 
+{ temp: 20.75, humid: 30.35 }
+24 Oct 03:38:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.14' }
+}
+24 Oct 03:38:03 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.14 }
+24 Oct 03:38:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.18' }
+}
+24 Oct 03:38:08 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.18 }
+24 Oct 03:38:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.78' }
+}
+24 Oct 03:38:13 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.78 }
+24 Oct 03:38:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.87' }
+}
+24 Oct 03:38:18 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.87 }
+24 Oct 03:38:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '21.00', relhumidity: '30.56' }
+}
+24 Oct 03:38:23 - [info] [debug:parsed debug] 
+{ temp: 21, humid: 30.56 }
+24 Oct 03:38:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.94' }
+}
+24 Oct 03:38:28 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.94 }
+24 Oct 03:38:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.41' }
+}
+24 Oct 03:38:33 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.41 }
+24 Oct 03:38:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.95' }
+}
+24 Oct 03:38:38 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.95 }
+24 Oct 03:38:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.23' }
+}
+24 Oct 03:38:43 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.23 }
+24 Oct 03:38:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.38' }
+}
+24 Oct 03:38:48 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.38 }
+24 Oct 03:38:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.99' }
+}
+24 Oct 03:38:53 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.99 }
+24 Oct 03:38:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.50' }
+}
+24 Oct 03:38:58 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.5 }
+24 Oct 03:39:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.46' }
+}
+24 Oct 03:39:03 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.46 }
+24 Oct 03:39:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.10' }
+}
+24 Oct 03:39:08 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.1 }
+24 Oct 03:39:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.61' }
+}
+24 Oct 03:39:13 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.61 }
+24 Oct 03:39:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.45' }
+}
+24 Oct 03:39:18 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.45 }
+24 Oct 03:39:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.49' }
+}
+24 Oct 03:39:23 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.49 }
+24 Oct 03:39:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.43' }
+}
+24 Oct 03:39:28 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.43 }
+24 Oct 03:39:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.75' }
+}
+24 Oct 03:39:33 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.75 }
+24 Oct 03:39:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.13' }
+}
+24 Oct 03:39:38 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.13 }
+24 Oct 03:39:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.28', relhumidity: '30.71' }
+}
+24 Oct 03:39:43 - [info] [debug:parsed debug] 
+{ temp: 20.28, humid: 30.71 }
+24 Oct 03:39:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.21', relhumidity: '30.01' }
+}
+24 Oct 03:39:49 - [info] [debug:parsed debug] 
+{ temp: 20.21, humid: 30.01 }
+24 Oct 03:39:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.62' }
+}
+24 Oct 03:39:53 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.62 }
+24 Oct 03:39:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.09' }
+}
+24 Oct 03:39:58 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.09 }
+24 Oct 03:40:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.55' }
+}
+24 Oct 03:40:03 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.55 }
+24 Oct 03:40:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.20' }
+}
+24 Oct 03:40:08 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.2 }
+24 Oct 03:40:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.60' }
+}
+24 Oct 03:40:13 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.6 }
+24 Oct 03:40:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.04' }
+}
+24 Oct 03:40:19 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.04 }
+24 Oct 03:40:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.31' }
+}
+24 Oct 03:40:24 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.31 }
+24 Oct 03:40:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.93' }
+}
+24 Oct 03:40:28 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.93 }
+24 Oct 03:40:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.88' }
+}
+24 Oct 03:40:33 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.88 }
+24 Oct 03:40:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.55' }
+}
+24 Oct 03:40:38 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.55 }
+24 Oct 03:40:39 - [info] Stopping flows
+24 Oct 03:40:40 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:40:40 - [info] Stopped flows
+24 Oct 03:40:40 - [info] Updated flows
+24 Oct 03:40:40 - [info] Starting flows
+24 Oct 03:40:40 - [error] [tls-config:MyPet private CA] Error: EACCES: permission denied, open '/data/certs/ca.crt'
+24 Oct 03:40:40 - [info] Started flows
+24 Oct 03:40:40 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:40:41 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:40:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.87' }
+}
+24 Oct 03:40:44 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.87 }
+24 Oct 03:40:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.35' }
+}
+24 Oct 03:40:48 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.35 }
+24 Oct 03:40:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.88', relhumidity: '30.10' }
+}
+24 Oct 03:40:53 - [info] [debug:parsed debug] 
+{ temp: 20.88, humid: 30.1 }
+24 Oct 03:40:55 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:40:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.29' }
+}
+24 Oct 03:40:59 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.29 }
+24 Oct 03:41:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.96' }
+}
+24 Oct 03:41:03 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.96 }
+24 Oct 03:41:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.62' }
+}
+24 Oct 03:41:09 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.62 }
+24 Oct 03:41:10 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:41:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.42' }
+}
+24 Oct 03:41:13 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.42 }
+24 Oct 03:41:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.06' }
+}
+24 Oct 03:41:18 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.06 }
+24 Oct 03:41:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.58' }
+}
+24 Oct 03:41:23 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.58 }
+24 Oct 03:41:25 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:41:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.69' }
+}
+24 Oct 03:41:29 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.69 }
+24 Oct 03:41:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.13', relhumidity: '30.02' }
+}
+24 Oct 03:41:33 - [info] [debug:parsed debug] 
+{ temp: 20.13, humid: 30.02 }
+24 Oct 03:41:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.18' }
+}
+24 Oct 03:41:39 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.18 }
+24 Oct 03:41:40 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:41:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.24' }
+}
+24 Oct 03:41:43 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.24 }
+24 Oct 03:41:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.14' }
+}
+24 Oct 03:41:48 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.14 }
+24 Oct 03:41:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.93' }
+}
+24 Oct 03:41:53 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.93 }
+24 Oct 03:41:55 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:41:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.42' }
+}
+24 Oct 03:41:58 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.42 }
+24 Oct 03:42:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.10', relhumidity: '30.61' }
+}
+24 Oct 03:42:03 - [info] [debug:parsed debug] 
+{ temp: 20.1, humid: 30.61 }
+24 Oct 03:42:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.10' }
+}
+24 Oct 03:42:08 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.1 }
+24 Oct 03:42:10 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:42:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.72' }
+}
+24 Oct 03:42:13 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.72 }
+24 Oct 03:42:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.13' }
+}
+24 Oct 03:42:18 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.13 }
+24 Oct 03:42:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.87' }
+}
+24 Oct 03:42:23 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.87 }
+24 Oct 03:42:25 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:42:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.84' }
+}
+24 Oct 03:42:28 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.84 }
+24 Oct 03:42:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.84' }
+}
+24 Oct 03:42:33 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.84 }
+24 Oct 03:42:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.98' }
+}
+24 Oct 03:42:38 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.98 }
+24 Oct 03:42:40 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:42:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.11' }
+}
+24 Oct 03:42:43 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.11 }
+24 Oct 03:42:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.62' }
+}
+24 Oct 03:42:48 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.62 }
+24 Oct 03:42:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.28' }
+}
+24 Oct 03:42:53 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.28 }
+24 Oct 03:42:55 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:42:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.66' }
+}
+24 Oct 03:42:58 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.66 }
+24 Oct 03:43:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.83' }
+}
+24 Oct 03:43:03 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.83 }
+24 Oct 03:43:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.63' }
+}
+24 Oct 03:43:08 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.63 }
+24 Oct 03:43:10 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:43:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.10' }
+}
+24 Oct 03:43:13 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.1 }
+24 Oct 03:43:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.70' }
+}
+24 Oct 03:43:18 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.7 }
+24 Oct 03:43:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '30.23' }
+}
+24 Oct 03:43:23 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 30.23 }
+24 Oct 03:43:25 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:43:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.47' }
+}
+24 Oct 03:43:28 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.47 }
+24 Oct 03:43:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.27' }
+}
+24 Oct 03:43:33 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.27 }
+24 Oct 03:43:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.54' }
+}
+24 Oct 03:43:38 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.54 }
+24 Oct 03:43:40 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:43:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.99' }
+}
+24 Oct 03:43:43 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.99 }
+24 Oct 03:43:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.31' }
+}
+24 Oct 03:43:48 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.31 }
+24 Oct 03:43:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.95' }
+}
+24 Oct 03:43:53 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.95 }
+24 Oct 03:43:55 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:43:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.60' }
+}
+24 Oct 03:43:58 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.6 }
+24 Oct 03:44:00 - [info] Stopping flows
+24 Oct 03:44:02 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:44:02 - [info] Node-RED version: v5.0.8
+24 Oct 03:44:02 - [info] Node.js  version: v24.21.0
+24 Oct 03:44:02 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:44:02 - [info] Loading palette nodes
+24 Oct 03:44:02 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:44:02 - [info] Settings file  : /data/settings.js
+24 Oct 03:44:02 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:44:02 - [info] User directory : /data
+24 Oct 03:44:02 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:44:02 - [info] Flows file     : /data/flows.json
+24 Oct 03:44:02 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:44:02 - [warn] Encrypted credentials not found
+24 Oct 03:44:02 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:44:02 - [info] Starting flows
+24 Oct 03:44:02 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:44:02 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:44:02 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:44:02 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:44:02 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:44:02 - [info] Started flows
+24 Oct 03:44:03 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:44:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.38' }
+}
+24 Oct 03:44:03 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.38 }
+24 Oct 03:44:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.58', relhumidity: '30.76' }
+}
+24 Oct 03:44:08 - [info] [debug:parsed debug] 
+{ temp: 20.58, humid: 30.76 }
+24 Oct 03:44:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.03' }
+}
+24 Oct 03:44:14 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.03 }
+24 Oct 03:44:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.75', relhumidity: '30.59' }
+}
+24 Oct 03:44:18 - [info] [debug:parsed debug] 
+{ temp: 20.75, humid: 30.59 }
+24 Oct 03:44:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.61' }
+}
+24 Oct 03:44:23 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.61 }
+24 Oct 03:44:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.34' }
+}
+24 Oct 03:44:28 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.34 }
+24 Oct 03:44:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.92' }
+}
+24 Oct 03:44:33 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.92 }
+24 Oct 03:44:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.60' }
+}
+24 Oct 03:44:38 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.6 }
+24 Oct 03:44:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.85' }
+}
+24 Oct 03:44:43 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.85 }
+24 Oct 03:44:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.02' }
+}
+24 Oct 03:44:48 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.02 }
+24 Oct 03:44:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.58', relhumidity: '30.03' }
+}
+24 Oct 03:44:53 - [info] [debug:parsed debug] 
+{ temp: 20.58, humid: 30.03 }
+24 Oct 03:44:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.76' }
+}
+24 Oct 03:44:58 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.76 }
+24 Oct 03:45:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.05' }
+}
+24 Oct 03:45:03 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.05 }
+24 Oct 03:45:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '31.00' }
+}
+24 Oct 03:45:08 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 31 }
+24 Oct 03:45:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.75' }
+}
+24 Oct 03:45:13 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.75 }
+24 Oct 03:45:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.11' }
+}
+24 Oct 03:45:18 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.11 }
+24 Oct 03:45:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.12' }
+}
+24 Oct 03:45:23 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.12 }
+24 Oct 03:45:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '31.00' }
+}
+24 Oct 03:45:28 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 31 }
+24 Oct 03:45:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.33' }
+}
+24 Oct 03:45:33 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.33 }
+24 Oct 03:45:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.66' }
+}
+24 Oct 03:45:38 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.66 }
+24 Oct 03:45:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.52' }
+}
+24 Oct 03:45:43 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.52 }
+24 Oct 03:45:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.57' }
+}
+24 Oct 03:45:48 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.57 }
+24 Oct 03:45:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.52' }
+}
+24 Oct 03:45:53 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.52 }
+24 Oct 03:45:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.60' }
+}
+24 Oct 03:45:58 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.6 }
+24 Oct 03:46:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.61', relhumidity: '30.49' }
+}
+24 Oct 03:46:03 - [info] [debug:parsed debug] 
+{ temp: 20.61, humid: 30.49 }
+24 Oct 03:46:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.56' }
+}
+24 Oct 03:46:08 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.56 }
+24 Oct 03:46:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.96' }
+}
+24 Oct 03:46:13 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.96 }
+24 Oct 03:46:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.55' }
+}
+24 Oct 03:46:18 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.55 }
+24 Oct 03:46:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.65' }
+}
+24 Oct 03:46:23 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.65 }
+24 Oct 03:46:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.42' }
+}
+24 Oct 03:46:28 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.42 }
+24 Oct 03:46:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.33', relhumidity: '30.85' }
+}
+24 Oct 03:46:33 - [info] [debug:parsed debug] 
+{ temp: 20.33, humid: 30.85 }
+24 Oct 03:46:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.85' }
+}
+24 Oct 03:46:38 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.85 }
+24 Oct 03:46:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.28', relhumidity: '30.60' }
+}
+24 Oct 03:46:43 - [info] [debug:parsed debug] 
+{ temp: 20.28, humid: 30.6 }
+24 Oct 03:46:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.09' }
+}
+24 Oct 03:46:48 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.09 }
+24 Oct 03:46:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.78' }
+}
+24 Oct 03:46:53 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.78 }
+24 Oct 03:46:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.80' }
+}
+24 Oct 03:46:58 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.8 }
+24 Oct 03:47:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.38' }
+}
+24 Oct 03:47:03 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.38 }
+24 Oct 03:47:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.89' }
+}
+24 Oct 03:47:08 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.89 }
+24 Oct 03:47:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.23', relhumidity: '30.53' }
+}
+24 Oct 03:47:13 - [info] [debug:parsed debug] 
+{ temp: 20.23, humid: 30.53 }
+24 Oct 03:47:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.74' }
+}
+24 Oct 03:47:18 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.74 }
+24 Oct 03:47:22 - [info] Stopping flows
+24 Oct 03:47:23 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:47:23 - [info] Stopped flows
+24 Oct 03:47:24 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:47:24 - [info] Node-RED version: v5.0.8
+24 Oct 03:47:24 - [info] Node.js  version: v24.21.0
+24 Oct 03:47:24 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:47:24 - [info] Loading palette nodes
+24 Oct 03:47:24 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:47:24 - [info] Settings file  : /data/settings.js
+24 Oct 03:47:24 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:47:24 - [info] User directory : /data
+24 Oct 03:47:24 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:47:24 - [info] Flows file     : /data/flows.json
+24 Oct 03:47:24 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:47:24 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:47:24 - [warn] Encrypted credentials not found
+24 Oct 03:47:24 - [info] Starting flows
+24 Oct 03:47:24 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:47:24 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:47:24 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:47:24 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:47:24 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:47:24 - [info] Started flows
+24 Oct 03:47:25 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:47:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.13' }
+}
+24 Oct 03:47:29 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.13 }
+24 Oct 03:47:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.30' }
+}
+24 Oct 03:47:33 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.3 }
+24 Oct 03:47:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.56' }
+}
+24 Oct 03:47:38 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.56 }
+24 Oct 03:47:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.67' }
+}
+24 Oct 03:47:43 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.67 }
+24 Oct 03:47:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.48' }
+}
+24 Oct 03:47:48 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.48 }
+24 Oct 03:47:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.68' }
+}
+24 Oct 03:47:53 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.68 }
+24 Oct 03:47:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.21' }
+}
+24 Oct 03:47:58 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.21 }
+24 Oct 03:48:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.18' }
+}
+24 Oct 03:48:03 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.18 }
+24 Oct 03:48:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.32' }
+}
+24 Oct 03:48:09 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.32 }
+24 Oct 03:48:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.33' }
+}
+24 Oct 03:48:13 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.33 }
+24 Oct 03:48:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.92' }
+}
+24 Oct 03:48:18 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.92 }
+24 Oct 03:48:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.51' }
+}
+24 Oct 03:48:24 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.51 }
+24 Oct 03:48:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.07' }
+}
+24 Oct 03:48:28 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.07 }
+24 Oct 03:48:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.85' }
+}
+24 Oct 03:48:34 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.85 }
+24 Oct 03:48:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.83' }
+}
+24 Oct 03:48:38 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.83 }
+24 Oct 03:48:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.00' }
+}
+24 Oct 03:48:43 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30 }
+24 Oct 03:48:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.22' }
+}
+24 Oct 03:48:48 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.22 }
+24 Oct 03:48:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.61' }
+}
+24 Oct 03:48:53 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.61 }
+24 Oct 03:48:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.43' }
+}
+24 Oct 03:48:58 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.43 }
+24 Oct 03:49:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.34' }
+}
+24 Oct 03:49:03 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.34 }
+24 Oct 03:49:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.33' }
+}
+24 Oct 03:49:08 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.33 }
+24 Oct 03:49:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.08' }
+}
+24 Oct 03:49:13 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.08 }
+24 Oct 03:49:17 - [info] Stopping flows
+24 Oct 03:49:18 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:49:18 - [info] Stopped flows
+24 Oct 03:49:18 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:49:18 - [info] Node-RED version: v5.0.8
+24 Oct 03:49:18 - [info] Node.js  version: v24.21.0
+24 Oct 03:49:18 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:49:18 - [info] Loading palette nodes
+24 Oct 03:49:19 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:49:19 - [info] Settings file  : /data/settings.js
+24 Oct 03:49:19 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:49:19 - [info] User directory : /data
+24 Oct 03:49:19 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:49:19 - [info] Flows file     : /data/flows.json
+24 Oct 03:49:19 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:49:19 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:49:19 - [info] Starting flows
+24 Oct 03:49:19 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:49:19 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:49:19 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:49:19 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:49:19 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:49:19 - [info] Started flows
+24 Oct 03:49:19 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:49:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.22' }
+}
+24 Oct 03:49:23 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.22 }
+24 Oct 03:49:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.21' }
+}
+24 Oct 03:49:28 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.21 }
+24 Oct 03:49:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.05' }
+}
+24 Oct 03:49:33 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.05 }
+24 Oct 03:49:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.21' }
+}
+24 Oct 03:49:38 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.21 }
+24 Oct 03:49:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.21', relhumidity: '30.14' }
+}
+24 Oct 03:49:43 - [info] [debug:parsed debug] 
+{ temp: 20.21, humid: 30.14 }
+24 Oct 03:49:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.51' }
+}
+24 Oct 03:49:48 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.51 }
+24 Oct 03:49:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.39' }
+}
+24 Oct 03:49:53 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.39 }
+24 Oct 03:49:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.47' }
+}
+24 Oct 03:49:58 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.47 }
+24 Oct 03:50:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.08' }
+}
+24 Oct 03:50:03 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.08 }
+24 Oct 03:50:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.08' }
+}
+24 Oct 03:50:08 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.08 }
+24 Oct 03:50:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.90' }
+}
+24 Oct 03:50:13 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.9 }
+24 Oct 03:50:20 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.61', relhumidity: '30.15' }
+}
+24 Oct 03:50:20 - [info] [debug:parsed debug] 
+{ temp: 20.61, humid: 30.15 }
+24 Oct 03:50:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.24' }
+}
+24 Oct 03:50:23 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.24 }
+24 Oct 03:50:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.28' }
+}
+24 Oct 03:50:28 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.28 }
+24 Oct 03:50:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.57' }
+}
+24 Oct 03:50:33 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.57 }
+24 Oct 03:50:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.60' }
+}
+24 Oct 03:50:38 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.6 }
+24 Oct 03:50:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.97' }
+}
+24 Oct 03:50:43 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.97 }
+24 Oct 03:50:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.32' }
+}
+24 Oct 03:50:48 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.32 }
+24 Oct 03:50:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.02' }
+}
+24 Oct 03:50:53 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.02 }
+24 Oct 03:50:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '31.00' }
+}
+24 Oct 03:50:59 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 31 }
+24 Oct 03:51:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.66' }
+}
+24 Oct 03:51:03 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.66 }
+24 Oct 03:51:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.93' }
+}
+24 Oct 03:51:08 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.93 }
+24 Oct 03:51:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.38' }
+}
+24 Oct 03:51:13 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.38 }
+24 Oct 03:51:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.00', relhumidity: '30.61' }
+}
+24 Oct 03:51:18 - [info] [debug:parsed debug] 
+{ temp: 20, humid: 30.61 }
+24 Oct 03:51:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.58', relhumidity: '30.90' }
+}
+24 Oct 03:51:23 - [info] [debug:parsed debug] 
+{ temp: 20.58, humid: 30.9 }
+24 Oct 03:51:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.23' }
+}
+24 Oct 03:51:28 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.23 }
+24 Oct 03:51:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.82' }
+}
+24 Oct 03:51:33 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.82 }
+24 Oct 03:51:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.99' }
+}
+24 Oct 03:51:38 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.99 }
+24 Oct 03:51:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.38' }
+}
+24 Oct 03:51:43 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.38 }
+24 Oct 03:51:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.34' }
+}
+24 Oct 03:51:48 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.34 }
+24 Oct 03:51:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.69' }
+}
+24 Oct 03:51:53 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.69 }
+24 Oct 03:51:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.87' }
+}
+24 Oct 03:51:58 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.87 }
+24 Oct 03:52:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.12' }
+}
+24 Oct 03:52:03 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.12 }
+24 Oct 03:52:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.88', relhumidity: '30.06' }
+}
+24 Oct 03:52:08 - [info] [debug:parsed debug] 
+{ temp: 20.88, humid: 30.06 }
+24 Oct 03:52:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.46' }
+}
+24 Oct 03:52:13 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.46 }
+24 Oct 03:52:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.70' }
+}
+24 Oct 03:52:18 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.7 }
+24 Oct 03:52:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.24' }
+}
+24 Oct 03:52:23 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.24 }
+24 Oct 03:52:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.53' }
+}
+24 Oct 03:52:28 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.53 }
+24 Oct 03:52:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.01' }
+}
+24 Oct 03:52:33 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.01 }
+24 Oct 03:52:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.18' }
+}
+24 Oct 03:52:39 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.18 }
+24 Oct 03:52:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.73' }
+}
+24 Oct 03:52:43 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.73 }
+24 Oct 03:52:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.66' }
+}
+24 Oct 03:52:48 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.66 }
+24 Oct 03:52:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.29' }
+}
+24 Oct 03:52:53 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.29 }
+24 Oct 03:52:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.88' }
+}
+24 Oct 03:52:58 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.88 }
+24 Oct 03:53:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.70' }
+}
+24 Oct 03:53:03 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.7 }
+24 Oct 03:53:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.77' }
+}
+24 Oct 03:53:08 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.77 }
+24 Oct 03:53:12 - [info] Stopping flows
+24 Oct 03:53:13 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:53:13 - [info] Stopped flows
+24 Oct 03:53:14 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:53:14 - [info] Node-RED version: v5.0.8
+24 Oct 03:53:14 - [info] Node.js  version: v24.21.0
+24 Oct 03:53:14 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:53:14 - [info] Loading palette nodes
+24 Oct 03:53:14 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:53:14 - [info] Settings file  : /data/settings.js
+24 Oct 03:53:14 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:53:14 - [info] User directory : /data
+24 Oct 03:53:14 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:53:14 - [info] Flows file     : /data/flows.json
+24 Oct 03:53:14 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:53:14 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:53:14 - [info] Starting flows
+24 Oct 03:53:14 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:53:14 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:53:14 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:53:14 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:53:14 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:53:14 - [info] Started flows
+24 Oct 03:53:15 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:53:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.42' }
+}
+24 Oct 03:53:18 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.42 }
+24 Oct 03:53:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.75' }
+}
+24 Oct 03:53:23 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.75 }
+24 Oct 03:53:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.20' }
+}
+24 Oct 03:53:28 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.2 }
+24 Oct 03:53:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.51' }
+}
+24 Oct 03:53:33 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.51 }
+24 Oct 03:53:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.46' }
+}
+24 Oct 03:53:38 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.46 }
+24 Oct 03:53:39 - [info] Stopping flows
+24 Oct 03:53:40 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:53:40 - [info] Stopped flows
+24 Oct 03:53:40 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:53:40 - [info] Node-RED version: v5.0.8
+24 Oct 03:53:40 - [info] Node.js  version: v24.21.0
+24 Oct 03:53:40 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:53:40 - [info] Loading palette nodes
+24 Oct 03:53:41 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:53:41 - [info] Settings file  : /data/settings.js
+24 Oct 03:53:41 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:53:41 - [info] User directory : /data
+24 Oct 03:53:41 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:53:41 - [info] Flows file     : /data/flows.json
+24 Oct 03:53:41 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:53:41 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:53:41 - [info] Starting flows
+24 Oct 03:53:41 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:53:41 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:53:41 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:53:41 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:53:41 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:53:41 - [info] Started flows
+24 Oct 03:53:41 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:53:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.72' }
+}
+24 Oct 03:53:43 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.72 }
+24 Oct 03:53:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.23' }
+}
+24 Oct 03:53:49 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.23 }
+24 Oct 03:53:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.33', relhumidity: '30.37' }
+}
+24 Oct 03:53:53 - [info] [debug:parsed debug] 
+{ temp: 20.33, humid: 30.37 }
+24 Oct 03:53:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.97' }
+}
+24 Oct 03:53:59 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.97 }
+24 Oct 03:54:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.10' }
+}
+24 Oct 03:54:03 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.1 }
+24 Oct 03:54:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.62' }
+}
+24 Oct 03:54:08 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.62 }
+24 Oct 03:54:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.03' }
+}
+24 Oct 03:54:13 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.03 }
+24 Oct 03:54:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.44' }
+}
+24 Oct 03:54:18 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.44 }
+24 Oct 03:54:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.14' }
+}
+24 Oct 03:54:23 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.14 }
+24 Oct 03:54:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.81' }
+}
+24 Oct 03:54:28 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.81 }
+24 Oct 03:54:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.99' }
+}
+24 Oct 03:54:33 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.99 }
+24 Oct 03:54:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.11' }
+}
+24 Oct 03:54:38 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.11 }
+24 Oct 03:54:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.91' }
+}
+24 Oct 03:54:43 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.91 }
+24 Oct 03:54:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.83' }
+}
+24 Oct 03:54:49 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.83 }
+24 Oct 03:54:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.83' }
+}
+24 Oct 03:54:53 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.83 }
+24 Oct 03:54:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.48', relhumidity: '30.60' }
+}
+24 Oct 03:54:58 - [info] [debug:parsed debug] 
+{ temp: 20.48, humid: 30.6 }
+24 Oct 03:55:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.42' }
+}
+24 Oct 03:55:04 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.42 }
+24 Oct 03:55:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.13', relhumidity: '30.78' }
+}
+24 Oct 03:55:08 - [info] [debug:parsed debug] 
+{ temp: 20.13, humid: 30.78 }
+24 Oct 03:55:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.65' }
+}
+24 Oct 03:55:13 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.65 }
+24 Oct 03:55:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.62' }
+}
+24 Oct 03:55:18 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.62 }
+24 Oct 03:55:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.36' }
+}
+24 Oct 03:55:23 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.36 }
+24 Oct 03:55:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.52' }
+}
+24 Oct 03:55:28 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.52 }
+24 Oct 03:55:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.74' }
+}
+24 Oct 03:55:33 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.74 }
+24 Oct 03:55:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.35' }
+}
+24 Oct 03:55:38 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.35 }
+24 Oct 03:55:43 - [info] Stopping flows
+24 Oct 03:55:43 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:55:43 - [info] Stopped flows
+24 Oct 03:55:44 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:55:44 - [info] Node-RED version: v5.0.8
+24 Oct 03:55:44 - [info] Node.js  version: v24.21.0
+24 Oct 03:55:44 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:55:44 - [info] Loading palette nodes
+24 Oct 03:55:45 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:55:45 - [info] Settings file  : /data/settings.js
+24 Oct 03:55:45 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:55:45 - [info] User directory : /data
+24 Oct 03:55:45 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:55:45 - [info] Flows file     : /data/flows.json
+24 Oct 03:55:45 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:55:45 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:55:45 - [info] Starting flows
+24 Oct 03:55:45 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:55:45 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:55:45 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:55:45 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:55:45 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:55:45 - [info] Started flows
+24 Oct 03:55:49 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:55:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.41' }
+}
+24 Oct 03:55:53 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.41 }
+24 Oct 03:55:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.40' }
+}
+24 Oct 03:55:58 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.4 }
+24 Oct 03:56:01 - [error] TypeError: Cannot read properties of undefined (reading 'forEach')
+24 Oct 03:56:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.42' }
+}
+24 Oct 03:56:03 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.42 }
+24 Oct 03:56:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.64' }
+}
+24 Oct 03:56:08 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.64 }
+24 Oct 03:56:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.04' }
+}
+24 Oct 03:56:13 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.04 }
+24 Oct 03:56:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.30' }
+}
+24 Oct 03:56:18 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.3 }
+24 Oct 03:56:19 - [info] Stopping flows
+24 Oct 03:56:20 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:56:20 - [info] Stopped flows
+24 Oct 03:56:20 - [info] Updated flows
+24 Oct 03:56:20 - [info] Starting flows
+24 Oct 03:56:20 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:56:20 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:56:20 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:56:20 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:56:20 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:56:20 - [info] Started flows
+24 Oct 03:56:20 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:56:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.17' }
+}
+24 Oct 03:56:23 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.17 }
+24 Oct 03:56:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.63', relhumidity: '30.95' }
+}
+24 Oct 03:56:28 - [info] [debug:parsed debug] 
+{ temp: 20.63, humid: 30.95 }
+24 Oct 03:56:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.05' }
+}
+24 Oct 03:56:33 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.05 }
+24 Oct 03:56:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.93' }
+}
+24 Oct 03:56:39 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.93 }
+24 Oct 03:56:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.84' }
+}
+24 Oct 03:56:43 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.84 }
+24 Oct 03:56:43 - [info] Stopping flows
+24 Oct 03:56:44 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:56:44 - [info] Stopped flows
+24 Oct 03:56:45 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:56:45 - [info] Node-RED version: v5.0.8
+24 Oct 03:56:45 - [info] Node.js  version: v24.21.0
+24 Oct 03:56:45 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:56:45 - [info] Loading palette nodes
+24 Oct 03:56:45 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:56:45 - [info] Settings file  : /data/settings.js
+24 Oct 03:56:45 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:56:45 - [info] User directory : /data
+24 Oct 03:56:45 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:56:45 - [info] Flows file     : /data/flows.json
+24 Oct 03:56:45 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:56:45 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:56:45 - [info] Starting flows
+24 Oct 03:56:45 - [error] [mqtt in:telemetry] missing broker configuration
+24 Oct 03:56:45 - [error] [mqtt in:event] missing broker configuration
+24 Oct 03:56:45 - [error] [mqtt in:ack] missing broker configuration
+24 Oct 03:56:45 - [error] [mqtt in:status] missing broker configuration
+24 Oct 03:56:45 - [error] [mqtt out:feed cmd (no retain)] missing broker configuration
+24 Oct 03:56:45 - [info] Started flows
+24 Oct 03:56:46 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:56:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.77' }
+}
+24 Oct 03:56:49 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.77 }
+24 Oct 03:56:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.79' }
+}
+24 Oct 03:56:53 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.79 }
+24 Oct 03:56:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.86' }
+}
+24 Oct 03:56:58 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.86 }
+24 Oct 03:57:03 - [info] Stopping flows
+24 Oct 03:57:05 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:57:05 - [info] Node-RED version: v5.0.8
+24 Oct 03:57:05 - [info] Node.js  version: v24.21.0
+24 Oct 03:57:05 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:57:05 - [info] Loading palette nodes
+24 Oct 03:57:05 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:57:05 - [info] Settings file  : /data/settings.js
+24 Oct 03:57:05 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:57:05 - [info] User directory : /data
+24 Oct 03:57:05 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:57:05 - [info] Flows file     : /data/flows.json
+24 Oct 03:57:05 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:57:05 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:57:05 - [info] Starting flows
+24 Oct 03:57:05 - [info] Started flows
+24 Oct 03:57:05 - [info] [mqtt-broker:MyPet diag no-tls] Connection failed to broker: iotmypet27-nodered-03@mqtt://mypet-mqtt:8883
+24 Oct 03:57:06 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:57:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.02' }
+}
+24 Oct 03:57:08 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.02 }
+24 Oct 03:57:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.04' }
+}
+24 Oct 03:57:13 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.04 }
+24 Oct 03:57:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.84' }
+}
+24 Oct 03:57:18 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.84 }
+24 Oct 03:57:20 - [info] [mqtt-broker:MyPet diag no-tls] Connection failed to broker: iotmypet27-nodered-03@mqtt://mypet-mqtt:8883
+24 Oct 03:57:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.56' }
+}
+24 Oct 03:57:23 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.56 }
+24 Oct 03:57:25 - [info] Stopping flows
+24 Oct 03:57:26 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:57:27 - [info] 
+
+Welcome to Node-RED
+===================
+
+24 Oct 03:57:27 - [info] Node-RED version: v5.0.8
+24 Oct 03:57:27 - [info] Node.js  version: v24.21.0
+24 Oct 03:57:27 - [info] Linux 6.12.54-linuxkit arm64 LE
+24 Oct 03:57:27 - [info] Loading palette nodes
+24 Oct 03:57:27 - [info] Dashboard version 3.6.6 started at /ui
+24 Oct 03:57:27 - [info] Settings file  : /data/settings.js
+24 Oct 03:57:27 - [info] Context store  : 'default' [module=memory]
+24 Oct 03:57:27 - [info] User directory : /data
+24 Oct 03:57:27 - [warn] Projects disabled : editorTheme.projects.enabled=false
+24 Oct 03:57:27 - [info] Flows file     : /data/flows.json
+24 Oct 03:57:27 - [info] Server now running at http://127.0.0.1:1880/
+24 Oct 03:57:27 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+24 Oct 03:57:27 - [info] Starting flows
+24 Oct 03:57:27 - [info] Started flows
+24 Oct 03:57:27 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 03:57:28 - [info] [mqtt-broker:test.mosquitto.org] Connected to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 03:57:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.58' }
+}
+24 Oct 03:57:29 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.58 }
+24 Oct 03:57:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.88', relhumidity: '30.87' }
+}
+24 Oct 03:57:33 - [info] [debug:parsed debug] 
+{ temp: 20.88, humid: 30.87 }
+24 Oct 03:57:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.28', relhumidity: '30.47' }
+}
+24 Oct 03:57:38 - [info] [debug:parsed debug] 
+{ temp: 20.28, humid: 30.47 }
+24 Oct 03:57:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.32' }
+}
+24 Oct 03:57:43 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.32 }
+24 Oct 03:57:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.28', relhumidity: '30.01' }
+}
+24 Oct 03:57:48 - [info] [debug:parsed debug] 
+{ temp: 20.28, humid: 30.01 }
+24 Oct 03:57:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.70' }
+}
+24 Oct 03:57:53 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.7 }
+24 Oct 03:57:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.55' }
+}
+24 Oct 03:57:59 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.55 }
+24 Oct 03:58:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.58' }
+}
+24 Oct 03:58:03 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.58 }
+24 Oct 03:58:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.69' }
+}
+24 Oct 03:58:08 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.69 }
+24 Oct 03:58:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.61' }
+}
+24 Oct 03:58:13 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.61 }
+24 Oct 03:58:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.39' }
+}
+24 Oct 03:58:18 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.39 }
+24 Oct 03:58:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.95' }
+}
+24 Oct 03:58:23 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.95 }
+24 Oct 03:58:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.84' }
+}
+24 Oct 03:58:28 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.84 }
+24 Oct 03:58:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.58', relhumidity: '30.35' }
+}
+24 Oct 03:58:33 - [info] [debug:parsed debug] 
+{ temp: 20.58, humid: 30.35 }
+24 Oct 03:58:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.56' }
+}
+24 Oct 03:58:38 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.56 }
+24 Oct 03:58:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.56' }
+}
+24 Oct 03:58:43 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.56 }
+24 Oct 03:58:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.00' }
+}
+24 Oct 03:58:48 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30 }
+24 Oct 03:58:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.58' }
+}
+24 Oct 03:58:53 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.58 }
+24 Oct 03:58:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.03' }
+}
+24 Oct 03:58:58 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.03 }
+24 Oct 03:59:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.32' }
+}
+24 Oct 03:59:03 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.32 }
+24 Oct 03:59:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '21.00', relhumidity: '30.13' }
+}
+24 Oct 03:59:08 - [info] [debug:parsed debug] 
+{ temp: 21, humid: 30.13 }
+24 Oct 03:59:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.83' }
+}
+24 Oct 03:59:13 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.83 }
+24 Oct 03:59:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.05' }
+}
+24 Oct 03:59:18 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.05 }
+24 Oct 03:59:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.82' }
+}
+24 Oct 03:59:23 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.82 }
+24 Oct 03:59:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.45' }
+}
+24 Oct 03:59:28 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.45 }
+24 Oct 03:59:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.57', relhumidity: '30.49' }
+}
+24 Oct 03:59:33 - [info] [debug:parsed debug] 
+{ temp: 20.57, humid: 30.49 }
+24 Oct 03:59:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.19' }
+}
+24 Oct 03:59:38 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.19 }
+24 Oct 03:59:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.56', relhumidity: '30.36' }
+}
+24 Oct 03:59:43 - [info] [debug:parsed debug] 
+{ temp: 20.56, humid: 30.36 }
+24 Oct 03:59:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.40' }
+}
+24 Oct 03:59:48 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.4 }
+24 Oct 03:59:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.81' }
+}
+24 Oct 03:59:53 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.81 }
+24 Oct 03:59:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.26' }
+}
+24 Oct 03:59:58 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.26 }
+24 Oct 04:00:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.28', relhumidity: '30.10' }
+}
+24 Oct 04:00:03 - [info] [debug:parsed debug] 
+{ temp: 20.28, humid: 30.1 }
+24 Oct 04:00:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.04' }
+}
+24 Oct 04:00:08 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.04 }
+24 Oct 04:00:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.56', relhumidity: '30.16' }
+}
+24 Oct 04:00:13 - [info] [debug:parsed debug] 
+{ temp: 20.56, humid: 30.16 }
+24 Oct 04:00:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.96' }
+}
+24 Oct 04:00:18 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.96 }
+24 Oct 04:00:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.88' }
+}
+24 Oct 04:00:23 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.88 }
+24 Oct 04:00:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.34' }
+}
+24 Oct 04:00:28 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.34 }
+24 Oct 04:00:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.53', relhumidity: '30.04' }
+}
+24 Oct 04:00:33 - [info] [debug:parsed debug] 
+{ temp: 20.53, humid: 30.04 }
+24 Oct 04:00:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.38' }
+}
+24 Oct 04:00:38 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.38 }
+24 Oct 04:00:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.10' }
+}
+24 Oct 04:00:43 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.1 }
+24 Oct 04:00:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.17' }
+}
+24 Oct 04:00:48 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.17 }
+24 Oct 04:00:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.79' }
+}
+24 Oct 04:00:53 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.79 }
+24 Oct 04:00:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.77' }
+}
+24 Oct 04:00:58 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.77 }
+24 Oct 04:01:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.76' }
+}
+24 Oct 04:01:03 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.76 }
+24 Oct 04:01:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.96' }
+}
+24 Oct 04:01:08 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.96 }
+24 Oct 04:01:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.85' }
+}
+24 Oct 04:01:13 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.85 }
+24 Oct 04:01:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.80' }
+}
+24 Oct 04:01:18 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.8 }
+24 Oct 04:01:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.17' }
+}
+24 Oct 04:01:23 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.17 }
+24 Oct 04:01:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.24' }
+}
+24 Oct 04:01:28 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.24 }
+24 Oct 04:01:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.89' }
+}
+24 Oct 04:01:33 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.89 }
+24 Oct 04:01:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.63' }
+}
+24 Oct 04:01:38 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.63 }
+24 Oct 04:01:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.54' }
+}
+24 Oct 04:01:43 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.54 }
+24 Oct 04:01:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.60' }
+}
+24 Oct 04:01:48 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.6 }
+24 Oct 04:01:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.17' }
+}
+24 Oct 04:01:53 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.17 }
+24 Oct 04:01:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.58', relhumidity: '30.71' }
+}
+24 Oct 04:01:58 - [info] [debug:parsed debug] 
+{ temp: 20.58, humid: 30.71 }
+24 Oct 04:02:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.39' }
+}
+24 Oct 04:02:03 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.39 }
+24 Oct 04:02:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.43' }
+}
+24 Oct 04:02:08 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.43 }
+24 Oct 04:02:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.93' }
+}
+24 Oct 04:02:13 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.93 }
+24 Oct 04:02:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.80' }
+}
+24 Oct 04:02:18 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.8 }
+24 Oct 04:02:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.66' }
+}
+24 Oct 04:02:23 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.66 }
+24 Oct 04:02:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.68' }
+}
+24 Oct 04:02:28 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.68 }
+24 Oct 04:02:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.72' }
+}
+24 Oct 04:02:33 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.72 }
+24 Oct 04:02:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.08' }
+}
+24 Oct 04:02:38 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.08 }
+24 Oct 04:02:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.73' }
+}
+24 Oct 04:02:43 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.73 }
+24 Oct 04:02:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.53', relhumidity: '30.13' }
+}
+24 Oct 04:02:48 - [info] [debug:parsed debug] 
+{ temp: 20.53, humid: 30.13 }
+24 Oct 04:02:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.94' }
+}
+24 Oct 04:02:53 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.94 }
+24 Oct 04:02:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.47' }
+}
+24 Oct 04:02:58 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.47 }
+24 Oct 04:03:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.22' }
+}
+24 Oct 04:03:03 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.22 }
+24 Oct 04:03:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.50' }
+}
+24 Oct 04:03:08 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.5 }
+24 Oct 04:03:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.17' }
+}
+24 Oct 04:03:13 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.17 }
+24 Oct 04:03:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.48' }
+}
+24 Oct 04:03:18 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.48 }
+24 Oct 04:03:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.82' }
+}
+24 Oct 04:03:23 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.82 }
+24 Oct 04:03:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.81' }
+}
+24 Oct 04:03:28 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.81 }
+24 Oct 04:03:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.99' }
+}
+24 Oct 04:03:33 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.99 }
+24 Oct 04:03:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.31' }
+}
+24 Oct 04:03:38 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.31 }
+24 Oct 04:03:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.07' }
+}
+24 Oct 04:03:43 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.07 }
+24 Oct 04:03:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.33', relhumidity: '30.77' }
+}
+24 Oct 04:03:48 - [info] [debug:parsed debug] 
+{ temp: 20.33, humid: 30.77 }
+24 Oct 04:03:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.83' }
+}
+24 Oct 04:03:53 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.83 }
+24 Oct 04:03:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.25' }
+}
+24 Oct 04:03:58 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.25 }
+24 Oct 04:04:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.96' }
+}
+24 Oct 04:04:03 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.96 }
+24 Oct 04:04:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.35' }
+}
+24 Oct 04:04:08 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.35 }
+24 Oct 04:04:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.52' }
+}
+24 Oct 04:04:13 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.52 }
+24 Oct 04:04:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.02' }
+}
+24 Oct 04:04:18 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.02 }
+24 Oct 04:04:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.62' }
+}
+24 Oct 04:04:23 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.62 }
+24 Oct 04:04:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.86' }
+}
+24 Oct 04:04:28 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.86 }
+24 Oct 04:04:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.62' }
+}
+24 Oct 04:04:33 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.62 }
+24 Oct 04:04:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.52' }
+}
+24 Oct 04:04:38 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.52 }
+24 Oct 04:04:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.51', relhumidity: '30.16' }
+}
+24 Oct 04:04:43 - [info] [debug:parsed debug] 
+{ temp: 20.51, humid: 30.16 }
+24 Oct 04:04:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.81' }
+}
+24 Oct 04:04:48 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.81 }
+24 Oct 04:04:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.62' }
+}
+24 Oct 04:04:53 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.62 }
+24 Oct 04:04:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.50' }
+}
+24 Oct 04:04:58 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.5 }
+24 Oct 04:05:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.63', relhumidity: '30.46' }
+}
+24 Oct 04:05:03 - [info] [debug:parsed debug] 
+{ temp: 20.63, humid: 30.46 }
+24 Oct 04:05:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.08' }
+}
+24 Oct 04:05:08 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.08 }
+24 Oct 04:05:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.75' }
+}
+24 Oct 04:05:13 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.75 }
+24 Oct 04:05:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.85' }
+}
+24 Oct 04:05:18 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.85 }
+24 Oct 04:05:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.92', relhumidity: '30.82' }
+}
+24 Oct 04:05:23 - [info] [debug:parsed debug] 
+{ temp: 20.92, humid: 30.82 }
+24 Oct 04:05:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.56', relhumidity: '30.72' }
+}
+24 Oct 04:05:28 - [info] [debug:parsed debug] 
+{ temp: 20.56, humid: 30.72 }
+24 Oct 04:05:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.44' }
+}
+24 Oct 04:05:33 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.44 }
+24 Oct 04:05:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.39' }
+}
+24 Oct 04:05:38 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.39 }
+24 Oct 04:05:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.54' }
+}
+24 Oct 04:05:43 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.54 }
+24 Oct 04:05:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '31.00' }
+}
+24 Oct 04:05:48 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 31 }
+24 Oct 04:05:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.44' }
+}
+24 Oct 04:05:53 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.44 }
+24 Oct 04:05:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.57', relhumidity: '30.90' }
+}
+24 Oct 04:05:58 - [info] [debug:parsed debug] 
+{ temp: 20.57, humid: 30.9 }
+24 Oct 04:06:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '30.17' }
+}
+24 Oct 04:06:03 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 30.17 }
+24 Oct 04:06:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.86' }
+}
+24 Oct 04:06:08 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.86 }
+24 Oct 04:06:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.31' }
+}
+24 Oct 04:06:13 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.31 }
+24 Oct 04:06:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.03' }
+}
+24 Oct 04:06:18 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.03 }
+24 Oct 04:06:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.47' }
+}
+24 Oct 04:06:23 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.47 }
+24 Oct 04:06:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.61' }
+}
+24 Oct 04:06:28 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.61 }
+24 Oct 04:06:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.04' }
+}
+24 Oct 04:06:33 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.04 }
+24 Oct 04:06:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.11' }
+}
+24 Oct 04:06:38 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.11 }
+24 Oct 04:06:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.05' }
+}
+24 Oct 04:06:43 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.05 }
+24 Oct 04:06:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.06' }
+}
+24 Oct 04:06:49 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.06 }
+24 Oct 04:06:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.89' }
+}
+24 Oct 04:06:53 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.89 }
+24 Oct 04:06:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.00' }
+}
+24 Oct 04:06:58 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30 }
+24 Oct 04:07:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.79' }
+}
+24 Oct 04:07:03 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.79 }
+24 Oct 04:07:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.21' }
+}
+24 Oct 04:07:08 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.21 }
+24 Oct 04:07:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.63', relhumidity: '30.19' }
+}
+24 Oct 04:07:13 - [info] [debug:parsed debug] 
+{ temp: 20.63, humid: 30.19 }
+24 Oct 04:07:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.05' }
+}
+24 Oct 04:07:18 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.05 }
+24 Oct 04:07:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.81' }
+}
+24 Oct 04:07:23 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.81 }
+24 Oct 04:07:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.37' }
+}
+24 Oct 04:07:28 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.37 }
+24 Oct 04:07:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.88' }
+}
+24 Oct 04:07:33 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.88 }
+24 Oct 04:07:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.24' }
+}
+24 Oct 04:07:38 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.24 }
+24 Oct 04:07:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.11' }
+}
+24 Oct 04:07:43 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.11 }
+24 Oct 04:07:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.83' }
+}
+24 Oct 04:07:48 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.83 }
+24 Oct 04:07:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.98' }
+}
+24 Oct 04:07:54 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.98 }
+24 Oct 04:07:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.76', relhumidity: '30.96' }
+}
+24 Oct 04:07:58 - [info] [debug:parsed debug] 
+{ temp: 20.76, humid: 30.96 }
+24 Oct 04:08:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.32' }
+}
+24 Oct 04:08:03 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.32 }
+24 Oct 04:08:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.91' }
+}
+24 Oct 04:08:08 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.91 }
+24 Oct 04:08:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.10', relhumidity: '30.73' }
+}
+24 Oct 04:08:13 - [info] [debug:parsed debug] 
+{ temp: 20.1, humid: 30.73 }
+24 Oct 04:08:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.43' }
+}
+24 Oct 04:08:18 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.43 }
+24 Oct 04:08:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.53' }
+}
+24 Oct 04:08:23 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.53 }
+24 Oct 04:08:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.11' }
+}
+24 Oct 04:08:28 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.11 }
+24 Oct 04:08:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.45' }
+}
+24 Oct 04:08:33 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.45 }
+24 Oct 04:08:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.21' }
+}
+24 Oct 04:08:38 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.21 }
+24 Oct 04:08:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.17', relhumidity: '30.60' }
+}
+24 Oct 04:08:43 - [info] [debug:parsed debug] 
+{ temp: 20.17, humid: 30.6 }
+24 Oct 04:08:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.75', relhumidity: '30.19' }
+}
+24 Oct 04:08:48 - [info] [debug:parsed debug] 
+{ temp: 20.75, humid: 30.19 }
+24 Oct 04:08:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.55' }
+}
+24 Oct 04:08:53 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.55 }
+24 Oct 04:08:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.75' }
+}
+24 Oct 04:08:58 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.75 }
+24 Oct 04:09:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.18' }
+}
+24 Oct 04:09:03 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.18 }
+24 Oct 04:09:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.59' }
+}
+24 Oct 04:09:08 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.59 }
+24 Oct 04:09:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.92' }
+}
+24 Oct 04:09:13 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.92 }
+24 Oct 04:09:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.55' }
+}
+24 Oct 04:09:18 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.55 }
+24 Oct 04:09:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.22' }
+}
+24 Oct 04:09:23 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.22 }
+24 Oct 04:09:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.69' }
+}
+24 Oct 04:09:28 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.69 }
+24 Oct 04:09:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.39' }
+}
+24 Oct 04:09:33 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.39 }
+24 Oct 04:09:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.60' }
+}
+24 Oct 04:09:38 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.6 }
+24 Oct 04:09:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.11' }
+}
+24 Oct 04:09:43 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.11 }
+24 Oct 04:09:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.10' }
+}
+24 Oct 04:09:48 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.1 }
+24 Oct 04:09:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.82' }
+}
+24 Oct 04:09:53 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.82 }
+24 Oct 04:09:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.14' }
+}
+24 Oct 04:09:58 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.14 }
+24 Oct 04:10:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.65' }
+}
+24 Oct 04:10:03 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.65 }
+24 Oct 04:10:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.94' }
+}
+24 Oct 04:10:08 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.94 }
+24 Oct 04:10:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.94' }
+}
+24 Oct 04:10:13 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.94 }
+24 Oct 04:10:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.89' }
+}
+24 Oct 04:10:19 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.89 }
+24 Oct 04:10:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.08' }
+}
+24 Oct 04:10:23 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.08 }
+24 Oct 04:10:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.53' }
+}
+24 Oct 04:10:28 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.53 }
+24 Oct 04:10:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.54' }
+}
+24 Oct 04:10:33 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.54 }
+24 Oct 04:10:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.61' }
+}
+24 Oct 04:10:38 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.61 }
+24 Oct 04:10:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.01' }
+}
+24 Oct 04:10:43 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.01 }
+24 Oct 04:10:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.44' }
+}
+24 Oct 04:10:48 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.44 }
+24 Oct 04:10:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.39' }
+}
+24 Oct 04:10:53 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.39 }
+24 Oct 04:10:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.37' }
+}
+24 Oct 04:10:58 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.37 }
+24 Oct 04:11:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.84' }
+}
+24 Oct 04:11:03 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.84 }
+24 Oct 04:11:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '30.08' }
+}
+24 Oct 04:11:08 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 30.08 }
+24 Oct 04:11:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.66' }
+}
+24 Oct 04:11:13 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.66 }
+24 Oct 04:11:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.58' }
+}
+24 Oct 04:11:19 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.58 }
+24 Oct 04:11:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.33' }
+}
+24 Oct 04:11:23 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.33 }
+24 Oct 04:11:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.57' }
+}
+24 Oct 04:11:28 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.57 }
+24 Oct 04:11:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.14' }
+}
+24 Oct 04:11:33 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.14 }
+24 Oct 04:11:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.88' }
+}
+24 Oct 04:11:38 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.88 }
+24 Oct 04:11:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.60' }
+}
+24 Oct 04:11:43 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.6 }
+24 Oct 04:11:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.24' }
+}
+24 Oct 04:11:48 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.24 }
+24 Oct 04:11:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.58' }
+}
+24 Oct 04:11:53 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.58 }
+24 Oct 04:11:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.69' }
+}
+24 Oct 04:11:58 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.69 }
+24 Oct 04:12:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.50' }
+}
+24 Oct 04:12:03 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.5 }
+24 Oct 04:12:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.59', relhumidity: '30.61' }
+}
+24 Oct 04:12:08 - [info] [debug:parsed debug] 
+{ temp: 20.59, humid: 30.61 }
+24 Oct 04:12:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.79' }
+}
+24 Oct 04:12:14 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.79 }
+24 Oct 04:12:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.03' }
+}
+24 Oct 04:12:18 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.03 }
+24 Oct 04:12:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.07' }
+}
+24 Oct 04:12:23 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.07 }
+24 Oct 04:12:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.55' }
+}
+24 Oct 04:12:28 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.55 }
+24 Oct 04:12:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.97', relhumidity: '30.05' }
+}
+24 Oct 04:12:33 - [info] [debug:parsed debug] 
+{ temp: 20.97, humid: 30.05 }
+24 Oct 04:12:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.79' }
+}
+24 Oct 04:12:38 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.79 }
+24 Oct 04:12:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.83' }
+}
+24 Oct 04:12:43 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.83 }
+24 Oct 04:12:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.52' }
+}
+24 Oct 04:12:48 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.52 }
+24 Oct 04:12:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.78' }
+}
+24 Oct 04:12:53 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.78 }
+24 Oct 04:12:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.24' }
+}
+24 Oct 04:12:59 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.24 }
+24 Oct 04:13:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.84' }
+}
+24 Oct 04:13:03 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.84 }
+24 Oct 04:13:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.37' }
+}
+24 Oct 04:13:09 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.37 }
+24 Oct 04:13:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.90' }
+}
+24 Oct 04:13:13 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.9 }
+24 Oct 04:13:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.73', relhumidity: '30.28' }
+}
+24 Oct 04:13:18 - [info] [debug:parsed debug] 
+{ temp: 20.73, humid: 30.28 }
+24 Oct 04:13:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '21.00', relhumidity: '30.10' }
+}
+24 Oct 04:13:23 - [info] [debug:parsed debug] 
+{ temp: 21, humid: 30.1 }
+24 Oct 04:13:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.13' }
+}
+24 Oct 04:13:28 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.13 }
+24 Oct 04:13:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.51' }
+}
+24 Oct 04:13:33 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.51 }
+24 Oct 04:13:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.57' }
+}
+24 Oct 04:13:38 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.57 }
+24 Oct 04:13:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.90' }
+}
+24 Oct 04:13:43 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.9 }
+24 Oct 04:13:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.98' }
+}
+24 Oct 04:13:48 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.98 }
+24 Oct 04:13:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.48', relhumidity: '30.27' }
+}
+24 Oct 04:13:53 - [info] [debug:parsed debug] 
+{ temp: 20.48, humid: 30.27 }
+24 Oct 04:13:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.21', relhumidity: '30.18' }
+}
+24 Oct 04:13:58 - [info] [debug:parsed debug] 
+{ temp: 20.21, humid: 30.18 }
+24 Oct 04:14:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.86' }
+}
+24 Oct 04:14:04 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.86 }
+24 Oct 04:14:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.88', relhumidity: '30.92' }
+}
+24 Oct 04:14:08 - [info] [debug:parsed debug] 
+{ temp: 20.88, humid: 30.92 }
+24 Oct 04:14:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.61' }
+}
+24 Oct 04:14:13 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.61 }
+24 Oct 04:14:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.34' }
+}
+24 Oct 04:14:18 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.34 }
+24 Oct 04:14:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.75' }
+}
+24 Oct 04:14:23 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.75 }
+24 Oct 04:14:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.72' }
+}
+24 Oct 04:14:28 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.72 }
+24 Oct 04:14:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.64' }
+}
+24 Oct 04:14:34 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.64 }
+24 Oct 04:14:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.87' }
+}
+24 Oct 04:14:38 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.87 }
+24 Oct 04:14:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.60' }
+}
+24 Oct 04:14:43 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.6 }
+24 Oct 04:14:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.55', relhumidity: '30.63' }
+}
+24 Oct 04:14:48 - [info] [debug:parsed debug] 
+{ temp: 20.55, humid: 30.63 }
+24 Oct 04:14:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.05' }
+}
+24 Oct 04:14:53 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.05 }
+24 Oct 04:14:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.23', relhumidity: '30.51' }
+}
+24 Oct 04:14:58 - [info] [debug:parsed debug] 
+{ temp: 20.23, humid: 30.51 }
+24 Oct 04:15:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.22' }
+}
+24 Oct 04:15:03 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.22 }
+24 Oct 04:15:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.15' }
+}
+24 Oct 04:15:08 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.15 }
+24 Oct 04:15:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.61' }
+}
+24 Oct 04:15:13 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.61 }
+24 Oct 04:15:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.65' }
+}
+24 Oct 04:15:18 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.65 }
+24 Oct 04:15:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.13' }
+}
+24 Oct 04:15:23 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.13 }
+24 Oct 04:15:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.98' }
+}
+24 Oct 04:15:28 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.98 }
+24 Oct 04:15:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.47', relhumidity: '30.54' }
+}
+24 Oct 04:15:33 - [info] [debug:parsed debug] 
+{ temp: 20.47, humid: 30.54 }
+24 Oct 04:15:42 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.02' }
+}
+24 Oct 04:15:42 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.02 }
+24 Oct 04:15:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.37' }
+}
+24 Oct 04:15:43 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.37 }
+24 Oct 04:15:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.09' }
+}
+24 Oct 04:15:48 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.09 }
+24 Oct 04:15:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.53', relhumidity: '30.23' }
+}
+24 Oct 04:15:53 - [info] [debug:parsed debug] 
+{ temp: 20.53, humid: 30.23 }
+24 Oct 04:15:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.10' }
+}
+24 Oct 04:15:59 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.1 }
+24 Oct 04:16:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.77' }
+}
+24 Oct 04:16:03 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.77 }
+24 Oct 04:16:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.42' }
+}
+24 Oct 04:16:08 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.42 }
+24 Oct 04:16:17 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.95' }
+}
+24 Oct 04:16:17 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.95 }
+24 Oct 04:16:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.98' }
+}
+24 Oct 04:16:18 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.98 }
+24 Oct 04:16:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.24' }
+}
+24 Oct 04:16:23 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.24 }
+24 Oct 04:16:30 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.10' }
+}
+24 Oct 04:16:30 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.1 }
+24 Oct 04:16:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.00' }
+}
+24 Oct 04:16:33 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30 }
+24 Oct 04:16:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.46' }
+}
+24 Oct 04:16:38 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.46 }
+24 Oct 04:16:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.51', relhumidity: '30.92' }
+}
+24 Oct 04:16:43 - [info] [debug:parsed debug] 
+{ temp: 20.51, humid: 30.92 }
+24 Oct 04:16:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.09' }
+}
+24 Oct 04:16:48 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.09 }
+24 Oct 04:16:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.05' }
+}
+24 Oct 04:16:53 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.05 }
+24 Oct 04:16:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.92' }
+}
+24 Oct 04:16:58 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.92 }
+24 Oct 04:17:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.16' }
+}
+24 Oct 04:17:03 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.16 }
+24 Oct 04:17:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.58' }
+}
+24 Oct 04:17:08 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.58 }
+24 Oct 04:17:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.44' }
+}
+24 Oct 04:17:13 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.44 }
+24 Oct 04:17:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.61' }
+}
+24 Oct 04:17:18 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.61 }
+24 Oct 04:17:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.86', relhumidity: '30.44' }
+}
+24 Oct 04:17:23 - [info] [debug:parsed debug] 
+{ temp: 20.86, humid: 30.44 }
+24 Oct 04:17:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.13' }
+}
+24 Oct 04:17:28 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.13 }
+24 Oct 04:17:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.15' }
+}
+24 Oct 04:17:33 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.15 }
+24 Oct 04:17:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.03' }
+}
+24 Oct 04:17:38 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.03 }
+24 Oct 04:17:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.89' }
+}
+24 Oct 04:17:43 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.89 }
+24 Oct 04:17:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.41', relhumidity: '30.96' }
+}
+24 Oct 04:17:49 - [info] [debug:parsed debug] 
+{ temp: 20.41, humid: 30.96 }
+24 Oct 04:17:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.79' }
+}
+24 Oct 04:17:53 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.79 }
+24 Oct 04:17:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.80' }
+}
+24 Oct 04:17:58 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.8 }
+24 Oct 04:18:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.58' }
+}
+24 Oct 04:18:03 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.58 }
+24 Oct 04:18:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.68' }
+}
+24 Oct 04:18:08 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.68 }
+24 Oct 04:18:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.18' }
+}
+24 Oct 04:18:13 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.18 }
+24 Oct 04:18:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.95' }
+}
+24 Oct 04:18:18 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.95 }
+24 Oct 04:18:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.31' }
+}
+24 Oct 04:18:23 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.31 }
+24 Oct 04:18:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.53' }
+}
+24 Oct 04:18:28 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.53 }
+24 Oct 04:18:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.60' }
+}
+24 Oct 04:18:34 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.6 }
+24 Oct 04:18:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.50' }
+}
+24 Oct 04:18:38 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.5 }
+24 Oct 04:18:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.92' }
+}
+24 Oct 04:18:43 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.92 }
+24 Oct 04:18:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.20' }
+}
+24 Oct 04:18:48 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.2 }
+24 Oct 04:18:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.67', relhumidity: '30.97' }
+}
+24 Oct 04:18:53 - [info] [debug:parsed debug] 
+{ temp: 20.67, humid: 30.97 }
+24 Oct 04:18:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.24' }
+}
+24 Oct 04:18:58 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.24 }
+24 Oct 04:19:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '21.00', relhumidity: '30.47' }
+}
+24 Oct 04:19:03 - [info] [debug:parsed debug] 
+{ temp: 21, humid: 30.47 }
+24 Oct 04:19:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.16' }
+}
+24 Oct 04:19:08 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.16 }
+24 Oct 04:19:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.89' }
+}
+24 Oct 04:19:13 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.89 }
+24 Oct 04:19:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.66', relhumidity: '30.19' }
+}
+24 Oct 04:19:19 - [info] [debug:parsed debug] 
+{ temp: 20.66, humid: 30.19 }
+24 Oct 04:19:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.26' }
+}
+24 Oct 04:19:23 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.26 }
+24 Oct 04:19:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.42' }
+}
+24 Oct 04:19:29 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.42 }
+24 Oct 04:19:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.45' }
+}
+24 Oct 04:19:33 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.45 }
+24 Oct 04:19:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.30' }
+}
+24 Oct 04:19:38 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.3 }
+24 Oct 04:19:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.17', relhumidity: '30.87' }
+}
+24 Oct 04:19:43 - [info] [debug:parsed debug] 
+{ temp: 20.17, humid: 30.87 }
+24 Oct 04:19:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.76', relhumidity: '30.29' }
+}
+24 Oct 04:19:48 - [info] [debug:parsed debug] 
+{ temp: 20.76, humid: 30.29 }
+24 Oct 04:19:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.22' }
+}
+24 Oct 04:19:53 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.22 }
+24 Oct 04:19:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.08' }
+}
+24 Oct 04:19:58 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.08 }
+24 Oct 04:20:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.55' }
+}
+24 Oct 04:20:03 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.55 }
+24 Oct 04:20:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.05' }
+}
+24 Oct 04:20:08 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.05 }
+24 Oct 04:20:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.30' }
+}
+24 Oct 04:20:13 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.3 }
+24 Oct 04:20:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.15', relhumidity: '30.33' }
+}
+24 Oct 04:20:18 - [info] [debug:parsed debug] 
+{ temp: 20.15, humid: 30.33 }
+24 Oct 04:20:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.12' }
+}
+24 Oct 04:20:23 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.12 }
+24 Oct 04:20:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.69' }
+}
+24 Oct 04:20:28 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.69 }
+24 Oct 04:20:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.06' }
+}
+24 Oct 04:20:33 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.06 }
+24 Oct 04:20:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.69' }
+}
+24 Oct 04:20:38 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.69 }
+24 Oct 04:20:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.13' }
+}
+24 Oct 04:20:43 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.13 }
+24 Oct 04:20:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.12' }
+}
+24 Oct 04:20:49 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.12 }
+24 Oct 04:20:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.30' }
+}
+24 Oct 04:20:53 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.3 }
+24 Oct 04:20:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.95' }
+}
+24 Oct 04:20:58 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.95 }
+24 Oct 04:21:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.61' }
+}
+24 Oct 04:21:03 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.61 }
+24 Oct 04:21:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.17', relhumidity: '30.78' }
+}
+24 Oct 04:21:08 - [info] [debug:parsed debug] 
+{ temp: 20.17, humid: 30.78 }
+24 Oct 04:21:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.33', relhumidity: '30.01' }
+}
+24 Oct 04:21:13 - [info] [debug:parsed debug] 
+{ temp: 20.33, humid: 30.01 }
+24 Oct 04:21:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.96' }
+}
+24 Oct 04:21:18 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.96 }
+24 Oct 04:21:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.91' }
+}
+24 Oct 04:21:23 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.91 }
+24 Oct 04:21:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.65', relhumidity: '30.58' }
+}
+24 Oct 04:21:28 - [info] [debug:parsed debug] 
+{ temp: 20.65, humid: 30.58 }
+24 Oct 04:21:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.19' }
+}
+24 Oct 04:21:33 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.19 }
+24 Oct 04:21:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.97', relhumidity: '30.48' }
+}
+24 Oct 04:21:38 - [info] [debug:parsed debug] 
+{ temp: 20.97, humid: 30.48 }
+24 Oct 04:21:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.40' }
+}
+24 Oct 04:21:43 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.4 }
+24 Oct 04:21:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.63', relhumidity: '30.93' }
+}
+24 Oct 04:21:48 - [info] [debug:parsed debug] 
+{ temp: 20.63, humid: 30.93 }
+24 Oct 04:21:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.95' }
+}
+24 Oct 04:21:53 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.95 }
+24 Oct 04:21:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.79' }
+}
+24 Oct 04:21:58 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.79 }
+24 Oct 04:22:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.17' }
+}
+24 Oct 04:22:03 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.17 }
+24 Oct 04:22:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.30' }
+}
+24 Oct 04:22:08 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.3 }
+24 Oct 04:22:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.09' }
+}
+24 Oct 04:22:13 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.09 }
+24 Oct 04:22:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.08' }
+}
+24 Oct 04:22:18 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.08 }
+24 Oct 04:22:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.68', relhumidity: '30.31' }
+}
+24 Oct 04:22:23 - [info] [debug:parsed debug] 
+{ temp: 20.68, humid: 30.31 }
+24 Oct 04:22:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.41' }
+}
+24 Oct 04:22:28 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.41 }
+24 Oct 04:22:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.78' }
+}
+24 Oct 04:22:33 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.78 }
+24 Oct 04:22:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.57' }
+}
+24 Oct 04:22:38 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.57 }
+24 Oct 04:22:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.21', relhumidity: '30.08' }
+}
+24 Oct 04:22:43 - [info] [debug:parsed debug] 
+{ temp: 20.21, humid: 30.08 }
+24 Oct 04:22:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.76' }
+}
+24 Oct 04:22:49 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.76 }
+24 Oct 04:22:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.39', relhumidity: '30.72' }
+}
+24 Oct 04:22:53 - [info] [debug:parsed debug] 
+{ temp: 20.39, humid: 30.72 }
+24 Oct 04:22:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.48', relhumidity: '30.61' }
+}
+24 Oct 04:22:58 - [info] [debug:parsed debug] 
+{ temp: 20.48, humid: 30.61 }
+24 Oct 04:23:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.85' }
+}
+24 Oct 04:23:03 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.85 }
+24 Oct 04:23:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.59' }
+}
+24 Oct 04:23:08 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.59 }
+24 Oct 04:23:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.81' }
+}
+24 Oct 04:23:13 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.81 }
+24 Oct 04:23:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.13' }
+}
+24 Oct 04:23:18 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.13 }
+24 Oct 04:23:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.13' }
+}
+24 Oct 04:23:23 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.13 }
+24 Oct 04:23:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.68' }
+}
+24 Oct 04:23:28 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.68 }
+24 Oct 04:23:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.55' }
+}
+24 Oct 04:23:33 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.55 }
+24 Oct 04:23:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.88' }
+}
+24 Oct 04:23:38 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.88 }
+24 Oct 04:23:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.13', relhumidity: '30.21' }
+}
+24 Oct 04:23:43 - [info] [debug:parsed debug] 
+{ temp: 20.13, humid: 30.21 }
+24 Oct 04:23:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.93', relhumidity: '30.15' }
+}
+24 Oct 04:23:48 - [info] [debug:parsed debug] 
+{ temp: 20.93, humid: 30.15 }
+24 Oct 04:23:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.82' }
+}
+24 Oct 04:23:53 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.82 }
+24 Oct 04:23:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.29' }
+}
+24 Oct 04:23:58 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.29 }
+24 Oct 04:24:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.52' }
+}
+24 Oct 04:24:03 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.52 }
+24 Oct 04:24:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.99', relhumidity: '30.72' }
+}
+24 Oct 04:24:08 - [info] [debug:parsed debug] 
+{ temp: 20.99, humid: 30.72 }
+24 Oct 04:24:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.78' }
+}
+24 Oct 04:24:13 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.78 }
+24 Oct 04:24:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.90', relhumidity: '30.41' }
+}
+24 Oct 04:24:18 - [info] [debug:parsed debug] 
+{ temp: 20.9, humid: 30.41 }
+24 Oct 04:24:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.20' }
+}
+24 Oct 04:24:23 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.2 }
+24 Oct 04:24:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.22' }
+}
+24 Oct 04:24:28 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.22 }
+24 Oct 04:24:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.20', relhumidity: '30.46' }
+}
+24 Oct 04:24:33 - [info] [debug:parsed debug] 
+{ temp: 20.2, humid: 30.46 }
+24 Oct 04:24:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.88', relhumidity: '30.28' }
+}
+24 Oct 04:24:38 - [info] [debug:parsed debug] 
+{ temp: 20.88, humid: 30.28 }
+24 Oct 04:24:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.62' }
+}
+24 Oct 04:24:43 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.62 }
+24 Oct 04:24:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.06' }
+}
+24 Oct 04:24:48 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.06 }
+24 Oct 04:24:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.79' }
+}
+24 Oct 04:24:53 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.79 }
+24 Oct 04:24:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.40' }
+}
+24 Oct 04:24:58 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.4 }
+24 Oct 04:25:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.96' }
+}
+24 Oct 04:25:03 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.96 }
+24 Oct 04:25:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.71', relhumidity: '30.10' }
+}
+24 Oct 04:25:08 - [info] [debug:parsed debug] 
+{ temp: 20.71, humid: 30.1 }
+24 Oct 04:25:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.41' }
+}
+24 Oct 04:25:13 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.41 }
+24 Oct 04:25:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.31' }
+}
+24 Oct 04:25:18 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.31 }
+24 Oct 04:25:23 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.37' }
+}
+24 Oct 04:25:23 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.37 }
+24 Oct 04:25:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.42' }
+}
+24 Oct 04:25:28 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.42 }
+24 Oct 04:25:33 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.20' }
+}
+24 Oct 04:25:33 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.2 }
+24 Oct 04:25:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.33' }
+}
+24 Oct 04:25:38 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.33 }
+24 Oct 04:25:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.33' }
+}
+24 Oct 04:25:43 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.33 }
+24 Oct 04:25:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.57', relhumidity: '30.56' }
+}
+24 Oct 04:25:49 - [info] [debug:parsed debug] 
+{ temp: 20.57, humid: 30.56 }
+24 Oct 04:25:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.40', relhumidity: '30.25' }
+}
+24 Oct 04:25:53 - [info] [debug:parsed debug] 
+{ temp: 20.4, humid: 30.25 }
+24 Oct 04:25:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.66' }
+}
+24 Oct 04:25:58 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.66 }
+24 Oct 04:26:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.94' }
+}
+24 Oct 04:26:03 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.94 }
+24 Oct 04:26:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.66' }
+}
+24 Oct 04:26:08 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.66 }
+24 Oct 04:26:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.26', relhumidity: '30.25' }
+}
+24 Oct 04:26:14 - [info] [debug:parsed debug] 
+{ temp: 20.26, humid: 30.25 }
+24 Oct 04:26:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.83', relhumidity: '30.50' }
+}
+24 Oct 04:26:18 - [info] [debug:parsed debug] 
+{ temp: 20.83, humid: 30.5 }
+24 Oct 04:26:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.07' }
+}
+24 Oct 04:26:24 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.07 }
+24 Oct 04:26:28 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.52' }
+}
+24 Oct 04:26:28 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.52 }
+24 Oct 04:26:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.58' }
+}
+24 Oct 04:26:34 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.58 }
+24 Oct 04:26:38 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.48' }
+}
+24 Oct 04:26:38 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.48 }
+24 Oct 04:26:43 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.97' }
+}
+24 Oct 04:26:43 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.97 }
+24 Oct 04:26:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.90' }
+}
+24 Oct 04:26:48 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.9 }
+24 Oct 04:26:53 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.60', relhumidity: '30.15' }
+}
+24 Oct 04:26:53 - [info] [debug:parsed debug] 
+{ temp: 20.6, humid: 30.15 }
+24 Oct 04:26:58 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.26' }
+}
+24 Oct 04:26:58 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.26 }
+24 Oct 04:27:02 - [info] A new version of Node-RED is available: 5.0.9
+24 Oct 04:27:03 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.74', relhumidity: '30.59' }
+}
+24 Oct 04:27:03 - [info] [debug:parsed debug] 
+{ temp: 20.74, humid: 30.59 }
+24 Oct 04:27:08 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.01' }
+}
+24 Oct 04:27:08 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.01 }
+24 Oct 04:27:13 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.29' }
+}
+24 Oct 04:27:13 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.29 }
+24 Oct 04:27:18 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.46' }
+}
+24 Oct 04:27:18 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.46 }
+24 Oct 04:27:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.07', relhumidity: '30.58' }
+}
+24 Oct 04:27:24 - [info] [debug:parsed debug] 
+{ temp: 20.07, humid: 30.58 }
+24 Oct 04:27:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.69', relhumidity: '30.74' }
+}
+24 Oct 04:27:29 - [info] [debug:parsed debug] 
+{ temp: 20.69, humid: 30.74 }
+24 Oct 04:27:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.08' }
+}
+24 Oct 04:27:34 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.08 }
+24 Oct 04:27:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.21' }
+}
+24 Oct 04:27:39 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.21 }
+24 Oct 04:27:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.16', relhumidity: '30.09' }
+}
+24 Oct 04:27:44 - [info] [debug:parsed debug] 
+{ temp: 20.16, humid: 30.09 }
+24 Oct 04:27:48 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.14', relhumidity: '30.77' }
+}
+24 Oct 04:27:48 - [info] [debug:parsed debug] 
+{ temp: 20.14, humid: 30.77 }
+24 Oct 04:27:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.98' }
+}
+24 Oct 04:27:54 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.98 }
+24 Oct 04:27:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.19', relhumidity: '30.69' }
+}
+24 Oct 04:27:59 - [info] [debug:parsed debug] 
+{ temp: 20.19, humid: 30.69 }
+24 Oct 04:28:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.79', relhumidity: '30.01' }
+}
+24 Oct 04:28:04 - [info] [debug:parsed debug] 
+{ temp: 20.79, humid: 30.01 }
+24 Oct 04:28:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.26' }
+}
+24 Oct 04:28:09 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.26 }
+24 Oct 04:28:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.42' }
+}
+24 Oct 04:28:14 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.42 }
+24 Oct 04:28:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.98', relhumidity: '30.05' }
+}
+24 Oct 04:28:19 - [info] [debug:parsed debug] 
+{ temp: 20.98, humid: 30.05 }
+24 Oct 04:28:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.78' }
+}
+24 Oct 04:28:24 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.78 }
+24 Oct 04:28:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.08' }
+}
+24 Oct 04:28:29 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.08 }
+24 Oct 04:28:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.09', relhumidity: '30.70' }
+}
+24 Oct 04:28:34 - [info] [debug:parsed debug] 
+{ temp: 20.09, humid: 30.7 }
+24 Oct 04:28:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.57' }
+}
+24 Oct 04:28:39 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.57 }
+24 Oct 04:28:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.44' }
+}
+24 Oct 04:28:44 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.44 }
+24 Oct 04:28:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.12', relhumidity: '30.71' }
+}
+24 Oct 04:28:49 - [info] [debug:parsed debug] 
+{ temp: 20.12, humid: 30.71 }
+24 Oct 04:28:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.33' }
+}
+24 Oct 04:28:54 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.33 }
+24 Oct 04:28:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.72' }
+}
+24 Oct 04:28:59 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.72 }
+24 Oct 04:29:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.26' }
+}
+24 Oct 04:29:04 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.26 }
+24 Oct 04:29:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.38' }
+}
+24 Oct 04:29:09 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.38 }
+24 Oct 04:29:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.91', relhumidity: '30.25' }
+}
+24 Oct 04:29:14 - [info] [debug:parsed debug] 
+{ temp: 20.91, humid: 30.25 }
+24 Oct 04:29:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.92' }
+}
+24 Oct 04:29:19 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.92 }
+24 Oct 04:29:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.57', relhumidity: '30.98' }
+}
+24 Oct 04:29:24 - [info] [debug:parsed debug] 
+{ temp: 20.57, humid: 30.98 }
+24 Oct 04:29:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.75', relhumidity: '30.75' }
+}
+24 Oct 04:29:29 - [info] [debug:parsed debug] 
+{ temp: 20.75, humid: 30.75 }
+24 Oct 04:29:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.70' }
+}
+24 Oct 04:29:34 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.7 }
+24 Oct 04:29:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.52', relhumidity: '30.31' }
+}
+24 Oct 04:29:39 - [info] [debug:parsed debug] 
+{ temp: 20.52, humid: 30.31 }
+24 Oct 04:29:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.33', relhumidity: '30.43' }
+}
+24 Oct 04:29:44 - [info] [debug:parsed debug] 
+{ temp: 20.33, humid: 30.43 }
+24 Oct 04:29:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.38' }
+}
+24 Oct 04:29:49 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.38 }
+24 Oct 04:29:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.53', relhumidity: '30.68' }
+}
+24 Oct 04:29:54 - [info] [debug:parsed debug] 
+{ temp: 20.53, humid: 30.68 }
+24 Oct 04:29:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.31' }
+}
+24 Oct 04:29:59 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.31 }
+24 Oct 04:30:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.61' }
+}
+24 Oct 04:30:04 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.61 }
+24 Oct 04:30:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.95' }
+}
+24 Oct 04:30:09 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.95 }
+24 Oct 04:30:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.41' }
+}
+24 Oct 04:30:14 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.41 }
+24 Oct 04:30:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.34', relhumidity: '30.25' }
+}
+24 Oct 04:30:19 - [info] [debug:parsed debug] 
+{ temp: 20.34, humid: 30.25 }
+24 Oct 04:30:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.85', relhumidity: '30.22' }
+}
+24 Oct 04:30:24 - [info] [debug:parsed debug] 
+{ temp: 20.85, humid: 30.22 }
+24 Oct 04:30:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.26' }
+}
+24 Oct 04:30:29 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.26 }
+24 Oct 04:30:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.33' }
+}
+24 Oct 04:30:34 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.33 }
+24 Oct 04:30:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.84' }
+}
+24 Oct 04:30:39 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.84 }
+24 Oct 04:30:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.15' }
+}
+24 Oct 04:30:44 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.15 }
+24 Oct 04:30:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.51' }
+}
+24 Oct 04:30:49 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.51 }
+24 Oct 04:30:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.32', relhumidity: '30.57' }
+}
+24 Oct 04:30:54 - [info] [debug:parsed debug] 
+{ temp: 20.32, humid: 30.57 }
+24 Oct 04:30:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.77', relhumidity: '30.13' }
+}
+24 Oct 04:30:59 - [info] [debug:parsed debug] 
+{ temp: 20.77, humid: 30.13 }
+24 Oct 04:31:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.10', relhumidity: '30.82' }
+}
+24 Oct 04:31:04 - [info] [debug:parsed debug] 
+{ temp: 20.1, humid: 30.82 }
+24 Oct 04:31:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.04', relhumidity: '30.13' }
+}
+24 Oct 04:31:09 - [info] [debug:parsed debug] 
+{ temp: 20.04, humid: 30.13 }
+24 Oct 04:31:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.18', relhumidity: '30.05' }
+}
+24 Oct 04:31:14 - [info] [debug:parsed debug] 
+{ temp: 20.18, humid: 30.05 }
+24 Oct 04:31:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.70', relhumidity: '30.23' }
+}
+24 Oct 04:31:19 - [info] [debug:parsed debug] 
+{ temp: 20.7, humid: 30.23 }
+24 Oct 04:31:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.72', relhumidity: '30.37' }
+}
+24 Oct 04:31:24 - [info] [debug:parsed debug] 
+{ temp: 20.72, humid: 30.37 }
+24 Oct 04:31:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.06', relhumidity: '30.36' }
+}
+24 Oct 04:31:29 - [info] [debug:parsed debug] 
+{ temp: 20.06, humid: 30.36 }
+24 Oct 04:31:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.84' }
+}
+24 Oct 04:31:34 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.84 }
+24 Oct 04:31:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.96', relhumidity: '30.65' }
+}
+24 Oct 04:31:39 - [info] [debug:parsed debug] 
+{ temp: 20.96, humid: 30.65 }
+24 Oct 04:31:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.35', relhumidity: '30.93' }
+}
+24 Oct 04:31:44 - [info] [debug:parsed debug] 
+{ temp: 20.35, humid: 30.93 }
+24 Oct 04:31:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.37', relhumidity: '30.31' }
+}
+24 Oct 04:31:49 - [info] [debug:parsed debug] 
+{ temp: 20.37, humid: 30.31 }
+24 Oct 04:31:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.54', relhumidity: '30.50' }
+}
+24 Oct 04:31:54 - [info] [debug:parsed debug] 
+{ temp: 20.54, humid: 30.5 }
+24 Oct 04:31:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.87', relhumidity: '30.23' }
+}
+24 Oct 04:31:59 - [info] [debug:parsed debug] 
+{ temp: 20.87, humid: 30.23 }
+24 Oct 04:32:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.46', relhumidity: '30.91' }
+}
+24 Oct 04:32:04 - [info] [debug:parsed debug] 
+{ temp: 20.46, humid: 30.91 }
+24 Oct 04:32:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '30.68' }
+}
+24 Oct 04:32:09 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 30.68 }
+24 Oct 04:32:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.02', relhumidity: '30.82' }
+}
+24 Oct 04:32:14 - [info] [debug:parsed debug] 
+{ temp: 20.02, humid: 30.82 }
+24 Oct 04:32:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.31', relhumidity: '30.44' }
+}
+24 Oct 04:32:19 - [info] [debug:parsed debug] 
+{ temp: 20.31, humid: 30.44 }
+24 Oct 04:32:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.36' }
+}
+24 Oct 04:32:24 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.36 }
+24 Oct 04:32:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.03', relhumidity: '30.46' }
+}
+24 Oct 04:32:29 - [info] [debug:parsed debug] 
+{ temp: 20.03, humid: 30.46 }
+24 Oct 04:32:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.22', relhumidity: '30.08' }
+}
+24 Oct 04:32:34 - [info] [debug:parsed debug] 
+{ temp: 20.22, humid: 30.08 }
+24 Oct 04:32:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.29' }
+}
+24 Oct 04:32:39 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.29 }
+24 Oct 04:32:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.92', relhumidity: '30.99' }
+}
+24 Oct 04:32:44 - [info] [debug:parsed debug] 
+{ temp: 20.92, humid: 30.99 }
+24 Oct 04:32:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.83' }
+}
+24 Oct 04:32:49 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.83 }
+24 Oct 04:32:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.68' }
+}
+24 Oct 04:32:54 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.68 }
+24 Oct 04:32:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.48', relhumidity: '30.12' }
+}
+24 Oct 04:32:59 - [info] [debug:parsed debug] 
+{ temp: 20.48, humid: 30.12 }
+24 Oct 04:33:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.73' }
+}
+24 Oct 04:33:04 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.73 }
+24 Oct 04:33:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.84', relhumidity: '30.37' }
+}
+24 Oct 04:33:09 - [info] [debug:parsed debug] 
+{ temp: 20.84, humid: 30.37 }
+24 Oct 04:33:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.08', relhumidity: '30.45' }
+}
+24 Oct 04:33:14 - [info] [debug:parsed debug] 
+{ temp: 20.08, humid: 30.45 }
+24 Oct 04:33:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.89', relhumidity: '30.59' }
+}
+24 Oct 04:33:19 - [info] [debug:parsed debug] 
+{ temp: 20.89, humid: 30.59 }
+24 Oct 04:33:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.49', relhumidity: '30.86' }
+}
+24 Oct 04:33:24 - [info] [debug:parsed debug] 
+{ temp: 20.49, humid: 30.86 }
+24 Oct 04:33:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.36', relhumidity: '30.39' }
+}
+24 Oct 04:33:29 - [info] [debug:parsed debug] 
+{ temp: 20.36, humid: 30.39 }
+24 Oct 04:33:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.43', relhumidity: '30.38' }
+}
+24 Oct 04:33:34 - [info] [debug:parsed debug] 
+{ temp: 20.43, humid: 30.38 }
+24 Oct 04:33:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.23', relhumidity: '30.41' }
+}
+24 Oct 04:33:39 - [info] [debug:parsed debug] 
+{ temp: 20.23, humid: 30.41 }
+24 Oct 04:33:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.61', relhumidity: '30.23' }
+}
+24 Oct 04:33:44 - [info] [debug:parsed debug] 
+{ temp: 20.61, humid: 30.23 }
+24 Oct 04:33:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.42', relhumidity: '30.16' }
+}
+24 Oct 04:33:49 - [info] [debug:parsed debug] 
+{ temp: 20.42, humid: 30.16 }
+24 Oct 04:33:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.44', relhumidity: '30.39' }
+}
+24 Oct 04:33:55 - [info] [debug:parsed debug] 
+{ temp: 20.44, humid: 30.39 }
+24 Oct 04:33:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.05', relhumidity: '30.13' }
+}
+24 Oct 04:33:59 - [info] [debug:parsed debug] 
+{ temp: 20.05, humid: 30.13 }
+24 Oct 04:34:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.38', relhumidity: '30.57' }
+}
+24 Oct 04:34:04 - [info] [debug:parsed debug] 
+{ temp: 20.38, humid: 30.57 }
+24 Oct 04:34:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.30', relhumidity: '30.74' }
+}
+24 Oct 04:34:09 - [info] [debug:parsed debug] 
+{ temp: 20.3, humid: 30.74 }
+24 Oct 04:34:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.80', relhumidity: '30.35' }
+}
+24 Oct 04:34:14 - [info] [debug:parsed debug] 
+{ temp: 20.8, humid: 30.35 }
+24 Oct 04:34:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.25', relhumidity: '30.66' }
+}
+24 Oct 04:34:19 - [info] [debug:parsed debug] 
+{ temp: 20.25, humid: 30.66 }
+24 Oct 04:34:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.17', relhumidity: '30.27' }
+}
+24 Oct 04:34:24 - [info] [debug:parsed debug] 
+{ temp: 20.17, humid: 30.27 }
+24 Oct 04:34:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.82', relhumidity: '30.39' }
+}
+24 Oct 04:34:29 - [info] [debug:parsed debug] 
+{ temp: 20.82, humid: 30.39 }
+24 Oct 04:34:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.11', relhumidity: '30.22' }
+}
+24 Oct 04:34:34 - [info] [debug:parsed debug] 
+{ temp: 20.11, humid: 30.22 }
+24 Oct 04:34:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.95', relhumidity: '30.09' }
+}
+24 Oct 04:34:39 - [info] [debug:parsed debug] 
+{ temp: 20.95, humid: 30.09 }
+24 Oct 04:34:44 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.50', relhumidity: '30.99' }
+}
+24 Oct 04:34:44 - [info] [debug:parsed debug] 
+{ temp: 20.5, humid: 30.99 }
+24 Oct 04:34:49 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.78', relhumidity: '30.67' }
+}
+24 Oct 04:34:49 - [info] [debug:parsed debug] 
+{ temp: 20.78, humid: 30.67 }
+24 Oct 04:34:54 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.24', relhumidity: '30.18' }
+}
+24 Oct 04:34:54 - [info] [debug:parsed debug] 
+{ temp: 20.24, humid: 30.18 }
+24 Oct 04:34:59 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.64', relhumidity: '30.57' }
+}
+24 Oct 04:34:59 - [info] [debug:parsed debug] 
+{ temp: 20.64, humid: 30.57 }
+24 Oct 04:35:04 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.45', relhumidity: '30.06' }
+}
+24 Oct 04:35:04 - [info] [debug:parsed debug] 
+{ temp: 20.45, humid: 30.06 }
+24 Oct 04:35:09 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.81', relhumidity: '30.80' }
+}
+24 Oct 04:35:09 - [info] [debug:parsed debug] 
+{ temp: 20.81, humid: 30.8 }
+24 Oct 04:35:14 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.94', relhumidity: '30.82' }
+}
+24 Oct 04:35:14 - [info] [debug:parsed debug] 
+{ temp: 20.94, humid: 30.82 }
+24 Oct 04:35:19 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.01', relhumidity: '30.96' }
+}
+24 Oct 04:35:19 - [info] [debug:parsed debug] 
+{ temp: 20.01, humid: 30.96 }
+24 Oct 04:35:24 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.62', relhumidity: '30.90' }
+}
+24 Oct 04:35:24 - [info] [debug:parsed debug] 
+{ temp: 20.62, humid: 30.9 }
+24 Oct 04:35:29 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.29', relhumidity: '30.16' }
+}
+24 Oct 04:35:29 - [info] [debug:parsed debug] 
+{ temp: 20.29, humid: 30.16 }
+24 Oct 04:35:34 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.76', relhumidity: '30.45' }
+}
+24 Oct 04:35:34 - [info] [debug:parsed debug] 
+{ temp: 20.76, humid: 30.45 }
+24 Oct 04:35:39 - [info] [debug:mqtt debug] 
+{
+  measurement: { timestamp: 0, temperature: '20.27', relhumidity: '30.38' }
+}
+24 Oct 04:35:39 - [info] [debug:parsed debug] 
+{ temp: 20.27, humid: 30.38 }
+24 Oct 04:35:40 - [info] Stopping flows
+24 Oct 04:35:40 - [error] Node-RED runtime not started
+24 Oct 04:35:40 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+24 Oct 04:35:41 - [info] [mqtt-broker:test.mosquitto.org] Disconnected from broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+24 Oct 04:35:41 - [info] Stopped flows
+26 Oct 09:15:53 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:15:53 - [info] Node-RED version: v5.0.8
+26 Oct 09:15:53 - [info] Node.js  version: v24.21.0
+26 Oct 09:15:53 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:15:53 - [info] Loading palette nodes
+26 Oct 09:15:54 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:15:54 - [info] Settings file  : /data/settings.js
+26 Oct 09:15:54 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:15:54 - [info] User directory : /data
+26 Oct 09:15:54 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:15:54 - [info] Flows file     : /data/flows.json
+26 Oct 09:15:54 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:15:54 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:15:54 - [info] Starting flows
+26 Oct 09:15:54 - [info] Started flows
+26 Oct 09:15:54 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:15:54 - [info] Stopping flows
+26 Oct 09:15:54 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:15:56 - [info] Stopped flows
+26 Oct 09:27:51 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:27:51 - [info] Node-RED version: v5.0.8
+26 Oct 09:27:51 - [info] Node.js  version: v24.21.0
+26 Oct 09:27:51 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:27:51 - [info] Loading palette nodes
+26 Oct 09:27:51 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:27:51 - [info] Settings file  : /data/settings.js
+26 Oct 09:27:51 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:27:51 - [info] User directory : /data
+26 Oct 09:27:51 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:27:51 - [info] Flows file     : /data/flows.json
+26 Oct 09:27:51 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:27:51 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:27:51 - [info] Starting flows
+26 Oct 09:27:51 - [info] Started flows
+26 Oct 09:27:51 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:27:51 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:28:21 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 09:28:23 - [info] Stopping flows
+26 Oct 09:28:23 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:29:17 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:29:17 - [info] Node-RED version: v5.0.8
+26 Oct 09:29:17 - [info] Node.js  version: v24.21.0
+26 Oct 09:29:17 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:29:17 - [info] Loading palette nodes
+26 Oct 09:29:17 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:29:17 - [info] Settings file  : /data/settings.js
+26 Oct 09:29:17 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:29:17 - [info] User directory : /data
+26 Oct 09:29:17 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:29:17 - [info] Flows file     : /data/flows.json
+26 Oct 09:29:17 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:29:17 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:29:17 - [info] Starting flows
+26 Oct 09:29:17 - [info] Started flows
+26 Oct 09:29:17 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:29:17 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:29:23 - [info] Stopping flows
+26 Oct 09:29:23 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:29:25 - [info] Stopped flows
+26 Oct 09:30:07 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:30:07 - [info] Node-RED version: v5.0.8
+26 Oct 09:30:07 - [info] Node.js  version: v24.21.0
+26 Oct 09:30:07 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:30:07 - [info] Loading palette nodes
+26 Oct 09:30:08 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:30:08 - [info] Settings file  : /data/settings.js
+26 Oct 09:30:08 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:30:08 - [info] User directory : /data
+26 Oct 09:30:08 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:30:08 - [info] Flows file     : /data/flows.json
+26 Oct 09:30:08 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:30:08 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:30:08 - [info] Starting flows
+26 Oct 09:30:08 - [info] Started flows
+26 Oct 09:30:08 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:30:08 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:30:13 - [info] Stopping flows
+26 Oct 09:30:13 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:30:15 - [info] Stopped flows
+26 Oct 09:44:37 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 09:44:37 - [info] Node-RED version: v5.0.8
+26 Oct 09:44:37 - [info] Node.js  version: v24.21.0
+26 Oct 09:44:37 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 09:44:37 - [info] Loading palette nodes
+26 Oct 09:44:37 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 09:44:37 - [info] Settings file  : /data/settings.js
+26 Oct 09:44:37 - [info] Context store  : 'default' [module=memory]
+26 Oct 09:44:37 - [info] User directory : /data
+26 Oct 09:44:37 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 09:44:37 - [info] Flows file     : /data/flows.json
+26 Oct 09:44:37 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 09:44:37 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 09:44:37 - [info] Starting flows
+26 Oct 09:44:37 - [info] Started flows
+26 Oct 09:44:37 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 09:44:37 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:44:43 - [info] Stopping flows
+26 Oct 09:44:43 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 09:44:45 - [info] Stopped flows
+26 Oct 11:02:35 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 11:02:35 - [info] Node-RED version: v5.0.8
+26 Oct 11:02:35 - [info] Node.js  version: v24.21.0
+26 Oct 11:02:35 - [info] Linux 6.12.54-linuxkit arm64 LE
+26 Oct 11:02:35 - [info] Loading palette nodes
+26 Oct 11:02:35 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 11:02:35 - [info] Settings file  : /data/settings.js
+26 Oct 11:02:35 - [info] Context store  : 'default' [module=memory]
+26 Oct 11:02:35 - [info] User directory : /data
+26 Oct 11:02:35 - [warn] Projects disabled : editorTheme.projects.enabled=false
+26 Oct 11:02:35 - [info] Flows file     : /data/flows.json
+26 Oct 11:02:35 - [info] Server now running at http://127.0.0.1:1880/
+26 Oct 11:02:35 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+26 Oct 11:02:35 - [info] Starting flows
+26 Oct 11:02:35 - [info] Started flows
+26 Oct 11:02:35 - [info] [sqlitedb:history-db] opened /data/mypet/history.sqlite ok
+26 Oct 11:02:35 - [info] [mqtt-broker:MyPet private broker (local)] Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 11:02:35 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 11:02:37 - [info] [function:history UI result] history UI query ui-daily-mvp5drud rows=0
+26 Oct 11:02:38 - [info] [function:history UI result] history UI query ui-range-mvp5drud rows=1
+26 Oct 11:02:38 - [info] [function:history UI result] history UI query ui-hourly-mvp5drud rows=0
+26 Oct 11:02:39 - [info] [function:history UI result] history UI query ui-unknown-mvp5drud rows=0
+26 Oct 11:02:51 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 11:03:06 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 11:03:07 - [info] [function:history UI result] history UI query ui-daily-mvp5ef00 rows=0
+26 Oct 11:03:08 - [info] [function:history UI result] history UI query ui-range-mvp5ef00 rows=1
+26 Oct 11:03:08 - [info] [function:history UI result] history UI query ui-hourly-mvp5ef00 rows=0
+26 Oct 11:03:09 - [info] [function:history UI result] history UI query ui-unknown-mvp5ef00 rows=0
+26 Oct 11:03:21 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 11:03:37 - [info] [mqtt-broker:test.mosquitto.org] Connection failed to broker: iotmypet27-nodered-01@mqtt://test.mosquitto.org:1883
+26 Oct 11:03:37 - [info] [function:history UI result] history UI query ui-daily-mvp5f25w rows=0
+26 Oct 11:03:38 - [info] [function:history UI result] history UI query ui-range-mvp5f25w rows=1
+26 Oct 11:03:38 - [info] [function:history UI result] history UI query ui-hourly-mvp5f25w rows=0
+26 Oct 11:03:39 - [info] [function:history UI result] history UI query ui-unknown-mvp5f25w rows=0
+26 Oct 11:03:42 - [info] Stopping flows
+26 Oct 11:03:42 - [info] [mqtt-broker:MyPet private broker (local)] Disconnected from broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883
+26 Oct 11:03:44 - [info] Stopped flows

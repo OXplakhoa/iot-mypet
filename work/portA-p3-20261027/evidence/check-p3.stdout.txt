@@ -1,0 +1,23 @@
+PASS base is 132 nodes
+PASS candidate is 132 nodes
+PASS base sha256 is 3012a90f
+PASS changed ids are the documented set
+PASS tick repeat remains 30s
+PASS range function parses
+PASS result function parses
+PASS >48h skips hourly query
+PASS <=48h keeps hourly query
+PASS skip batch expected omits hourly
+PASS skip batch has hourlySkipped marker
+PASS hourly cap 240 uses newest slice
+PASS skipped hourly does not throw/read missing rows
+PASS hourly template uses rows object + note
+PASS labels are static Tóm tắt with mode in value only
+PASS aria-live status template
+PASS daily/hourly scroll wrappers and sticky header
+PASS table captions and scope remain
+PASS font tokens / no external font
+PASS skipped hourly batch completes without error
+PASS 241 hourly rows render newest 240 and state truncation
+PASS apply script regenerates same candidate
+{"status":"PASS","checks":22,"base_sha":"3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b","candidate_sha":"ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421"}

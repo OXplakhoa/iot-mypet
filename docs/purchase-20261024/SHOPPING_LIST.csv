@@ -1,0 +1,52 @@
+group,id,scope_status,item,spec_requirement,install_qty,spare_qty,buy_qty,pack_note,unit_price_vnd,price_status,vat,stock_observed,seller,url,verified_at,notes
+electronics,E-01,confirmed_scope,ESP32 DevKit V1 30 chan CH340 Type-C,"30 pin, USB-C nap duoc, header 2.54mm; khong suy lo ga tu buoc chan",1,0,1,ban le 1 bo,95000,listed,khong ro,Còn hàng,chotroihn.vn,https://chotroihn.vn/module-esp32-wifi-bluetooth-ch340-type-c-30p,2026-10-24,Mua 0 neu bo ESP32 hien co (D-01) dung loai va nap duoc - phai xac nhan
+electronics,E-02,confirmed_scope,HC-SR04,"module 4 chan, 5V; do ECHO that",1,1,2,ban le tung cai,27000,listed,da gom thue,Còn hàng,hshop.vn,https://hshop.vn/cam-bien-sieu-am-srf04,2026-10-24,SKU HS0247V
+electronics,E-03,confirmed_scope,Servo MG996R 180 do nhong kim loai,PHAI la 180 do; do lo tai servo; doc nhan bien the,1,0,1,ban le 1 bo kem horn + vit horn,75000,listed,khong ro,khong ghi tren trang,dientutuyetnga.com,https://dientutuyetnga.com/products/dong-co-rc-servo-mg996,2026-10-24,Control dan 70k; trang hien 75k. Ban 360 do 80k KHONG dung
+electronics,E-03B,alternative_not_additive,Servo MG996R (phuong an 2),180 do; hien het hang,0,0,0,khong mua,100000,listed,khong ro,Hết hàng,thegioichip.com.vn,https://thegioichip.com.vn/products/dong-co-rc-servo-mg996r,2026-10-24,Chi de doi chieu gia
+electronics,E-04,confirmed_scope,Module HX711,24-bit; kiem tra DOUT khi cap 3.3V,1,0,1,ban le 1 board,12000,listed,khong ro,Hết hàng,hshop.vn,https://hshop.vn/mach-chuyen-doi-adc-24bit-loadcell-hx711,2026-10-24,SKU HS0650 - het hang ngay 24/10
+electronics,E-04B,alternative_not_additive,Module HX711 (phuong an thay),24-bit; dang con hang,1,0,1,ban le 1 board,18000,listed,khong ro,Còn hàng,chotroihn.vn,https://chotroihn.vn/module-ad-24bit-hx711,2026-10-24,Thay the E-04 khi hshop het hang
+electronics,E-05,confirmed_scope,Load cell thanh 5 kg,4 day; do ren va khoang cach lo tren dung chiec nhan duoc,1,0,1,ban le 1 cai,38000,listed,da gom thue,Còn hàng,hshop.vn,https://hshop.vn/cam-bien-loadcell-5kg,2026-10-24,SKU HS0211V
+electronics,E-06,proposed_choice,Nut nhan 12mm + nap,4 chan; dau cheo 2 chan cung phia,2,1,1,goi 5 cai,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-07,proposed_choice,LED 5mm + tro 330 ohm,1 LED + 1 tro; mua goi tro 100,2,2,1,goi,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-08,proposed_choice,Perfboard 5x7 cm,1 tam han mach nguon/chia ap,1,1,2,ban le,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-09,proposed_choice,Header 2.54mm duc-cai,1x40 cat theo nhu cau,1,0,1,1 bo,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-10,proposed_choice,Jack DC 5.5x2.1 cai + day,khop dung jack adapter,1,1,2,ban le,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-11,proposed_choice,Cong tac nguon,250V/10A; lap duoc vao thanh hop,1,0,1,ban le,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-12,proposed_choice,Tu 1000uF/16V + 100nF + SS34 + tro 1k,bo chong sut ap tai servo,1,0,1,bo,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-13,proposed_choice,Tro 1k + 2k (1%) chia ap Echo,cung bo tro neu mua goi,1,1,1,goi,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-14,alternative_not_additive,Chuan hieu chuan 200 g,hoac muon can dien tu da kiem,1,0,1,mua 0 neu muon,,unpriced,,,chua chon nha ban,,,Ghi ro nguon chuan
+electronics,E-15,proposed_choice,Day noi dai servo 30 cm,neu day servo khong toi hop,1,0,1,ban le,,unpriced,,,chua chon nha ban,,,Can bao gia
+electronics,E-16,proposed_choice,Vit lap load cell,ren M4 hay M5 phai do tren dung chiec load cell,4,4,1,goi 20,,unpriced,,,chua chon nha ban,,,Khong doan ren
+power,P-01,confirmed_scope,Adapter 5V 3A jack 5.5x2.1,do 5V khong tai va khi servo keo,1,0,1,ban le,50000,listed,CHUA VAT,Còn hàng,caka.vn,https://caka.vn/nguon-adapter-dc-5v-3a-jack-dc-5-5x2-1mm,2026-10-24,VAT 10% = 55000d
+power,P-02,proposed_choice,Cau chi 2A + de,bao ve nhanh servo,1,1,1,bo,,unpriced,,,chua chon nha ban,,,An toan - khong bo qua
+wiring,W-01A,proposed_choice,Day jumper duc-cai 20cm 40 soi,M-F; can de noi tu bo ESP32 ra perfboard,1,0,1,goi 40 soi M-F,22000,listed,CHUA VAT,Còn hàng,caka.vn,https://caka.vn/day-cam-breadboard-duc-cai-20cm-40-soi,2026-10-24,Caka ban rieng tung loai; goi M-F = 22k
+wiring,W-01B,proposed_choice,Day jumper duc-duc 20cm 40 soi,M-M; noi giua cac diem tren perfboard,1,0,1,goi 40 soi M-M,25000,listed,CHUA VAT,Còn hàng,caka.vn,https://caka.vn/day-cam-breadboard-duc-duc-20cm-40-soi,2026-10-24,Neu chi mua 1 loai thi mua M-F; bo 3 loai la 67k chu khong phai 20k
+wiring,W-02,proposed_choice,Day silicone 20 AWG,nhanh nguon servo ~0.5m,1,0,1,1m,,unpriced,,,chua chon nha ban,,,14AWG trong BOM cu la qua co
+wiring,W-03,proposed_choice,Day silicone 24 AWG,tin hieu ~2m,1,0,1,3m,,unpriced,,,chua chon nha ban,,,Can bao gia
+wiring,W-04,proposed_choice,Ong co nhiet nhieu co,moi noi + dau jack,1,0,1,hop,,unpriced,,,chua chon nha ban,,,Can bao gia
+wiring,W-05,proposed_choice,Gland cap PG7,2 lo: nguon vao + day load cell,2,0,2,ban le,,unpriced,,,chua chon nha ban,,,Giam cang day
+wiring,W-06,proposed_choice,Day rut + de dan,co dinh day trong hop,1,0,1,goi,,unpriced,,,chua chon nha ban,,,Can bao gia
+mechanical,M-01,proposed_choice,Mica 3mm kho A4,so tam phu thuoc layout; mua 2 tam de du,1,1,2,tam A4,45000,carried_2026-10-22,khong ro,khong ghi,dientu360.com,,2026-10-22,Gia BOM 22/10; dat hang theo bao gia moi tai cua hang
+mechanical,M-02,confirmed_scope,Thung chua hat 2-2.5 kg,tai dung neu mieng rong va nap kin,1,0,1,0-1,0,reuse,,,khong mua,,,The tich tinh tu khoi luong rieng xop do duoc
+mechanical,M-03,confirmed_scope,Chen an thao roi,duong kinh cho do; day phang,1,1,1,ban le,,unpriced,,,chua chon nha ban,,,Can do M6
+mechanical,M-04,proposed_choice,Pheu chuyen tiep 45-60 do,mieng xa >=40mm; in 3D hoac mica,1,1,1,bo,,unpriced,,,FAB-02,,,Hinh hoc chong ket
+mechanical,M-05,proposed_choice,Cua truot + 2 ray dan,hanh trinh = mieng xa + 10mm; mep quet,1,1,1,bo,,unpriced,,,FAB-01,,,Khong hua mo-men
+mechanical,M-06,proposed_choice,Gia do servo,mica hoac in 3D; tay don <=40mm cho do,1,1,1,bo,,unpriced,,,FAB-01/02,,,Chieu dai cho do
+mechanical,M-07,proposed_choice,Ban can: de + mat ban thao roi,3 chot dinh vi chen,1,1,1,bo,,unpriced,,,FAB-01,,,Mat ban khong cham hop
+mechanical,M-08,proposed_choice,Vit chan qua tai M4x20 + dai oc ham,cach mat ban 0.3-0.5mm,2,2,4,goi,,unpriced,,,chua chon nha ban,,,Bao ve load cell
+mechanical,M-09,proposed_choice,Vohop dien tu,mica 3mm co nap thao,1,1,1,bo,,unpriced,,,FAB-01,,,Can do M8
+mechanical,M-10,proposed_choice,Ban le + chot nap + gioang xop,giu hat kho,1,1,1,bo,,unpriced,,,chua chon nha ban,,,Chong von
+mechanical,M-11,proposed_choice,Chan cao su chong truot,4 chan,4,4,4,goi,,unpriced,,,chua chon nha ban,,,Can bao gia
+mechanical,M-12,proposed_choice,Dem cao su cho vit mica,chong nut mica,1,0,1,goi,,unpriced,,,chua chon nha ban,,,Can bao gia
+fastener,F-01,proposed_choice,Vit M3x8 + dai oc + long den,panel mica + gia servo,12,6,1,goi 50,,unpriced,,khong ghi,chua chon nha ban,,,So luong lap chot sau ban ve layout
+fastener,F-02,proposed_choice,Vit M3x12 + dai oc,cho can xuyen day hon,8,4,1,goi 50,,unpriced,,,chua chon nha ban,,,So luong tam
+fastener,F-03,proposed_choice,Tru nhua M3x10 duc-cai,do perfboard; KHONG dung cho bo ESP32,4,2,1,goi 10,1620,carried_2026-10-22,khong ro,khong ghi,dke.vn,,2026-10-22,"Gia BOM 22/10; don gia le, mua theo goi 10"
+fastener,F-04,proposed_choice,Vit load cell (M4 hoac M5),PHAI do ren tren dung chiec load cell,4,4,1,goi 20,,unpriced,,,chua chon nha ban,,,Khong doan
+fastener,F-05,alternative_not_additive,Vit tu khoan M3x10,PHUONG AN THAY cho F-01/F-02 tren mica,8,4,1,goi 50,,unpriced,,,chua chon nha ban,,,Khong cong don voi F-01/F-02
+fastener,F-06,proposed_choice,Keo khoa ren nhe,chong long vit chan/chan de,1,0,1,lo,,unpriced,,,chua chon nha ban,,,Can bao gia
+fab,FAB-01,proposed_choice,Cat laser mica theo ban ve,chi bao gia khi co file,1,0,1,bo,,unpriced,,,chua chon nha gia cong,,,Khong gia dinh mien phi
+fab,FAB-02,proposed_choice,In 3D pheu/gia servo,neu dung; bao gia theo gram + gio may,1,0,1,bo,,unpriced,,,chua chon nha gia cong,,,Khong gia dinh mien phi
+fab,FAB-03,proposed_choice,Cong han/dau day/bam cos,hoi ro co tinh cong khong,1,0,1,lan,,unpriced,,,nguoi quen,,,Khong gia dinh mien phi
+fab,FAB-04,proposed_choice,Vat tu tieu hao,thiec han; nhua han; flux; keo nong; silicone; keo mica; giay nham; con,1,0,1,bo,,unpriced,,,chua chon nha ban,,,Can bao gia
+ship,SHIP-01,proposed_choice,Van chuyen,2-4 don tuy cua hang,1,0,1,moi don,,unpriced,,,nhieu cua hang,,,Hoi phi truoc khi chot
+cal,CAL-01,alternative_not_additive,Chuan hieu chuan,muon can da kiem HOAC qua can 200g,1,0,1,mua 0 neu muon,,unpriced,,,nguoi quen,,,Ghi ro nguon chuan

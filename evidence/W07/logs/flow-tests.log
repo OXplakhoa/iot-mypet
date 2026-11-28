@@ -1,0 +1,65 @@
+PASS  F08 every producer sends an ARRAY of history rows
+PASS  F08 the history panel is wired to the row output of every producer
+PASS  F08 the history panel template iterates over rows
+PASS  F09 the sweep timeout is later than the command TTL (30 s) -- {"fresh":"accepted","withinTtl":"accepted","beyondGrace":"timeout","done":"completed"}
+PASS  F09 a timeout means UNKNOWN outcome and is never retried -- no terminal ACK within TTL + grace (outcome UNKNOWN, no retry)
+PASS  F09 a late completed ACK after a timeout is reconciled -- status=completed_after_timeout
+PASS  F09 the history keeps both the timeout and the late completion -- ["r1 -> timeout (outcome UNKNOWN, no retry)","r1 -> completed (ok) (late ACK after unknown outcome)"]
+PASS  F09 unresolved requests are never pruned
+PASS  F09 a settled request is pruned only after the retention window
+PASS  F15 an invalid reading is never sent as a number to the level widget -- level=undefined
+PASS  F15 an invalid reading is not sent to the chart
+PASS  F15 the invalid state is explicit -- SENSOR FAULT (invalid)
+PASS  F15 a valid reading reaches the level widget and the chart
+PASS  F15 the level widget is a template, not a numeric gauge -- type=ui_template
+PASS  F21 the status payload is tracked with its receipt time
+PASS  F21 a fresh status is OK -- ONLINE · OK · 0s
+PASS  F21 a silent device is shown as STALE with its age -- ONLINE · STALE · 60s
+PASS  F21 a stale device is not online
+PASS  F21 an offline device is not online
+PASS  GUARD a manual command is allowed when the device is online and nothing is pending
+PASS  GUARD the allowed command carries a requestId, ttlMs and issuedAt
+PASS  GUARD the command is recorded as pending
+PASS  GUARD a command is refused while a request is unresolved -- "Co 1 lenh chua co phan hoi - khong gui lenh moi"
+PASS  GUARD the refusal is not published and does not create a request
+PASS  GUARD a command is refused while an earlier outcome is unknown (no auto-retry) -- "Ket qua lenh truoc chua biet (timeout) - khong gui lai"
+PASS  GUARD a command is refused while the device status is stale -- "Thiet bi khong online (status cu) - khong gui lenh"
+PASS  GUARD a command is refused when the device status was never seen -- "Chua co trang thai thiet bi - khong gui lenh"
+PASS  GUARD a scheduled command carries source=schedule
+PASS  TZ the morning schedule fires at 00:00 UTC = 07:00 Asia/Ho_Chi_Minh -- 0 0 * * *
+PASS  TZ the evening schedule fires at 11:00 UTC = 18:00 Asia/Ho_Chi_Minh -- 0 11 * * *
+PASS  TZ the tab info states the UTC/Asia-Ho_Chi_Minh mapping
+PASS  SEC the broker node uses TLS
+PASS  SEC the broker node carries no credential in the export
+PASS  SEC the TLS config has no CA material baked into the export -- /data/certs/ca.crt
+PASS  SEC the TLS config points at a CA file path (Node-RED reads a path, not a PEM) -- /data/certs/ca.crt
+PASS  SEC the tab info explains the two mandatory post-import steps
+PASS  P3-2 the sweep never prunes an UNKNOWN (timeout) record by age -- {"ts":1792686098086,"source":"manual","status":"timeout","timeoutAt":1792686098086,"ttlMs":30000}
+PASS  P3-2 the sweep still prunes a KNOWN terminal record after the retention window -- ["oldUnknown"]
+PASS  P3-2 a command is refused while an UNKNOWN outcome exists -- "Ket qua lenh truoc chua biet (timeout) - khong gui lai"
+PASS  P3-2 the refused command creates no new request
+PASS  P3-2 after an explicit resolution a command may be published again -- {"payload":{"requestId":"mvjvaxlzbhefro","action":"feed","source":"manual","issuedAt":1792693298087,"ttlMs":30000}}
+PASS  P3-2 the new command is recorded as pending -- ["r1","mvjvaxlzbhefro"]
+PASS  P3-2 the resolution records resolved_unknown, never completed -- status=resolved_unknown
+PASS  P3-2 the resolution never publishes a feed command -- lastCmd=undefined
+PASS  P3-2 the resolution appends a resolve history row naming the requestId -- [{"t":"2026-10-22T18:21:38.088Z","kind":"resolve","summary":"r1 -> resolved_unknown by operator (outcome UNKNOWN, operator confirmed the physical check; no command resent)"}]
+PASS  P3-2 the resolution records who and when -- {"by":"operator","at":1792693298088}
+PASS  P3-2 the resolution refuses a request whose outcome is already known -- "Request r1 khong con unknown (status completed) - khong resolve"
+PASS  P3-2 the refused resolution changes nothing -- {"r1":{"ts":1792693298088,"status":"completed","ackAt":1792693298088}}
+PASS  P3-2 the resolution refuses a requestId that does not exist -- "Khong tim thay request does-not-exist"
+PASS  P3-2 the refusal of a missing request changes nothing
+PASS  P3-2 a late ACK still reconciles a record resolved by the operator -- status=completed_after_timeout
+PASS  P3-2 the late ACK on a resolved record appears in the history -- [{"t":"2026-10-22T18:21:38.088Z","kind":"ack","summary":"r1 -> completed (ok) (late ACK after unknown outcome, record already resolved by the operator)"}]
+PASS  P3-2 a late ACK still reconciles an unresolved UNKNOWN outcome -- status=completed_after_timeout
+PASS  P3-2 the resolution node never wires to the MQTT publish node -- [["text-unknown"],["tpl-history"],["dbg-resolve"]]
+PASS  P3-2 the resolution node writes to the history panel -- [["text-unknown"],["tpl-history"],["dbg-resolve"]]
+PASS  P3-2 the confirm button carries an explicit confirmation marker -- {"action":"resolve","confirm":true}
+PASS  P3-2 the resolution node documents the authenticated dashboard front
+PASS  P3-2 the unknown list is computed from the flow state and offered to the select -- [{"value":"r1","label":"r1 (timeout, 60s)"},{"value":"r2","label":"r2 (resolved_unknown, 0s)"}]
+PASS  STRUCT every inject node declares at most one output
+PASS  STRUCT every wire target exists
+PASS  STRUCT the freshness tick feeds BOTH freshness and status-age -- [["fn-freshness","fn-status-age"]]
+PASS  STRUCT the status-age node sets statusStale
+PASS  STRUCT the command gate reads statusStale
+PASS  STRUCT every dashboard node type exists in node-red-dashboard 3.6.6
+---- summary: PASS=64 FAIL=0

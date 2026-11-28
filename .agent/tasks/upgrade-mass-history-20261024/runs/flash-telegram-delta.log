@@ -1,0 +1,29 @@
+### 1. Workspace Search Result
+
+No file whose SHA256 starts with `ccc28b37` exists in this workspace (searched across `work/`, `evidence/`, `.agent/`, and all other directories). 
+
+As noted in [SOURCE_OF_TRUTH.md](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/SOURCE_OF_TRUTH.md#L106), `ccc28b37…` was the pre-fix 142-node candidate pinned during independent review. It was overwritten when [build-telegram.mjs](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/work/telegram-cmd-20261027/build-telegram.mjs) was updated with review findings, producing the promoted candidate [flows-telegram.json](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/work/telegram-cmd-20261027/flows-telegram.json) (`9602245e…`).
+
+---
+
+### 2 & 3. Document Claims on the Delta *(Unverified)*
+
+Because the physical `ccc28b37` file is unavailable to diff directly, the delta between `ccc28b37` and `9602245e` is reconstructed from [REVIEW_TELEGRAM.md](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/.agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM.md), [TELEGRAM_COMMANDS_REPORT.md](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/work/telegram-cmd-20261027/TELEGRAM_COMMANDS_REPORT.md), and [CONTROL_TELEGRAM_PROMOTION.json](file:///Users/khoado/Documents/ChatGPT/IoT_MyPet/evidence/CONTROL_TELEGRAM_PROMOTION.json):
+
+#### Nodes Claimed Changed
+
+1. **`tg-poll` (Fix TG-F1 — P2 backoff gate):**
+   - *Claimed delta:* In `ccc28b37`, `tgBackoffUntil` was set on HTTP errors (409/429) inside `tg-dispatch`, but `tg-poll` never inspected it, polling continuously every 4 seconds. In `9602245e`, `tg-poll` gates execution with `flow.get('tgBackoffUntil') > Date.now()` (returning `null`), and resets `tgLastError` once the backoff expires.
+2. **`tg-getupdates` (Fix TG-F2 — P3 timeout):**
+   - *Claimed delta:* Configured with an explicit `reqTimeout: 5000` (5 seconds) to prevent hung HTTP sockets from piling up polling attempts.
+3. **`tg-dispatch` (Fix TG-F3 — P3 cosmetic age clamp):**
+   - *Claimed delta:* In `/status`, elapsed time calculation clamped future status timestamps with `Math.max(0, statusAgeRaw)` to prevent negative seconds from rendering.
+
+#### Collateral Scope: Does it touch `fn-build-cmd`, allowlists, or MQTT?
+
+* **`fn-build-cmd`:** **No new change in this delta.** The single modification (adding `telegram: msg.telegram` to output 4 for blocked requests) was already present in `ccc28b37`.
+* **Allowlist & Security checks:** **Untouched.** Exact match against environment variables and silent dropping of unauthorized chats remained identical.
+* **MQTT nodes & Flow infrastructure:** **Untouched.** Outbound `http-telegram`, MQTT topics, broker definitions, schema, and history writers were unaffected.
+
+**Conclusion *(Unverified)*:** The delta was **not** strictly limited to `tg-poll` (TG-F1); it also included minor configuration and handler fixes in `tg-getupdates` (TG-F2) and `tg-dispatch` (TG-F3). It did **not** alter `fn-build-cmd`, allowlist validation, or MQTT nodes.
+exit=0

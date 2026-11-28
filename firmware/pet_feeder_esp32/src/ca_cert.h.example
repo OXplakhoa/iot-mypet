@@ -1,0 +1,11 @@
+#pragma once
+// EXAMPLE ONLY — never commit a real CA here.
+// Generate the real header locally (never committed, snapshotted or logged):
+//   mosquitto/scripts/provision.sh fw-header [OUT]
+// which embeds mosquitto/private/certs/ca.crt as MQTT_CA_CERT.
+// The firmware refuses remote commands without a synced clock (see C-B02),
+// and the same clock gates TLS certificate validity.
+const char MQTT_CA_CERT[] =
+    "-----BEGIN CERTIFICATE-----\n"
+    "[PLACEHOLDER — replace via provision.sh fw-header]\n"
+    "-----END CERTIFICATE-----\n";

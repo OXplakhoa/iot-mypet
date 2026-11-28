@@ -1,0 +1,60 @@
+{
+  "snapshot": "/Users/khoado/IoT_MyPet_backups/portA-p3-20261027-141146/history-before-p3.sqlite",
+  "copy": "/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-portb-rebase-migrate-2d9ROT/history-copy.sqlite",
+  "temp_root": "/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-portb-rebase-migrate-2d9ROT",
+  "before": {
+    "commands": 2,
+    "cycles": 2,
+    "hasSource": false
+  },
+  "after": {
+    "commands": 2,
+    "cycles": 2,
+    "hasSource": true,
+    "nullSources": 2
+  },
+  "migration": {
+    "first": true,
+    "second": false
+  },
+  "rows": [
+    {
+      "request_id": "mvq8kebbsuvpi6",
+      "source": "unknown",
+      "command_status": "completed",
+      "reason": "ok",
+      "cycle_status": "completed",
+      "cycle_accepted_at_utc": 1793078372369,
+      "dispensed_g": null,
+      "mass_status": "not_reported",
+      "net_bowl_delta_g": null,
+      "event_at_utc": 1793078374790,
+      "event_time_quality": "receipt_exact",
+      "late_ack": 0,
+      "accepted_time_source": "receipt"
+    },
+    {
+      "request_id": "mvq8hfzp9nc8rt",
+      "source": "unknown",
+      "command_status": "rejected",
+      "reason": "expired",
+      "cycle_status": "rejected",
+      "cycle_accepted_at_utc": 1793078234651,
+      "dispensed_g": null,
+      "mass_status": null,
+      "net_bowl_delta_g": null,
+      "event_at_utc": 1793078234651,
+      "event_time_quality": "receipt_exact",
+      "late_ack": 0,
+      "accepted_time_source": "fallback_terminal"
+    }
+  ],
+  "range": {
+    "start": 1793078234651,
+    "end": 1793078374791,
+    "count": 2
+  },
+  "status": "PASS",
+  "snapshot_sha256": "b2435dc31d7af90e8bb093c21173b9c8c450b85c97db6a52b7804b5761364927",
+  "copy_sha256": "f11d7b702e397ce7d5cc83c6cd55dfbb17288797762c722fec0e2a805a1bdf60"
+}

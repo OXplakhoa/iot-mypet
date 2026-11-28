@@ -1,0 +1,17 @@
+PASS  T1-anon-denied -- exit=135, broker logged denial
+PASS  T2-wrongpw-denied -- exit=135, broker logged denial
+PASS  T3-observer-sub-permitted-delivery -- pub exit 0 AND subscriber received payload
+PASS  T4-observer-pub-denied -- broker PUBACK Not-authorized x2 (v5 reason codes), subscriber saw nothing
+PASS  T5-feeder-uplink-x4 -- all 4 pubs exit 0, subscriber saw 4/4
+PASS  T6-feeder-isolation -- broker PUBACK Not-authorized x2 (cmd + cross-device); feeder02 sub saw nothing (absence only, sub-denials are debug-level)
+PASS  T7-testpub-fenced -- production PUBACK Not-authorized, debug allowed (exit 0)
+PASS  T8-nodered-cmd-allowed-debug-denied -- cmd delivered+observed, debug PUBACK Not-authorized
+PASS  T8b-testcmd-testbed-allowed-prod-denied -- testbed cmd delivered+observed, production PUBACK Not-authorized
+PASS  T9-wrong-ca-tls-fails -- exit=1
+PASS  T10-hostname-mismatch-fails -- exit=1
+PASS  T11-client-lwt-on-kill -- will 'DIED-T11' observed by third-party subscriber
+PASS  T12-healthcheck-roundtrip -- exit=0, no argv exposure
+PASS  T13a-graceful-restart-retained -- retained kept (1), cmd retained: none
+PASS  T13b-kill-no-lwt-recovery -- no phantom will from dead broker, service accepts authenticated traffic again
+---- summary: PASS=15 FAIL=0 (detail: /tmp/mypet-eph-72370/.tmp-mqtt-test/matrix.log)
+evidence copied to /Users/khoado/Documents/ChatGPT/IoT_MyPet/evidence/W06/matrix-files (opts files with passwords excluded)

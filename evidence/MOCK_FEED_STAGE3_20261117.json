@@ -1,0 +1,44 @@
+{
+  "artifact": "First end-to-end MOCK feed on the Stage 3 (Mun) dashboard",
+  "at": "2026-11-17T13:15:54+0700",
+  "approved_by": "user in chat 17/11: 'Oke vậy làm hoàn thiện phần mềm trước' then 'Cho Claude đọc file' (feeder01 credential passed by env from mosquitto/private/demo-credentials.txt, never printed)",
+  "device": {
+    "kind": "MOCK",
+    "script": "simulation/mock_esp32_local.py",
+    "user": "feeder01",
+    "host": "127.0.0.1:8883",
+    "tls": "mosquitto/private/certs/ca.crt"
+  },
+  "not_evidence_for": [
+    "ESP32 firmware",
+    "servo motion",
+    "kibble actually dispensed",
+    "grams/HX711"
+  ],
+  "flow": {
+    "production_sha256": "605ad4000a3bbccb2c22f3cdff08f3025cf3b729d960867ca74c49a34de815b3"
+  },
+  "action": "Control clicked 'Cho Mun ăn ngay' in Chromium at /ui/#!/1 (1440 px)",
+  "observed": {
+    "before": "chip 'Đã kết nối · Vừa cập nhật', feed button enabled",
+    "mock_log": [
+      "[cmd] mwkats6v09vujl portion=medium (source=manual)",
+      "[ack] mwkats6v09vujl completed, muc hat 80.0%"
+    ],
+    "ui_after": "three steps Gửi lệnh / Máy đã nhận / Đã cho ăn all on; note 'Đã ghi nhận máy hoàn tất.'; after the 30 s refresh today's row shows an extra-feed mark at 13:15, bowl label '1 bữa · Chưa cân'",
+    "db_row": {
+      "request_id": "mwkats6v09vujl",
+      "status": "completed",
+      "source": "manual",
+      "cycle_status": "completed",
+      "dispensed_g": null,
+      "mass_status": "not_reported"
+    }
+  },
+  "screenshots": [
+    "evidence/mock-feed-20261117/during.png",
+    "evidence/mock-feed-20261117/after.png"
+  ],
+  "after": "mock stopped, both containers stopped",
+  "label": "MOCK row: must stay labelled MOCK; NULL grams stays NULL"
+}

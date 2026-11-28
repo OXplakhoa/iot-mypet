@@ -1,0 +1,24 @@
+PASS valid fixture renders numeric level
+PASS global theme activates
+PASS UI click reaches broker as manual
+PASS pending disables duplicate UI action
+PASS terminal ACK restores readiness
+PASS low-food disables real button
+PASS sensor fault disables real button
+PASS sensor fault never renders numeric 0/150
+PASS offline disables real button
+PASS feeding disables real button
+PASS out of range disables real button
+PASS out of range never renders numeric 0/150
+PASS backend blocks direct scheduled inject in FAULT
+PASS final-source schedule reaches broker
+PASS desktop no horizontal overflow
+PASS chart rendered as canvas
+PASS phone no horizontal overflow
+PASS phone header content fits
+PASS phone level content fits
+PASS stale telemetry disables UI
+PASS stale badge appears
+PASS no runtime JS errors
+SUMMARY final browser+MQTT 22 PASS / 0 FAIL
+SOURCE_SHA256 e99dea6991a177fc7eec6ebf3a48bf66d815a2be2fe55cbef1bb44b561c6fb23

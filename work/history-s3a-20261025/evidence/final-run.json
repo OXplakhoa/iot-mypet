@@ -1,0 +1,766 @@
+{
+  "suite": "S3A actual node-red-node-sqlite 2.0.1 isolated probe",
+  "command": "/opt/homebrew/Cellar/node/26.7.0/bin/node /Users/khoado/Documents/ChatGPT/IoT_MyPet/work/history-s3a-20261025/probe/run.mjs --out evidence/final-run.json",
+  "started_at_utc": "2026-10-26T02:11:44.339Z",
+  "run_finished_at_utc": "2026-10-26T02:11:47.070Z",
+  "blocked": null,
+  "environment": {
+    "node": "v26.7.0",
+    "npm": "11.19.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "napi": "10",
+    "modules": "147",
+    "sqlite3_driver": "6.0.1",
+    "sqlite3_native": "ba14c3b1975cb0f70321b38c9fea614ef09b27e996aec58794d4e210d2ee91f2",
+    "sqlite_version": "3.52.0"
+  },
+  "provenance": {
+    "generated_at_utc": "2026-10-25T07:05:59Z",
+    "install_command": "npm install --cache .npm-cache --no-audit --no-fund --loglevel=info",
+    "install_cache": ".npm-cache",
+    "node": "v26.7.0",
+    "npm": "11.19.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os_release": "25.4.0",
+    "napi": "10",
+    "module": {
+      "name": "node-red-node-sqlite",
+      "version": "2.0.1",
+      "engines": {
+        "node": ">=18"
+      },
+      "node_red": {
+        "version": ">=3.0.0",
+        "nodes": {
+          "sqlite": "sqlite.js"
+        }
+      },
+      "tarball": "https://registry.npmjs.org/node-red-node-sqlite/-/node-red-node-sqlite-2.0.1.tgz",
+      "integrity": "sha512-3bGc0mkbRC0FuOF5k2QjtSoWvLQv4KhEEQYHE9Ak8o88HkNwFXIJznuK9iZEcxxLmDfT4eMimXGWUUOMIy28ew==",
+      "source": "node_modules/node-red-node-sqlite/sqlite.js",
+      "source_sha256": "5c2aba0e6c0595ee8bd22fc1546af3ea2726782ecf4abf36073068b202fd4b45",
+      "package_json_sha256": "979933584b60b506f2c65eeb536d256bab9208cf8613ea893251cb9ed13d220d"
+    },
+    "driver": {
+      "name": "sqlite3",
+      "version": "6.0.1",
+      "engines": {
+        "node": ">=20.17.0"
+      },
+      "napi_versions": [
+        3,
+        6
+      ],
+      "tarball": "https://registry.npmjs.org/sqlite3/-/sqlite3-6.0.1.tgz",
+      "integrity": "sha512-X0czUUMG2tmSqJpEQa3tCuZSHKIx8PwM53vLZzKp/o6Rpy25fiVfjdbnZ988M8+O3ZWR1ih0K255VumCb3MAnQ==",
+      "package_json_sha256": "7764f6dbb79770566981e23861882accc7b30e83622c0d2fb4854e7e0beb1861",
+      "native_binding": "node_modules/sqlite3/build/Release/node_sqlite3.node",
+      "native_binding_sha256": "ba14c3b1975cb0f70321b38c9fea614ef09b27e996aec58794d4e210d2ee91f2"
+    },
+    "lockfile": {
+      "path": "package-lock.json",
+      "sha256": "df623ecd0b678d7d737372cb19f43ef49a79ef7d1b6012ae86368f5407d97d31",
+      "lockfileVersion": 3
+    },
+    "package_json_sha256": "8a1acd8ef0a41e4f0db11fecd95fcde94114a1886803b3c92dd5e7ad9faa6092",
+    "install_log_sha256": "29c9bc1d03aa5dc1ed89aeda616b1a0385935c264f6cc7d2c2cce60c9fd785fb",
+    "source_expected_from_control": "5c2aba0e6c0595ee8bd22fc1546af3ea2726782ecf4abf36073068b202fd4b45",
+    "modules": "147",
+    "sqlite_version": "3.52.0",
+    "native_load": "verified-by-probe-p1"
+  },
+  "groups": [
+    {
+      "id": "P1",
+      "title": "provenance/load/open/close",
+      "status": "pass",
+      "assertions": 17,
+      "failed": 0,
+      "limitations": [
+        "module close calls done() immediately; db.open=false only after the async close (observed done at 0 ms). The source is not patched."
+      ],
+      "checks": [
+        {
+          "name": "module 2.0.1",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "driver 6.0.1",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "module source hash",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "native binding hash present",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "registered sqlitedb",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "registered sqlite",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "db constructor ran",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "db opened",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "actual sqlite version via handler",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "journal mode observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "sqlite constructor ran",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "handler returned row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "close lifecycle completed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "db closed after close",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "no reconnect timer",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "timer count recorded",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "prepared binding and conditional update",
+      "status": "pass",
+      "assertions": 21,
+      "failed": 0,
+      "limitations": [
+        "missing binding did not error: SQLite bound the absent $grams as NULL and inserted the row.",
+        "extra bind key errored: SQLITE_RANGE: SQLITE_RANGE: column index out of range"
+      ],
+      "checks": [
+        {
+          "name": "NULL round-trips as null",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "NULL sqlite typeof null",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "NULL IS NULL = 1",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "zero distinct from NULL",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "zero typeof real",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "bound quote remains data",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "table still exists",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "matching UPDATE payload empty",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "matching row transitioned",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "matching grams set",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "repeat WHERE no match leaves row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing id no row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "RETURNING returned rows",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing binding success observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing binding row inserted",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing binding grams NULL",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "SQL error observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "SQL error no success send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "SQL error correlates request identity",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "extra key error no send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "SQL interface limits",
+      "status": "pass",
+      "assertions": 10,
+      "failed": 0,
+      "limitations": [
+        "prepared multi-statement sent 1 message(s); only the first statement executed (rows=1).",
+        "prepared multi SELECT returned only the first result set ([{\"a\":1}]).",
+        "batch uses db.exec(msg.topic) and does not pass msg.params; $v became NULL.",
+        "batch with default ABORT stops at the duplicate; earlier write persists and later write is skipped."
+      ],
+      "checks": [
+        {
+          "name": "multi-statement executes only first",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "multi SELECT first result only",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch sends empty payload",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch ignores msg.params (NULL observed)",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch partial errors",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch partial no success send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch partial first write persists",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch SELECT returns [] not rows",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "prepared UPDATE payload is []",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "batch error/transaction",
+      "status": "pass",
+      "assertions": 9,
+      "failed": 0,
+      "limitations": [
+        "batch has no automatic rollback; a failed multi-statement batch leaves prior writes pending until an explicit ROLLBACK."
+      ],
+      "checks": [
+        {
+          "name": "batch transaction error observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "batch transaction error no send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "same connection sees uncommitted A",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "other connection does not see A",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "later B did not execute",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "explicit rollback succeeds (transaction was active)",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "rollback removes A on same connection",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "rollback leaves other connection seed only",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "explicit safe transaction sequence",
+      "status": "pass",
+      "assertions": 6,
+      "failed": 0,
+      "limitations": [
+        "explicit BEGIN/COMMIT/ROLLBACK through handlers works, but the harness queue is a proposed orchestration; the module supplies no transaction ownership."
+      ],
+      "checks": [
+        {
+          "name": "explicit commit persists both tables",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "failed transaction rolls back cycle",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "failed transaction rolls back command",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "committed row survives failed transaction",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "durable reopen has only committed row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "shared connection interleaving",
+      "status": "pass",
+      "assertions": 8,
+      "failed": 0,
+      "limitations": [
+        "two sqlite nodes share one Database; a second message participates in the open transaction.",
+        "nested BEGIN error observed: SQLITE_ERROR: cannot start a transaction within a transaction",
+        "the queue only serializes whole transactions; it is harness orchestration, not a module feature."
+      ],
+      "checks": [
+        {
+          "name": "B executes during A transaction",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "other connection sees neither uncommitted row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "B participates in A rollback",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "other connection sees rollback",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "B participates in A commit",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "nested BEGIN errors",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "queued whole-transaction sequence commits",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "title": "failure paths",
+      "status": "pass",
+      "assertions": 13,
+      "failed": 0,
+      "limitations": [
+        "read-only driver code=SQLITE_READONLY errno=8",
+        "constraint driver code=SQLITE_CONSTRAINT errno=19",
+        "missing params did not error: SQLite bound absent keys as NULL and the insert/update succeeded (rows 2 -> 3).",
+        "malformed msg.params is rejected by the node but its error call has no msg argument (no request identity on that setup error).",
+        "errors use sqlite3 driver codes (SQLITE_*), not the built-in node:sqlite ERR_SQLITE_ERROR label; S2 retry assumptions are not reused."
+      ],
+      "checks": [
+        {
+          "name": "read-only write errors",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "read-only no success send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "read-only error request identity",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "reopen RWC recovers write",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "constraint error observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "constraint no success send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "constraint error request identity",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing params success observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "missing params row count changed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "malformed params error observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "malformed params no success send",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "driver codes observed",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "title": "fixture compatibility bridge",
+      "status": "pass",
+      "assertions": 14,
+      "failed": 0,
+      "limitations": [
+        "P8 is a representative bridge (accepted, timeout, late, duplicate, M3, NULL sum, VN boundary), not the full 182-assertion S2 suite and not a migrated production flow."
+      ],
+      "checks": [
+        {
+          "name": "accepted->completed fixture",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "timeout NULL event",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "timeout unknown quality",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "timeout no grams",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "late fixture same row",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "duplicate conditional UPDATE payload []",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "duplicate leaves grams unchanged",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "M3 NULL with raw delta",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "all-NULL SUM is NULL",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "all-NULL measured count 0",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "all-NULL missing count 1",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "VN boundary two day buckets",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "timeout excluded from boundary query",
+          "ok": true,
+          "value": null
+        },
+        {
+          "name": "temp dir cleaned",
+          "ok": true,
+          "value": null
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "groups": 8,
+    "passed": 8,
+    "failed": 0,
+    "assertions": 98,
+    "assertions_failed": 0
+  },
+  "limitations": [
+    {
+      "group": "P1",
+      "text": "module close calls done() immediately; db.open=false only after the async close (observed done at 0 ms). The source is not patched."
+    },
+    {
+      "group": "P2",
+      "text": "missing binding did not error: SQLite bound the absent $grams as NULL and inserted the row."
+    },
+    {
+      "group": "P2",
+      "text": "extra bind key errored: SQLITE_RANGE: SQLITE_RANGE: column index out of range"
+    },
+    {
+      "group": "P3",
+      "text": "prepared multi-statement sent 1 message(s); only the first statement executed (rows=1)."
+    },
+    {
+      "group": "P3",
+      "text": "prepared multi SELECT returned only the first result set ([{\"a\":1}])."
+    },
+    {
+      "group": "P3",
+      "text": "batch uses db.exec(msg.topic) and does not pass msg.params; $v became NULL."
+    },
+    {
+      "group": "P3",
+      "text": "batch with default ABORT stops at the duplicate; earlier write persists and later write is skipped."
+    },
+    {
+      "group": "P4",
+      "text": "batch has no automatic rollback; a failed multi-statement batch leaves prior writes pending until an explicit ROLLBACK."
+    },
+    {
+      "group": "P5",
+      "text": "explicit BEGIN/COMMIT/ROLLBACK through handlers works, but the harness queue is a proposed orchestration; the module supplies no transaction ownership."
+    },
+    {
+      "group": "P6",
+      "text": "two sqlite nodes share one Database; a second message participates in the open transaction."
+    },
+    {
+      "group": "P6",
+      "text": "nested BEGIN error observed: SQLITE_ERROR: cannot start a transaction within a transaction"
+    },
+    {
+      "group": "P6",
+      "text": "the queue only serializes whole transactions; it is harness orchestration, not a module feature."
+    },
+    {
+      "group": "P7",
+      "text": "read-only driver code=SQLITE_READONLY errno=8"
+    },
+    {
+      "group": "P7",
+      "text": "constraint driver code=SQLITE_CONSTRAINT errno=19"
+    },
+    {
+      "group": "P7",
+      "text": "missing params did not error: SQLite bound absent keys as NULL and the insert/update succeeded (rows 2 -> 3)."
+    },
+    {
+      "group": "P7",
+      "text": "malformed msg.params is rejected by the node but its error call has no msg argument (no request identity on that setup error)."
+    },
+    {
+      "group": "P7",
+      "text": "errors use sqlite3 driver codes (SQLITE_*), not the built-in node:sqlite ERR_SQLITE_ERROR label; S2 retry assumptions are not reused."
+    },
+    {
+      "group": "P8",
+      "text": "P8 is a representative bridge (accepted, timeout, late, duplicate, M3, NULL sum, VN boundary), not the full 182-assertion S2 suite and not a migrated production flow."
+    }
+  ],
+  "cleanup": {
+    "temp_dirs_left": 0,
+    "db_files_in_slice": []
+  },
+  "scope": {
+    "module_level_shim": true,
+    "node_red_server_routing": "not_tested",
+    "catch_node": "not_tested",
+    "message_cloning_context": "not_tested",
+    "user_runtime_integration": "not_tested",
+    "firmware_mqtt_wokwi": "not_tested",
+    "physical_grams": "not_tested"
+  }
+}

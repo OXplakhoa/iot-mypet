@@ -1,0 +1,47 @@
+# Local-only material. Never committed, snapshotted, logged or screenshotted.
+mosquitto/private/
+mosquitto/.tmp-mqtt-test/
+firmware/pet_feeder_esp32/src/ca_cert.h
+firmware/pet_feeder_esp32/src/secrets.h
+*.env
+.env*
+!*.env.example
+!ENV.example
+flows_cred*.json
+
+# Contains a hard-coded Telegram bot token
+work/dashboard-ui-20261024/build_word_doc.py
+
+# Runtime data, backups, databases
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+
+# Course material, books and generated office files (copyright / size)
+*.pdf
+*.pptx
+*.docx
+*.xlsx
+*.zip
+references/
+
+# Build output, caches, dependencies
+node_modules/
+.npm-cache/
+.pio/
+.build/
+.build-*/
+__pycache__/
+*.pyc
+.playwright-mcp/
+
+# Large local work areas and generated deliverables
+.work/
+outputs/
+.codex-finalizer/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

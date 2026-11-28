@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-10-26T08:27:57Z",
+  "install_command": "npm ci --cache .npm-cache --no-audit --no-fund --loglevel=info",
+  "install_cache": ".npm-cache",
+  "install_exit": 0,
+  "node": "v26.7.0",
+  "npm": "11.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "napi": "10",
+  "modules": "147",
+  "node_red": {
+    "version": "5.0.8",
+    "engines": {
+      "node": ">=22.9"
+    },
+    "tarball": "https://registry.npmjs.org/node-red/-/node-red-5.0.8.tgz",
+    "integrity": "sha512-9+wK6Oqwy3AueSYnSPj8N662NSkD0i3At5WQCsCzbIZY+IdU1fUzfnYq6afLn9O5AGrLT0JxR/bN3jTCYxQosQ=="
+  },
+  "helper": {
+    "version": "0.3.6",
+    "engines": {
+      "node": ">=14"
+    },
+    "tarball": "https://registry.npmjs.org/node-red-node-test-helper/-/node-red-node-test-helper-0.3.6.tgz",
+    "integrity": "sha512-zLmHw6CPcrMvH2SNNKZ0shgD2adbp8W0Kwa86l/lSYWyCOgPnbFSK+IBB7qoEY91zytgSM6RNwVcwITihTkBGA=="
+  },
+  "module": {
+    "name": "node-red-node-sqlite",
+    "version": "2.0.1",
+    "engines": {
+      "node": ">=18"
+    },
+    "node_red": {
+      "version": ">=3.0.0",
+      "nodes": {
+        "sqlite": "sqlite.js"
+      }
+    },
+    "tarball": "https://registry.npmjs.org/node-red-node-sqlite/-/node-red-node-sqlite-2.0.1.tgz",
+    "integrity": "sha512-3bGc0mkbRC0FuOF5k2QjtSoWvLQv4KhEEQYHE9Ak8o88HkNwFXIJznuK9iZEcxxLmDfT4eMimXGWUUOMIy28ew==",
+    "source": "node_modules/node-red-node-sqlite/sqlite.js",
+    "source_sha256": "5c2aba0e6c0595ee8bd22fc1546af3ea2726782ecf4abf36073068b202fd4b45",
+    "package_json_sha256": "979933584b60b506f2c65eeb536d256bab9208cf8613ea893251cb9ed13d220d",
+    "source_expected_from_control": "5c2aba0e6c0595ee8bd22fc1546af3ea2726782ecf4abf36073068b202fd4b45"
+  },
+  "sqlite3": {
+    "version": "6.0.1",
+    "engines": {
+      "node": ">=20.17.0"
+    },
+    "napi_versions": [
+      3,
+      6
+    ],
+    "tarball": "https://registry.npmjs.org/sqlite3/-/sqlite3-6.0.1.tgz",
+    "integrity": "sha512-X0czUUMG2tmSqJpEQa3tCuZSHKIx8PwM53vLZzKp/o6Rpy25fiVfjdbnZ988M8+O3ZWR1ih0K255VumCb3MAnQ==",
+    "package_json_sha256": "7764f6dbb79770566981e23861882accc7b30e83622c0d2fb4854e7e0beb1861",
+    "native_binding": "node_modules/sqlite3/build/Release/node_sqlite3.node",
+    "native_binding_sha256": "ba14c3b1975cb0f70321b38c9fea614ef09b27e996aec58794d4e210d2ee91f2",
+    "embedded_sqlite_version": "3.52.0"
+  },
+  "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "58c637700f2f7917fe4aadf748472c36c5ea7a4dbab39df0a0121b0c3ca85210",
+    "lockfileVersion": 3
+  },
+  "package_json_sha256": "62b61f86551078648124e503edb74bc5c079fd1238f45d3fb69801db9eb71f62",
+  "install_log_sha256": "83a8aa34a773cd7aacd9b57068cd002e85fb979f8b80f634dd818f75eb9e069b",
+  "slice": "S3B.2"
+}

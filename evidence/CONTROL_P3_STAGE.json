@@ -1,0 +1,235 @@
+{
+ "artifact": "P3 polish — Control check in real Node-RED dashboard 3.6.6 stage",
+ "at_utc": "2026-10-27T07:06:12Z",
+ "role": "Control verification (not Implement claim, not independent Review)",
+ "flow": {
+  "base_sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+  "candidate_sha256": "ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421",
+  "candidate_nodes": 132,
+  "production_unmodified": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+  "stage_nodes": 122,
+  "stage_adaptation": "production copy with mqtt-broker/tls/mqtt in/mqtt out/http request removed and history DB repointed to /data/history.sqlite; no publish path remains"
+ },
+ "stage_runtime": {
+  "container": "mypet-p3-stage1",
+  "image": "nodered/node-red:latest",
+  "dashboard": "3.6.6 via /data/node_modules",
+  "userdir_from": "docker cp iot-nodered:/data (copy only)"
+ },
+ "databases": {
+  "one_row": {
+   "path": "work/portA-p3-20261027/stage/stage-history.sqlite",
+   "commands": 1,
+   "cycles": 1,
+   "request_id": "mvq4o8ne6pit0k",
+   "dispensed_g": null,
+   "mass_status": "not_reported",
+   "label": "real testbed cycle copy"
+  },
+  "seven_rows": {
+   "path": "/tmp/p3-stage-*/history7.sqlite",
+   "commands": 7,
+   "cycles": 7,
+   "label": "SYNTHETIC days 21..26/10 + the real 27/10 row, dispensed_g NULL, mass_status not_reported"
+  }
+ },
+ "measurements": {
+  "one_row": {
+   "tag": "final1row",
+   "url": "http://127.0.0.1:50849",
+   "wide": {
+    "screenshot": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/portA-p3-20261027/evidence/control-final1row-1440.png",
+    "viewport": "1440x900",
+    "scrollW": 1440,
+    "clientW": 1440,
+    "cards": [
+     {
+      "cls": "mp-root mp-hist",
+      "rows": 1,
+      "cardH": 210,
+      "contentH": 204,
+      "scrollH": 161,
+      "scrollSH": 159,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Gram chỉ cộng các cữ đo được; “—” là thiếu số đo. Lịch sử cân theo ngày; gram chỉ cộng các cữ có số đo hợp lệ. Ngày Cữ Gram đo Thiếu Trễ Thứ"
+     },
+     {
+      "cls": "mp-root mp-hist mp-hist-hourly",
+      "rows": 1,
+      "cardH": 156,
+      "contentH": 150,
+      "scrollH": 128,
+      "scrollSH": 126,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Lịch sử theo giờ Việt Nam; gram chỉ cộng các cữ đo được. Giờ VN Cữ Gram đo Thiếu 27/10 · 10h 1 — 1 Gram đo chỉ cộng cữ có số đo hợp lệ; cữ t"
+     }
+    ]
+   },
+   "mobile": {
+    "screenshot": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/portA-p3-20261027/evidence/control-final1row-390.png",
+    "viewport": "390x844",
+    "scrollW": 390,
+    "clientW": 390,
+    "cards": [
+     {
+      "cls": "mp-root mp-hist",
+      "rows": 1,
+      "cardH": 176,
+      "contentH": 170,
+      "scrollH": 130,
+      "scrollSH": 130,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Gram chỉ cộng các cữ đo được; “—” là thiếu số đo. Lịch sử cân theo ngày; gram chỉ cộng các cữ có số đo hợp lệ. Thứ Ba, 27/10/2026 1 — 1 0 Gr"
+     },
+     {
+      "cls": "mp-root mp-hist mp-hist-hourly",
+      "rows": 1,
+      "cardH": 156,
+      "contentH": 150,
+      "scrollH": 130,
+      "scrollSH": 130,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Lịch sử theo giờ Việt Nam; gram chỉ cộng các cữ đo được. 27/10 · 10h 1 — 1 Gram đo chỉ cộng cữ có số đo hợp lệ; cữ thiếu số đo hiển thị “—”."
+     }
+    ]
+   }
+  },
+  "seven_rows": {
+   "tag": "7rows",
+   "url": "http://127.0.0.1:50341",
+   "wide": {
+    "screenshot": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/portA-p3-20261027/evidence/control-7rows-1440.png",
+    "viewport": "1440x900",
+    "scrollW": 1440,
+    "clientW": 1440,
+    "cards": [
+     {
+      "cls": "mp-root mp-hist",
+      "rows": 7,
+      "cardH": 210,
+      "contentH": 204,
+      "scrollH": 161,
+      "scrollSH": 365,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Gram chỉ cộng các cữ đo được; “—” là thiếu số đo. Lịch sử cân theo ngày; gram chỉ cộng các cữ có số đo hợp lệ. Ngày Cữ Gram đo Thiếu Trễ Thứ"
+     },
+     {
+      "cls": "mp-root mp-hist mp-hist-hourly",
+      "rows": 1,
+      "cardH": 156,
+      "contentH": 150,
+      "scrollH": 128,
+      "scrollSH": 126,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Lịch sử theo giờ Việt Nam; gram chỉ cộng các cữ đo được. Giờ VN Cữ Gram đo Thiếu 27/10 · 10h 1 — 1 Gram đo chỉ cộng cữ có số đo hợp lệ; cữ t"
+     }
+    ]
+   },
+   "mobile": {
+    "screenshot": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/portA-p3-20261027/evidence/control-7rows-390.png",
+    "viewport": "390x844",
+    "scrollW": 390,
+    "clientW": 390,
+    "cards": [
+     {
+      "cls": "mp-root mp-hist",
+      "rows": 7,
+      "cardH": 306,
+      "contentH": 300,
+      "scrollH": 260,
+      "scrollSH": 910,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Gram chỉ cộng các cữ đo được; “—” là thiếu số đo. Lịch sử cân theo ngày; gram chỉ cộng các cữ có số đo hợp lệ. Thứ Tư, 21/10/2026 1 — 1 0 Th"
+     },
+     {
+      "cls": "mp-root mp-hist mp-hist-hourly",
+      "rows": 1,
+      "cardH": 156,
+      "contentH": 150,
+      "scrollH": 130,
+      "scrollSH": 130,
+      "footVisible": true,
+      "footOverflowPx": -5,
+      "bandPx": 6,
+      "text": "Lịch sử theo giờ Việt Nam; gram chỉ cộng các cữ đo được. 27/10 · 10h 1 — 1 Gram đo chỉ cộng cữ có số đo hợp lệ; cữ thiếu số đo hiển thị “—”."
+     }
+    ]
+   }
+  }
+ },
+ "range_mode": {
+  "before_fix_duplicate": {
+   "hourlyText": "Theo giờ bị ẩn cho khoảng >48 giờ. Chọn khoảng ≤48 giờ để xem. Gram đo chỉ cộng cữ có số đo hợp lệ; cữ thiếu số đo hiển thị “—”.",
+   "emptyBlocks": null,
+   "note": "first fix round: note + empty block duplicated"
+  },
+  "final": {
+   "hourlyText": "Theo giờ bị ẩn cho khoảng >48 giờ. Chọn khoảng ≤48 giờ để xem. Gram đo chỉ cộng cữ có số đo hợp lệ; cữ thiếu số đo hiển thị “—”.",
+   "emptyBlocks": 0,
+   "statusText": "",
+   "summary_labels_present": true
+  }
+ },
+ "defects_found_by_control": [
+  {
+   "id": "C-1",
+   "what": "7-row daily card clipped its footer by 24 px (card 210, content 233)",
+   "fixed": "flex column layout, no hardcoded max-height",
+   "verdict_final": "footVisible true, overflow -5 px"
+  },
+  {
+   "id": "C-2",
+   "what": "hourly >48h path rendered the note and the empty block together",
+   "fixed": "empty block suppressed when skipped",
+   "verdict_final": "emptyBlocks 0, single note"
+  },
+  {
+   "id": "C-3",
+   "what": "msg.ui_control labels applied only on first paint; range mode kept the default labels",
+   "fixed": "override removed, static label Tóm tắt, mode kept in value",
+   "verdict_final": "labels consistent in default and range mode"
+  }
+ ],
+ "screenshots": {
+  "default_1440": "0c85812adbe4375f2bedf3708291e26be6dad4dbdc3af9a5167e68525de492b1",
+  "default_390": "cc86279f2c97a30d788cc82b77831757fdb80434d86ff9c7427c265fa736df05",
+  "seven_rows_1440": "0e232be82f79034df2622364a909cfd8ca4ceecded207db294594ef4bc6d2c29",
+  "seven_rows_390": "a3c1c680f9f7ef8a2110c7ca4b7ca71263191f22485b37bfe09ba12666f06c53",
+  "range_mode_1440": "565ea44b1f035df9ae1d150daa894eb4a614703516813a79a8b112907af4546d",
+  "clipped_before_fix_1440": "c90ed70dd8d39e7e7d2e5a173b7d8bb948d03609ac71b2bc0adf2882aa4e8790"
+ },
+ "strings": {
+  "label_today": "Tóm tắt",
+  "label_week": "Tóm tắt",
+  "today_default": "Hôm nay: 1 cữ · — · thiếu 1",
+  "week_default": "7 ngày: 1 cữ · — · thiếu 1 · trễ 0",
+  "today_range": "Trong khoảng: 1 cữ · — · thiếu 1",
+  "week_range": "Khoảng đã chọn: 1 cữ · — · thiếu 1 · trễ 0",
+  "hourly_skip_note": "Theo giờ bị ẩn cho khoảng >48 giờ. Chọn khoảng ≤48 giờ để xem."
+ },
+ "not_proven": [
+  "E2E feed cycle after the UI change",
+  "real hardware grams",
+  "manual acceptance",
+  "promotion to production"
+ ],
+ "limits": [
+  "Stage DB is a copy; seven-row set is synthetic and labelled",
+  "MQTT nodes removed from the stage flow, so no live broker path was exercised",
+  "Contrast numbers are computed from tokens, not sampled from pixels"
+ ]
+}

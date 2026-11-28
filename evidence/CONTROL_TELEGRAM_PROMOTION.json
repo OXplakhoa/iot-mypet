@@ -1,0 +1,65 @@
+{
+ "artifact": "Telegram inbound commands promoted to production",
+ "at": "2026-10-27T15:39:12+0700",
+ "review": {
+  "file": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM.md",
+  "verdict": "PASS WITH INFO — promotable after TG-F1 backoff fix; TG-F1 fixed and retested 20/20"
+ },
+ "candidate": {
+  "path": "work/telegram-cmd-20261027/flows-telegram.json",
+  "sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+  "nodes": 142
+ },
+ "base_before": {
+  "sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "nodes": 134
+ },
+ "backup": {
+  "dir": "/Users/khoado/IoT_MyPet_backups/telegram-cmd-20261027-153809",
+  "files": [
+   "flows-fb381b55-before-telegram.json",
+   "flows_cred.json",
+   "settings.js",
+   "history-before-telegram.sqlite"
+  ]
+ },
+ "production_after": {
+  "flows_sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+  "nodes": 142,
+  "workspace_copy": "work/telegram-cmd-20261027/flows-telegram.json"
+ },
+ "runtime": {
+  "ui_http": 200,
+  "settings_http": 401,
+  "telegram_errors_in_log": "none",
+  "getMyCommands": [
+   "status: Trạng thái thiết bị",
+   "feed: Cho ăn",
+   "help: Trợ giúp"
+  ],
+  "webhook": {
+   "url": "",
+   "pending_update_count": 0,
+   "allowed_updates": [
+    "message"
+   ]
+  }
+ },
+ "commands": {
+  "status": "mức hạt %, online/offline/stale, tuổi telemetry, số lệnh chờ",
+  "feed": "một cữ manual, rate limit 15s/chat, trả mã lệnh hoặc lý do bị chặn",
+  "help": "danh sách lệnh",
+  "id": "chat id của người gửi (chỉ với chat được phép)"
+ },
+ "security": {
+  "allowlist": "MYPET_TELEGRAM_CHAT_ID + MYPET_TELEGRAM_CHAT_ALLOWLIST, exact match, fail-closed",
+  "unknown_chat": "im lặng, không reply, không đổi state",
+  "token": "runtime env only, không có trong flow"
+ },
+ "not_proven": [
+  "vòng /status thật từ người dùng (cần người gửi tin)",
+  "/feed thật với thiết bị online",
+  "E2E/hardware/grams"
+ ],
+ "post_deploy_check": "user sends /status and /help from their Telegram; /feed only succeeds with a device online, otherwise it returns the block reason"
+}

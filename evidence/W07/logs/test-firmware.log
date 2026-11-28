@@ -1,0 +1,27 @@
+exit=0  build firmware host regression
+PASS  build exit 0 (0)
+exit=0  run firmware host regression
+PASS  firmware regression exit 0 (0)
+PASS  F05 callback does not call endMessage
+PASS  F05 callback does not call beginMessage
+PASS  F05 callback does not call poll
+PASS  F05 the firmware uses the outbox
+PASS  F16 retained flag compared with == 1
+PASS  F16 no bool cast of messageRetain
+PASS  C-B03 retained delivery is ignored
+PASS  TLS: no setInsecure call anywhere in the firmware
+PASS  TLS: the private CA is set
+PASS  C-B05 poll is skipped while FEEDING
+PASS  F18 platform is pinned
+PASS  F18 ArduinoJson is pinned
+PASS  F18 ArduinoMqttClient is pinned
+PASS  F18 ESP32Servo is pinned
+PASS  the Wokwi slice carries the same firmware source
+PASS  banner extracted from the firmware source (IoT Pet Feeder - V2 Networked Prototype)
+PASS  the firmware source prints the V2 banner
+firmware banner: IoT Pet Feeder - V2 Networked Prototype
+PASS  the firmware README documents the current banner
+PASS  the firmware README does not document the stale Week-2 banner
+PASS  the Wokwi V2 README documents the current banner
+PASS  the Wokwi V2 README does not document the stale Week-2 banner
+---- harness: 23 case(s), 0 failure(s)

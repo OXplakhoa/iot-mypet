@@ -1,0 +1,11 @@
+PASS recorded breakfast and future dinner marks
+PASS style uses ordinary CSS width, height and correct scale
+PASS past without records shows two unknown slots
+PASS recorded miss and extra at own time
+PASS window is bounded and unmatched record is retained
+PASS numeric grams distinguish zero from missing
+PASS hero uses completed slot and honest empty slot language
+PASS history data emit numeric grams and VN weekday
+PASS future recorded slot stays future and excluded from total
+PASS unweighed meals render count bar
+CALENDAR: 10 PASS / 0 FAIL

@@ -1,0 +1,1724 @@
+Reading additional input from stdin...
+OpenAI Codex v0.166.0
+--------
+workdir: /Users/khoado/Documents/ChatGPT/IoT_MyPet
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1e296-f073-70d0-91e3-26e8b6bac972
+--------
+user
+You are the Implement run for IoT MyPet, started by the Control session (decision D-29). Read AGENTS.md, then execute exactly .agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_UI_STAGE3_PROMPT.md. Obey its hard constraints: no docker, no network, no production or runtime-volume access, no Telegram/MQTT, no secrets, no commit. Write only under work/ui-stage3-20261116/. Finish with the reply its Stop section asks for.
+2026-11-16T04:21:45.675587Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+codex
+Mình sẽ đọc hướng dẫn workspace và prompt của Stage 3, sau đó thực hiện trong đúng thư mục được phép và báo lại Control theo mục Stop.
+exec
+/bin/zsh -lc 'cat AGENTS.md SOURCE_OF_TRUTH.md .agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_UI_STAGE3_PROMPT.md' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+# IoT MyPet session guidance
+
+Read [SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md) before work in this workspace. It records current user decisions, evidence boundaries, open questions, and the roles of the control, grill, implement, and review sessions.
+
+Use the lecturer workbook for assignment requirements and `.agent/tasks/iot-pet-feeder/STATUS.md` plus `evidence/` for observed results. Older handoffs and slides can contain stale status. Preserve `simulation/wokwi_week2/` as the Week 2 snapshot; implement new behavior in a separate W3/V2 slice after auditing the current code.
+
+Since D-29 (15/11/2026) the control session starts Implement and Review runs itself and relays their prompts; before that the user relayed them. An Implement or Review run does only its own prompt: it does not start, message or steer other sessions, and it never promotes to production. Report proposals and outcomes to Control, which reports to the user and maintains shared decisions. Do not mark hardware, grams dispensed, actuator motion, or MQTT complete without corresponding evidence. Do not commit or push unless asked.
+# IoT MyPet #27 — nguồn điều phối chung
+
+**Cập nhật:** 15/11/2026 (bổ sung D-28 về migration/model và entry kiểm runtime 15/11; kết quả tháng 10 giữ ngày gốc)  
+**Vai trò:** tài liệu điều phối cho các session `control`, `grill`, `implement`, `review` dùng chung thư mục này. Session control duy trì tài liệu này từ quyết định của người dùng và kết quả có bằng chứng; các session khác báo phát hiện tại file được giao và chuyển lại cho control. Đây không phải bằng chứng rằng một chức năng đã chạy.
+
+Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPTS.md). Người dùng là người gửi chúng sang ba session.
+
+**Điều phối hiện tại, người dùng xác nhận 19/10:** session này là **Control**, hai session ngoài là **Implement** và **Review**, người dùng tự chuyển prompt. Không cần session Grill riêng trong đợt này. Kế hoạch và prompt hiện hành: [.agent/tasks/deadline-2026-10-22/PLAN.md](.agent/tasks/deadline-2026-10-22/PLAN.md). Các phân vai/phạm vi cũ bên dưới là lịch sử khi khác với kế hoạch mới.
+
+[Roadmap và tiến độ đối chiếu 06/10](docs/ROADMAP_VA_TIEN_DO_2026-10-06.md) cập nhật kế hoạch từ workbook và khuyến nghị ưu tiên các mốc mạng/middleware bắt buộc. Prompt HX711 cũ trong SESSION_PROMPTS vẫn là đề xuất cho slice nâng cấp, không phải toàn bộ lộ trình môn học.
+
+## 1. Thứ tự tin cậy và nơi tìm thông tin
+
+1. **Yêu cầu môn học:** [workbook gốc](references/Danh_sach_58_de_tai_IoT_Ke_hoach_10_tuan_60h.xlsx), đề tài 27, rubric và kế hoạch 10 tuần; [bản đối chiếu](docs/DOI_CHIEU_YEU_CAU_GIANG_VIEN.md) chỉ là diễn giải ngắn. Mô phỏng, bốn tầng IoT, uplink/downlink là phần bắt buộc; phần cứng thật là bonus tối đa 5 điểm.
+2. **Quyết định mới nhất của người dùng:** bảng ở mục 2 của file này. Nếu tài liệu cũ khác với quyết định mới, báo chỗ xung đột rồi dùng quyết định mới cho thiết kế tiếp theo. Không tự biến một đề xuất hoặc lời góp ý thành quyết định đã chốt.
+3. **Việc đã làm và bằng chứng:** [STATUS](.agent/tasks/iot-pet-feeder/STATUS.md), [REVIEW](.agent/tasks/iot-pet-feeder/REVIEW.md), `evidence/`, [T2 CSV](simulation/wokwi_week2/test-cases.csv). Quan sát người dùng thuật lại được ghi rõ là quan sát; chỉ log/ảnh/video thực sự có trong workspace mới là minh chứng lưu được để nộp.
+4. **Tiêu chí và phạm vi các slice:** [TASK](.agent/tasks/iot-pet-feeder/TASK.md). Phần “slice đang mở: S1” trong đó là mốc lịch sử; xem `STATUS.md` để lấy việc tiếp theo đã cập nhật.
+5. **Thiết kế và nghiên cứu:** [baseline](docs/WEEK1_BASELINE.md), [quyết định Tuần 3](docs/TUAN_3_NGUOI_DUNG_VA_LUA_CHON_KY_THUAT.md), [ghi chú sau góp ý của thầy](docs/PHAN_TICH_GOI_Y_SAU_BAO_CAO_2026-09-27.md). Những file này có cả đề xuất chưa làm, nên không dùng chúng để khẳng định kết quả chạy.
+6. **Code hiện hành:** `firmware/pet_feeder_esp32/`; `simulation/wokwi_week2/` là snapshot đối chiếu, V2 ở `simulation/wokwi_v2/`. Checkpoint LOCAL có snapshot cố định dưới task deadline. Slide, script, handoff ngày 25/09 và `START_HERE_CODE_SESSION.md` có thể chứa trạng thái cũ; kiểm tra lại với các nguồn trên trước khi báo cáo.
+
+## 2. Quyết định đã chốt và đề xuất chưa chốt
+
+| ID | Nội dung | Trạng thái | Lý do/ràng buộc |
+|---|---|---|---|
+| D-01 | Giữ **ESP32**, không chuyển ESP8266 | **Đã chốt 27/09** | Người dùng đã có bo ESP32; gợi ý ESP8266 của thầy nhằm tiết kiệm chi phí. Firmware và brief ban đầu cũng dùng ESP32. |
+| D-02 | Thùng mục tiêu chứa **2–2,5 kg hạt khô**, không cố chứa trọn bao 5 kg | **Đã chốt mục tiêu 27/09** | Người dùng muốn kích thước hợp lý cho hộ 1–2 mèo. Thể tích lít và kích thước còn phụ thuộc loại hạt thật; người dùng sẽ đo. |
+| D-03 | Bản đầu là **một thùng, một cửa xả, một chén**, cấp lượng tổng, dùng thử có theo dõi | **Đã chốt trong baseline** | Không nhận diện hoặc bảo đảm khẩu phần cho từng con mèo. |
+| D-04 | Giữ một HC-SR04 làm cảm biến mức thùng trước mắt | **Hướng thiết kế hiện tại** | Chỉ báo khoảng cách/ước tính chiều cao; mặt hạt nghiêng và đáy phễu cần thử với hạt thật trước khi thêm 2–3 cảm biến. |
+| D-05 | Bổ sung một cảm biến cân chén qua HX711 trong Wokwi V2 | **Đề xuất bước triển khai, chưa làm** | [Wokwi hỗ trợ HX711](https://docs.wokwi.com/parts/wokwi-hx711). Mục tiêu đầu là chặn xả khi chén còn nhiều; ngưỡng gram và thuật toán hoãn cữ chờ thử nghiệm. Servo trong Wokwi không tự tăng số cân. |
+| D-06 | Giữ Node-RED Scheduler/MQTT và đủ bốn tầng trong lộ trình bắt buộc | **Yêu cầu môn học** | Lịch hiện chưa triển khai. Không hứa lịch chạy khi laptop/Node-RED tắt. |
+| D-07 | Dùng servo mạnh hơn để giải quyết kẹt hạt | **Giả thuyết cần kiểm tra; chưa chốt mua/đổi** | Chỉ có ích nếu nguyên nhân là thiếu mô-men hoặc nguồn sụt. Kẹt do hạt mắc ở miệng phễu/ống, hình học cửa, kích cỡ, dầu/vụn hoặc ẩm có thể không được giải bằng servo mạnh. |
+| D-08 | Vỏ che mạch; chén thoáng ở phía trước; bộ phận tiếp xúc hạt tháo rửa | **Mục tiêu thiết kế** | Chưa có kích thước và chưa thử với mèo lớn; cần mô hình 1:1. |
+| D-09 | Không cắt chi phí nguồn, dây và đầu nối chỉ để ép BOM cơ sở 500.000đ | **Đã chốt 27/09** | Độ ổn định nguồn là điều kiện để thử cửa xả và ESP32; BOM 500.000đ là dự toán, không phải giới hạn buộc phải đạt. |
+| D-10 | Bản đầu dùng lịch Node-RED; khi laptop/mạng không chạy thì không xả bù cữ đã lỡ | **Đã chốt 27/09** | Chưa thêm lịch cục bộ trên ESP32. Nếu về sau có hai nơi phát lịch, phải thiết kế chống lệnh trùng trước khi bật. |
+| D-11 | Control cùng người dùng quyết định và giao việc; Implement triển khai; Review kiểm tra độc lập; người dùng điều phối hai session ngoài | **Đã chốt 19/10** | Control duy trì quyết định chung, không tự gửi tin/tạo session. |
+| D-12 | Hạn thứ Năm 22/10/2026: demo Wokwi + MQTT + Node-RED + dashboard xuyên suốt, thiết kế 3 phần theo ảnh tham chiếu và BOM cho mẫu thật | **Đã chốt 19/10** | Chưa có giờ chốt bài. Người dùng xác nhận chưa mua linh kiện; không yêu cầu mẫu phần cứng thật chạy trước hạn này. |
+| D-13 | Bản bàn giao dùng **broker riêng có quản lý và đăng nhập đầy đủ**, không dùng broker test công cộng làm cấu hình chính thức | **Đã chốt 19/10** | Người dùng bác phương án test.mosquitto.org; xác nhận chưa có VPS/server/domain/cluster riêng. Nơi đặt broker, sản phẩm/provider và đường Wokwi chưa chốt. Control đề xuất Mosquitto Docker + tài khoản riêng/phân quyền topic + TLS; đây là đề xuất kỹ thuật, không phải bằng chứng triển khai. |
+| D-14 | Broker riêng và Node-RED chạy **trên laptop**, tắt máy thì dừng; không cần VPS/24-7 | **Đã chốt 19/10** | Người dùng chấp nhận máy tắt thì hệ thống tắt. D-14 chốt nơi đặt còn mở trong D-13; vẫn yêu cầu đăng nhập/phân quyền. Đường Wokwi tới local chưa chốt; không tự mua gói gateway/tunnel. |
+
+| D-15 | Wokwi kết nối broker laptop qua **cầu nối TCP qua Internet khi demo**, không thuê VPS | **Đã chốt 21/10** | Giữ broker riêng/TLS/auth; không expose Node-RED editor hoặc dùng broker công cộng. Tool/provider tunnel, endpoint, SAN và đường nạp credential cần Implement chuẩn bị/kiểm thử sau sửa lỗi. Chưa bật tunnel trong lượt Control. |
+| D-16 | Dashboard trình chiếu trên laptop là mục tiêu chính; **hỗ trợ điện thoại nếu khả thi** | **Đã chốt/ưu tiên bổ sung 21/10** | Người dùng chọn laptop rồi bổ sung “có trên điện thoại càng tốt”. Control hiểu bước nhỏ nhất là trình duyệt điện thoại cùng Wi-Fi, chưa phải yêu cầu app native hoặc truy cập ngoài Internet. Không hy sinh luồng E2E bắt buộc để thêm mobile; cần kiểm tra auth và responsive trước mở LAN. |
+
+## Bổ sung quyết định 24/10 — nâng cấp cân và thống kê
+
+- **D-17, người dùng xác nhận:** thêm load cell + HX711; thống kê **gram máy cấp vào chén**, không phải gram mèo đã ăn. Đo thật chỉ được công nhận sau hiệu chuẩn/kiểm tra phần cứng; ACK completed không thay bằng chứng cân.
+- **D-18, người dùng xác nhận:** chọn tổng hợp theo giờ/ngày và khoảng thời gian trước; chưa thêm chỉnh lịch/khẩu phần trong đợt này.
+- **D-19, người dùng xác nhận:** ngân sách khoảng 500.000đ, ưu tiên core; chuẩn bị list gửi người quen cơ khí/IoT để mua tuần sau. Chưa xác nhận công gia công/hàn có tính trong khoản này hay miễn phí.
+- **D-20, người dùng nhắc lại:** session này vẫn là **Control**, chỉ điều phối và viết prompt cho Implement/Review (thêm vai nếu cần); không tự triển khai thay các session ngoài. Prompt UI đính kèm yêu cầu Stage 1 trước, người dùng chọn hướng rồi mới full implementation.
+- **D-21, người dùng xác nhận 26/10:** cho phép Implement và Review làm tích hợp Node-RED thử nghiệm cô lập, giữ hai model DeepSeek/Muse. Cho phép runtime thử riêng, local dependency pin/cache, loopback port0 và temp userDir/DB; chưa cho phép import/sửa runtime người dùng, promote production hoặc tự chọn UI/cách cân.
+- **D-22, người dùng xác nhận 27/10:** chọn **Hướng C — Warm Tech Hybrid** cho UI, dùng mặc định Q1–Q5 và ưu tiên bảng Lịch sử cân dễ đọc. Stage 2 static prototype + visual QA đã có tại prototypes/mypet-warm-tech-stage2/. Sau Review PASS WITH INFO + delta PROMOTE, **Port A đã promote production flow 3012a90f…**; Port B (source + range-rows) vẫn mở. Nguồn: STAGE2_UI_REPORT.md, PORTA_UI_REPORT.md, PORT_PLAN.md.
+- **D-23, người dùng xác nhận 27/10 13:35:** slide và quay video **chưa cần bàn tới vội**; không coi là blocker hiện tại. Khi tiếp tục, ưu tiên Port B stage integration/promotion hoặc hardware/BOM; slide/video để sau. Hard stop 13:30 đã qua, không chạy thêm task mới.
+- **D-24, người dùng xác nhận 27/10 13:44:** chọn **bước 2 (P3 polish bảng Lịch sử cân) trước**, Port B tính sau. Sau Review PASS WITH INFO, Control promote flow **ce146205…** lên production. Port B cũ (dựng trên 3012a90f) phải **rebase lên ce146205** trước khi migrate/promote.
+- **D-25, người dùng xác nhận 27/10 14:20:** làm **Port B** tiếp — rebase lên ce146205, backup DB, migrate trên bản copy, Review xong mới promote. Đã promote flow **fb381b55…** (134 node) + module writer mới; DB production đã có cột `source` (2 hàng cũ NULL → "Không rõ").
+- **D-26, người dùng xác nhận 27/10 15:00:** Wokwi CLI đã hết quota tháng và không có board thật, nên chấp thuận chạy **mock simulator** (`simulation/mock_esp32_local.py`) để có một cữ hoàn tất, **với điều kiện ghi rõ là mock** trong evidence; sau đó chuyển sang hardware/BOM. Hàng `mvqehjm0q12dj4` (completed, source manual) là **mock**, không phải bằng chứng firmware/servo/gram.
+- **D-27, người dùng xác nhận 27/10 15:21:** thêm lệnh **nhận** cho bot Telegram (`/status`, `/feed`, kèm `/help`, `/id`) để nhắn là có phản hồi. Đã promote flow **9602245e…** (142 node) sau khi Review PASS WITH INFO và sửa TG-F1; allowlist chỉ chat đã cấu hình, chat lạ im lặng.
+- Packet mới: `.agent/tasks/upgrade-mass-history-20261024/`. Các file prototype Control đã lỡ cho subagent tạo là thử nghiệm chưa duyệt; subagent đã được yêu cầu dừng. Không coi là dashboard triển khai hoặc hướng thiết kế được chấp thuận.
+
+### Bổ sung 15/11/2026 — chuyển sang Claude Code
+
+- **D-28, người dùng xác nhận 15/11:** chuẩn bị lại prompt và packet có các file Markdown nguồn,
+  source of truth và tài liệu tham chiếu thực tế để tiếp quản trong Claude Code. Lựa chọn model:
+  **Fable 5.2 với effort Medium**, đồng thời sử dụng **GPT 6.1 Sol/Terra** theo lựa chọn của người dùng.
+  Đây là tên model người dùng cung cấp, chưa xác minh ID provider/gateway hoặc inference thực tế.
+  Không còn ràng buộc chỉ dùng GPT của gói migration 11/11. Không tự gán model cố định cho từng vai
+  hay đổi cấu hình global. Packet hiện hành: `docs/migration-claude-code-20261115/`.
+  Việc chuẩn bị migration không thay đổi phân vai Control/Implement/Review hoặc xác nhận runtime,
+  hardware/gram; các kết quả production bên dưới vẫn là evidence có ngày tháng.
+- **D-29, người dùng xác nhận 15/11 (sáng):** Control **tự delegate** sang Implement/Review, không còn
+  chờ người dùng chuyển prompt. Thay câu "Người dùng vẫn tự chuyển prompt" ở mục phân việc 24/10 bên dưới.
+  Model người dùng cho phép: GPT 6.1 Sol/Terra (qua `codex exec`), Gemini 3.8 Flash (qua `agy`).
+  Control chọn model/effort theo việc và ghi lại từng lượt chạy. Phân công mặc định của Control
+  (chưa phải quy định cứng): Implement = `gpt-6.1-terra` effort high; Review = `gpt-6.1-sol` effort high,
+  khác model với Implement để giữ độc lập; Gemini 3.8 Flash cho việc đọc/đối chiếu cơ học.
+  ID lấy từ catalog/CLI trên máy ngày 15/11; model tự xưng tên không chứng minh backend.
+  Người dùng cũng cho phép Control dùng subagent cho việc khảo sát/tra cứu.
+  D-29 **không** nới cổng promote: deploy production, migration, Telegram/MQTT thật, lệnh cho ăn và
+  phần cứng vẫn cần người dùng duyệt từng lần.
+- **D-30, người dùng xác nhận 15/11 (trưa):** đổi ưu tiên sang **phần mềm trước**. Phần cứng chỉ là
+  điểm cộng, tạm gác cho tới khi người dùng mở lại (thay thứ tự "core hardware trước" trước đây; khi làm
+  lại vẫn core → cân → vỏ). Việc phần mềm hiện tại là **redesign dashboard**:
+  - Người xem hiện tại là người dùng trong vai dev; end user còn xa. Thuật ngữ kỹ thuật (seq, uptime,
+    retained, stale, lệnh chưa rõ kết quả) gom vào một khu kiểu "bảng dev/console", thu gọn mặc định.
+  - **Laptop là chính**, web responsive xem được trên trình duyệt mobile; app native (Swift/Kotlin/Flutter)
+    là tương lai xa, không thuộc phạm vi.
+  - Không cần bám sát prototype Stage 2; Control đề xuất hướng thị giác, người dùng duyệt. Nguồn tham khảo
+    người dùng đưa: refero.design, mobbin.com, land-book.com (UI/UX); motion-primitives.com, animate-ui.com,
+    reactbits.dev, motion.dev/examples (motion).
+  - D-22 (Warm Tech Hybrid) là hướng đã duyệt ngày 27/10; hướng mới chỉ thay D-22 khi người dùng duyệt
+    prototype mới. Chưa duyệt gì ở thời điểm ghi.
+
+### Phân việc sau checkpoint A — người dùng xác nhận 24/10
+
+Control đảm nhiệm tra cứu web, kiểm chứng nguồn chính thức/giá linh kiện và tổng hợp quyết định. Implement tập trung code/config/flow và bằng chứng chạy trên máy; Review kiểm độc lập, không cần lặp lại toàn bộ tìm kiếm. Người dùng vẫn tự chuyển prompt giữa các session ngoài. Checkpoint A đã nhận; chưa đồng nghĩa Review đạt hoặc UI được duyệt. Ghi chú tra cứu Control được lưu riêng, không sửa âm thầm tài liệu đã băm của Implement.
+
+## 3. Trạng thái thực thi đến thời điểm cập nhật
+
+### 2026-11-16 11:30 — Stage 3 (mèo Mun) duyệt hướng, bắt đầu port
+
+- Người dùng: mèo tên **Mun**, ảnh gửi sau. Bản mẫu tĩnh `prototypes/mypet-stage3/index.html` (artifact riêng tư
+  P5Bvp7wuwLgEgFBVbzU4Fr, phiên bản 4) qua ba vòng góp ý; vòng hoàn thiện do Codex `gpt-6.1-terra` làm, Control
+  soi ảnh desktop 1440 và mobile 390. Chưa soi bằng ảnh: nền tối, mất kết nối, chưa có cân, 30 ngày, hạt rơi.
+- Người dùng chọn **port lên Node-RED** (16/11). Implement `gpt-6.1-terra` high theo
+  `IMPLEMENT_UI_STAGE3_PROMPT.md`, base là candidate datefix r2 `6ba212c4…` (chưa promote), thư mục
+  `work/ui-stage3-20261116/`. Nếu promote thì r2 và Stage 3 lên cùng nhau. Review sẽ là `gpt-6.1-sol`.
+- Ý tưởng tương lai người dùng nêu, chưa vào phạm vi: cân dưới chén để mô hình chén phản ánh thật; camera.
+
+### 2026-11-15 10:20 — Slice UI DATEFIX: Control delegate theo D-29, Review r2 PASS WITH INFO, CHƯA promote
+
+- **Kênh/model từng lượt** (đọc từ header log CLI, không phải model tự xưng; log ở
+  `.agent/tasks/upgrade-mass-history-20261024/runs/`): Implement r1 và r2 = `gpt-6.1-terra` effort high
+  (`codex exec`, sandbox workspace-write); Review r1 và r2 = `gpt-6.1-sol` effort high; đối chiếu
+  Telegram = `gemini-3.8-flash-high` (`agy --print`, mode plan, chỉ đọc).
+- **r1** `work/ui-datefix-20261115/flows-datefix.json` `599cb278…`, 144 node. Review r1
+  (`REVIEW_UI_DATEFIX.md`): **FAIL** vì DATEFIX-F1 (P2): placeholder toàn dòng che `sensor_fault` khi
+  `levelPct` null và che `state` khi thiếu metadata. Nguyên nhân gốc: câu chữ mơ hồ trong prompt Control.
+- **r2** `work/ui-datefix-20261115-r2/flows-datefix-r2.json`
+  `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`, 144 node. Delta so với base
+  `9602245e…`: thêm `inject-hist-vn-today`, `fn-hist-vn-today`; sửa `text-event`, `text-status`,
+  `fn-resolve-options`. Control kiểm: manifest 6/6, base khớp, r1 còn nguyên, r2 khác r1 đúng hai node.
+  Review r2 (`REVIEW_UI_DATEFIX_R2.md`): **PASS WITH INFO**, F1 đóng bằng `$parse` AngularJS 1.8.3 lấy từ
+  gói dashboard 3.6.6 trong cache npm (46/46), 139 node ngoài delta giống base từng byte.
+- **Còn mở:** DATEFIX-F2 (P3, có sẵn từ base): `hist-ui-tick` 30 giây gọi `fn-hist-query` xóa
+  `histRangeActive` và quay về 7 ngày, nên default nửa đêm có thể thay ngày đã chọn; chờ người dùng quyết
+  chấp nhận hay mở slice riêng. DATEFIX-R2-INFO1 (P3): test Implement dùng VM JavaScript, bỏ lọt cú pháp
+  không hợp AngularJS.
+- **Chưa chứng minh:** Node-RED/scheduler/trình duyệt thật, nửa đêm VN thật, gõ ngày bằng tay, TZ runtime
+  (UTC là kiểm của Control ngày 15/11), mọi thứ cần thiết bị. Không có MANUAL_PASS.
+- **Production không đổi:** flow vẫn `9602245e…`, hai container vẫn dừng. Promote `6ba212c4…` (flow-only,
+  writer/schema giữ nguyên) chờ người dùng duyệt.
+- **Telegram `ccc28b37…` vs `9602245e…`:** file `ccc28b37…` không còn trong workspace (bị build ghi đè),
+  không diff được; theo tài liệu delta gồm TG-F1/F2/F3 ở `tg-poll`, `tg-getupdates`, `tg-dispatch`
+  (chưa kiểm chứng). Quan sát "bản production thiếu Review delta" vẫn mở.
+
+### 2026-11-15 01:10 — Control (Claude Code) tiếp quản, kiểm runtime read-only, xem dashboard
+
+- **Tiếp quản:** packet `docs/migration-claude-code-20261115/` khớp `MANIFEST.sha256` 305/305. Root vẫn
+  không phải Git repo.
+- **So hash trong volume (container đang dừng, `docker cp`, không khởi động):** `/data/flows.json` =
+  `9602245e…` (142 node, đủ 8 node `tg-*`); `/data/nodes/mypet-history-writer.js` = `68e75261…`;
+  `/data/mypet/history.sqlite` integrity ok, **5 commands / 5 cycles**, đúng 5 request id trong
+  `evidence/MOCK_MANUAL_ROW_20261027.json`. Hai container có `FinishedAt` 30/10 (UTC), tức đã có lần chạy
+  sau evidence 27/10 mà nội dung không đổi.
+- **Xem dashboard (người dùng cho phép "bật, xem rồi tắt"):** `docker start` broker rồi Node-RED lúc 01:08;
+  broker healthy, "Started flows", MQTT TLS connected `iotmypet27-nodered-02`, history batch complete,
+  `/ui` 200, `/settings` 401. Tab MyPet (`/ui/#!/1`) render đúng hướng C ở 1440 và 375 px (không tràn ngang);
+  "Chưa kết nối thiết bị", 80% gắn nhãn bản lưu retained/chưa cập nhật, hai nút cho ăn bị khoá. Không bấm
+  cho ăn, không gửi lệnh Telegram, không publish MQTT. Tắt bằng `docker stop --timeout 30`: Node-RED exit 143,
+  broker exit 0, flow sau khi tắt vẫn `9602245e…`.
+- **Quan sát Control, chưa Review:**
+  - Ô `ui-hist-from`/`ui-hist-to` mặc định 14/11 khi giờ VN là 15/11 01:09. Nguyên nhân đọc từ source
+    node-red-dashboard 3.6.6: `ddd: new Date().setUTCHours(0,0,0,0)`, tính theo UTC và chỉ một lần lúc flow
+    start. Hiển thị lệch, dữ liệu DB không sai.
+  - Telegram poll lỗi 502 hai lần trong ~2,5 phút, flow backoff 15 s; chưa rõ nguyên nhân.
+  - Config cũ `test.mosquitto.org:1883` vẫn tự kết nối mỗi lần start; tab `Env` đứng trước tab MyPet.
+  - Chữ thô khi chưa có thiết bị: "(lvl )", "(uptime s, seq )", "unknown: khong co lenh nao…".
+  - `REVIEW_TELEGRAM.md` ghim `ccc28b37…`, production là `9602245e…` sau sửa TG-F1: chưa có delta Review.
+- **Chưa chứng minh:** bảng "Từng cữ" hiển thị 5 hàng 27/10 trong lượt này (ô ngày không nhận ngày gõ bằng
+  công cụ tự động; chưa rõ do công cụ hay do UI); vòng `/status` Telegram thật; mọi thứ cần thiết bị.
+- **Handoff đã soạn, chưa gửi, chưa có kết quả:** `IMPLEMENT_UI_DATEFIX_PROMPT.md` và
+  `REVIEW_UI_DATEFIX_PROMPT.md` trong `.agent/tasks/upgrade-mass-history-20261024/`; thư mục làm việc dự kiến
+  `work/ui-datefix-20261115/`. Người dùng tự chuyển prompt.
+- **Linh kiện, người dùng thuật lại 15/11 (chưa đo/kiểm):** đã có ESP32 và servo 180°; ảnh từ bạn của người
+  dùng còn cho thấy HC-SR04, breadboard, mạch nguồn breadboard kiểu MB102 và một mạch chưa xác định. Adapter
+  chưa rõ điện áp; người dùng sẽ hỏi lại. Chưa quyết định mua mạch giảm áp. Không phải bằng chứng lắp/chạy.
+
+### 2026-10-27 15:41 — Bot Telegram nhận lệnh (/status /feed /help /id)
+
+- Nguyên nhân "nhắn không thấy trả lời": bot chỉ có nhánh gửi (`fn-telegram → http-telegram`), không có
+  node nhận tin. Ảnh người dùng cho thấy chiều gửi vẫn tốt (tin 15:20 tới máy).
+- Candidate `work/telegram-cmd-20261027/` **9602245e…** = base `fb381b55` (134) + 8 node
+  (`tg-poll`, `tg-poll-tick`, `tg-getupdates`, `tg-dispatch`, `tg-menu`, `tg-menu-tick`,
+  `tg-feed-reply`, `tg-blocked-reply`) + 1 dòng sửa `fn-build-cmd` (blocked giữ `telegram` marker).
+  Poll `getUpdates` mỗi 4 giây, dedupe `tgLastUpdateId`, backoff 60 s cho 409/429 (đã gate ở `tg-poll` sau
+  khi Review bắt TG-F1), `reqTimeout` 5 s.
+- Bảo mật: chỉ chat trong `MYPET_TELEGRAM_CHAT_ID` + `MYPET_TELEGRAM_CHAT_ALLOWLIST` (exact match,
+  fail-closed); chat lạ im lặng hoàn toàn; token chỉ đọc bằng `env.get`, không nằm trong flow.
+- Review: `REVIEW_TELEGRAM.md` **PASS WITH INFO**; TG-F1 (P2, backoff không enforce) đã sửa, test 20/20;
+  TG-F2 (timeout) và TG-F3 (tuổi âm) đóng.
+- Promote: backup `/Users/khoado/IoT_MyPet_backups/telegram-cmd-20261027-153809`; `/data/flows.json` =
+  `9602245e…` (142 node); `/ui` 200; `/settings` 401; log không có lỗi Telegram; `getMyCommands` trả
+  **status/feed/help**; `getWebhookInfo.allowed_updates=["message"]` chứng minh poll đang chạy.
+- Chưa chứng minh: một vòng `/status` thật do người dùng gửi (cần người bấm gửi), và `/feed` thật khi
+  thiết bị online. Evidence: `evidence/CONTROL_TELEGRAM_PROMOTION.json`.
+
+### 2026-10-27 15:06 — Cữ "Thủ công" hoàn tất bằng MOCK (ghi rõ nguồn gốc)
+
+- Thử Wokwi trên production trước đó tạo đúng `source=manual` nhưng thiết bị từ chối (`expired`) vì đồng hồ mô phỏng
+  lệch/NTP không sync; sau đó Wokwi CLI báo **hết quota CI tháng** ("Free plan monthly CI minute quota") và phiên free
+  bị giới hạn 5 phút. Không có ESP32 cắm trên máy. Tunnel đã đóng, các build tạm đã xoá, flow production vẫn
+  `fb381b55…` (không còn shim).
+- Theo D-26, chạy `simulation/mock_esp32_local.py` (client `feeder01-sim`, TLS + credential feeder01) và bấm
+  "Cho ăn ngay": lệnh `mvqehjm0q12dj4` **completed**, `source=manual`, cycle completed, `dispensed_g NULL`,
+  `mass_status not_reported`.
+- Bảng "Từng cữ" hiện dòng đầu: **15:05 27/10/2026 · Thủ công · Hoàn tất · — Thiếu số đo · not_reported**;
+  tóm tắt "Hôm nay 2 cữ · — · thiếu 2". Hai hàng `Thủ công · Từ chối · expired` (14:45, 14:47) là lịch sử thử Wokwi,
+  giữ nguyên.
+- **Đây là MOCK, không phải firmware/hardware**: không chứng minh servo, hành vi firmware hay gram. Evidence:
+  `evidence/MOCK_MANUAL_ROW_20261027.json`, ảnh `work/portb-20261027-rebase/evidence/control-ledger-mock-1440.png`
+  và `-390.png`. DB hiện 5 commands / 5 cycles.
+- Wokwi: bản **web simulator cho project công khai vẫn free**; phần tốn quota là **CLI/CI** (mỗi lần chạy tính vào
+  quota phút/tháng, bản free còn giới hạn 5 phút mỗi phiên).
+
+### 2026-10-27 14:39 — Port B promoted production (fb381b55 + writer module)
+
+- Candidate `work/portb-20261027-rebase/` **fb381b55…** (134 node = P3 132 + `hist-sql-range-rows` +
+  `ui-hist-ledger`), source-flow byte-identical `ce146205`; 6 node sửa (`fn-build-cmd`, `hist-router`
+  outputs **24**, `hist-sql-insert-command`, `fn-hist-query`, `fn-hist-range-query`, `fn-hist-ui-result`).
+- **C-4 (điểm chết nếu bỏ qua):** whitelist query nằm trong runtime node `/data/nodes/mypet-history-writer.js`,
+  không phải trong flow. Bản cũ từ chối `range-rows` → batch không bao giờ complete; promote **phải** cài
+  `history/history-writer.cjs` cùng flow. Control chứng minh: trước khi thay module không có rows result,
+  sau khi thay `rows ok rows=2` và batch complete.
+- Migration: `migrate.mjs` (guarded, node:sqlite) chạy trên bản copy khi container đã dừng → `changed:true`,
+  giữ **2 commands / 2 cycles**, `source IS NULL` ×2, tạo `idx_commands_source` + `idx_cycles_event_at`;
+  chạy lại sẽ ra `changed:false`.
+- Review độc lập: `REVIEW_PORTB_REBASE.md` **PASS — MAY promote** theo đúng order backup → migrate-guarded →
+  deploy flow + module → validate → giữ rollback; không P1/P2.
+- Đã promote: `/data/flows.json` fb381b55, `/data/nodes/mypet-history-writer.js` mới, DB đã migrate; container
+  healthy, `/ui` 200, `/settings` 401, MQTT connected `iotmypet27-nodered-02`, batch complete với
+  `rows rows=2`. Bảng "Từng cữ" hiện 2 hàng thật: `Hoàn tất` (`mvq8kebbsuvpi6`) và `Từ chối · expired`
+  (`mvq8hfzp9nc8rt`), Nguồn "Không rõ" cho hàng legacy, gram "—" + "Thiếu số đo".
+- Backup rollback: `/Users/khoado/IoT_MyPet_backups/portb-20261027-143618` (flows ce146205, writer cũ
+  `d6d2f89c`, router, creds, settings, package, DB trước migrate). Evidence: `evidence/CONTROL_PORTB_STAGE.json`,
+  `evidence/CONTROL_PORTB_PROMOTION.json`, ảnh `work/portb-20261027-rebase/evidence/control-prod-ledger-*.png`.
+- Chưa chứng minh: một cữ mới có `source = manual|schedule` thật (cần lệnh từ thiết bị), gram thật/HX711,
+  `MANUAL_PASS`. Bản workspace: `work/hooks-stage-20261026/real-flows-portb-20261027.json`,
+  `mypet-history-writer-portb.js`.
+
+### 2026-10-27 14:12 — P3 polish promoted production (ce146205)
+
+- Candidate `work/portA-p3-20261027/flows-p3.json` **ce146205…** (132 node), base 3012a90f; 8 id đổi:
+  `fn-hist-range-query`, `fn-hist-ui-result`, `ui-hist-daily`, `ui-hist-hourly`, `ui-hist-error`,
+  `ui-hist-today`, `ui-hist-week`, `mp-theme`. Không schema/DDL, không SQL text, không writer/MQTT/feed.
+- Đóng P3: hourly chỉ gửi khi khoảng ≤48 giờ, cap 240 giờ mới nhất; nhãn tĩnh **Tóm tắt** cho cả hai
+  mode (mode nằm trong value); 9 cặp contrast WCAG đạt; `role="status"` + `aria-live`; card dùng flex
+  để footer không bị cắt.
+- Control tự dựng stage Node-RED 3.6.6 thật (copy userDir, DB copy, bỏ node MQTT) và bắt 3 lỗi đã sửa:
+  footer daily bị cắt 24 px khi có 7 dòng; note + empty trùng nhau ở khoảng >48h; `msg.ui_control`
+  chỉ ăn lần render đầu nên nhãn lệch khi chuyển mode. Evidence: `evidence/CONTROL_P3_STAGE.json`,
+  ảnh `work/portA-p3-20261027/evidence/control-*.png`.
+- Review độc lập: `REVIEW_P3.md` **PASS WITH INFO — MAY promote**, không P1/P2; checks 22/22.
+- Promote: backup `/Users/khoado/IoT_MyPet_backups/portA-p3-20261027-141146` (flows cũ, creds,
+  settings, package, DB copy); `/data/flows.json` = ce146205; healthy; `/ui` 200; `/settings` 401;
+  MQTT connected `iotmypet27-nodered-02`; DB production vẫn **2/2** (`mvq8kebbsuvpi6` completed,
+  `mvq8hfzp9nc8rt` rejected làm guard). Ảnh production: `control-prod-1440.png`, `control-prod-390.png`.
+- Chưa: E2E mới sau thay đổi UI, gram thật/HX711, `MANUAL_PASS`. Port B phải rebase lên ce146205.
+
+### 2026-10-27 13:35 — User defers slide/video
+
+- Người dùng nói slide/quay video chưa cần bàn tới vội; không coi là blocker. Hard stop 13:30 đã qua; Implement idle, task Port B stage gửi sau đó bị abort trước khi chạy, không có thay đổi.
+- Giữ nguyên production 3012a90f, DB 2/2 (1 completed + 1 rejected guard), dashboard 1 cữ/—/thiếu 1; Port B candidate tests 29/29 + dispatch 14/14, Review PASS WITH INFO + delta PASS, chưa promote; hardware plan. Việc tiếp khi có lượt mới: Port B stage/promotion hoặc hardware; slide/video sau.
+
+### 2026-10-27 12:45 — Checkpoint 3 bước (software/docs done)
+
+- Bước 1 production data: Wokwi simulated device trên production topics tạo mvq8kebbsuvpi6 accepted→completed; DB 2/2 (1 completed + 1 rejected expired guard); dashboard 1 cữ · — · thiếu 1; Review độc lập PASS. Temp clock-align b36d0c10 đã restore flow 3012a90f 132 node; không hardware/grams.
+- Bước 2: packet docs/acceptance-20261027/ 13 file, manifest 13/13; BAO_CAO_DRAFT + SLIDE_DRAFT 11 slide/speaker notes; video/bản cuối báo cáo/slide/poster/Q&A còn. Work manifest 7/7.
+- Bước 3: Port B candidate work/portb-20261027/ 133 node, migration source + range-rows + writer; tests 29/29 + dispatch 14/14; Review PASS WITH INFO + delta PASS; P3 closed; chưa production migrate/promote. Implement dừng 12:44; không busywork tới 13:30. Không MANUAL_PASS.
+
+### 2026-10-27 12:25 — Production row thật từ Wokwi trên production topics
+
+- Wokwi simulated ESP32 đúng production topics iotmypet27/feeder01/* qua TLS tunnel; lệnh mvq8kebbsuvpi6 accepted → completed; dashboard production 1 cữ · — · thiếu 1; 7 ngày 1 cữ · — · thiếu 1 · trễ 0. Đây là simulated device, không hardware/gram.
+- Temp production flow thêm clock-align (133 node, b36d0c10…) để bù RTC Wokwi; sau cữ đã restore flow gốc 3012a90f (132 node), firmware source b4c00740 giữ nguyên, temp build chỉ yield 10 ms. DB production 2/2: one completed + one rejected expired as guard evidence; no manual seed/fake ACK.
+- Evidence: evidence/PRODUCTION_DEMO_ROW_20261027.json, portA-production-live-20261027.jpg. Step 2 hồ sơ môn học Implement đang làm; step 3 Port B/P3/hardware chưa.
+- Review độc lập production demo PASS; P3 serial path .log → .out.log đã sửa; không P1/P2.
+
+### 2026-10-27 12:00 — Port A promoted production
+
+- Review độc lập Port A PASS WITH INFO; P2-1 baseline đính chính, P2-2 auto-refresh 30 s khôi phục; delta Review PROMOTE. Production flow /data/flows.json 6f9581f2… → 3012a90f… (132 node); workspace base cũng 3012a90f; backup /Users/khoado/IoT_MyPet_backups/portA-20261027-114840.
+- Runtime: healthy, /ui 200, /settings 401, 132 node, MQTT connected; DB production 0/0, auto-refresh batch 2; production table empty state với —/thiếu 0/trễ 0. Stage image với 1 cữ thật tách riêng. Không feed/SQL/schema/manual; font 178/178. P3 hourly cap/labels/contrast; Port B source+range-rows vẫn mở.
+
+### 2026-10-27 11:40 — Port A candidate stage-rendered
+
+- Người dùng duyệt C và yêu cầu Port A trước; candidate chỉ đổi 4 node (mp-theme, ui-hist-daily, ui-hist-hourly, fn-hist-ui-result), không SQL/schema/writer/feed/MQTT/topic. Pin a0e5f7a8…; report PORTA_UI_REPORT.md.
+- Stage 61427 render với DB seed từ đúng cữ testbed mvq4o8ne6pit0k (1/1, grams null): Hôm nay 1 cữ · — · thiếu 1; 7 ngày 1 cữ · — · thiếu 1 · trễ 0; bảng ngày/giờ có dòng. Ảnh evidence/portA-stage-history-20261027.jpg. Đây là UI render, không phải E2E mới.
+- Font PASS 178/178; Avenir Next Regular/Medium/Demi/Bold + Georgia/Times/Arial full; bỏ Iowan/Palatino/weight 720/750. Sau đó Review PASS WITH INFO + delta PROMOTE và production promote 3012a90f ở entry 12:00; prompt REVIEW_PORTA_PROMPT.md.
+
+### 2026-10-27 11:10 — UI Stage 2 (Hướng C) candidate
+
+- Người dùng chốt Hướng C, mặc định Q1–Q5, ưu tiên bảng Lịch sử cân. Static prototype: prototypes/mypet-warm-tech-stage2/index.html; DESIGN.md, PORT_PLAN.md, VISUAL_QA.md, ảnh desktop/mobile/filter/empty/error/loading.
+- Bảng mới: nhóm ngày, tổng ngày, cột Thời gian/Nguồn/Trạng thái/Gram/Ghi chú, gram căn phải, “—” + chip Thiếu số đo, caption/scope, filter, mobile cards. Kiểm 26/26 static checks PASS; 1440/1440 và 390/390 không tràn; contrast thấp nhất 4.82; console 0 error.
+- Chưa chạm flow/broker/production tại thời điểm Stage 2. DB hiện chưa lưu source và chưa có range-rows, nên port cần chọn Port A (aggregate, không schema) hoặc Port B (ledger từng cữ, thêm source). Người dùng đã duyệt visual ngày 27/10; Port A đã promote production 3012a90f ở entry 12:00.
+
+### 2026-10-27 10:00 — Wokwi testbed E2E PASS; UI range promoted
+
+- **UI range:** candidate 6f9581f2… được Review độc lập PASS (đóng R-UI1…R-UI5), đã promote vào flow production lúc 09:33 và chạy stage runtime PASS (132 node, đúng hash nguồn). Node-RED production đã dừng lại, cổng 1880 đóng.
+- **Firmware Wi-Fi/MQTT:** bản sửa b4c00740… đã Review hậu sửa PASS (16/16 host test độc lập + kiểm wraparound 32-bit); Wokwi thật đã lên được Wi-Fi → TLS → MQTT → NTP.
+- **Cữ E2E đầy đủ:** PASS 30/30 check, lệnh mvq3s53abdhc8v accepted 601 ms, completed 2 833 ms; SQLite testbed 1 command/1 cycle completed; lịch sử UI sau cữ trả daily/range/hourly rows=1. Evidence: work/wokwi-e2e-20261026/evidence/wokwi-cycle-20261027-1005-align-final.json (7d145a41…); lần 09:57 cũng PASS 30/30 (mvq3ja461tr5kq).
+- **Giới hạn đồng hồ Wokwi:** RTC mô phỏng khởi tạo theo lúc bật sim và chạy chậm hơn giờ thật, nên lệnh theo wall clock bị firmware từ chối đúng expired (age −9 018 ms, −35 755 ms ở hai cữ không hiệu chỉnh). Cữ PASS dùng node **chỉ có trong stage** stage-clock-align để đưa issuedAt về mốc boot của thiết bị; guard/TTL/skew và flow production không đổi. Chi tiết: CONTROL_WOKWI_CLOCK_DIAG_20261027.md, CONTROL_WOKWI_E2E_PASS_20261027.md.
+- **Chưa claim:** phần cứng thật, gram hạt, NTP thật, bấm nút dashboard production, LAN/điện thoại, MANUAL_PASS. Cần Review độc lập cho delta harness (build-stage-flow.mjs, run-stage-e2e.mjs, README) trước khi coi packet E2E là khép kín.
+- **ACL testbed:** hai quyền read telemetry/event của testcmd được giữ thường trực trong nhánh testbed và ghi hash mới; không cấp topic production.
+
+### 2026-10-26 22:41 — User authorizes completion run until 01:00 +07
+
+- User supplied a Wokwi CLI token and requested local env storage. Stored only in `~/.config/iot-mypet/wokwi.env` (0600, parent 0700); do not copy value into docs/logs or prompts.
+- User explicitly authorizes autonomous work on current banner/date-range + Wokwi full-cycle scope until 01:00 on 27/10, including delegation to DeepSeek V4.1 Flash Implement and Muse Spark 1.3 Contributor Review, both opencode-go. This supersedes the earlier no-dispatch restriction for this bounded run.
+- Continue with testbed-only MQTT topics and credentials, isolated Node-RED/DB, and independent Review. No real feeder command, purchases, commit/push or physical grams claims. Control owns temporary real broker tunnel/SAN/ACL backup+restore; production Node-RED remains stopped during staging.
+
+
+### 2026-10-26 — Broker demo credential rotation (Control)
+
+- Người dùng cho phép rotate sau sự cố lộ mật khẩu trong tool output. Đã thay 7 mật khẩu demo và cập nhật health.opts + kho credential mã hóa Node-RED; giữ nguyên flow/settings/system key, ACL và TLS.
+- Broker TLS kiểm tra thật: 7/7 mật khẩu mới đăng nhập được, 7/7 mật khẩu cũ bị từ chối; healthcheck publish thành công. Không gửi lệnh feed; Node-RED không khởi động. Broker đã tắt lại, cả hai container đang dừng.
+- Backup toàn bộ /data và broker private: `/Users/khoado/IoT_MyPet_backups/broker-rotation-20261026-223717` (manifest 2.436 file, quyền truy cập hạn chế). Khôi phục credential cũ từ backup sẽ đảo ngược rotation.
+- Chi tiết: [.agent/tasks/upgrade-mass-history-20261024/CONTROL_BROKER_ROTATION.md](.agent/tasks/upgrade-mass-history-20261024/CONTROL_BROKER_ROTATION.md). Node-RED reconnect chưa chạy; Wokwi chờ token mới. UI range delta vẫn chưa có Review độc lập.
+
+
+- **UI banner lỗi + date-range; Wokwi blocked, 26/10:** thêm banner `Trạng thái đọc lịch sử` (parser 6 outputs), hai date picker Từ/Đến, nút Xem khoảng/Làm mới 7 ngày; bỏ auto-refresh 30 s; default lấy hôm nay nếu picker chưa phát; flow 126→132 node. Test thật: banner đúng khi thiếu state; default range chạy; chọn 25–26/10 sinh query range/daily/unknown; DB 0/0; không bấm feed. Wokwi: ngrok TCP **ERR_NGROK_8013** (free cần card); Serveo `serveousercontent.com:51851` hoạt động, cert re-issue SAN rồi restore gốc; PlatformIO build Wokwi OK 7,6 s; Wokwi CLI **Unauthorized** do token 26/09 hết hiệu lực → **không có cữ Wokwi**, DB 0/0; mock `feeder01-sim` dừng, chưa restart. Đã dọn tunnel/temp/cert; containers stopped. **SECURITY:** `mosquitto/private/demo-credentials.txt` bị in nhầm vào tool output; cần rotate mật khẩu broker demo. Evidence `CONTROL_UI_RANGE_WOKWI_EVIDENCE.json`, `CONTROL_UI_RANGE_WOKWI.md`. Range delta chưa independent Review.
+
+- **Review UI PASS, còn P3 banner lỗi query, 26/10:** Review độc lập xác nhận stage real-broker PASS (topic stage-only, completed 9 g, không publish production, ACL restore byte-identical, stage dọn sạch) và UI source PASS (delta +10 node/0 xóa, writer chỉ nối thêm output 2; query daily/range/hourly/unknown half-open cách 500 ms; parser 5 UI node). Runtime thật 126 node/3 tab, `/ui`200, `/settings`401, DB 0/0, visual 0 cữ/0.0 g, stop 2,7 s. **UI-F1 P3:** query round lỗi không banner, dashboard giữ số cũ; chưa sửa để tránh vòng Review khi user AFK. Info: chưa date-picker, `feeder01-sim` ngoài scope, `test.mosquitto.org` chết có từ trước. Feed thật/firmware/UI-auth NOT TESTED, không MANUAL_PASS. Containers stopped, cổng 1880 đóng. Report `REVIEW_UI.md` `f08038ab…`, evidence `2fde71af…`. Bước tiếp theo: banner lỗi query, date-range picker, feed Wokwi/phần cứng, UI sau auth.
+
+- **Test cữ ăn qua broker thật trên stage + UI thống kê, 26/10:** backup ACL `1459a96e…`, thêm tạm `user nodered: topic readwrite iotmypet27/stage/#`; stage copy `/data` dùng broker TLS thật, đổi topic sang `iotmypet27/stage/feeder01/...`; fake device MQTT trả accepted+completed, stage DB completed **9 g**, không publish production cmd. Ghi nhận `feeder01-sim` subscribe production cmd ngoài scope; Control không gửi. Xóa stage container/volume, restore ACL đúng hash, stop broker. UI mới `Lịch sử cân`: hôm nay/7 ngày/UNKNOWN + bảng ngày/giờ + refresh, query writer daily/range/hourly/unknown cách 500 ms. Runtime thật 116→**126 node**, 3 tab, không test node; start sau 18:02, `/ui`200, `/settings`401, DB **0/0**, dashboard hiển thị 0 cữ/0.0 g, bảng trống; không bấm feed; stop 2,7 s. Evidence `CONTROL_REALBROKER_UI_EVIDENCE.json`, `CONTROL_UI_IMPLEMENTATION.md`, `PROMOTION_UI_20261026_*`, `work/hooks-stage-20261026/`. Review Muse đang kiểm; chưa verdict. Chưa feed thật/firmware/gram/UI auth.
+
+- **Review hooks PASS, dọn stage, 26/10:** Review độc lập xác nhận delta đúng **4 function + 5 link node**, output cũ giữ nguyên; stage PASS completed 9 g/timeout/resolve/rejected/late ACK; real flow 116 node/3 tab, không test node; DB production **0/0**, broker 0 PUBLISH, startup sạch, stop exit143 2,7 s. Verdict **stage + real-apply PASS**; production feed/UI/firmware/grams NOT TESTED, không MANUAL_PASS. Report `REVIEW_HOOKS.md` `bf585a71…`, evidence `9e53ac5e…`. 3 info: `fn-ack` debug output nhận ACK, config `test.mosquitto.org` chết có từ trước, broker log thiếu phiên hooks 8 giây (DB 0/0 + 0 PUBLISH lịch sử). Stage containers/network/volume copy credentials đã xóa; real containers stopped, cổng 1880 đóng; backup trước hook nguyên. Bước tiếp theo: test feed bằng thiết bị giả/Wokwi hoặc phần cứng, rồi UI thống kê; không tự gửi lệnh cho ăn.
+
+- **Nối 4 lifecycle hook + stage fake MQTT, 26/10:** Control thêm output lịch sử vào `fn-build-cmd` (pending), `fn-ack` (accepted/completed/rejected), `fn-sweep` (timeout), `fn-resolve` (resolve), nối `link` tới `hist-writer`. Stage cô lập copy `/data`, broker `mypet-mqtt-stage`, Node-RED 1881, fake device MQTT: completed 9 g; timeout NULL grams; resolve `resolved_unknown`; rejected; late ACK `completed_after_timeout` (grams NULL do thiếu accessMode). Không dùng broker thật trong stage. Áp runtime thật: 111→116 node, 3 tab, không test node; startup history DB mở, MQTT TLS thật connected, `/settings` 401, DB 0/0, stop êm 2,7 s; không bấm lịch/inject, không gửi feed. Backup trước hook `~/IoT_MyPet_backups/iot-nodered-20261026-164408-before-hooks` (manifest `4a51c3ee…`). Evidence `CONTROL_HOOKS_EVIDENCE.json`, `CONTROL_HOOKS_IMPLEMENTATION.md`, `work/hooks-stage-20261026/`. Review Muse đang kiểm độc lập; chưa verdict. Chưa test feed thật/UI/firmware/gram.
+
+- **Promote storage layer vào `iot-nodered`, 26/10:** người dùng duyệt promotion trước 17h. Control backup toàn bộ `/data` ra `~/IoT_MyPet_backups/iot-nodered-20261026-162332` (1.068 file, 31,8 MB, manifest `71ba3206…`, gồm flows/settings/credentials/certs/runtime key), cài `node-red-node-sqlite@2.0.1` + `sqlite3@6.0.1` vào volume (native binding OK trên Node 24.21.0; dashboard 3.6.6), thêm tab `MyPet History` (writer + router + 23 SQL + Catch + debug), flow 82→111 node. DB `/data/mypet/history.sqlite`, schema `commands`/`cycles`, integrity ok. Test runtime thật `promo-test-1` completed 9 g; gỡ inject test, xóa đúng hai dòng test, DB 0/0. Startup `/`200, `/ui`200, `/settings`401, MQTT riêng TLS connected, không missing types. `docker stop --timeout 30` thoát êm 2,5 s/exit143; mặc định 10 s từng SIGKILL khi test inject active. **Chưa nối** `fn-build-cmd`/`fn-ack`/`fn-sweep`/`fn-resolve` vào writer, nên chưa ghi feed thật; chưa MQTT feed/UI/firmware/gram. Container hiện stopped, cổng 1880 đóng. Evidence `PROMOTION_20261026_EVIDENCE.json`, log/DB snapshot; checklist `CONTROL_PROMOTION_READINESS.md`. Không commit/push.
+
+- **Kiểm runtime thật `iot-nodered` (Docker), 26/10:** Docker đã chạy nhưng `iot-nodered` và `mypet-mqtt` đều Exited từ 24/10. Control kiểm offline qua volume `node_red_data` rồi smoke-check ngắn: container **Node-RED 5.0.8 / Node 24.21.0**, chỉ `127.0.0.1:1880`, dashboard 3.6.6, `adminAuth` bật (`/settings` 401), broker riêng `mypet-mqtt` kết nối TLS 1.3, flows started; sau đó stop, cổng 1880 đóng. Không sửa flow/settings, không publish MQTT. `/data`: 82 node/2 tab (`flow_01`, `MyPet`), 8 node MQTT, 37 node dashboard, lịch 07:00/18:00 VN, timer 2–5 s; **chưa có `node-red-node-sqlite`**. `credentialSecret` không đặt, credentials dùng key hệ thống — backup phải gồm `.config.runtime.json`/`certs` hoặc chốt key trước khi sửa. Chưa promotion; checklist `CONTROL_PROMOTION_READINESS.md`; cần backup volume, cài module sqlite, thêm tab lịch sử riêng, giữ auth, test/rollback và cửa sổ bảo trì. Không commit/push.
+
+- **Trial Node-RED thật PASS độc lập, chờ quyết định promotion, 26/10:** người dùng duyệt trial tạm; Implement dựng **Node-RED 5.0.8 thật** trong temp userDir, import bản copy flow S3B.2 và báo **109/109 checks, exit 0**. Review độc lập tự chạy lại **109/109** (09:09Z, port 61868, loopback-only), candidate/manifests 22/22 sau chạy, restart giữ dữ liệu, cleanup sạch. `trial-1` completed 9 g với accepted time hai bảng; `trial-fail` đi qua Catch/rollback thật, giữ accepted, grams/event NULL, settle một lần. Không P1/P2; info: editor/admin chưa auth trong trial, timestamp driver không cover biên ngày, file `/tmp` dev đã dọn. Report `REVIEW_TRIAL.md` SHA256 `2556516aa5dd95bcaebe8364eda91efd2dadda00f38829ad9204c3974a830b3b`, evidence `115e969e54c0eb29e5fa97c43debfb9957d54579b9b62249e57b9309caed4d3d`; trial report `8d869147…`, manifest `637204ed…`, READY `70818a90…`. Trial chỉ là server tạm; **Mac này không có `~/.node-red`**, chưa thấy container Node-RED, nên phải xác định host/runtime thật. Checklist `CONTROL_PROMOTION_READINESS.md`; chưa đọc/sửa runtime thật, chưa MQTT/Telegram/UI/firmware/gram thật, chưa commit/push. Log `DELEGATION_TRIAL_20261026.json`.
+
+- **Duyệt trial tạm và giao real-Node-RED trial, 26/10:** sau khi giải thích, người dùng chọn **trial tạm trước**, chưa đưa vào Node-RED thật. Đã giao Implement dựng **Node-RED 5.0.8 thật** trong temp userDir, chỉ `127.0.0.1`, import bản copy flow S3B.2 (không sửa candidate), chạy `accepted` + `completed` 9 g + một lỗi cố ý qua Catch/rollback, đọc DB, restart cùng userDir rồi cleanup. Không đọc/sửa `~/.node-red`, không MQTT/Telegram/LAN/tunnel/UI/firmware/gram thật. Review Muse chờ gate marker/manifest/hash ổn định rồi chạy lại độc lập từ temp riêng. Trial PASS không đồng nghĩa promotion; import runtime thật vẫn cần phê duyệt riêng. Prompt/log: CONTROL_TRIAL_DISPOSITION.md, IMPLEMENT_TRIAL_PROMPT.md, REVIEW_TRIAL_DISPATCH_PROMPT.md, DELEGATION_TRIAL_20261026.json. Chưa có kết quả.
+
+- **Nhận S3B.2 PASS, chờ duyệt promotion trial, 26/10:** Implement báo **240/240 assertions**, manifest 17/17; Review độc lập tự chạy lại **10/10 nhóm, 240/240, exit 0** lúc 08:32Z, candidate nguyên, loopback ports đóng. F1/F2 CLOSED: B được chứng minh đã queued trong lúc A retry và đọc lại tại retry event attempts==2; A đúng 3 attempts/2 retries/1 final, không commit/dòng/grams; B commit accepted đúng một lần sau settlement; single-final assert đặt sau khi B settle. Chỉ runner tests + docs đổi; writer/flow/schema/package/lock byte-identical với S3B.1. Report `REVIEW_S3B2.md` SHA256 `2424e1c11e5bbbd1aa3c75fd939ee011fedd1863a5782deb8e2f671d39683ccb`, evidence `e21331777c9c83cd0d467c652bb44683790722487f763644b1eacd7bb7d6c7ab`; candidate report `553e387e…`, manifest `ec0059b9…`, READY `a815c262…`. Không P1/P2; ghi nhận tooling `cmp` sai thoáng qua đã bác bỏ. Promotion/user runtime/MQTT/firmware/gram thật/UI NOT TESTED. Bước kế tiếp là promotion trial trong userDir tách biệt + backup/rollback, **cần người dùng phê duyệt tường minh**; chưa import/sửa runtime, chưa commit/push. Log: DELEGATION_S3B2_20261026.json.
+
+- **Nhận S3B.1 PASS, giao S3B.2 test-gap, 26/10:** Review độc lập tái chạy **10/10 nhóm, 224/224 assertions, exit 0**, manifest S3B.1 **17/17** trước/sau, ports loopback đóng và candidate nguyên vẹn; N1–N3 CLOSED trong tested paths, N4 (SHUTDOWN|STEP_TIMEOUT, ROLLBACK timeout, module done() sớm) giữ nguyên. Report `REVIEW_S3B1.md` SHA256 `11f38975b87e1ff92362c9a4ec51f9f73d8a0c7f983d24da091eb2e21269833b`, evidence `56f1ada8c887ccf98097ca4a9156804737007570cbb79362f955a2a0a9a97cfd`; candidate report `4a130d97…`, manifest `a5453eee…`, READY `95083dc4…`. Hai finding P3 chỉ là **test-gap**, không phải defect đã chứng minh: F1 chưa có waiter B đã queued trong lúc A exhaustion, F2 chưa đếm single-final của job exhausted. Control kiểm baseline **9/9,9/9,7/7,11/11,16/16,17/17**. Đã giao **S3B.2 test-only** trong slice mới `work/history-s3b2-20261026/`: chỉ runner tests, cấm sửa writer/flow/schema/package; nếu assert lộ lỗi thật thì dừng báo. Review Muse chờ candidate hoàn chỉnh/hash ổn định. Chưa promotion/user runtime/MQTT/firmware/gram thật/UI. Prompt/log: CONTROL_S3B2_DISPOSITION.md, IMPLEMENT_S3B2_PROMPT.md, REVIEW_S3B2_DISPATCH_PROMPT.md, DELEGATION_S3B2_20261026.json.
+
+- **Kiểm S3B.1 và khôi phục gate, 26/10:** người dùng hỏi hiện làm tới đâu. Implement báo **10/10 nhóm,224/224 assertions,exit0**; Control kiểm nội dung manifest **17/17**. **Review chưa làm**: WAITING vì manifest/READY chỉ đặt trong work/history-s3b1-20261026/, không có task path. Control sao chép đúng hai file metadata nguyên byte sang task path, giữ bản gốc và payload tham chiếu manifest_path cũ vẫn hợp lệ; code/report/evidence không đổi. Manifest hash `a5453eeee5746ade8db2dc03937890229c664d224a42a2d72e45042b7878a3dd`, READY `95083dc43f5b2e8a0eb83c2fb6efa9fd11d42cbdc218580124142efcdb913c4b`, report `4a130d97f0c068a3f65fd7f596bac5f4736ac66044749015f878aff27d7fa5cf`. Đã resume nhiệm vụ Review đã được giao vào đúng Muse; chưa tính224 là independent PASS. S3B cũ vẫn independent PASS174; runtime người dùng/HX711/MQTT/Wokwi/physical/UI còn ngoài nghiệm thu. Log/prompt tại task upgrade: DELEGATION_S3B1_REVIEW_RESUME_20261026.json, REVIEW_S3B1_RESUME_20261026_PROMPT.md. Không giao slice mới/promotion trong lượt báo trạng thái.
+
+- **Nhận Review S3B và giao S3B.1, 26/10:** Review đã tự tái hiện **10/10 nhóm,174/174 assertions,exit0** và source PASS trong test-flow runtime cô lập; Control đọc report/evidence, kiểm baseline manifests **9/9+9/9+7/7+11/11+16/16**. Review không P1/P2, đề nghị N1 accepted time,N2 committed-shutdown,N3 retry fairness. Control thấy cycles schema fixture cũ thiếu hẳn accepted_at_utc (không chỉ INSERT thiếu), và timestamp prose Review trích nhầm02:20; dùng evidence03:42:12.301–03:42:16.954Z. Đã giao S3B.1 sửa gọn trong slice mới `work/history-s3b1-20261026/` và delta Review, đúng DeepSeek/Muse, giữ S3B bất biến. Retry-priority hiện có được giữ nhưng phải công bố/test max3 và B không kẹt; không tự promote vào user runtime. Files task upgrade: CONTROL_S3B1_DISPOSITION.md, IMPLEMENT_S3B1_PROMPT.md, REVIEW_S3B1_DISPATCH_PROMPT.md, DELEGATION_S3B1_20261026.json. Chưa có kết quả S3B.1; UI/M-choice/firmware/MQTT/Wokwi/gram thật vẫn mở.
+
+- **Kiểm S3B, resume Review 26/10:** người dùng báo xong và yêu cầu delegate tiếp, giữ model. Control thấy Implement candidate báo **10/10 nhóm, 174/174 assertions, exit0**; manifest S3B **16/16**, baseline **9/9+9/9+7/7+11/11** khớp. **Review chưa thực hiện**: chỉ có REVIEW_S3B_WAITING.md (hết 30 phút lúc Implement còn làm), chưa có REVIEW_S3B.md. Đã gửi một prompt resume fixed target sang `iot:rev` Muse; giữ DeepSeek Implement idle chờ verdict. Đặc biệt yêu cầu Review đánh giá shutdown STEP_TIMEOUT/DB-close rollback, không mặc định S3A-F2 đã đóng hoàn toàn. Pins report `a06f08f1d1eda5ef19f520ba1460c940fb021a9ab8c076c6f06c8a58d07653f7`, manifest `7381e6f2751900f64994f49cb9279c8022e11ef5350f3a33b247f87f4ae01c3e`, READY `16a67ecda0c7e91b89edbc751ab839858a9e4cddafc84a32ab9aa16c6dbe2e0f`. Prompt/log tại task upgrade: REVIEW_S3B_RESUME_20261026_PROMPT.md, DELEGATION_S3B_REVIEW_RESUME_20261026.json. Chưa independent PASS S3B hoặc promotion vào runtime người dùng.
+
+- **Giao S3B ngày 26/10 theo yêu cầu trực tiếp:** đã gửi một prompt cho `iot:impl` DeepSeek v4.1 và một prompt cho `iot:rev` Muse Contributor, cả hai được xác minh idle/model đúng trước gửi. S3B: real Node-RED runtime + actual sqlite nodes/Catch, writer queue/params validation/explicit rollback/read-back/overlapping dispatch/await-close, test flow riêng trong `work/history-s3b-20261026/`. Test-only pins Node-RED5.0.8/helper0.3.6/sqlite-node2.0.1/driver6.0.1; không chốt version runtime production. Review chờ READY/manifest/completion gate rồi tái hiện độc lập; hết 30 phút chưa có candidate thì ghi WAITING, không được coi đã review. Baseline 9/9+9/9+7/7+11/11 khớp trước giao, chưa có kết quả S3B. Disposition/prompt/log tại task upgrade: CONTROL_S3B_DISPOSITION.md, IMPLEMENT_S3B_PROMPT.md, REVIEW_S3B_DISPATCH_PROMPT.md, DELEGATION_S3B_20261026.json. Runtime người dùng/flow/firmware/UI/MQTT/LAN/Telegram và gram thật giữ ngoài scope.
+
+- **Nhận independent Review S3A ngày 26/10:** đã có REVIEW_S3A.md (SHA256 `9de947260fa1858146bafbc3bf70897a12b2a1e05fda029c1a5712727124074e`) và REVIEW_S3A_EVIDENCE_20261026.json (`bdf465194ea0d60339a1c299bbff7a7ab01470ca562f0f1d16ce9e544ba6f632`). Review xác nhận tự chạy module-handler probe **8/8 nhóm, 98/98 assertions, exit 0**, release node-red-node-sqlite2.0.1/sqlite3 6.0.1/SQLite3.52.0. **PASS chỉ module-handler/shim**; single-writer orchestration mới hợp lệ trên giấy, chưa test overlapping dispatch; Node-RED runtime/production, firmware/MQTT/Wokwi/gram thật/UI chưa nghiệm thu. Không P1/P2 chặn trong phạm vi này; 4 P3 cho bước tích hợp: validate đủ params, await-close, concurrency có dispatch chồng lấp, không mặc định RETURNING portable. Control đọc report/evidence và kiểm manifest S0/S0.1/S2/S3A **9/9+9/9+7/7+11/11**, không rerun suite trong lượt báo trạng thái này. Evidence nói temp DB đã sạch, còn bản copy scratch Review ~15MB do recursive delete bị guard chặn; Control chưa xóa. Probe bổ sung có mã ERR_SQLITE_ERROR trong report không được suy rộng sang driver module; P7 thực báo SQLITE_READONLY/SQLITE_CONSTRAINT. Người dùng đang hỏi trạng thái; lượt này không delegate/sửa product/deploy mới. Bước đề xuất là orchestration/integration cô lập trước khi áp dụng vào runtime người dùng, UI/cách cân vẫn chưa được chọn.
+
+- **Kiểm S3A, resume Review ngày 26/10:** người dùng yêu cầu kiểm và delegate tiếp. Implement đã hoàn tất sáng 26/10, báo **8/8 nhóm, 98/98 assertions, exit 0**; Control kiểm manifest S3A **11/11**, baseline S0/S0.1/S2 **9/9+9/9+7/7**. **Review chưa thực hiện**: chỉ có REVIEW_S3A_WAITING.md ngày 25/10 do hết giờ chờ, chưa có REVIEW_S3A.md lúc kiểm. Đã gửi một prompt resume vào đúng Muse Contributor pane rev, pin report `bb0832a732fc0295b9a967e6be9044d9fb692f9d46ae3c13b7c5bfbe415d652f`, manifest `cb9c080bf2fee325ea79f003d57d5a4a9b34f1c08c7d8e06ef25f9bb9629b1a3`, READY `e1449b4dc4db50c5742830fd161072e8cfe82bf4799cd8bb141d6af83fbbd5a2`. Implement giữ idle chờ independent verdict, chưa giao code mới. Prompt/log tại task upgrade: REVIEW_S3A_RESUME_20261026_PROMPT.md, DELEGATION_S3A_REVIEW_RESUME_20261026.json. Chưa có independent PASS S3A, Node-RED runtime/E2E/gram thật.
+
+- **Nhận S2 và giao S3A, 25/10:** người dùng yêu cầu kiểm kết quả rồi delegate tiếp. Implement và Review báo độc lập **10/10 nhóm, 182/182 assertions, exit 0** trong phạm vi SQLite cô lập. Control đọc report, kiểm manifest S0/S0.1/S2 **9/9 + 9/9 + 7/7**, không rerun suite trong lượt này; Review source PASS, không P1/P2 mới. Nhận xét marker timestamp trong Review có trích sai mốc, Control ghi riêng tại `CONTROL_S3A_DISPOSITION.md`, không sửa report. Đã giao **S3A actual node-red-node-sqlite@2.0.1 module-handler probe** qua harness cô lập; cho phép dependency install cục bộ có lock/deadline, không Node-RED server/userDir/container/runtime thật. Implement DeepSeek và Review Muse giữ model; Review chờ complete/hash gate và chạy lại probe độc lập. Research nguồn release/module: `CONTROL_SQLITE_MODULE_RESEARCH.md`; prompt/log tại `IMPLEMENT_S3A_PROMPT.md`, `REVIEW_S3A_DISPATCH_PROMPT.md`, `DELEGATION_S3A_20261025.json` trong task upgrade. Chưa có kết quả S3A; UI/M-choice, integration thật, firmware/Wokwi/MQTT và gram vật lý vẫn mở.
+
+- **Tiếp tục delegate S2 ngày 25/10:** người dùng báo S0.1 đã xong và yêu cầu giao việc tiếp. Control nhận `REVIEW_S0_1.md` (hash `7078f30aeaefaa2a5e7beed803549c2d7c1141b014777571e6edbefc53e8c82f`), kiểm S0 và S0.1 manifest **9/9 + 9/9**. Review xác nhận R1–R7 sửa đúng trên giấy, không có P1/P2 mới; tin nhắn xin báo giá `docs/purchase-20261024/revised-s0-1/TIN_NHAN_GUI_NGUOI_QUEN.md` gửi được, chưa đặt hàng/gia công. Đã giao S2 SQLite tạm cô lập cho `impl` DeepSeek và Review có gate candidate hoàn chỉnh cho `rev` Muse; giữ model, không sửa product/UI/firmware/runtime. S01-N1 chén nhẹ, N2 timeout NULL, N3 UNKNOWN qua biên ngày được đưa vào test. Chưa có kết quả S2. Disposition/prompt/log tại task upgrade: `CONTROL_S2_DISPOSITION.md`, `IMPLEMENT_S2_PROMPT.md`, `REVIEW_S2_DISPATCH_PROMPT.md`, `DELEGATION_S2_20261025.json`. UI/cách cân/số đo/báo giá vẫn mở; Control còn nghiên cứu build flags Wokwi và SQLite module cho slice sau.
+
+- **Ủy quyền tmux 25/10, sau lượt tiếp quản:** người dùng yêu cầu Control trực tiếp delegate trong tmux `iot`, `impl` dùng `opencode-go/deepseek-v4.1-flash`, `rev` dùng `opencode-go/muse-spark-1.3-contributor`. Cho phép giao S0.1 cho Implement và chuyển candidate hoàn chỉnh sang Review độc lập; không cần người dùng tự chuyển prompt trong phạm vi này. Giữ nguyên model, không ngắt agent đang làm; không mở rộng sang UI/firmware/runtime/mua hàng. Log tại `.agent/tasks/upgrade-mass-history-20261024/DELEGATION_S0_1_20261025.json`. Đây là ủy quyền mới, tách với lượt một lần ngày 24/10 đã dùng.
+
+- **Control tiếp quản ngày 25/10:** người dùng chuyển từ chat **Lập kế hoạch IoT MyPet tuần này** (`01a1520f-0c7f-7021-87c2-79bbc427b110`) bị kẹt sang chat hiện tại, tiếp tục vai trò Control. Đã nhận `upgrade-mass-history-20261024/REVIEW_S0.md` (independent review tài liệu ngày 24/10); Control kiểm lại S0 manifest **9/9 khớp**, flow/firmware khớp pin. Review yêu cầu sửa **S0-R1** về rail HX711/DOUT trước gửi tin nhắn xin báo giá; R2–R6 là patch tài liệu nhỏ, R7 lệch dòng. Chưa được đặt hàng/gia công; UI/cách cân vẫn chờ người dùng chọn; S2 DB tạm là đề xuất bước sau, chưa chạy. Disposition và prompt hiện hành: [.agent/tasks/upgrade-mass-history-20261024/CONTROL_REVIEW_S0_DISPOSITION.md](.agent/tasks/upgrade-mass-history-20261024/CONTROL_REVIEW_S0_DISPOSITION.md), [IMPLEMENT_S0_1_PROMPT.md](.agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S0_1_PROMPT.md). Người dùng tự chuyển prompt; lượt này không dispatch/tạo lịch, sửa product hoặc chạy dịch vụ/test. Ghi nhận mock còn chạy trong Review là quan sát 24/10, không phải trạng thái process đã kiểm hôm nay. Không suy ra Wokwi E2E, phone, phần cứng hoặc gram thật đã đạt.
+
+- **Dashboard/flow nâng cấp 24/10:** người dùng giao ZIP Tuần8 có Telegram và yêu cầu sửa UI + test flow trực tiếp, cho phép subagent Deepseek. Đã có fullflow67node hash `e99dea6991a177fc7eec6ebf3a48bf66d815a2be2fe55cbef1bb44b561c6fb23`, quickpatch41node giữ nguyên Telegram/MQTT/TLS đang dùng; source tại `nodered/`, gói gọn `outputs/MyPet_Dashboard_UI_20261024.zip`. Function64/64, Telegramlogic54/54, UI/backend36/36, browser+MQTT22/22 và staging cuối59/59 (0skipped) do lượt này chạy. Review source delta độc lập đã đóng các finding; xem `.agent/tasks/dashboard-ui-20261024/RESULT.md`. Ảnh Telegram người dùng cung cấp xác nhận bot cũ nhận tin, không yêu cầu gửi lại. Không import userruntime/gửiTelegram thật/mởLAN hoặc tunnel trong lượt này; teststack đã dọn, iot-nodered giữ nguyên exited137. Wokwi, phone vật lý, actuator/gram và manual acceptance không được suy ra từ test flow. Các ảnh/tuyên bố E2E trong handoff bạn học là nguồn cần phân biệt, không đổi quyết định laptop-only/authTLS.
+
+- **Bàn giao cho teammate, 23/10:** Implement đã trả `IMPLEMENT_REVIEW_FIX_20261022.md` và candidate REVIEWFIX; báo 8 suites/309 assertions không lỗi (các host cases/matrix subcases là số lồng, không cộng lại). Control lần đóng gói kiểm manifest REVIEWFIX **54/54**, hash `2bf1014761b1787c319cefee9756aa1a8f6b1b74f5f85029624b7912a55ca0a0`, toàn bộ snapshot/package mapping khớp; không rerun suite. **REVIEWFIX chưa có independent delta Review**, bất kể tên snapshot hoặc chữ “đã review” trong handoff. Bản REVIEW_OVERNIGHT chỉ áp dụng snapshot cũ. Wokwi/tunnel/TLS từ ESP32, phone thật, real accounts, import user runtime và hardware/grams chưa nghiệm thu. Gói teammate `outputs/IoT_MyPet_TEammate_20261023/` có `00_START_HERE.md`, context hiện tại và prompt Review; không chứa private/runtime/build cache. Deadline22/10 đã qua, chưa có hạn mới được người dùng chốt. Không tự bật lại scheduler cũ; không tự liên hệ phiên terminal của chủ máy.
+
+- **Nhận independent REVIEW_OVERNIGHT, 22/10:** Review kiểm manifest32/32 và baseline19/19; đọc source/log/diff, không rerun suite. Phần sửa source phần lớn đạt; **staging NOT PASS**, **phone dashboard NOT READY**, **tunnel/Wokwi E2E NOT RUN**. Ba P1: scheduler test đọc broker log thay payload; RUNBOOK §5 thiếu CA/credential/import; hướng dẫn mở 1880 LAN để lộ dashboard chưa auth/editor HTTP. F-12 reopened, F-14 guard còn thiếu. Report có số tổng closure21/24 không nhất quán, dùng bảng từng finding thay tổng. Control soạn `IMPLEMENT_REVIEW_FIX_20261022_PROMPT.md`: sửa test+runbook, authenticated TLS dashboard front (HTTP và transport), TZ/unknown-outcome/production guard, staging cô lập có bounded tests, snapshot/package mới rồi Review delta. D-16 đã chốt, không hỏi lại phạm vi phone. Provider TCP entitlement cần kiểm chứng, không mặc định bắt mua reserved endpoint. Chưa provision/import/expose/dispatch trong lượt nhận này.
+
+- **Nhận candidate OVERNIGHT, 22/10 (thay trạng thái thiếu report của handoff sáng):** đã có `OVERNIGHT_RESULT.md`, `FINDING_CLOSURE.md`, snapshot `OVERNIGHT-20261022` và `outputs/mypet-deadline-20261022-candidate/`. Control kiểm hash: snapshot **32/32**, baseline LOCAL **19/19**, mapping snapshot→working **32/32 không drift**. Manifest mới `80556eeb52e3d201093df08686a87faa181a12fc904b46f112b04bb26cbf643b`. Implement báo rerun provision55/55, firmware17, flow36/36, build14/14, matrix16/16+harness20/20 và package27 pairs khớp; Control chưa chạy lại các suite/packagepairs. **Đủ giao Review độc lập, chưa PASS triển khai/E2E.** Prompt `REVIEW_OVERNIGHT_PROMPT.md`. Staging tự động cũ có 3 failures; bằng chứng browser/CLI mới cần Review đối chiếu, không tự coi là suite staging cuối đã xanh. `/ui` loopback chưa auth: điện thoại cùng Wi-Fi còn việc triển khai lớp bảo vệ trước mở LAN, không chỉ chờ user input. Tunnel thực/Wokwi/E2E/phone thật/credential thật/hardware/grams chưa hoàn tất. Scheduler vẫn PAUSED; không suy ra quyền provider đã phục hồi từ report người dùng gửi.
+
+- **Handoff sáng 22/10:** lượt Implement có sửa code và logs W07 nhưng chưa có OVERNIGHT_RESULT/snapshot mới; staging log cuối báo 27 assertions, 3 failures (Node-RED→broker TLS và lịch thật), `/ui` chưa auth trên loopback. Progress checklist đã tick không đồng nghĩa kết quả đạt. Terminal của đúng model `opencode-go/minimax-m3.1-flash-free` bị provider từ chối lặp lại 403 yêu cầu subscription. Control đã pause heartbeat, không đổi model/không gửi retry tiếp. Xem `MORNING_HANDOFF_20261022.md` và `SCHEDULED_CONTROL_LOG.md`. Cần người dùng khôi phục quyền model hoặc chọn thay thế trước tiếp tục điều phối qua hai agent; Review delta/Wokwi/E2E/phone acceptance chưa đạt.
+
+- **Ủy quyền điều phối qua đêm, 21/10 tối:** người dùng yêu cầu lịch 00:15 ngày 22/10 vào tmux `iot`, `1:impl`, kiểm tra và gửi tiếp một prompt Implement/Review phù hợp, tiếp tục đến khi hoàn tất phần có thể thực hiện. Cho phép Control chuyển prompt vào hai session terminal hiện có trong đợt này, thay quy tắc người dùng tự chuyển đối với phạm vi ủy quyền này. Bắt buộc cả hai dùng `opencode-go/minimax-m3.1-flash-free`; đã thấy đúng model ở `iot:1 impl` và `iot:2 rev` khoảng 23:17. Handoff: `SCHEDULED_CONTROL_0015.md`. Không bỏ gate Review/secret/manual, không auto-approve cảnh báo phá hủy. Chưa inject prompt khi Impl đang làm.
+
+- **Chuẩn bị lượt qua đêm 21→22/10:** người dùng muốn một prompt để làm tiếp khi đi ngủ. Control soạn `IMPLEMENT_OVERNIGHT_20261021_PROMPT.md`: gom sửa L-1→L-5, tests có deadline/cleanup, staging cô lập và gói candidate tài liệu/source; không dừng chỉ sau L-1. Gate Review độc lập cho credential thật, import runtime người dùng/public tunnel vẫn giữ. Người dùng tự chuyển prompt; Control chưa dispatch/chạy triển khai. Tại preflight lượt Control: chưa thấy IMPLEMENT_L1.md, Docker socket vắng, token Wokwi không có trong env hiện tại; không suy ra env session khác hoặc toàn máy. `mosquitto/private/` có tồn tại: không coi đó là empty/disposable hoặc credential thật đã provision thành công.
+
+- **Chốt thêm D-15/D-16, 21/10:** TCP tunnel cho Wokwi khi demo; dashboard laptop chính, điện thoại là bổ sung nếu khả thi (phương án đề xuất: trình duyệt cùng Wi-Fi). Không còn cần hỏi lại VPS/Private Gateway hoặc dashboard laptop. Sửa L-1 vẫn ưu tiên; chưa bật tunnel/import/mở LAN. Đường expose broker qua tunnel khác đường truy cập dashboard trên điện thoại; không tự public editor 1880.
+
+- **Nhận Review + 3P/BOM ngày 21/10:** `REVIEW_LOCAL.md` báo 26 findings, gồm lỗi provision CA/EOF/health.opts, hồi quy đóng servo khi sensor fault và blocking ACK, assertion test thiếu, flow history/late ACK và chuỗi build/setup chưa đầy đủ. LOCAL **chưa sẵn sàng provision thật/import/E2E**; không coi 15/15 của Implement là nghiệm thu. Hai draft tại `docs/THIET_KE_3_PHAN_DRAFT.md` và `docs/BOM_CHI_TIET_DRAFT.md` đã có, chưa phải bản nộp/giỏ hàng hoàn chỉnh. Control triage tại `CONTROL_REVIEW_TRIAGE_20261021.md`, prompt kế tiếp `IMPLEMENT_L1_PROVISION_FIX_PROMPT.md`. Đề xuất lịch giờ Việt Nam; Wokwi route/dashboard scope còn hỏi người dùng. Lượt Control chỉ đọc/điều phối, không chạy lại tests hoặc sửa production code.
+
+- **Nhận checkpoint LOCAL, 20/10:** Implement bàn giao `IMPLEMENT_LOCAL_BROKER.md`, package Mosquitto, firmware TLS và sửa C-B01–C-B05, flow 42 nodes. Implement báo 15/15 matrix trên broker ephemeral, regression lib 5/5 và function 7/7, build pass, backup/restore đã thử; các kết quả này chưa được Review độc lập. Control chỉ đọc report/log và xác minh 19/19 file manifest LOCAL-20261019 cùng các working file chính khớp; không chạy lại broker hoặc tests trong lượt nhận này. Manifest hash `756998e42f73c8d8bb37080dd95b3d75336427a480401d7773423b3a268ecaa9`. Chưa provision CA/account dùng thật, chưa import, Wokwi/E2E Not run. Prompt Review tại [.agent/tasks/deadline-2026-10-22/REVIEW_LOCAL_PROMPT.md](.agent/tasks/deadline-2026-10-22/REVIEW_LOCAL_PROMPT.md). Các trạng thái cũ bên dưới là lịch sử.
+
+- **Hosting mới nhất D-14:** broker riêng và Node-RED chạy trên laptop; tắt laptop thì hệ thống dừng, người dùng chấp nhận. Không cần VPS/24-7. Các ghi chú “hosting/ngân sách đang chờ chọn” bên dưới là lịch sử. Đường Wokwi tới broker local cần Implement giải quyết trong kiến trúc laptop, không tự đổi sang cloud hoặc mua gói gateway/tunnel. Prompt `IMPLEMENT_LOCAL_BROKER_PROMPT.md` đã cập nhật.
+
+- **PRIVATE_BROKER_PLAN nhận 19/10:** Implement đã lập kế hoạch Mosquitto local + các hướng hosting, chưa triển khai. Control ghi các hiệu chỉnh tại [.agent/tasks/deadline-2026-10-22/CONTROL_PRIVATE_PLAN_NOTES.md](.agent/tasks/deadline-2026-10-22/CONTROL_PRIVATE_PLAN_NOTES.md), đặc biệt không bắt buộc recreate Node-RED, hostname TLS phải fail khi sai cả trên ESP32, tách broker crash khỏi client LWT. Hosting/ngân sách và quyền Wokwi đang chờ người dùng chọn. Có prompt bounded cho broker local: `IMPLEMENT_LOCAL_BROKER_PROMPT.md`; không coi local-first là chốt hosting cuối.
+
+- **Điều chỉnh sau B:** quyết định D-13 thay đề xuất broker công cộng trong audit/B/CONTROL_B_ASSESSMENT. T0 công cộng vẫn là log lịch sử kiểm tra CLI, không nghiệm thu broker riêng. Chưa có broker riêng triển khai hoặc tài khoản mới. Prompt hiện hành: [.agent/tasks/deadline-2026-10-22/PRIVATE_BROKER_PROMPT.md](.agent/tasks/deadline-2026-10-22/PRIVATE_BROKER_PROMPT.md). Giữ Node-RED/MQTT CLI hiện có; sửa lỗi B vẫn cần làm.
+
+- **Checkpoint B mới, 19/10:** Implement đã sửa firmware hiện hành để thêm Wi-Fi/MQTT, tạo `simulation/wokwi_v2/` và `nodered/mypet-flow.json` (chưa import). Build/lint/T0 và runtime Node-RED có kết quả do Implement báo/có log; Wokwi M-tests và E2E chưa chạy. Control xác minh snapshot hash và tái hiện lỗi ACK bằng chạy function thực từ flow trong Node.js; chưa chạy runtime. Cần sửa expiry khi chưa sync giờ, retained-command handling, ACK lifecycle, freshness và kiểm tra network blocking servo closure. Xem [.agent/tasks/deadline-2026-10-22/CONTROL_B_ASSESSMENT.md](.agent/tasks/deadline-2026-10-22/CONTROL_B_ASSESSMENT.md). Những mô tả firmware chưa có MQTT bên dưới là lịch sử trước checkpoint B. Broker/library/timing/import chưa ghi thành quyết định người dùng khi chưa có xác nhận.
+
+- **Người dùng xác nhận thêm 19/10:** Node-RED đã cài trên máy và đã tải MQTT CLI để debug. Implement kiểm tra executable/phiên bản và runtime hiện có để dùng lại; không mặc định cài lại. Báo cáo 17/10 có ghi `mqttx-cli`; tên/phiên bản CLI hiện hành và kết nối broker cần xác minh. CLI giúp kiểm tra từng đoạn MQTT, không thay bằng chứng firmware Wokwi E2E.
+
+- **Đối chiếu tài liệu/source ngày 19/10:** đã có [báo cáo Node-RED Docker ngày 17/10](evidence/W04/nodered-docker-20261017.md) và ảnh thực hành trong `evidence/W04/`. Báo cáo ghi nhận Node-RED, adminAuth, HTTP flow, MQTT test.mosquitto.org, parser và chart nhiệt độ/độ ẩm; phần chart còn thiếu ảnh hiển thị. Đây là bằng chứng thực hành nền, chưa phải demo MyPet E2E. Lượt Control này chưa kiểm tra runtime Docker/browser/broker đang chạy. `STATUS.md` cũ ghi Node-RED chưa triển khai cần hiểu là lịch sử trước bằng chứng này.
+- **Source firmware kiểm tra 19/10:** `main.cpp` và `platformio.ini` vẫn chỉ có ESP32Servo, chưa có Wi-Fi/MQTT/HX711. Chưa thấy flow export MyPet trong workspace. Không kết luận dịch vụ đang triển khai bên ngoài workspace từ việc thiếu file.
+
+- **Kiểm tra MQTT/Node-RED ngày 04/10:** source hiện hành chưa có Wi-Fi/MQTT; chưa tìm thấy Node-RED flow trong workspace; Node-RED không có trong npm global, userDir mặc định không tồn tại; TCP local 1880/1883/8883 từ chối kết nối, Docker đang chạy không có Node-RED/MQTT. Các ca MQTT/TLS, telemetry, command/ACK và lịch đều **Not run** do thiếu hệ thống cần thử. [Bằng chứng kiểm tra](evidence/W04/mqtt-nodered-preflight-20261004.md). Nếu dịch vụ nằm ở cloud/máy khác/cổng khác, cần lấy đúng endpoint hoặc cấu hình trước khi kết luận về môi trường đó.
+
+- **Có trong workspace:** firmware ESP32 Tuần 2, Wokwi diagram HC-SR04/servo/nút, PlatformIO project; build và Wokwi CLI lint/run ngày 25/09; 7/7 ca T2 có log/CSV với giới hạn bằng chứng ghi tại `REVIEW.md`.
+- **Người dùng quan sát trực tiếp trên Wokwi ngày 27/09:** FEED làm servo chạy chu kỳ đúng trong lần thử; thao tác nhấn lặp đã thử chỉ có một chu kỳ; FAULT làm LED xanh trên bo sáng và FEED không tác động servo. Chưa thấy file video/ảnh lưu trong `evidence/` cho quan sát này. Không cần làm lại toàn bộ T2 chỉ vì thiếu file video; có thể ghi clip ngắn làm bằng chứng nộp bài.
+- **Chưa triển khai:** HX711/cân chén trong firmware và diagram, Wi-Fi/MQTT/TLS, Node-RED Scheduler, dashboard, phần cứng/cơ cấu/hạt thật, phép cân gram thật, thử chống kẹt thật.
+- **Giới hạn phát biểu:** `ACTION completed` và góc servo trong Wokwi chứng minh lệnh/chuyển động mô phỏng, chưa chứng minh cửa cơ khí thật đã đóng hoặc gram hạt đã rơi.
+
+## 4. Giả thuyết kẹt hạt: kiểm tra trước khi chọn servo
+
+### Ba rủi ro ưu tiên do người dùng nêu ngày 27/09
+
+| ID | Rủi ro | Kiểm chứng/điều kiện chấp nhận | Ranh giới hiện tại |
+|---|---|---|---|
+| RISK-01 | Kẹt, nghiền hoặc rò hạt ở cửa xả; thời gian mở servo không cho gram lặp lại | Dùng đúng hạt lớn nhất; thử nhiều lượt ở thùng gần rỗng và tải mục tiêu 2–2,5 kg; ghi gram/lượt, hạt kẹt/nghiền/rò, góc cửa thực tế. So với cân chén khi có phần cứng. | Đây là rủi ro demo cơ khí, chưa có số liệu; Wokwi không mô phỏng tải hạt. |
+| RISK-02 | Nguồn chung 5 V 3 A, dây/đầu nối hoặc bộ ổn áp có thể làm sụt áp khi servo kéo tải và ESP32 phát Wi-Fi | Khi có mạch thật, đo điện áp tại nhánh servo và 3,3 V của ESP32 lúc khởi động/kéo tải, quan sát reset/brownout; kiểm tra dòng, dây, đầu nối và chung GND. Không chốt nguồn theo nhãn 3 A một mình. | Chưa đo; không khẳng định adapter 5 V 3 A chắc chắn thiếu hoặc đủ. Không tiết kiệm nguồn/dây để ép 500.000đ. |
+| RISK-03 | Mất mạng/điện, laptop Node-RED tắt hoặc hai lịch phát lệnh trùng | Bản đầu: Node-RED là nơi phát lịch; nếu nó không chạy thì ghi mất cữ, không xả bù khi trở lại. Mỗi lệnh về sau có `requestId`/thời hạn, thiết bị từ chối lệnh trùng/quá hạn; không dùng retained feed command. | MQTT/Node-RED chưa triển khai. Không thêm lịch cục bộ ESP32 trong slice hiện tại. |
+
+[TowerPro](https://towerpro.com.tw/product/mg996R/) ghi dòng stall MG996R chính hãng 1,4 A; [Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html) lưu ý xung dòng khi ESP32 phát RF có thể làm sụt rail 3,3 V và khuyến nghị nguồn/đệm phù hợp. Hai thông số này **không** đủ để kết luận adapter 5 V 3 A đang dự toán sẽ reset máy; phải đo cả đường dây, bộ ổn áp trên bo và tải thực. [MQTT 5.0 của OASIS](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html) cho phép bản tin QoS 1 được nhận lặp, nên `requestId`/chống xả trùng là trách nhiệm ứng dụng khi triển khai W4.
+
+Phân loại ca kẹt trên mẫu hạt thật:
+
+| Dấu hiệu quan sát | Nguyên nhân cần phân biệt | Cách kiểm tra |
+|---|---|---|
+| Servo không tới góc đặt hoặc rung/khựng | Thiếu mô-men, nguồn sụt, tay đòn quá dài, ma sát cửa | Quay video cửa và servo; đo điện áp nguồn khi tải; thử cùng cửa với thùng gần rỗng và 2–2,5 kg |
+| Servo/cửa mở đúng nhưng không có hạt rơi | Hạt tạo cầu phía trên miệng phễu, cửa/ống quá hẹp hoặc đường hạt tắc | Quan sát vùng trên cửa qua cửa sổ/thùng trong; thử các cỡ và hình dạng hạt, phễu đầy/gần cạn |
+| Hạt rơi nhưng cửa không đóng kín/rò hạt | Hạt bị kẹp tại mép cửa, hình dạng cửa, độ hở, vị trí hành trình | Kiểm tra hạt bị nghiền, hạt lọt mép, lượng rò sau khi đóng; không tăng lực trước khi sửa hình học |
+| Servo chạy và log báo thành công nhưng chén không tăng khối lượng | Hết hạt, kẹt phía trên, rơi lệch chén, hoặc cân lỗi | Kiểm tra chén/cân và đường hạt; log trạng thái `NO_FOOD_DELIVERED` chỉ là dấu hiệu, chưa đủ để kết luận một nguyên nhân duy nhất |
+
+[TowerPro công bố MG996R](https://towerpro.com.tw/product/mg996R/) có mô-men **stall** 9,4 kg·cm ở 4,8 V / 11 kg·cm ở 6 V, dòng khi stall 1,4 A; đây là thông số của hàng chính hãng, chưa xác nhận cho chiếc servo nhóm mua hoặc cho cơ cấu thật. [Jenike & Johanson](https://jenike.com/solutions/solve-or-prevent-poor-flow/) giải thích cầu hạt có thể hình thành **trên** cửa phễu; tăng lực cho cửa không mở được cầu hạt ở vị trí khác. [Trixie](https://backend.trixie.de/de/public/pdf/download/749208/) lưu ý hạt quá lớn/dẹt/nhiều vụn có thể kẹt; [Catit](https://www.catit.com/products/catit-pixi-smart-feeder/) xử lý bằng cả hình học cơ cấu, vách quét mềm và quay ngược khi tắc, chứ không chỉ dùng motor khỏe.
+
+**Quyết định thử nghiệm:** dùng đúng hạt người dùng sẽ đo ở nhà, thử cửa dưới tải gần rỗng và tải mục tiêu, ghi góc thực/gram rơi/lần kẹt/điện áp. Nếu xác nhận thiếu mô-men sau khi nguồn và hình học ổn, mới so servo khác. Không coi Wokwi là phép thử kẹt cơ khí.
+
+## 5. Công việc kế tiếp và quyền sửa
+
+1. **Control:** duy trì file này, `STATUS.md`, quyết định của người dùng và nguồn; chuẩn bị prompt cho `grill`, `implement`, `review`. Control không tự gửi tin nhắn sang ba session; người dùng tự chuyển prompt.
+2. **Grill:** kiểm tra giả thuyết servo khỏe, tiêu chí chọn cơ cấu/cảm biến và thử nghiệm ít tốn kém; đề xuất quyết định với trade-off, không sửa firmware hoặc tự chốt kiến trúc.
+3. **Implement:** sau khi đọc file này, làm slice W3/V2 hẹp trên bản code hiện có: HX711 mô phỏng ở chén, đọc/đánh dấu hợp lệ, từ chối xả khi còn hạt trên ngưỡng thử nghiệm; giữ W2 snapshot và hành vi FEED/FAULT. Không viết lại toàn bộ hoặc tự đổi servo/cơ cấu/capacity.
+4. **Review:** sau một checkpoint implement cố định, đối chiếu với brief, quyết định đã chốt, test và bằng chứng. Phân biệt lỗi code, lỗi mô phỏng, rủi ro phần cứng chưa kiểm chứng và thiếu bằng chứng. Không tự sửa cùng file với implement.
+
+Mỗi session đọc file này lúc bắt đầu và khi nhận lượt mới, rồi trả về: **quyết định đề xuất hoặc file đã sửa, lệnh/test thực chạy, kết quả, giới hạn, và việc còn mở**. Chỉ session control nhập quyết định mới vào bảng D-xx khi người dùng xác nhận. Không commit/push, mua linh kiện hay đổi kiến trúc lớn nếu người dùng chưa yêu cầu.
+# IMPLEMENT_UI_STAGE3 — port the approved Stage 3 design onto the MyPet dashboard tab
+
+**Role:** Implement, started by Control under D-29. **User approved the port on 16/11/2026** (design only;
+production promotion is a separate user decision).
+
+**Base:** `work/ui-datefix-20261115-r2/flows-datefix-r2.json`
+sha256 `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`, 144 nodes (Review r2 PASS WITH INFO,
+not yet promoted; production is still `9602245e…`). Verify the hash first; stop if it differs.
+**Design source:** `prototypes/mypet-stage3/index.html` (static, sample data) and its screenshots in
+`prototypes/mypet-stage3/visual-qa/`. Read `SOURCE_OF_TRUTH.md` D-29, D-30 and the 15/11 DATEFIX entry first.
+**Work dir:** `work/ui-stage3-20261116/`. Never edit the base, the runtime volume or production.
+
+## Goal
+
+Replace the look and layout of the `mytab` (MyPet) dashboard tab with the Stage 3 design while every existing
+behaviour keeps working. The cat's name is **Mun**. node-red-dashboard stays 3.6.6 (AngularJS). No new
+dependencies, no Dashboard 2.0.
+
+## Phase 0 — data map (write it before coding)
+
+For every element of the prototype, find the real source in the flow and record it in the report:
+hero sentence and next meal (schedule crons 07:00/18:00 VN, today's cycles), connection chip (status/freshness),
+hopper % and Mới/Cũ (telemetry level, freshness, retained handling), "Hôm nay" amount, feed button and its
+three steps (command → ACK → done/timeout path), meal calendar 7/30 days (Port B `range-rows` via `hist-router`,
+source manual/schedule, NULL grams), hopper line and "đủ khoảng N ngày" (what level history actually exists:
+`chart-level` is in-memory; say what survives a restart), developer panel (state, seq, uptime, freshness,
+blocked commands, unknown outcomes, resolve dropdown + button, test-schedule button).
+Where the flow has no honest source, do **not** invent one: show the element in its empty/unknown state, or drop
+it, and list it as a gap. In particular: no projection or "N ngày" unless derived from stored data with a stated
+rule; no grams without a measured value; NULL grams render "Chưa cân", never 0 g.
+
+## Scope
+
+1. New `ui_template` node(s) on `mytab` rendering the hero (Mun, sentence, feed button with steps, feeder
+   cross-section canvas, hopper % and today's amount), the meal calendar with 7/30 toggle and per-day detail,
+   the hopper card, and the closed "Dành cho nhà phát triển" panel. One theme template for tokens/fonts.
+   Light only is acceptable for this slice if dark mode would need dashboard-wide theme work; say which.
+2. **Behaviour must be preserved exactly:**
+   - The feed button sends to `fn-build-cmd` a message identical in shape to what `btn-feed` sends today
+     (topic/payload/fields); same for the test-schedule button. Offline/stale guard stays in `fn-build-cmd`;
+     the UI also disables the button when the device is offline, but never as the only guard.
+   - Unknown-outcome resolve (`sel-resolve` + `btn-resolve` → `fn-resolve`) still works, now inside the
+     developer panel, with the same request-id values.
+   - History queries go through the existing request path, `hist-router` and batch/late-drop logic. The 7/30
+     toggle replaces the two date pickers for this tab; reuse `parseVn`/VN-day rules from the datefix slice.
+     Keep the 30 s auto refresh behaviour; DATEFIX-F2 becomes moot only if the toggle owns the range, say so.
+   - Retained/last-known values are never shown as fresh ("Cũ", greyed).
+3. Old widgets on `mytab` that the new templates replace: remove them or move them to a hidden group; list each
+   id and what replaced it. Do not touch the old practice tab `Env` or `b10k27test.mq0`.
+4. Copy rules (user decision, strict): owner's voice, short. "cho ăn" not "xả"; "Mới"/"Cũ"; "Lỡ bữa";
+   "Mất kết nối"; "Chưa cân". Technical words only inside the developer panel. Vietnamese with full diacritics.
+5. Fonts: Be Vietnam Pro via Google Fonts link is allowed with the full fallback stack; the page must stay
+   correct when offline (fallback font).
+6. Motion: only the user-triggered kibble drop and step progress; honour `prefers-reduced-motion`.
+
+## Hard constraints
+
+Do not change `fn-build-cmd` logic, any `tg-*` node, SQL/writer module, schema, MQTT topics or broker configs,
+schedule crons, ledger rules. No container start/stop, no network, no Telegram, no MQTT publish, no feed command,
+no secrets (`mosquitto/private/` off limits), no commit/push.
+
+## Deliverables under `work/ui-stage3-20261116/`
+
+- `flows-stage3.json`, `build-stage3.mjs` (idempotent from the base), `source-flow.json` (byte-identical base).
+- `DATA_MAP.md` (Phase 0), `UI_STAGE3_REPORT.md` in Vietnamese: delta ids (added/changed/removed), data map
+  summary, gaps, what is NOT proven (real render, Angular runtime, device), promote order (flow only, writer and
+  schema unchanged, backup + rollback).
+- `tests/stage3.mjs`: run every new/changed function node with fake inputs; assert the feed/test-schedule/resolve
+  messages are identical to the base widgets' output; NULL grams never become 0; offline disables feed in UI;
+  retained values marked old; 7/30 ranges map to correct VN days; every node outside the declared delta is
+  byte-identical to the base (raw object slices, not JSON.stringify). Evaluate any Angular template expressions
+  with AngularJS `$parse` from the dashboard 3.6.6 package in the local npm cache if available offline; otherwise
+  say so.
+- `preview/stage3-preview.html`: a standalone page that renders the new template markup with sample data so
+  Control can screenshot it (no Node-RED needed; a tiny shim for the template's `msg`/`send` is fine).
+- `evidence/tests.stdout.txt`, `evidence/STAGE3_STAGE.json`, `STAGE3_MANIFEST.sha256`.
+
+## Stop
+
+Reply with candidate sha256, node count, delta ids, gaps and test totals. Do not deploy. Timebox 75 minutes.
+
+exec
+/bin/zsh -lc "rg -n -i 'stage.?3|mass.history|upgrade.mass' /Users/khoado/.codex/memories/MEMORY.md" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+334:scope: coordinate load-cell/HX711 mass-history work, isolated trials, reviewed UI promotion, and Wokwi debugging through bounded Control/Implement/Review checkpoints; use when deciding what is actually accepted or choosing the next gated slice
+
+exec
+/bin/zsh -lc "rg -n 'D-29|D-30|DATEFIX|2026-11-16 11:30' SOURCE_OF_TRUTH.md" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+exec
+/bin/zsh -lc "sed -n '325,350p' /Users/khoado/.codex/memories/MEMORY.md" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+68:- **D-29, người dùng xác nhận 15/11 (sáng):** Control **tự delegate** sang Implement/Review, không còn
+76:  D-29 **không** nới cổng promote: deploy production, migration, Telegram/MQTT thật, lệnh cho ăn và
+78:- **D-30, người dùng xác nhận 15/11 (trưa):** đổi ưu tiên sang **phần mềm trước**. Phần cứng chỉ là
+97:### 2026-11-16 11:30 — Stage 3 (mèo Mun) duyệt hướng, bắt đầu port
+107:### 2026-11-15 10:20 — Slice UI DATEFIX: Control delegate theo D-29, Review r2 PASS WITH INFO, CHƯA promote
+114:  (`REVIEW_UI_DATEFIX.md`): **FAIL** vì DATEFIX-F1 (P2): placeholder toàn dòng che `sensor_fault` khi
+120:  Review r2 (`REVIEW_UI_DATEFIX_R2.md`): **PASS WITH INFO**, F1 đóng bằng `$parse` AngularJS 1.8.3 lấy từ
+122:- **Còn mở:** DATEFIX-F2 (P3, có sẵn từ base): `hist-ui-tick` 30 giây gọi `fn-hist-query` xóa
+124:  chấp nhận hay mở slice riêng. DATEFIX-R2-INFO1 (P3): test Implement dùng VM JavaScript, bỏ lọt cú pháp
+159:- **Handoff đã soạn, chưa gửi, chưa có kết quả:** `IMPLEMENT_UI_DATEFIX_PROMPT.md` và
+160:  `REVIEW_UI_DATEFIX_PROMPT.md` trong `.agent/tasks/upgrade-mass-history-20261024/`; thư mục làm việc dự kiến
+
+ succeeded in 0ms:
+- Run `package-prototype.py` only after the final clean commit: it refuses a dirty checkout, verifies marker/fixture/font hashes, writes an external package, freeze manifest, and ZIP. Commit `f10435ad39d5530cb07376024c457880b9a60c4d` produced 75 files and 40 R2 screenshots with matching source/package/archive hashes. [Task 1]
+
+## Failures and how to do differently
+
+- Symptom: passing implementation/browser checks are reported as technical closure -> independent delta Review is still `PENDING`; real-device, screen-reader, cross-browser, 200% zoom, live API, and production integration checks were not run. [Task 1]
+- Symptom: preservation asserts the whole main checkout status is unchanged -> compare HEAD and tracked diff separately from untracked task directories; record unrelated untracked entries and leave them untouched. [Task 1]
+
+# Task Group: IoT_MyPet Control checkpoints, isolated history, UI promotion, and Wokwi boundaries
+
+scope: coordinate load-cell/HX711 mass-history work, isolated trials, reviewed UI promotion, and Wokwi debugging through bounded Control/Implement/Review checkpoints; use when deciding what is actually accepted or choosing the next gated slice
+applies_to: cwd=/Users/khoado/Documents/ChatGPT/IoT_MyPet; reuse_rule=checkpoint hashes and local tmux/runtime state are point-in-time; inspect current task files and panes before acting, and do not turn source, isolated-test, or UI-runtime evidence into full MQTT/Wokwi E2E, hardware, physical-grams, or manual acceptance
+
+## Task 1: Define Control role, private-broker scope, and human gates, success
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-19T02-48-00-IqFW-iot_mypet_control_s0_review_dispatch.md (cwd=/Users/khoado/Documents/ChatGPT/IoT_MyPet, rollout_path=/Users/khoado/.codex/sessions/2026/10/19/rollout-2026-10-19T09-48-00-01a1520f-0c7f-7021-87c2-79bbc427b110.jsonl, updated_at=2026-10-25T05:16:26+00:00, thread_id=01a1520f-0c7f-7021-87c2-79bbc427b110, Control scope and checkpoint-A decisions)
+
+### keywords
+
+- Control, Implement, Review, checkpoint-A, D-13, D-20, private broker, TLS/auth, HX711, load-cell, dispensedG, M1, M2, M3, Stage 1, UI A/B/C
+
+## Task 2: Review A, S0 planning repair, and independent Review S0 dispatch, partial
+
+### rollout_summary_files
+
+
+exec
+/bin/zsh -lc 'ls -la work/ui-stage3-20261116; ls work/ui-datefix-20261115-r2' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+ls: work/ui-stage3-20261116: No such file or directory
+DATEFIX_R2_MANIFEST.sha256
+UI_DATEFIX_R2_REPORT.md
+build-datefix-r2.mjs
+evidence
+flows-datefix-r2.json
+source-flow.json
+tests
+
+exec
+/bin/zsh -lc 'shasum -a 256 work/ui-datefix-20261115-r2/flows-datefix-r2.json && wc -c prototypes/mypet-stage3/index.html' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271  work/ui-datefix-20261115-r2/flows-datefix-r2.json
+   32852 prototypes/mypet-stage3/index.html
+
+codex
+Hash của base khớp chính xác với prompt. Mình đang đối chiếu các đường dữ liệu và widget hiện có trước khi viết data map; candidate DATEFIX này vẫn chưa được promote.
+exec
+/bin/zsh -lc 'cat work/ui-datefix-20261115-r2/UI_DATEFIX_R2_REPORT.md' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+# UI DATEFIX R2 — báo cáo Implement
+
+- Quy tắc: thiếu `event` hoặc `state` thì hiện “Chưa có dữ liệu”; khi có trường chính, giữ nguyên trường đó và hiện “—” tại từng trường phụ thiếu. `null`, `undefined` và chuỗi rỗng được coi là thiếu; số 0 được giữ. Đơn vị `s` của uptime được giữ cả khi giá trị là “—”.
+- So với r1: chỉ `text-event.format` và `text-status.format` thay đổi. Hai node ngày mới, hai picker và `fn-resolve-options` giữ nguyên. DATEFIX-F2 không được sửa.
+- So với base 142 node: thêm `inject-hist-vn-today`, `fn-hist-vn-today`; sửa `text-event`, `text-status`, `fn-resolve-options`; 144 node. So sánh raw JSON xác nhận các object node khác giữ nguyên từng byte. `source-flow.json` bằng từng byte với base.
+- `node tests/datefix-r2.mjs`: 20/20 PASS. Chạy builder hai lần cho cùng SHA-256 `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`.
+- Kiểm thử là VM/source cục bộ; chưa chứng minh render dashboard/browser, Node-RED runtime, nhập ngày bằng tay, SQL, MQTT, thiết bị hoặc gram thực tế. Chưa Review độc lập r2 hay deploy. Giới hạn 30 giây DATEFIX-F2 vẫn như Review r1 nêu.
+
+exec
+/bin/zsh -lc "rg -n 'script|canvas|Mun|calendar|lịch|Hôm nay|function|const |let ' prototypes/mypet-stage3/index.html" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+7:/* Layout: Mun first. One sentence about her day and the feed button, beside a solid cross-section of the feeder.
+8:   Below, one picture replaces timeline, bar chart, table and recent list: a meal calendar where every row is a day
+87:.twin canvas{position:absolute;inset:0;width:100%;height:100%}
+96:/* Meal calendar */
+207:      <div class="who"><span class="cat" aria-hidden="true"><i></i><i></i></span><div><b>Mun</b><span>Mèo, 2 bữa mỗi ngày</span></div></div>
+210:        <button class="btn" id="feedBtn" type="button">Cho Mun ăn ngay</button>
+216:      <canvas id="cv" role="img" aria-label="Hình cắt máy cho ăn: thùng hạt phía trên, chén phía dưới"></canvas>
+218:      <div class="lab bowl"><span>Hôm nay</span><b id="todayAmt"></b></div>
+266:<script>
+267:(function(){
+268:  var $=function(id){return document.getElementById(id)};
+272:  var GOAL=40, A0=300, A1=1320; // calendar window 05:00–22:00
+274:  function p2(n){return (n<10?'0':'')+n}
+275:  function now(){var d=new Date(Date.now()+7*3600e3);return {h:d.getUTCHours(),m:d.getUTCMinutes(),ms:d.getTime(),mins:d.getUTCHours()*60+d.getUTCMinutes()}}
+276:  function dayAt(n,back){var d=new Date(n.ms-back*864e5);return {dow:d.getUTCDay(),dd:p2(d.getUTCDate()),mm:p2(d.getUTCMonth()+1)}}
+277:  function fmtLeft(mins){var h=Math.floor(mins/60),m=mins%60;return (h?h+' giờ ':'')+m+' phút'}
+278:  function hm(mins){return p2(Math.floor(mins/60))+':'+p2(mins%60)}
+279:  function rng(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+282:  function history(n){
+286:      MEALS.forEach(function(m){
+295:    MEALS.forEach(function(m){
+300:    S.extras.forEach(function(x){t.push({t:x,name:'Cho ăn thêm',k:'extra',s:'done',g:S.scale?20:null})});
+301:    t.sort(function(a,b){return a.t-b.t});
+305:  function sumDay(d){var g=0,done=0,miss=0,measured=0;d.meals.forEach(function(m){if(m.s==='done'){done++;if(m.g!=null){g+=m.g;measured++}}else if(m.s==='missed')miss++});return {g:g,done:done,miss:miss,measured:measured}}
+309:  (function(){
+315:  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+316:  function fit(){var dpr=window.devicePixelRatio||1,b=cv.getBoundingClientRect();cv.width=Math.round(b.width*dpr);cv.height=Math.round(b.height*dpr);cx.setTransform(cv.width/CW,0,0,cv.height/CH,0,0)}
+317:  function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+318:  function kib(x,y,r,t,c1,c2){cx.beginPath();cx.ellipse(x,y,r*1.12,r*.88,t*3.14,0,6.283);cx.fillStyle=t>.62?c2:c1;cx.fill()}
+319:  function draw(){
+335:    fall.forEach(function(p){kib(p.x,p.y,p.r,p.t,c1,c2)});
+343:    cx.strokeStyle=g5;cx.lineWidth=1;[0,.5,1].forEach(function(f){var y=154-f*118;cx.beginPath();cx.moveTo(152,y);cx.lineTo(160,y);cx.stroke()});
+345:  function setTwin(pct,pieces){siloN=Math.round(silo.length*pct/100);bowlN=Math.min(bowl.length,pieces);draw()}
+346:  function drop(count,done){
+349:    function tick(t){
+353:      fall=fall.filter(function(p){p.vy+=.55;p.y+=p.vy;p.x+=(p.tx-p.x)*.1;if(p.y>=p.ty){bowlN=Math.min(bowl.length,bowlN+1);return false}return true});
+361:  function render(){
+363:    T.meals.forEach(function(m){if(m.s==='wait'&&!next)next=m});
+367:    var sched=T.meals.filter(function(m){return m.k!=='extra'});
+368:    var sd=sched.filter(function(m){return m.s==='done'}).length, sm=sched.filter(function(m){return m.s==='missed'}).length;
+369:    $('title').textContent=sm?('Mun lỡ '+sm+' bữa hôm nay'):!on?'Máy đang mất kết nối':sd===2?'Mun đã ăn đủ 2 bữa hôm nay':sd?'Mun đã ăn bữa sáng':'Mun chưa tới bữa nào hôm nay';
+371:    if(!on) lead='Máy đang mất kết nối nên '+(next?next.name.toLowerCase()+' lúc '+hm(next.t)+' có thể bị lỡ.':'chưa cho Mun ăn được.')+' Kiểm tra nguồn điện và Wi‑Fi của máy.';
+374:    if(!S.busy){btn.disabled=!on;btn.textContent='Cho Mun ăn ngay';$('steps').hidden=true;
+375:      $('feedNote').textContent=on?(S.extras.length?'Đã cho ăn thêm lúc '+hm(S.extras[S.extras.length-1])+'.':'Thêm một bữa ngoài lịch.'):'Cần máy kết nối lại mới cho ăn được.'}
+383:  function pos(mins){return ((Math.min(A1,Math.max(A0,mins))-A0)/(A1-A0)*100).toFixed(2)+'%'}
+384:  function renderCal(n,H){
+387:    rows.forEach(function(d){d.meals.forEach(function(m){if(m.s==='done'){meals++;if(m.g!=null){g+=m.g;measured++}if(m.k==='extra')extra++}else if(m.s==='missed')miss++})});
+390:    [6,9,12,15,18,21].forEach(function(x){h+='<span style="left:'+pos(x*60)+'">'+p2(x)+':00</span>'});
+392:    rows.forEach(function(d,i){
+394:      var label=d.back===0?'Hôm nay':d.back===1?'Hôm qua':DS[dy.dow];
+397:      [6,12,18].forEach(function(x){h+='<i class="gl" style="left:'+pos(x*60)+'"></i>'});
+398:      d.meals.forEach(function(m,j){
+405:      h+='</span><span class="tot">'+(S.scale?(s.measured?s.g+' g':'Chưa cân'):s.done+'/'+(s.done+s.miss+d.meals.filter(function(m){return m.s==='wait'}).length))+
+408:        d.meals.forEach(function(m){h+='<div><time>'+hm(m.t)+'</time><span>'+m.name+(m.s==='missed'?' <span class="miss">lỡ bữa</span>':m.s==='wait'?' <span class="sub">chưa tới</span>':'')+
+419:  function renderFood(n,on,pct){
+421:    $('foodBig').textContent=on?('Đủ cho Mun khoảng '+days+' ngày'):'Chưa rõ còn bao nhiêu';
+424:    var pts=LV.map(function(v,i){return [l+stepW*i,t+ph*(1-v/100)]});
+425:    var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+428:    [0,50,100].forEach(function(v){var y=t+ph*(1-v/100);svg+='<line class="grid" x1="'+l+'" x2="'+(w-r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+v+'%</text>'});
+436:  function renderDev(on,n){
+437:    function kv(id,o){$(id).innerHTML=Object.keys(o).map(function(k){return '<dt>'+k+'</dt><dd>'+o[k]+'</dd>'}).join('')}
+446:  $('feedBtn').addEventListener('click',function(){
+449:    $('steps').hidden=false;btn.disabled=true;btn.textContent='Đang cho Mun ăn…';$('feedNote').textContent='';S.busy=true;
+450:    setTimeout(function(){li[0].dataset.on='1'},60);
+451:    setTimeout(function(){li[1].dataset.on='1';
+452:      drop(10,function(){li[2].dataset.on='1';S.extras.push(now().mins);
+453:        setTimeout(function(){S.busy=false;render()},900)})},650);
+455:  $('cal').addEventListener('click',function(e){var b=e.target.closest('.crow');if(!b||S.range===30)return;
+457:  function seg(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b||S.busy)return;
+458:    Array.prototype.forEach.call($(id).children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});fn(b.dataset.v);render()})}
+459:  seg('range',function(v){S.range=+v});
+460:  seg('sConn',function(v){S.conn=v});
+461:  seg('sScale',function(v){S.scale=v==='1'});
+463:  window.addEventListener('resize',function(){fit();draw()});
+466:  setInterval(function(){if(!S.busy)render()},30000);
+468:</script>
+
+exec
+/bin/zsh -lc "node -e 'const a=require(\"./work/ui-datefix-20261115-r2/flows-datefix-r2.json\"); for(const n of a) console.log(n.id, n.type, JSON.stringify(n.name||n.label||\"\"), n.group||\"\",JSON.stringify(n.wires||[]));' " in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+f6f2187d.f17ca8 tab "flow_01"  []
+7f3a1b2c9d4e5f61 tab "MyPet"  []
+b10k27test.mq0 mqtt-broker "test.mosquitto.org"  []
+a7tabenv.01 ui_tab "Env"  []
+b7groupth.02 ui_group "TempHumid"  []
+fbeedbf068738124 ui_base ""  []
+mytab ui_tab "MyPet · Chăm bữa ăn"  []
+mygroup ui_group "Mức hạt"  []
+a1b2c3d4.ef567891 tls-config "MyPet private CA"  []
+mp-header-group ui_group ""  []
+mp-control-group ui_group "Điều khiển"  []
+mp-chart-group ui_group "Mức hạt theo thời gian"  []
+mp-schedule-group ui_group "Lịch & thông báo"  []
+mp-history-group ui_group "Hoạt động gần đây"  []
+mp-resolve-group ui_group "Kiểm tra lệnh chưa rõ kết quả"  []
+mp-details-group ui_group "Thông tin thiết bị"  []
+e7a1c201.4f5b6d inject "env inject"  [["d4e5f607.18ab2c"]]
+d4e5f607.18ab2c debug "env debug"  []
+c3d4e5f6.a7b8c9 http in "env http in"  [["d4e5f6a7.b8c9d0","e5f6a7b8.c9d0e1"]]
+d4e5f6a7.b8c9d0 debug "http debug"  []
+e5f6a7b8.c9d0e1 http response "http 200"  []
+c27iotmqtt.in1 mqtt in "env mqtt in"  [["d27mqttdbg.out1","e27funcparse.01"]]
+d27mqttdbg.out1 debug "mqtt debug"  []
+e27funcparse.01 function "parse env"  [["f27parsedbg.02","c7chartht.03"]]
+f27parsedbg.02 debug "parsed debug"  []
+c7chartht.03 ui_chart "temp humid chart" b7groupth.02 [[]]
+in-telemetry mqtt in "telemetry"  [["fn-telemetry"]]
+fn-telemetry function "validate + stale"  [["mp-ui-model"],["mp-chart-value"],["text-state","text-updated","dbg-telemetry"]]
+tpl-level ui_template "Mức hạt" mygroup [[]]
+text-state ui_text "Trang thai" mp-details-group []
+text-updated ui_text "Cap nhat" mp-details-group []
+chart-level ui_chart "Lich su muc hat" mp-chart-group [[]]
+dbg-telemetry debug "telemetry"  []
+in-event mqtt in "event"  [["fn-event"]]
+fn-event function "event -> alert/history"  [["text-event","dbg-event"],["toast-alert","fn-telegram"],["toast-recover"],["tpl-history"]]
+text-event ui_text "Su kien" mp-details-group []
+dbg-event debug "event"  []
+toast-alert ui_toast "bao loi/het hat"  []
+toast-recover ui_toast "bao phuc hoi"  []
+in-ack mqtt in "ack"  [["fn-ack"]]
+fn-ack function "correlate ACK"  [["text-ack","fn-telegram"],["tpl-history"],["dbg-ack"],["link-ack"]]
+text-ack ui_text "ACK" mp-control-group []
+dbg-ack debug "ack"  []
+in-status mqtt in "status"  [["fn-status"]]
+text-status ui_text "Ket noi" mp-details-group []
+dbg-status debug "status"  []
+btn-feed ui_button "Cho an ngay" mp-control-group [["fn-build-cmd"]]
+btn-testsched ui_button "Chay lich test" mp-control-group [["fn-build-cmd"]]
+sched-morning inject "Lich 07:00 VN (00:00 UTC)"  [["fn-build-cmd"]]
+sched-evening inject "Lich 18:00 VN (11:00 UTC)"  [["fn-build-cmd"]]
+fn-build-cmd function "build feed cmd"  [["out-cmd","tg-feed-reply"],["tpl-history"],["dbg-cmd"],["text-blocked","tg-blocked-reply"],["link-pending"]]
+out-cmd mqtt out "feed cmd (no retain)"  []
+dbg-cmd debug "cmd"  []
+sweep-tick inject "Sweep timeout 5s"  [["fn-sweep"]]
+fn-sweep function "ACK timeout TTL + 15 s grace"  [["text-timeout"],["tpl-history"],["link-timeout"]]
+text-timeout ui_text "Timeout" mp-details-group []
+tpl-history ui_template "Lịch sử hoạt động" mp-history-group [[]]
+fresh-tick inject "Freshness 5s"  [["fn-freshness","fn-status-age"]]
+fn-freshness function "stale transition"  [["text-freshness"],["tpl-history"]]
+text-freshness ui_text "Do tuoi du lieu" mp-details-group []
+fn-status function "device status -> last seen"  [["text-status","dbg-status"]]
+fn-status-age function "status age"  [["text-status-age"]]
+text-status-age ui_text "Tuoi status" mp-details-group []
+text-blocked ui_text "Lenh bi chan" mp-control-group []
+inject-resolve-refresh inject "Refresh unknown list 5s"  [["fn-resolve-options"]]
+fn-resolve-options function "unknown requestIds"  [["sel-resolve","text-unknown"]]
+sel-resolve ui_dropdown "Chon lenh unknown" mp-resolve-group [["fn-resolve"]]
+btn-resolve ui_button "Xac nhan resolve" mp-resolve-group [["fn-resolve"]]
+fn-resolve function "operator resolve unknown"  [["text-unknown"],["tpl-history"],["dbg-resolve"],["link-resolve"]]
+dbg-resolve debug "resolve"  []
+text-unknown ui_text "Unknown outcomes" mp-resolve-group []
+fn-telegram function "format Telegram msg"  [["http-telegram"]]
+http-telegram http request "Send to Telegram"  [[]]
+mp-theme ui_template "MyPet styles"  [[]]
+mp-header ui_template "MyPet header" mp-header-group [[]]
+mp-control ui_template "Feed controls guidance" mp-control-group [[]]
+mp-schedule ui_template "Meal schedule" mp-schedule-group [[]]
+mp-chart-value function "Valid telemetry to numeric chart"  [["chart-level"]]
+mp-resolve-help ui_template "Unknown outcome guidance" mp-resolve-group [[]]
+mp-ui-tick inject "Refresh UI state every 2s"  [["mp-ui-model"]]
+mp-ui-model function "Read-only dashboard presentation state"  [["mp-header","tpl-level","mp-control","mp-schedule"],["btn-feed","btn-testsched"],["btn-resolve"]]
+a1b2c3d4.ef567894 mqtt-broker "MyPet private broker (local)"  []
+hist-tab tab "MyPet History"  []
+hist-db sqlitedb "history-db"  []
+hist-sql-begin sqlite "history begin"  [["hist-writer"]]
+hist-sql-commit sqlite "history commit"  [["hist-writer"]]
+hist-sql-rollback sqlite "history rollback"  [["hist-writer"]]
+hist-sql-read-state sqlite "history read-state"  [["hist-writer"]]
+hist-sql-insert-command sqlite "history insert-command"  [["hist-writer"]]
+hist-sql-accept-command sqlite "history accept-command"  [["hist-writer"]]
+hist-sql-insert-cycle sqlite "history insert-cycle"  [["hist-writer"]]
+hist-sql-complete-command sqlite "history complete-command"  [["hist-writer"]]
+hist-sql-complete-cycle sqlite "history complete-cycle"  [["hist-writer"]]
+hist-sql-fallback-cycle sqlite "history fallback-cycle"  [["hist-writer"]]
+hist-sql-timeout-command sqlite "history timeout-command"  [["hist-writer"]]
+hist-sql-timeout-cycle sqlite "history timeout-cycle"  [["hist-writer"]]
+hist-sql-resolve-command sqlite "history resolve-command"  [["hist-writer"]]
+hist-sql-resolve-cycle sqlite "history resolve-cycle"  [["hist-writer"]]
+hist-sql-fail sqlite "history fail"  [["hist-writer"]]
+hist-sql-hourly sqlite "history hourly"  [["hist-writer"]]
+hist-sql-daily sqlite "history daily"  [["hist-writer"]]
+hist-sql-range sqlite "history range"  [["hist-writer"]]
+hist-sql-unknown sqlite "history unknown"  [["hist-writer"]]
+hist-sql-request sqlite "history request"  [["hist-writer"]]
+hist-sql-all sqlite "history all"  [["hist-writer"]]
+hist-sql-counts sqlite "history counts"  [["hist-writer"]]
+hist-sql-schema sqlite "history schema"  [["hist-writer"]]
+hist-writer mypet-history-writer "history writer"  [["hist-router"],["hist-debug","fn-hist-ui-result"]]
+hist-router mypet-sql-router "history sql router"  [["hist-sql-begin"],["hist-sql-commit"],["hist-sql-rollback"],["hist-sql-read-state"],["hist-sql-insert-command"],["hist-sql-accept-command"],["hist-sql-insert-cycle"],["hist-sql-complete-command"],["hist-sql-complete-cycle"],["hist-sql-fallback-cycle"],["hist-sql-timeout-command"],["hist-sql-timeout-cycle"],["hist-sql-resolve-command"],["hist-sql-resolve-cycle"],["hist-sql-fail"],["hist-sql-hourly"],["hist-sql-daily"],["hist-sql-range"],["hist-sql-unknown"],["hist-sql-request"],["hist-sql-all"],["hist-sql-counts"],["hist-sql-schema"],["hist-sql-range-rows"]]
+hist-catch catch "history SQL Catch"  [["hist-writer"]]
+hist-debug debug "history result"  []
+link-pending link out "fn-build-cmd history"  []
+link-ack link out "fn-ack history"  []
+link-timeout link out "fn-sweep history"  []
+link-resolve link out "fn-resolve history"  []
+hist-link-in link in "lifecycle link in"  [["hist-writer"]]
+hist-db-group ui_group "Lịch sử cân"  []
+fn-hist-query function "history UI query"  [["hist-writer"],["fn-hist-ui-result"]]
+fn-hist-ui-result function "history UI result"  [["ui-hist-daily"],["ui-hist-hourly"],["ui-hist-today"],["ui-hist-week"],["ui-hist-unknown"],["ui-hist-error"],["ui-hist-ledger"]]
+hist-ui-tick inject "history UI refresh 30s"  [["fn-hist-query"]]
+ui-hist-refresh ui_button "hist refresh" hist-db-group [["fn-hist-query"]]
+ui-hist-today ui_text "hist today" hist-db-group []
+ui-hist-week ui_text "hist week" hist-db-group []
+ui-hist-unknown ui_text "hist unknown" hist-db-group []
+ui-hist-daily ui_template "Lịch sử theo ngày" hist-db-group []
+ui-hist-hourly ui_template "Lịch sử theo giờ" hist-db-group []
+ui-hist-error ui_template "hist error" hist-db-group []
+ui-hist-from ui_date_picker "hist from" hist-db-group [["fn-hist-setrange"]]
+ui-hist-to ui_date_picker "hist to" hist-db-group [["fn-hist-setrange"]]
+ui-hist-range-btn ui_button "hist range" hist-db-group [["fn-hist-range-query"]]
+fn-hist-setrange function "history set range"  []
+fn-hist-range-query function "history range query"  [["hist-writer"],["fn-hist-ui-result"]]
+hist-sql-range-rows sqlite "history range rows"  [["hist-writer"]]
+ui-hist-ledger ui_template "Từng cữ" hist-db-group [[]]
+tg-poll-tick inject "Telegram poll 4s"  [["tg-poll"]]
+tg-poll function "build getUpdates"  [["tg-getupdates"]]
+tg-getupdates http request "Telegram getUpdates"  [["tg-dispatch"]]
+tg-dispatch function "Telegram dispatch"  [["fn-build-cmd"],["http-telegram"]]
+tg-menu-tick inject "Telegram menu once"  [["tg-menu"]]
+tg-menu function "register commands"  [["http-telegram"]]
+tg-feed-reply function "reply feed request id"  [["http-telegram"]]
+tg-blocked-reply function "reply blocked reason"  [["http-telegram"]]
+inject-hist-vn-today inject "VN today at startup and midnight"  [["fn-hist-vn-today"]]
+fn-hist-vn-today function "VN today for date pickers"  [["ui-hist-from"],["ui-hist-to"]]
+
+exec
+/bin/zsh -lc "ls -la work/ui-datefix-20261115-r2/tests && rg -n 'angular|parse|cache' work/ui-datefix-20261115-r2/tests" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+total 16
+drwxr-xr-x@ 3 khoado  staff    96 Nov 15 09:57 .
+drwxr-xr-x@ 9 khoado  staff   288 Nov 15 09:57 ..
+-rw-r--r--@ 1 khoado  staff  6160 Nov 15 09:57 datefix-r2.mjs
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:7:const base=JSON.parse(readFileSync(resolve(dir,'source-flow.json')));
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:8:const candidate=JSON.parse(readFileSync(resolve(dir,'flows-datefix-r2.json')));
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:9:const r1=JSON.parse(readFileSync(resolve(dir,'../ui-datefix-20261115/flows-datefix.json')));
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:22: const now=Date.parse(instant), state={}; const x=run('fn-hist-vn-today',now,state); assert.equal(x.result.length,2);
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:23: const expected=Date.parse(day+'T05:00:00Z');
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:26: const query=run('fn-hist-range-query',now,state); assert.equal(query.values.histBatch.startUtc,Date.parse(day+'T00:00:00+07:00')); assert.equal(query.values.histBatch.endUtc,Date.parse(day+'T00:00:00+07:00')+86400000); assert.equal(query.sent.length,5);
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:28:test('midnight preserves active applied range and sends nothing',()=>{const state={histRangeActive:true,histFrom:11,histTo:22}; const x=run('fn-hist-vn-today',Date.parse('2026-12-31T17:00:01Z'),state); assert.equal(x.result,null); assert.deepEqual(state,{histRangeActive:true,histFrom:11,histTo:22});});
+work/ui-datefix-20261115-r2/tests/datefix-r2.mjs:29:test('inactive range refreshes across midnight',()=>{const state={histRangeActive:false}; run('fn-hist-vn-today',Date.parse('2026-12-31T16:59:59Z'),state); assert.equal(state.histFrom,Date.parse('2026-12-31T05:00:00Z')); run('fn-hist-vn-today',Date.parse('2026-12-31T17:00:01Z'),state); assert.equal(state.histFrom,Date.parse('2027-01-01T05:00:00Z')); assert.equal(state.histTo,state.histFrom);});
+
+exec
+/bin/zsh -lc "node - <<'NODE'
+const a=require('./work/ui-datefix-20261115-r2/flows-datefix-r2.json'); for (const id of ['btn-feed','btn-testsched','sel-resolve','btn-resolve','mp-ui-model','fn-hist-query','fn-hist-range-query','fn-hist-ui-result','fn-hist-setrange','fn-resolve-options','fn-resolve','fn-telemetry']) console.log('\\n'+id+'\\n'+JSON.stringify(a.find(n=>n.id===id),null,2));
+NODE" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+
+btn-feed
+{
+  "id": "btn-feed",
+  "type": "ui_button",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Cho an ngay",
+  "group": "mp-control-group",
+  "order": 2,
+  "width": 12,
+  "height": 1,
+  "passthru": false,
+  "label": "Cho ăn ngay",
+  "tooltip": "Gửi một lệnh cho ăn khi thiết bị sẵn sàng",
+  "color": "#ffffff",
+  "bgcolor": "#087f8c",
+  "className": "",
+  "icon": "pets",
+  "payload": "manual",
+  "payloadType": "str",
+  "topic": "source",
+  "topicType": "str",
+  "x": 900,
+  "y": 360,
+  "wires": [
+    [
+      "fn-build-cmd"
+    ]
+  ]
+}
+
+btn-testsched
+{
+  "id": "btn-testsched",
+  "type": "ui_button",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Chay lich test",
+  "group": "mp-control-group",
+  "order": 3,
+  "width": 12,
+  "height": 1,
+  "passthru": false,
+  "label": "Thử một cữ theo lịch",
+  "tooltip": "Chỉ thử một cữ, không thay đổi lịch hằng ngày",
+  "color": "#18364b",
+  "bgcolor": "#edf3f7",
+  "className": "",
+  "icon": "schedule",
+  "payload": "schedule",
+  "payloadType": "str",
+  "topic": "source",
+  "topicType": "str",
+  "x": 900,
+  "y": 490,
+  "wires": [
+    [
+      "fn-build-cmd"
+    ]
+  ]
+}
+
+sel-resolve
+{
+  "id": "sel-resolve",
+  "type": "ui_dropdown",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Chon lenh unknown",
+  "label": "Chọn lệnh cần xác nhận",
+  "tooltip": "Danh sach requestId chua biet ket qua (UNKNOWN). Chon 1 requestId roi bam \"Xac nhan resolve\".",
+  "group": "mp-resolve-group",
+  "order": 3,
+  "width": 12,
+  "height": 1,
+  "passthru": true,
+  "options": [
+    {
+      "value": "",
+      "label": ""
+    }
+  ],
+  "payload": "",
+  "topic": "resolve",
+  "topicType": "str",
+  "className": "",
+  "x": 640,
+  "y": 1920,
+  "wires": [
+    [
+      "fn-resolve"
+    ]
+  ]
+}
+
+btn-resolve
+{
+  "id": "btn-resolve",
+  "type": "ui_button",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Xac nhan resolve",
+  "group": "mp-resolve-group",
+  "order": 4,
+  "width": 12,
+  "height": 1,
+  "passthru": false,
+  "label": "Tôi đã kiểm tra thiết bị",
+  "tooltip": "Chỉ xác nhận sau khi đã kiểm tra kết quả thực tế. Không gửi lại lệnh cho ăn.",
+  "color": "#ffffff",
+  "bgcolor": "#8d5a12",
+  "className": "",
+  "icon": "",
+  "payload": "{\"action\":\"resolve\",\"confirm\":true}",
+  "payloadType": "json",
+  "topic": "resolve",
+  "topicType": "str",
+  "x": 900,
+  "y": 620,
+  "wires": [
+    [
+      "fn-resolve"
+    ]
+  ],
+  "info": "Resolution action for an UNKNOWN outcome (P3-2). It NEVER publishes a feed command and NEVER infers a completion: the record becomes resolved_unknown and the outcome stays UNKNOWN. The operator must pick ONE requestId in the select and press this confirm button (explicit confirmation marker). AUTH: this button is only reachable through the AUTHENTICATED dashboard front (unit U3); the Node-RED editor path must stay private."
+}
+
+mp-ui-model
+{
+  "id": "mp-ui-model",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Read-only dashboard presentation state",
+  "func": "const now=Date.now(), last=flow.get('lastTelemetry'), st=flow.get('lastStatus');\nconst d=last&&last.data||{}, age=last?Math.max(0,Math.floor((now-last.at)/1000)):null;\nconst online=flow.get('statusStale')!==true&&flow.get('deviceOnline')!==false&&!!st&&st.state==='online'&&now-st.at>=0&&now-st.at<=45000;\nconst fresh=!!last&&last.live===true&&now-last.at>=0&&now-last.at<=15000;\nconst valid=d.sensorValid===true&&typeof d.levelPct==='number'&&Number.isFinite(d.levelPct)&&d.levelPct>=0&&d.levelPct<=100;\nconst pending=flow.get('pending')||{};\nconst prs=Object.values(pending).filter(Boolean), unknown=prs.filter(p=>p.status==='timeout').length;\nconst busy=prs.some(p=>p.status==='pending'||p.status==='accepted')||d.state==='FEEDING';\nlet gateText='Sẵn sàng cho ăn', canFeed=true;\nif(!online){gateText='Thiết bị chưa trực tuyến. Kiểm tra nguồn và mạng.';canFeed=false;}\nelse if(unknown){gateText='Chưa rõ kết quả lệnh trước. Kiểm tra thực tế trước khi tiếp tục.';canFeed=false;}\nelse if(busy){gateText='Đang xử lý một lệnh. Vui lòng chờ phản hồi.';canFeed=false;}\nelse if(!fresh){gateText='Dữ liệu mức hạt chưa cập nhật. Chờ thiết bị gửi lại.';canFeed=false;}\nelse if(!valid||d.state==='FAULT'){gateText='Cảm biến báo lỗi. Kiểm tra thiết bị trước khi cho ăn.';canFeed=false;}\nelse if(d.levelPct<=5){gateText='Mức hạt quá thấp. Châm thêm hạt để tiếp tục.';canFeed=false;}\nconst ui={online,fresh,hasTelemetry:!!last,canFeed,gateText,unknown,busy,\n ageText:age===null?'Chưa nhận dữ liệu':(!last.live?'Bản lưu từ broker, chưa rõ thời điểm đo':(age===0?'Vừa cập nhật':'Cập nhật '+age+' giây trước')),\n clock:new Date(now).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit'}),\n telegramConfigured:!!(env.get('MYPET_TELEGRAM_BOT_TOKEN')&&env.get('MYPET_TELEGRAM_CHAT_ID'))};\nreturn [{ui,levelValid:valid,level:valid?d.levelPct:undefined},{enabled:canFeed},{enabled:prs.some(p=>p.status==='timeout')}];\n",
+  "outputs": 3,
+  "x": 640,
+  "y": 2310,
+  "wires": [
+    [
+      "mp-header",
+      "tpl-level",
+      "mp-control",
+      "mp-schedule"
+    ],
+    [
+      "btn-feed",
+      "btn-testsched"
+    ],
+    [
+      "btn-resolve"
+    ]
+  ]
+}
+
+fn-hist-query
+{
+  "id": "fn-hist-query",
+  "type": "function",
+  "z": "hist-tab",
+  "name": "history UI query",
+  "func": "flow.set('histRangeActive', false);\nfunction vnTodayStart(ms) {\n  const vn = new Date(ms + 7 * 3600000);\n  return Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()) - 7 * 3600000;\n}\nconst now = Date.now();\nconst todayStart = vnTodayStart(now);\nconst weekStart = todayStart - 6 * 86400000;\nconst batchId = (Number(flow.get('histBatchSeq')) || 0) + 1;\nflow.set('histBatchSeq', batchId);\nflow.set('histBatch', {\n  id: batchId,\n  mode: 'default',\n  expected: ['daily', 'range', 'hourly', 'unknown', 'rows'],\n  results: {},\n  complete: false,\n  startUtc: weekStart,\n  endUtc: now + 1,\n  label: '7 ngày'\n});\nconst ts = now.toString(36);\nconst qs = [\n  { requestId: 'ui-b' + batchId + '-daily-' + ts, action: 'query', params: { query: 'daily', startUtc: weekStart, endUtc: now + 1 } },\n  { requestId: 'ui-b' + batchId + '-range-' + ts, action: 'query', params: { query: 'range', startUtc: weekStart, endUtc: now + 1 } },\n  { requestId: 'ui-b' + batchId + '-hourly-' + ts, action: 'query', params: { query: 'hourly', startUtc: todayStart, endUtc: now + 1 } },\n  { requestId: 'ui-b' + batchId + '-unknown-' + ts, action: 'query', params: { query: 'unknown', startUtc: weekStart, endUtc: now + 1 } },\n  { requestId: 'ui-b' + batchId + '-rows-' + ts, action: 'query', params: { query: 'range-rows', startUtc: weekStart, endUtc: now + 1 } }\n];\nqs.forEach(function (q, i) { setTimeout(function () { node.send([q, null]); }, i * 500); });\nreturn [null, { type: 'hist-batch-start', batchId: batchId, mode: 'default' }];",
+  "outputs": 2,
+  "timeout": "",
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 200,
+  "y": 600,
+  "wires": [
+    [
+      "hist-writer"
+    ],
+    [
+      "fn-hist-ui-result"
+    ]
+  ]
+}
+
+fn-hist-range-query
+{
+  "id": "fn-hist-range-query",
+  "type": "function",
+  "z": "hist-tab",
+  "name": "history range query",
+  "func": "function vnTodayStart(ms) {\n  const vn = new Date(ms + 7 * 3600000);\n  return Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate()) - 7 * 3600000;\n}\nfunction parseVn(value) {\n  let ms = null;\n  if (typeof value === 'number') ms = value;\n  else if (value instanceof Date) ms = value.getTime();\n  else if (typeof value === 'string') {\n    const s = value.trim();\n    const m = /^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/.exec(s);\n    if (m) {\n      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);\n      const dt = new Date(Date.UTC(y, mo - 1, d));\n      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return { invalid: true };\n      ms = dt.getTime() - 7 * 3600000;\n    } else {\n      const n = Number(s);\n      if (!Number.isFinite(n)) return { invalid: true };\n      ms = n;\n    }\n  } else return { invalid: true };\n  if (!Number.isFinite(ms) || ms <= 0) return { invalid: true };\n  const vn = new Date(ms + 7 * 3600000);\n  if (isNaN(vn.getTime())) return { invalid: true };\n  const y = vn.getUTCFullYear(), mo = vn.getUTCMonth(), d = vn.getUTCDate();\n  return { start: Date.UTC(y, mo, d) - 7 * 3600000 };\n}\nfunction fail(message) {\n  const id = (Number(flow.get('histBatchSeq')) || 0) + 1;\n  flow.set('histBatchSeq', id);\n  flow.set('histBatch', { id: id, mode: 'range', expected: [], results: {}, complete: true, error: message });\n  return [null, { type: 'hist-batch-error', batchId: id, message: message }];\n}\nconst now = Date.now();\nconst todayStart = vnTodayStart(now);\nconst fromRaw = flow.get('histFrom');\nconst toRaw = flow.get('histTo');\nconst from = (fromRaw === undefined || fromRaw === null || fromRaw === '') ? { start: todayStart } : parseVn(fromRaw);\nconst to = (toRaw === undefined || toRaw === null || toRaw === '') ? { start: todayStart } : parseVn(toRaw);\nif (from.invalid || to.invalid) return fail('Ngày không hợp lệ. Vui lòng chọn ngày dương lịch hợp lệ.');\nconst start = Math.min(from.start, to.start);\nconst last = Math.max(from.start, to.start);\nconst days = Math.round((last - start) / 86400000) + 1;\nconst skipHourly = days > 2;\nif (days > 366) return fail('Khoảng ngày tối đa 366 ngày. Vui lòng chọn khoảng ngắn hơn.');\nconst end = start + days * 86400000;\nconst batchId = (Number(flow.get('histBatchSeq')) || 0) + 1;\nflow.set('histBatchSeq', batchId);\nflow.set('histRangeActive', true);\nflow.set('histBatch', {\n  id: batchId,\n  mode: 'range',\n  expected: skipHourly ? ['range', 'daily', 'unknown', 'rows'] : ['range', 'daily', 'hourly', 'unknown', 'rows'],\n  hourlySkipped: skipHourly,\n  results: {},\n  complete: false,\n  startUtc: start,\n  endUtc: end,\n  label: 'Khoảng đã chọn'\n});\nconst ts = now.toString(36);\nconst qs = [\n  { requestId: 'ui-b' + batchId + '-range-' + ts, action: 'query', params: { query: 'range', startUtc: start, endUtc: end } },\n  { requestId: 'ui-b' + batchId + '-daily-' + ts, action: 'query', params: { query: 'daily', startUtc: start, endUtc: end } }];\nif (!skipHourly) qs.push({ requestId: 'ui-b' + batchId + '-hourly-' + ts, action: 'query', params: { query: 'hourly', startUtc: start, endUtc: end } });\nqs.push({ requestId: 'ui-b' + batchId + '-rows-' + ts, action: 'query', params: { query: 'range-rows', startUtc: start, endUtc: end } });\nqs.push({ requestId: 'ui-b' + batchId + '-unknown-' + ts, action: 'query', params: { query: 'unknown', startUtc: start, endUtc: end } });\nqs.forEach(function (q, i) { setTimeout(function () { node.send([q, null]); }, i * 500); });\nreturn [null, { type: 'hist-batch-start', batchId: batchId, mode: 'range' }];",
+  "outputs": 2,
+  "timeout": "",
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 600,
+  "y": 900,
+  "wires": [
+    [
+      "hist-writer"
+    ],
+    [
+      "fn-hist-ui-result"
+    ]
+  ]
+}
+
+fn-hist-ui-result
+{
+  "id": "fn-hist-ui-result",
+  "type": "function",
+  "z": "hist-tab",
+  "name": "history UI result",
+  "func": "function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }\nfunction gramsOf(value) { if (value === null || value === undefined || value === '') return null; const n = Number(value); return Number.isFinite(n) ? n : null; }\nfunction vnDayLabel(value) {\n  const s = String(value || ''); const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s);\n  if (!m) return s;\n  try { return new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T00:00:00+07:00')); }\n  catch (e) { return m[3] + '/' + m[2] + '/' + m[1]; }\n}\nfunction vnHourLabel(value) {\n  const s = String(value || ''); const m = /^(\\d{4})-(\\d{2})-(\\d{2}) (\\d{2})$/.exec(s);\n  return m ? (m[3] + '/' + m[2] + ' · ' + m[4] + 'h') : s;\n}\nfunction vnDateTime(ms) {\n  if (!Number.isFinite(Number(ms))) return '—';\n  try { return new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(Number(ms))); }\n  catch (e) { return '—'; }\n}\nfunction displayGrams(grams, missing, completed) {\n  const g = gramsOf(grams);\n  if (g === null || g === 0) return (num(missing) > 0 || num(completed) === 0) ? '—' : '0,0 g';\n  return g.toFixed(1).replace('.', ',') + ' g';\n}\nfunction sourceLabel(value) { return value === 'manual' ? 'Thủ công' : (value === 'schedule' ? 'Theo lịch' : 'Không rõ'); }\nfunction statusLabel(r) {\n  const s = String(r.cycle_status || r.command_status || '');\n  if (s === 'completed') return 'Hoàn tất';\n  if (s === 'completed_after_timeout') return 'Hoàn tất · ACK muộn';\n  if (s === 'rejected') return r.reason ? 'Từ chối · ' + r.reason : 'Từ chối';\n  if (s === 'timeout') return 'Chưa rõ kết quả';\n  if (s === 'resolved_unknown') return 'Đã kiểm tra · chưa rõ';\n  return s || '—';\n}\nfunction ledgerDisplay(rows) {\n  return (Array.isArray(rows) ? rows : []).map(function (r) {\n    const g = gramsOf(r.dispensed_g);\n    const notes = [];\n    if (r.mass_status) notes.push(String(r.mass_status));\n    if (num(r.late_ack) === 1) notes.push('ACK muộn');\n    return {\n      time_label: vnDateTime(r.event_at_utc),\n      source_label: sourceLabel(r.source),\n      status_label: statusLabel(r),\n      grams_text: (g === null ? '—' : g.toFixed(1).replace('.', ',') + ' g'),\n      grams_missing: (g === null),\n      note: notes.join(' · ') || '—',\n      request_id: r.request_id || '',\n    };\n  });\n}\nconst lastLedger = flow.get('histLedgerLast') || { rows: [], note: '' };\nif (msg && msg.type === 'hist-batch-start') {\n  const current = flow.get('histBatch');\n  if (!current || Number(current.id) !== Number(msg.batchId)) return null;\n  return [{ payload: [] }, { payload: { rows: [], note: 'Đang tải…' } }, { payload: 'Đang tải…' }, { payload: 'Đang tải…' }, { payload: '—' }, { payload: 'Đang đọc lịch sử…' }, { payload: Object.assign({}, lastLedger, { note: 'Đang tải…' }) }];\n}\nif (msg && msg.type === 'hist-batch-error') {\n  const current = flow.get('histBatch');\n  if (!current || Number(current.id) !== Number(msg.batchId)) return null;\n  return [{ payload: [] }, { payload: { rows: [], note: msg.message || 'Lỗi đọc lịch sử.' } }, { payload: '—' }, { payload: '—' }, { payload: '—' }, { payload: msg.message || 'Lỗi đọc lịch sử.' }, { payload: Object.assign({}, lastLedger, { error: msg.message || 'Lỗi đọc lịch sử.' }) }];\n}\nif (!msg || msg.type !== 'result' || msg.action !== 'query') return null;\nconst rid = String(msg.requestId || '');\nconst match = /^ui-b(\\d+)-(daily|range|hourly|unknown|rows)-/.exec(rid);\nif (!match) return null;\nconst batchId = Number(match[1]), kind = match[2];\nconst current = flow.get('histBatch');\nif (!current || Number(current.id) !== batchId || current.complete === true) return null;\nif (!Array.isArray(current.expected) || current.expected.indexOf(kind) < 0) return null;\nif (current.results && current.results[kind]) return null;\nconst e = msg.error || {};\nconst errorText = (typeof e === 'string') ? e : (e.message || msg.code || 'unknown');\nconst ok = msg.ok === true && msg.result && Array.isArray(msg.result.rows);\ncurrent.results = current.results || {};\ncurrent.results[kind] = { ok: ok, rows: ok ? msg.result.rows : [], error: ok ? null : String(errorText) };\nflow.set('histBatch', current);\nnode.log('history UI batch ' + batchId + ' ' + kind + ' ' + (ok ? 'ok' : 'error') + ' rows=' + (ok ? msg.result.rows.length : 0));\nconst missing = current.expected.filter(function (k) { return !current.results[k]; });\nif (missing.length) return null;\nconst failed = current.expected.map(function (k) { return current.results[k]; }).find(function (r) { return !r.ok; });\nif (failed) {\n  current.complete = true; current.error = failed.error; flow.set('histBatch', current);\n  return [{ payload: [] }, { payload: { rows: [], note: failed.error } }, { payload: '—' }, { payload: '—' }, { payload: '—' }, { payload: 'Lỗi đọc lịch sử: ' + failed.error }, { payload: Object.assign({}, lastLedger, { error: failed.error }) }];\n}\nconst daily = current.results.daily.rows || [];\nconst hourlyResult = current.results.hourly;\nconst hourly = (hourlyResult && Array.isArray(hourlyResult.rows)) ? hourlyResult.rows : [];\nconst hourlySkipped = current.hourlySkipped === true || !current.expected.includes('hourly');\nconst range = (current.results.range.rows || [])[0] || {};\nconst dailyTable = daily.map(function (r) {\n  const g = gramsOf(r.grams_sum);\n  return { day_local: r.day_local, day_label: vnDayLabel(r.day_local), completed: num(r.completed), grams: g, grams_text: (g === null ? '—' : g.toFixed(1).replace('.', ',')), missing: num(r.missing), approx: num(r.approx_time) };\n});\nlet hourlyTable = hourly.map(function (r) {\n  const g = gramsOf(r.grams_sum);\n  return { hour_local: r.hour_local, hour_label: vnHourLabel(r.hour_local), completed: num(r.completed), grams: g, grams_text: (g === null ? '—' : g.toFixed(1).replace('.', ',')), missing: num(r.missing) };\n});\nconst hourlyTotal = hourlyTable.length;\nconst hourlyTruncated = hourlyTable.length > 240;\nif (hourlyTruncated) hourlyTable = hourlyTable.slice(-240);\nconst hourlyNote = hourlySkipped\n  ? 'Theo giờ bị ẩn cho khoảng >48 giờ. Chọn khoảng ≤48 giờ để xem.'\n  : (hourlyTruncated ? 'Chỉ hiển thị 240 giờ mới nhất trong ' + hourlyTotal + ' giờ.' : '');\nconst prefix = current.mode === 'range' ? 'Khoảng đã chọn: ' : '7 ngày: ';\nconst todayPrefix = current.mode === 'range' ? 'Trong khoảng: ' : 'Hôm nay: ';\nconst todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());\nconst todayRow = daily.find(function (r) { return r.day_local === todayKey; }) || {};\nconst todayCompleted = num(todayRow.completed);\nconst todayMissing = num(todayRow.missing);\nconst todayText = todayPrefix + todayCompleted + ' cữ · ' + displayGrams(todayRow.grams_sum, todayMissing, todayCompleted) + ' · thiếu ' + todayMissing;\nconst weekText = prefix + num(range.completed) + ' cữ · ' + displayGrams(range.grams_sum, range.missing, range.completed) + ' · thiếu ' + num(range.missing) + ' · trễ ' + num(range.approx_time);\nconst unknown = {};\n(current.results.unknown.rows || []).forEach(function (r) { unknown[r.status] = r.n; });\nconst unknownText = 'UNKNOWN: timeout ' + num(unknown.timeout) + ' · resolved ' + num(unknown.resolved_unknown);\nconst ledgerAll = ledgerDisplay(current.results.rows.rows || []);\nconst ledgerTotal = ledgerAll.length;\nconst ledgerTruncated = ledgerTotal > 120;\nconst ledgerRows = ledgerTruncated ? ledgerAll.slice(0, 120) : ledgerAll;\nconst ledgerNote = ledgerTruncated ? 'Chỉ hiển thị 120 cữ mới nhất trong ' + ledgerTotal + ' cữ.' : '';\nflow.set('histLedgerLast', { rows: ledgerRows, note: ledgerNote });\ncurrent.complete = true; current.error = null; flow.set('histBatch', current);\nnode.log('history UI batch ' + batchId + ' mode=' + current.mode + ' complete');\nreturn [{ payload: dailyTable }, { payload: { rows: hourlyTable, note: hourlyNote, skipped: hourlySkipped, truncated: hourlyTruncated, total: hourlyTotal } }, { payload: todayText }, { payload: weekText }, { payload: unknownText }, { payload: '' }, { payload: { rows: ledgerRows, note: ledgerNote, truncated: ledgerTruncated, total: ledgerTotal } }];",
+  "outputs": 7,
+  "timeout": "",
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 600,
+  "y": 600,
+  "wires": [
+    [
+      "ui-hist-daily"
+    ],
+    [
+      "ui-hist-hourly"
+    ],
+    [
+      "ui-hist-today"
+    ],
+    [
+      "ui-hist-week"
+    ],
+    [
+      "ui-hist-unknown"
+    ],
+    [
+      "ui-hist-error"
+    ],
+    [
+      "ui-hist-ledger"
+    ]
+  ]
+}
+
+fn-hist-setrange
+{
+  "id": "fn-hist-setrange",
+  "type": "function",
+  "z": "hist-tab",
+  "name": "history set range",
+  "func": "if (!msg || typeof msg.topic !== 'string') return null;\nconst value = (msg.payload === undefined || msg.payload === null || msg.payload === '') ? null : msg.payload;\nif (msg.topic === 'hist-from') flow.set('histFrom', value);\nelse if (msg.topic === 'hist-to') flow.set('histTo', value);\nreturn null;",
+  "outputs": 0,
+  "timeout": "",
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 600,
+  "y": 800,
+  "wires": []
+}
+
+fn-resolve-options
+{
+  "id": "fn-resolve-options",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "unknown requestIds",
+  "func": "\nfunction unknownRows() {\n  const pending = flow.get('pending') || {};\n  const UNKNOWN = { timeout: 1 };\n  const now = Date.now();\n  const rows = [];\n  for (const rid of Object.keys(pending)) {\n    const pr = pending[rid];\n    if (!pr || !UNKNOWN[pr.status]) continue;\n    const ageS = Math.round((now - (pr.ts || now)) / 1000);\n    rows.push({ requestId: rid, status: pr.status, ageS: ageS });\n  }\n  rows.sort(function (a, b) { return b.ageS - a.ageS; });\n  return rows;\n}\n// Build the list of requestIds whose outcome is UNKNOWN, for the operator\n// resolution action (P3-2).\n//\n// The options are computed from the flow's OWN state (the 'pending' map), so\n// the operator can only pick a request that really exists and really is\n// unknown. This node publishes NOTHING: it only feeds the ui_select.\n//\n// AUTH: the node is only reachable from the dashboard tab, and the dashboard\n// is served by Node-RED behind the authenticated dashboard front (unit U3).\n// The Node-RED editor path (port 1880) must stay private.\nconst rows = unknownRows();\nmsg.options = rows.map(function (r) {\n  return { value: r.requestId, label: r.requestId + ' (' + r.status + ', ' + r.ageS + 's)' };\n});\nmsg.unknownCount = rows.length;\nconst last = flow.get('lastResolve') || null;\nconst list = rows.length\n  ? rows.map(function (r) { return r.requestId + ' ' + r.status; }).join(', ')\n  : 'không có lệnh nào chưa biết kết quả';\nmsg.payload = (last ? last + ' | ' : '') + 'Chưa rõ kết quả: ' + list;\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 380,
+  "y": 1010,
+  "wires": [
+    [
+      "sel-resolve",
+      "text-unknown"
+    ]
+  ]
+}
+
+fn-resolve
+{
+  "id": "fn-resolve",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "operator resolve unknown",
+  "func": "// AUTH: reachable only through the AUTHENTICATED dashboard front; editor remains private.\nfunction pushRow(kind, summary) {\n  var hist = flow.get('history') || [];\n  hist.push({ t: new Date().toISOString(), kind: kind, summary: summary });\n  hist = hist.slice(-30);\n  flow.set('history', hist);\n  return hist;\n}\nconst VALID_ID = /^[A-Za-z0-9._:-]{1,47}$/;\nconst pending = flow.get('pending') || {};\nconst payload = msg.payload;\nconst who = (typeof msg.username === 'string' && msg.username) ? msg.username : 'operator';\n\nif (typeof payload === 'string') {\n  const sel = payload.trim();\n  if (!VALID_ID.test(sel) || !Object.prototype.hasOwnProperty.call(pending, sel)) return null;\n  const pr = pending[sel];\n  if (!pr || (pr.status !== 'timeout' && pr.status !== 'resolved_unknown')) return null;\n  flow.set('resolveSelected', sel);\n  return [{ payload: 'Da chon ' + sel + ' (status ' + pr.status + ') - bam \"Xac nhan\" de resolve' }, null, null, null];\n}\n\nconst intent = (payload && typeof payload === 'object' && !Array.isArray(payload)) ? payload : {};\nif (intent.action !== 'resolve') return [{ payload: 'Khong phai yeu cau resolve' }, null, null, null];\nif (intent.confirm !== true) return [{ payload: 'Can xac nhan ro rang (confirm=true) truoc khi resolve' }, null, null, null];\nconst candidate = intent.requestId || flow.get('resolveSelected') || '';\nconst rid = (typeof candidate === 'string') ? candidate.trim() : '';\nif (!rid) return [{ payload: 'Chua chon requestId nao de resolve' }, null, null, null];\nif (!VALID_ID.test(rid) || !Object.prototype.hasOwnProperty.call(pending, rid)) {\n  return [{ payload: 'Khong tim thay request' }, null, null, null];\n}\nconst pr = pending[rid];\nif (!pr || pr.status !== 'timeout') {\n  return [{ payload: 'Request ' + rid + ' khong con unknown (status ' + (pr && pr.status || '?') + ') - khong resolve' }, null, null, null];\n}\npr.status = 'resolved_unknown';\npr.resolvedAt = Date.now();\npr.resolvedBy = who;\npr.resolveNote = 'operator confirmed the physical check; the outcome stays UNKNOWN; no command was resent';\npending[rid] = pr;\nflow.set('pending', pending);\nflow.set('resolveSelected', null);\nconst summary = rid + ' -> resolved_unknown by ' + who + ' (outcome UNKNOWN, operator confirmed the physical check; no command resent)';\nflow.set('lastResolve', summary);\nconst rows = pushRow('resolve', summary);\nreturn [\n  { payload: 'Da resolve ' + rid + ' (resolved_unknown) - ket qua van UNKNOWN, khong gui lenh moi' },\n  { payload: rows },\n  { payload: { resolvedRequestId: rid, status: 'resolved_unknown', by: who } },\n  { requestId: rid, action: 'resolve', params: { atUtc: Date.now() } }\n];",
+  "outputs": 4,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 1160,
+  "y": 230,
+  "wires": [
+    [
+      "text-unknown"
+    ],
+    [
+      "tpl-history"
+    ],
+    [
+      "dbg-resolve"
+    ],
+    [
+      "link-resolve"
+    ]
+  ]
+}
+
+fn-telemetry
+{
+  "id": "fn-telemetry",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "validate + stale",
+  "func": "// Telemetry validation (C-B04) + freshness.\n//\n// F-15: an invalid reading must never reach a numeric widget (it would be\n// rendered as 0 %). The level is therefore only published with levelValid=true;\n// the level panel shows an explicit SENSOR FAULT (invalid) state otherwise.\nconst t = msg.payload;\nif (!t || typeof t !== 'object') return null;\nconst live = (msg.retain !== true);\nflow.set('lastTelemetry', { at: Date.now(), data: t, live: live });\nif (live) flow.set('staleFlag', false);\nconst valid = (t.sensorValid === true && typeof t.levelPct === 'number' && isFinite(t.levelPct) && t.levelPct >= 0 && t.levelPct <= 100);\nconst seq = (typeof t.msgSeq === 'number') ? t.msgSeq : '?';\nconst up = (typeof t.uptimeS === 'number') ? t.uptimeS : '?';\nmsg.levelValid = valid;\nmsg.level = valid ? t.levelPct : undefined;\nmsg.state = valid ? (t.state || '?') : 'SENSOR FAULT (invalid)';\nmsg.freshText = (live ? 'LIVE' : 'LAST-KNOWN retained') + ' \\u00b7 seq ' + seq + ' \\u00b7 uptime ' + up + 's';\nmsg.live = live;\n// out0: level panel (always), out1: chart (valid only), out2: text + debug\nif (!valid) return [msg, null, msg];\nreturn [msg, msg, msg];\n",
+  "outputs": 3,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 380,
+  "y": 100,
+  "wires": [
+    [
+      "mp-ui-model"
+    ],
+    [
+      "mp-chart-value"
+    ],
+    [
+      "text-state",
+      "text-updated",
+      "dbg-telemetry"
+    ]
+  ]
+}
+
+exec
+/bin/zsh -lc "sed -n '195,266p' prototypes/mypet-stage3/index.html && sed -n '107,127p' SOURCE_OF_TRUTH.md" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+  .dev-body,.detail{animation:none}
+}
+</style>
+
+<div class="page">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>MyPet</div>
+    <div class="chip" id="conn" role="status"><i></i><b id="connText"></b><span id="connSub"></span></div>
+  </header>
+
+  <section class="card hero">
+    <div class="say">
+      <div class="who"><span class="cat" aria-hidden="true"><i></i><i></i></span><div><b>Mun</b><span>Mèo, 2 bữa mỗi ngày</span></div></div>
+      <h1 id="title"></h1><p id="lead"></p>
+      <div class="feed">
+        <button class="btn" id="feedBtn" type="button">Cho Mun ăn ngay</button>
+        <ol class="steps" id="steps" hidden><li>Gửi lệnh</li><li>Máy đã nhận</li><li>Đã cho ăn</li></ol>
+        <p id="feedNote"></p>
+      </div>
+    </div>
+    <div class="twin" id="twin">
+      <canvas id="cv" role="img" aria-label="Hình cắt máy cho ăn: thùng hạt phía trên, chén phía dưới"></canvas>
+      <div class="lab silo"><span>Hạt còn lại</span><b><span id="pct" style="display:inline;font-size:inherit;color:inherit;margin:0"></span><small>%</small></b><i class="tag" id="foodTag"></i></div>
+      <div class="lab bowl"><span>Hôm nay</span><b id="todayAmt"></b></div>
+    </div>
+  </section>
+
+  <section class="main">
+    <div class="card">
+      <div class="head">
+        <div><h2>Lịch bữa ăn</h2><p class="sub" id="calSum"></p></div>
+        <div class="seg" id="range" role="group" aria-label="Khoảng thời gian">
+          <button type="button" data-v="7" aria-pressed="true">7 ngày</button>
+          <button type="button" data-v="30" aria-pressed="false">30 ngày</button>
+        </div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card" id="foodCard">
+      <div class="head"><h2>Hạt trong thùng</h2></div>
+      <p class="big" id="foodBig"></p><p class="sub" id="foodSub"></p>
+      <div id="lvlChart"></div>
+    </div>
+  </section>
+
+  <details class="dev" id="dev">
+    <summary><span>Dành cho nhà phát triển</span></summary>
+    <div class="dev-body">
+      <div><h3>Trạng thái</h3><p id="devHint"></p></div>
+      <div><h3>Thiết bị</h3><dl class="kv" id="kvA"></dl></div>
+      <div><h3>Kết nối</h3><dl class="kv" id="kvB"></dl></div>
+      <div><h3>Nhật ký máy</h3><dl class="kv" id="kvL"></dl></div>
+      <div><h3>Lệnh chưa rõ kết quả</h3><dl class="kv" id="kvC"></dl>
+        <p>Chỉ xác nhận sau khi đã tận mắt xem máy. Xác nhận không gửi lại lệnh.</p></div>
+    </div>
+  </details>
+
+  <div class="proto">
+    <span>Bản mẫu, số liệu minh hoạ. Xem thử:</span>
+    <div class="seg" id="sConn" role="group" aria-label="Kết nối mẫu">
+      <button type="button" data-v="on" aria-pressed="true">Đã kết nối</button>
+      <button type="button" data-v="off" aria-pressed="false">Mất kết nối</button>
+    </div>
+    <div class="seg" id="sScale" role="group" aria-label="Cân mẫu">
+      <button type="button" data-v="1" aria-pressed="true">Có cân</button>
+      <button type="button" data-v="0" aria-pressed="false">Chưa có cân</button>
+    </div>
+  </div>
+</div>
+
+<script>
+### 2026-11-15 10:20 — Slice UI DATEFIX: Control delegate theo D-29, Review r2 PASS WITH INFO, CHƯA promote
+
+- **Kênh/model từng lượt** (đọc từ header log CLI, không phải model tự xưng; log ở
+  `.agent/tasks/upgrade-mass-history-20261024/runs/`): Implement r1 và r2 = `gpt-6.1-terra` effort high
+  (`codex exec`, sandbox workspace-write); Review r1 và r2 = `gpt-6.1-sol` effort high; đối chiếu
+  Telegram = `gemini-3.8-flash-high` (`agy --print`, mode plan, chỉ đọc).
+- **r1** `work/ui-datefix-20261115/flows-datefix.json` `599cb278…`, 144 node. Review r1
+  (`REVIEW_UI_DATEFIX.md`): **FAIL** vì DATEFIX-F1 (P2): placeholder toàn dòng che `sensor_fault` khi
+  `levelPct` null và che `state` khi thiếu metadata. Nguyên nhân gốc: câu chữ mơ hồ trong prompt Control.
+- **r2** `work/ui-datefix-20261115-r2/flows-datefix-r2.json`
+  `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`, 144 node. Delta so với base
+  `9602245e…`: thêm `inject-hist-vn-today`, `fn-hist-vn-today`; sửa `text-event`, `text-status`,
+  `fn-resolve-options`. Control kiểm: manifest 6/6, base khớp, r1 còn nguyên, r2 khác r1 đúng hai node.
+  Review r2 (`REVIEW_UI_DATEFIX_R2.md`): **PASS WITH INFO**, F1 đóng bằng `$parse` AngularJS 1.8.3 lấy từ
+  gói dashboard 3.6.6 trong cache npm (46/46), 139 node ngoài delta giống base từng byte.
+- **Còn mở:** DATEFIX-F2 (P3, có sẵn từ base): `hist-ui-tick` 30 giây gọi `fn-hist-query` xóa
+  `histRangeActive` và quay về 7 ngày, nên default nửa đêm có thể thay ngày đã chọn; chờ người dùng quyết
+  chấp nhận hay mở slice riêng. DATEFIX-R2-INFO1 (P3): test Implement dùng VM JavaScript, bỏ lọt cú pháp
+  không hợp AngularJS.
+- **Chưa chứng minh:** Node-RED/scheduler/trình duyệt thật, nửa đêm VN thật, gõ ngày bằng tay, TZ runtime
+  (UTC là kiểm của Control ngày 15/11), mọi thứ cần thiết bị. Không có MANUAL_PASS.
+
+exec
+/bin/zsh -lc "rg -n 'range-rows|dispensed_g|event_at_utc|cycle_status' nodered work/ui-datefix-20261115-r2 -g '*.js' -g '*.mjs' | head -55" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "node - <<'NODE'
+const a=require('./work/ui-datefix-20261115-r2/flows-datefix-r2.json'); for(const id of ['fn-ack','fn-sweep','mp-chart-value','fn-status','hist-sql-range-rows','chart-level','ui-hist-ledger','mp-theme','mp-header','hist-db-group']) {const n=a.find(x=>x.id===id); console.log('\\n'+id+'\\n'+JSON.stringify(n,null,2))}
+NODE" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+
+fn-ack
+{
+  "id": "fn-ack",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "correlate ACK",
+  "func": "function pushRow(kind, summary) {\n  var hist = flow.get('history') || [];\n  hist.push({ t: new Date().toISOString(), kind: kind, summary: summary });\n  hist = hist.slice(-30);\n  flow.set('history', hist);\n  return hist;\n}\nconst ack = msg.payload;\nconst VALID_ID = /^[A-Za-z0-9._:-]{1,47}$/;\nconst VALID_STATUS = ['accepted', 'completed', 'rejected'];\nif (!ack || typeof ack !== 'object' || Array.isArray(ack) ||\n    typeof ack.requestId !== 'string' || !VALID_ID.test(ack.requestId) ||\n    typeof ack.status !== 'string' || !VALID_STATUS.includes(ack.status)) return null;\n\nconst pending = flow.get('pending') || {};\nif (!Object.prototype.hasOwnProperty.call(pending, ack.requestId)) return null;\nconst pr = pending[ack.requestId];\nif (!pr || typeof pr !== 'object') return null;\n\n// The firmware marks a duplicate-command rejection. It never applies to a\n// request already accepted by this flow; preserve the original lifecycle.\nif (ack.duplicate === true && ack.status === 'rejected') return null;\n\nlet note = '';\nif (pr.status === 'timeout' || pr.status === 'resolved_unknown') {\n  if (ack.status !== 'completed' && ack.status !== 'rejected') return null;\n  const wasResolved = (pr.status === 'resolved_unknown');\n  pr.status = ack.status + '_after_timeout';\n  pr.reason = (typeof ack.reason === 'string') ? ack.reason : '';\n  pr.ackAt = Date.now();\n  note = ' (late ACK after unknown outcome' + (wasResolved ? ', record already resolved by the operator' : '') + ')';\n} else if (pr.status === 'pending' || pr.status === 'accepted') {\n  if (ack.status === 'accepted') {\n    if (pr.status === 'accepted') return null;\n    pr.status = 'accepted';\n    pr.ackAt = Date.now();\n  } else {\n    pr.status = ack.status;\n    pr.reason = (typeof ack.reason === 'string') ? ack.reason : '';\n    pr.ackAt = Date.now();\n  }\n} else {\n  return null;\n}\n\nflow.set('pending', pending);\n\nconst HIST_MASS = ['ok','unstable','no_bowl','overload_suspected','uncalibrated','sensor_fault','interference_suspected'];\nconst histParams = { atUtc: pr.ackAt };\nif (typeof ack.reason === 'string' && ack.reason) histParams.reason = ack.reason.slice(0, 200);\nif (typeof ack.accessMode === 'string') histParams.accessMode = ack.accessMode;\nif (Number.isSafeInteger(ack.eventAtUtc)) histParams.eventAtUtc = ack.eventAtUtc;\nif (ack.mass && typeof ack.mass === 'object' && !Array.isArray(ack.mass)\n    && typeof ack.mass.status === 'string' && HIST_MASS.includes(ack.mass.status)\n    && ((typeof ack.mass.netDeltaG === 'number' && Number.isFinite(ack.mass.netDeltaG)) || ack.mass.netDeltaG === null || ack.mass.netDeltaG === undefined)) {\n  histParams.mass = ack.mass;\n}\nconst histMsg = { requestId: ack.requestId, action: ack.status, params: histParams };\n\nflow.set('lastAck', ack);\nconst reason = (typeof ack.reason === 'string' && ack.reason) ? ack.reason : '?';\nconst rows = pushRow('ack', ack.requestId + ' -> ' + ack.status + ' (' + reason + ')' + note);\nreturn [msg, { payload: rows }, msg, histMsg];",
+  "outputs": 4,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 380,
+  "y": 360,
+  "wires": [
+    [
+      "text-ack",
+      "fn-telegram"
+    ],
+    [
+      "tpl-history"
+    ],
+    [
+      "dbg-ack"
+    ],
+    [
+      "link-ack"
+    ]
+  ]
+}
+
+fn-sweep
+{
+  "id": "fn-sweep",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "ACK timeout TTL + 15 s grace",
+  "func": "\nfunction pushRow(kind, summary) {\n  var hist = flow.get('history') || [];\n  hist.push({ t: new Date().toISOString(), kind: kind, summary: summary });\n  hist = hist.slice(-30);\n  flow.set('history', hist);\n  return hist;\n}\n// ACK timeout sweep.\n//\n// F-09: a timeout means the outcome is UNKNOWN, not that the command was\n// cancelled. The deadline is derived from the command TTL (30 s) plus a grace\n// window for processing/transport/clock tolerance, so the sweep can never\n// declare a timeout BEFORE the device could still answer. A timed-out request\n// is never retried automatically.\n//\n// Unresolved requests are NEVER pruned. An UNKNOWN outcome (status\n// 'timeout') is ALSO never pruned by age: it survives until a late ACK\n// reconciles it or the operator resolves it explicitly ('resolved_unknown').\n// Only records with a KNOWN terminal outcome are removed once they are older\n// than the retention window.\nconst pending = flow.get('pending') || {};\nconst now = Date.now();\nconst GRACE_MS = 15000;\nconst RETAIN_MS = 1800000;\nconst timeouts = [];\nfor (const rid of Object.keys(pending)) {\n  const pr = pending[rid];\n  if (pr.status !== 'pending' && pr.status !== 'accepted') continue;\n  const base = (pr.status === 'accepted' && pr.ackAt) ? pr.ackAt : pr.ts;\n  const deadline = base + (pr.ttlMs || 30000) + GRACE_MS;\n  if (now > deadline) {\n    pr.status = 'timeout';\n    pr.reason = 'no terminal ACK within TTL + grace (outcome UNKNOWN, no retry)';\n    pr.timeoutAt = now;\n    timeouts.push(rid);\n  }\n}\nfor (const rid of Object.keys(pending)) {\n  const pr = pending[rid];\n  // Only a KNOWN terminal outcome may be pruned by age. An UNKNOWN outcome\n  // ('timeout') is kept until it is reconciled or explicitly resolved.\n  const prunable = pr.status === 'completed' || pr.status === 'rejected' ||\n    pr.status === 'completed_after_timeout' || pr.status === 'rejected_after_timeout' ||\n    pr.status === 'resolved_unknown';\n  const endedAt = pr.resolvedAt || pr.ackAt || pr.timeoutAt || pr.ts;\n  if (prunable && now - endedAt > RETAIN_MS) delete pending[rid];\n}\nflow.set('pending', pending);\nif (!timeouts.length) return [null, null, null];\nconst rows = flow.get('history') || [];\nfor (const rid of timeouts) rows.push({ t: new Date().toISOString(), kind: 'ack', summary: rid + ' -> timeout (outcome UNKNOWN, no retry)' });\nflow.set('history', rows.slice(-30));\nmsg.payload = { event: 'ack_timeout', requestIds: timeouts };\nreturn [msg, { payload: flow.get('history') }, timeouts.map(function (rid) { return { requestId: rid, action: 'timeout', params: { atUtc: now } }; })];\n",
+  "outputs": 3,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 380,
+  "y": 490,
+  "wires": [
+    [
+      "text-timeout"
+    ],
+    [
+      "tpl-history"
+    ],
+    [
+      "link-timeout"
+    ]
+  ]
+}
+
+mp-chart-value
+{
+  "id": "mp-chart-value",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Valid telemetry to numeric chart",
+  "func": "const p=msg.payload;\nif(!p||p.sensorValid!==true||typeof p.levelPct!=='number'||!Number.isFinite(p.levelPct)||p.levelPct<0||p.levelPct>100)return null;\nreturn {...msg,topic:'Mức hạt (%)',payload:p.levelPct,timestamp:Date.now()};\n",
+  "outputs": 1,
+  "x": 640,
+  "y": 2180,
+  "wires": [
+    [
+      "chart-level"
+    ]
+  ]
+}
+
+fn-status
+{
+  "id": "fn-status",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "device status -> last seen",
+  "func": "// Only a live status heartbeat is evidence of a current connection.\nconst s = msg.payload;\nif (!s || typeof s !== 'object' || Array.isArray(s) ||\n    (s.state !== 'online' && s.state !== 'offline')) return null;\nif (msg.retain === true) {\n  flow.set('statusStale', true);\n  flow.set('deviceOnline', false);\n  return null;\n}\nflow.set('lastStatus', { at: Date.now(), state: s.state, uptimeS: s.uptimeS, msgSeq: s.msgSeq });\nflow.set('statusStale', false);\nflow.set('deviceOnline', s.state === 'online');\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 380,
+  "y": 750,
+  "wires": [
+    [
+      "text-status",
+      "dbg-status"
+    ]
+  ]
+}
+
+hist-sql-range-rows
+{
+  "id": "hist-sql-range-rows",
+  "type": "sqlite",
+  "z": "hist-tab",
+  "name": "history range rows",
+  "mydb": "hist-db",
+  "sqlquery": "prepared",
+  "sql": "SELECT\n  c.request_id,\n  CASE\n    WHEN c.source IN ('manual', 'schedule') THEN c.source\n    ELSE 'unknown'\n  END AS source,\n  c.status AS command_status,\n  c.reason,\n  cy.status AS cycle_status,\n  cy.accepted_at_utc AS cycle_accepted_at_utc,\n  cy.dispensed_g,\n  cy.mass_status,\n  cy.net_bowl_delta_g,\n  cy.event_at_utc,\n  cy.event_time_quality,\n  cy.late_ack,\n  cy.accepted_time_source\nFROM commands c\nJOIN cycles cy ON cy.request_id = c.request_id\nWHERE cy.event_at_utc IS NOT NULL\n  AND cy.event_at_utc >= $start\n  AND cy.event_at_utc < $end\nORDER BY cy.event_at_utc DESC, c.request_id ASC;",
+  "x": 520,
+  "y": 2400,
+  "wires": [
+    [
+      "hist-writer"
+    ]
+  ]
+}
+
+chart-level
+{
+  "id": "chart-level",
+  "type": "ui_chart",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Lich su muc hat",
+  "group": "mp-chart-group",
+  "order": 4,
+  "width": 12,
+  "height": 6,
+  "label": "",
+  "chartType": "line",
+  "legend": "false",
+  "xformat": "HH:mm",
+  "interpolate": "linear",
+  "nodata": "Chưa có dữ liệu mức hạt",
+  "dot": false,
+  "ymin": "0",
+  "ymax": "100",
+  "removeOlder": 1,
+  "removeOlderPoints": "",
+  "removeOlderUnit": "3600",
+  "cutout": 0,
+  "useOneColor": false,
+  "colors": [
+    "#087f8c"
+  ],
+  "outputs": 1,
+  "useDifferentColor": false,
+  "className": "mp-trend",
+  "x": 900,
+  "y": 230,
+  "wires": [
+    []
+  ]
+}
+
+ui-hist-ledger
+{
+  "id": "ui-hist-ledger",
+  "type": "ui_template",
+  "z": "7f3a1b2c9d4e5f61",
+  "group": "hist-db-group",
+  "name": "Từng cữ",
+  "order": 6,
+  "width": 24,
+  "height": 5,
+  "format": "<div class=\"mp-root mp-hist\">\n<p class=\"mp-hist-note\" ng-if=\"msg.payload.note\">{{msg.payload.note}}</p>\n<p class=\"mp-status error\" role=\"status\" aria-live=\"polite\" ng-if=\"msg.payload.error\">Lỗi đọc từng cữ: {{msg.payload.error}} — đang giữ bảng cũ.</p>\n<div class=\"mp-hist-empty\" ng-if=\"!msg.payload.rows.length && !msg.payload.error\"><strong>Chưa có cữ trong khoảng này</strong><span>Bảng sẽ xuất hiện sau khi máy ghi xong một chu kỳ.</span></div>\n<div class=\"mp-hist-scroll\" ng-if=\"msg.payload.rows.length\"><table class=\"mp-hist-table\">\n<caption class=\"mp-sr-only\">Từng cữ; thời gian Việt Nam; gram thiếu hiển thị —</caption>\n<thead><tr><th scope=\"col\">Thời gian</th><th scope=\"col\">Nguồn</th><th scope=\"col\">Trạng thái</th><th scope=\"col\" class=\"num\">Gram đo</th><th scope=\"col\">Ghi chú</th></tr></thead>\n<tbody><tr ng-repeat=\"r in msg.payload.rows\"><td data-label=\"Thời gian\" class=\"mp-hist-date\">{{r.time_label}}</td><td data-label=\"Nguồn\">{{r.source_label}}</td><td data-label=\"Trạng thái\">{{r.status_label}}</td><td data-label=\"Gram đo\" class=\"num\"><span class=\"mp-gram\" ng-class=\"{missing: r.grams_missing}\">{{r.grams_text}}<small ng-if=\"!r.grams_missing\"> g</small></span><small ng-if=\"r.grams_missing\"> Thiếu số đo</small></td><td data-label=\"Ghi chú\">{{r.note}}</td></tr></tbody>\n</table></div>\n<p class=\"mp-hist-foot\">Mỗi dòng là một chu kỳ; NULL gram là “—”, không phải 0 g. Tối đa 120 cữ mới nhất.</p>\n</div>",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 900,
+  "y": 2230,
+  "wires": [
+    []
+  ]
+}
+
+mp-theme
+{
+  "id": "mp-theme",
+  "type": "ui_template",
+  "z": "7f3a1b2c9d4e5f61",
+  "group": "",
+  "name": "MyPet styles",
+  "order": 0,
+  "width": 0,
+  "height": 0,
+  "format": "<style>\n:root{--mp-font-ui:\"Avenir Next\",\"SF Pro Text\",\"Segoe UI\",\"Helvetica Neue\",Arial,sans-serif;--mp-font-display:Georgia,\"Times New Roman\",serif;--mp-ink:#18364b;--mp-muted:#526b7c;--mp-teal:#087f8c;--mp-bg:#f2f6fa;--mp-line:#dce6ed;--mp-warn:#985e0a;--mp-red:#ba3442}\nbody.mypet-active{background:var(--mp-bg)!important}body.mypet-active #nr-dashboard{background:var(--mp-bg)!important;color:var(--mp-ink)}\nbody.mypet-active md-toolbar{background:#fff!important;color:var(--mp-ink)!important;border-bottom:1px solid var(--mp-line);box-shadow:none!important}\nbody.mypet-active md-content{background:transparent!important}\nbody.mypet-active .nr-dashboard-cardpanel{border:0!important;background:transparent!important;box-shadow:none!important}\nbody.mypet-active .nr-dashboard-cardtitle{font-family:var(--mp-font-ui)!important;color:var(--mp-ink)!important;font-size:19px!important;font-weight:700!important;padding:8px 2px!important}\nbody.mypet-active .nr-dashboard-cardcontainer{background:#fff!important;border:1px solid var(--mp-line)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 4px 16px #18364b05!important}\nbody.mypet-active .nr-dashboard-template,body.mypet-active .nr-dashboard-text,body.mypet-active .nr-dashboard-button,body.mypet-active .nr-dashboard-dropdown,body.mypet-active .nr-dashboard-chart{font-family:var(--mp-font-ui)!important;background:transparent!important;color:var(--mp-ink)!important}\nbody.mypet-active .nr-dashboard-text .label{font-size:14px!important;color:var(--mp-muted)!important}\nbody.mypet-active .nr-dashboard-text .value{font-size:15px!important;font-weight:600;word-break:break-word}\nbody.mypet-active .nr-dashboard-button .md-button{margin:5px 12px!important;border-radius:11px!important;box-shadow:none!important;min-height:46px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}\nbody.mypet-active .nr-dashboard-button .md-button:disabled{background:#e7edf1!important;color:#586d7b!important;opacity:1!important;cursor:not-allowed}\nbody.mypet-active .md-button:focus-visible,body.mypet-active button:focus-visible,body.mypet-active select:focus-visible{outline:3px solid #1c8dba!important;outline-offset:2px}\n.mp-root{box-sizing:border-box;font-family:var(--mp-font-ui);color:var(--mp-ink);line-height:1.5}\n.mp-root *{box-sizing:border-box}.mp-head{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.mp-brand{display:flex;align-items:center;gap:12px}.mp-logo{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--mp-teal);color:white;font-size:22px}.mp-name{font-size:26px;font-weight:700;letter-spacing:-1px;line-height:1.2}.mp-sub{color:var(--mp-muted);font-size:13px;margin-top:4px}.mp-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:100px;background:#eef3f6;color:#455f71;font-size:13px;font-weight:700;white-space:nowrap}.mp-chip.good{background:#e3f4ee;color:#17624b}.mp-chip.warn{background:#fff2db;color:#805000}.mp-chip.bad{background:#fce8eb;color:#9d2737}.mp-dot{width:7px;height:7px;border-radius:50%;background:currentColor}.mp-level{padding:21px 25px 18px}.mp-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.mp-label{font-size:14px;color:var(--mp-muted)}.mp-number{font-size:76px;line-height:1.1;letter-spacing:-4px;font-weight:700;margin:17px 0 5px}.mp-number small{font-size:30px;letter-spacing:0;font-weight:500;color:var(--mp-muted)}.mp-meter{height:26px;border-radius:10px;overflow:hidden;background:#e9f0f5;margin:17px 0 8px}.mp-meter span{display:block;height:100%;background:var(--mp-teal);border-radius:9px;transition:width .3s ease}.mp-meter.warn span{background:#c88823}.mp-meter.bad span{background:var(--mp-red)}.mp-scale{display:flex;justify-content:space-between;color:var(--mp-muted);font-size:12px}.mp-note{font-size:13px;color:var(--mp-muted);margin:15px 0 0}.mp-error{font-size:25px;font-weight:700;color:var(--mp-red);padding:22px 0 8px}.mp-control{padding:13px 20px 0}.mp-control h3,.mp-schedule h3{font-size:20px;margin:0 0 8px;font-weight:700}.mp-control p{font-size:14px;color:var(--mp-muted);margin:0}.mp-gate{padding:8px 11px;border-radius:9px;background:#eef4f7;margin-top:10px;font-size:13px;color:#3b596b}.mp-gate.warn{background:#fff2db;color:#805000}.mp-schedule{padding:18px 21px}.mp-meal{padding:12px 0;border-bottom:1px solid var(--mp-line);display:flex;align-items:center;justify-content:space-between}.mp-meal strong{font-size:27px;letter-spacing:-1px}.mp-meal span{font-size:14px;color:var(--mp-muted)}.mp-notify{font-size:13px;color:var(--mp-muted);padding-top:14px}.mp-notify b{display:block;color:var(--mp-ink);font-weight:700}.mp-history{padding:12px 16px;overflow-x:auto;max-height:340px;overflow-y:auto}.mp-history table{width:100%;border-collapse:collapse;font-size:14px}.mp-history th{text-align:left;font-size:12px;font-weight:600;color:var(--mp-muted);padding:9px 8px;border-bottom:1px solid var(--mp-line);position:sticky;top:0;background:#fff}.mp-history td{padding:11px 8px;border-bottom:1px solid #eef3f6;vertical-align:top;word-break:break-word}.mp-history td:first-child{width:105px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mp-muted)}.mp-kind{display:inline-block;padding:3px 7px;border-radius:6px;font-size:12px;background:#edf3f7;color:#37566c}.mp-kind.ack{background:#e3f4ee;color:#17624b}.mp-kind.blocked,.mp-kind.stale{background:#fff2db;color:#805000}.mp-empty{text-align:center;padding:32px 15px;color:var(--mp-muted);font-size:14px}.mp-resolution{padding:14px 18px;font-size:14px;color:var(--mp-muted)}.mp-resolution strong{display:block;color:var(--mp-ink);margin-bottom:5px}.mp-history summary{cursor:pointer}.mp-detail{font-size:12px;word-break:break-all;color:var(--mp-muted)}\n@media(max-width:650px){body.mypet-active .nr-dashboard-cardpanel,body.mypet-active .nr-dashboard-cardcontainer{max-width:calc(100vw - 24px)!important}body.mypet-active .nr-dashboard-cardpanel{margin-left:6px!important;margin-right:6px!important}.mp-head{padding:14px 16px;align-items:flex-start}.mp-name{font-size:23px}.mp-head .mp-sub{max-width:190px}.mp-chip{font-size:12px;padding:5px 8px}.mp-logo{width:36px;height:36px}.mp-level{padding:18px}.mp-number{font-size:64px}.mp-history{padding:8px}.mp-history table{font-size:13px}.mp-history td{padding:10px 5px}.mp-history td:first-child{width:76px}.mp-sub-date{display:none}}\n@media(prefers-reduced-motion:reduce){.mp-root *{transition:none!important;animation:none!important}}\n\n@media(max-width:650px){\nbody.mypet-active ui-card-panel{position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;width:calc(100vw - 20px)!important;margin:0 10px 14px!important}\nbody.mypet-active .nr-dashboard-cardpanel{margin:0!important;width:100%!important;max-width:100%!important}\nbody.mypet-active .nr-dashboard-cardtitle{width:100%!important}\nbody.mypet-active .nr-dashboard-cardcontainer{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;max-width:100%!important;width:100%!important}\nbody.mypet-active .nr-dashboard-cardcontainer>md-card{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:48px!important;flex-shrink:0!important;overflow:visible!important}\nbody.mypet-active .nr-dashboard-cardcontainer>md-card.nr-dashboard-chart{height:270px!important;min-height:270px!important}\nbody.mypet-active .nr-dashboard-cardcontainer>md-card.nr-dashboard-text{min-height:64px!important}\nbody.mypet-active .nr-dashboard-cardcontainer>md-card.nr-dashboard-button{min-height:58px!important}\n.mp-head{flex-wrap:wrap}.mp-head>div:last-child{text-align:left!important}.mp-row{flex-wrap:wrap}.mp-number{margin-top:12px}.mp-error{font-size:23px}.mp-note{line-height:1.6}.mp-chip{white-space:normal}\n}\n.mp-error.empty{color:var(--mp-muted)}\n\n/* === Port A: Lịch sử cân ledger === */\n.mp-hist{--mh-ink:#22201C;--mh-muted:#6F685C;--mh-line:#DED3BF;--mh-line-strong:#C9BBA3;--mh-pine:#23584C;--mh-pine-soft:#E2EEE7;--mh-pine-ink:#1B463D;--mh-ember:#8F3F24;--mh-ember-soft:#F5E2D8;--mh-paper:#FBF7EF;--mh-white:#FFFDF8;--mh-brass:#C9A227;color:var(--mh-ink);font-family:var(--mp-font-ui);padding:2px 2px 0}\n.mp-hist *{box-sizing:border-box}\n.mp-hist-note{font-size:11px;line-height:1.55;color:var(--mh-muted);margin:0 0 8px}\n.mp-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}\n.mp-hist-empty{padding:28px 16px;text-align:center;background:var(--mh-white);border:1px dashed var(--mh-line-strong);border-radius:10px;color:var(--mh-muted)}\n.mp-hist-empty strong{display:block;color:var(--mh-ink);font:700 17px/1.3 var(--mp-font-display);margin-bottom:4px}\n.mp-hist-empty span{display:block;font-size:12px;line-height:1.5}\n.mp-hist-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;color:var(--mh-ink);background:transparent}\n.mp-hist-table thead th{font:700 10.5px/1.3 var(--mp-font-ui);color:var(--mh-muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--mh-brass);background:var(--mh-paper);position:sticky;top:0;z-index:1;white-space:nowrap}\n.mp-hist-table thead th.num{text-align:right}\n.mp-hist-table tbody th{font:600 13px/1.35 var(--mp-font-display);color:var(--mh-ink);text-align:left;padding:12px 10px;border-bottom:1px solid var(--mh-line);background:var(--mh-white);white-space:nowrap}\n.mp-hist-table tbody td{padding:12px 10px;border-bottom:1px solid var(--mh-line);background:var(--mh-white);vertical-align:middle;color:var(--mh-ink)}\n.mp-hist-table tbody td.num{text-align:right;font-variant-numeric:tabular-nums}\n.mp-hist-table tbody tr:hover th,.mp-hist-table tbody tr:hover td{background:#F8F1E4}\n.mp-hist-date{font-family:var(--mp-font-display);letter-spacing:0}\n.mp-gram{font:700 20px/1 var(--mp-font-ui);font-variant-numeric:tabular-nums;color:var(--mh-ink)}\n.mp-gram small{font-size:10.5px;font-weight:600;color:var(--mh-muted);margin-left:2px}\n.mp-gram.missing{color:var(--mh-ember);font-weight:700}\n.mp-count{display:inline-flex;min-width:24px;justify-content:center;padding:2px 6px;border-radius:6px;font:600 12px/1.3 var(--mp-font-ui);background:var(--mh-paper);color:var(--mh-muted)}\n.mp-count.warn{background:var(--mh-ember-soft);color:var(--mh-ember)}\n.mp-hist-foot{font-size:10.5px;color:var(--mh-muted);margin:10px 2px 0;line-height:1.5}\n@media(max-width:650px){\n.mp-hist{padding:0}\n.mp-hist-table thead{display:none}\n.mp-hist-table,.mp-hist-table tbody,.mp-hist-table tr,.mp-hist-table th,.mp-hist-table td{display:block}\n.mp-hist-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--mh-line)}\n.mp-hist-table tbody th{grid-column:1/-1;padding:0 0 2px;border:0;background:transparent;font-size:13.5px}\n.mp-hist-table tbody td{border:0;padding:0;background:transparent;text-align:left!important}\n.mp-hist-table tbody td.num{text-align:left}\n.mp-hist-table tbody td::before{content:attr(data-label);display:block;font:600 9.5px/1.3 var(--mp-font-ui);color:var(--mh-muted);margin-bottom:2px}\n.mp-hist-table tbody td:nth-child(3){text-align:right!important}\n.mp-hist-table tbody td:nth-child(5){text-align:right!important}\n.mp-gram{font-size:22px}\n.mp-hist-note{font-size:10.5px}\n}\n.mp-hist{display:flex;flex-direction:column;height:100%;min-height:0}\n.mp-hist-scroll{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;border:1px solid var(--mh-line);border-radius:9px;background:var(--mh-white)}\n.mp-hist-scroll.hourly{flex:1 1 auto;min-height:0;max-height:none}\n.mp-hist-scroll .mp-hist-table{min-width:0}\n.mp-hist-foot{flex:0 0 auto}\n.mp-status{flex:0 0 auto;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--mh-paper);color:var(--mh-ink);font-size:12px;line-height:1.45}\n.mp-status.error{background:var(--mh-ember-soft);color:var(--mh-ember)}\n@media(max-width:650px){.mp-hist{height:auto;min-height:0}.mp-hist-scroll,.mp-hist-scroll.hourly{max-height:260px;overflow:auto;border:0}.mp-hist-foot{flex:0 0 auto}}\n</style>\n<script>\n(function(){if(window.__mypetObserver)window.__mypetObserver.disconnect();var check=function(){document.body.classList.toggle('mypet-active',!!document.querySelector('.mp-brand'))};window.__mypetObserver=new MutationObserver(check);if(document.body){window.__mypetObserver.observe(document.body,{childList:true,subtree:true});check()}else{document.addEventListener('DOMContentLoaded',function(){window.__mypetObserver.observe(document.body,{childList:true,subtree:true});check()},{once:true})}})();\n</script>\n",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "global",
+  "x": 120,
+  "y": 1270,
+  "wires": [
+    []
+  ]
+}
+
+mp-header
+{
+  "id": "mp-header",
+  "type": "ui_template",
+  "z": "7f3a1b2c9d4e5f61",
+  "group": "mp-header-group",
+  "name": "MyPet header",
+  "order": 1,
+  "width": 24,
+  "height": 2,
+  "format": "<div class=\"mp-root mp-head\">\n <div class=\"mp-brand\"><span class=\"mp-logo\" aria-hidden=\"true\">🐾</span><div><div class=\"mp-name\">MyPet</div><div class=\"mp-sub\">Chăm bữa ăn, an tâm mỗi ngày</div></div></div>\n <div style=\"text-align:right\"><span class=\"mp-chip\" ng-class=\"msg.ui.online ? 'good' : 'warn'\" role=\"status\"><span class=\"mp-dot\"></span>{{msg.ui.online ? 'Thiết bị trực tuyến' : 'Chưa kết nối thiết bị'}}</span><div class=\"mp-sub mp-sub-date\">{{msg.ui.clock || 'Đang chờ dữ liệu'}} · Giờ Việt Nam</div></div>\n</div>\n",
+  "storeOutMessages": true,
+  "fwdInMessages": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "x": 900,
+  "y": 880,
+  "wires": [
+    []
+  ]
+}
+
+hist-db-group
+{
+  "id": "hist-db-group",
+  "type": "ui_group",
+  "name": "Lịch sử cân",
+  "tab": "mytab",
+  "order": 9,
+  "disp": true,
+  "width": "24",
+  "collapse": false
+}
+
+exec
+/bin/zsh -lc "mkdir -p work/ui-stage3-20261116 && cat > work/ui-stage3-20261116/DATA_MAP.md <<'EOF'
+# Stage 3 — data map trước khi lập trình
+
+Base DATEFIX r2 SHA-256 "'`6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`; snapshot candidate, chưa promote. Các nguồn dưới đây là đối chiếu mã, chưa chạy runtime.
+
+| Thành phần mẫu | Nguồn thực tế và ranh giới |
+|---|---|
+| Mun, câu chào, bữa kế tiếp | Tên Mun do người dùng xác nhận. `sched-morning`, `sched-evening` inject lúc 00:00/11:00 UTC tương ứng 07:00/18:00 VN. Có thể tính bữa kế tiếp theo giờ VN; lịch chỉ chạy khi Node-RED chạy. `range-rows` có các cycle đã ghi, nhưng không chứng minh mọi bữa dự kiến đã xảy ra hay bị lỡ: không tự suy diễn “Lỡ bữa”. |
+| Chip kết nối | `fn-status` nhận heartbeat live; retained đặt `statusStale` và `deviceOnline=false`. `mp-ui-model` yêu cầu trạng thái online live không quá 45 giây. Không coi retained là hiện tại. |
+| Mức hạt, Mới/Cũ | `fn-telemetry` lưu `lastTelemetry` gồm `data`, thời điểm nhận, `live`; `mp-ui-model` kiểm hợp lệ `sensorValid`, khoảng 0–100, fresh nếu live không quá 15 giây. Dữ liệu retained hoặc quá hạn là Cũ; đọc lỗi/thiếu là chưa rõ, không tự biến thành 0%. |
+| Hôm nay | `hist-sql-range-rows` trả cycle, `dispensed_g` có thể NULL, `event_at_utc` và source. Tổng chỉ có thể tính từ các giá trị đo hợp lệ; cần chỉ rõ nếu một phần cữ chưa cân, không xem NULL là 0 g. Không có số đo thì “Chưa cân”. |
+| Nút cho ăn và ba bước | `btn-feed` gửi `{topic:'"'source',payload:'manual'}"'` đến `fn-build-cmd`; guard backend vẫn bắt buộc. `pending` được tạo bởi `fn-build-cmd`, `fn-ack` đổi pending → accepted → completed/rejected, `fn-sweep` đổi timeout thành kết quả chưa rõ; không suy ra hoàn tất từ timeout hoặc hoạt ảnh. |
+| Lịch bữa 7/30 ngày và chi tiết | `fn-hist-query` / `fn-hist-range-query` → `hist-writer` → `hist-router` → `hist-sql-range-rows` → `fn-hist-ui-result`; batch ID và expected loại bỏ kết quả muộn. SQL JOIN chỉ trả cycle có `event_at_utc`, `source` manual/schedule/unknown; không bảo đảm có bản ghi bữa bỏ lỡ. `dispensed_g` NULL = “Chưa cân”. Dùng ranh giới ngày VN UTC+7 như `parseVn`; refresh 30s phải giữ khoảng được chọn. |
+| Đường mức hạt, dự báo số ngày | `mp-chart-value` chuyển telemetry hợp lệ tới `chart-level`; biểu đồ cấu hình giữ một giờ, dữ liệu nằm trong bộ nhớ dashboard, không có chuỗi lịch sử bền vững đã xác minh sau restart. Retained cũng có thể đi tới chart nên không được khẳng định điểm đó mới. Không có dữ liệu lưu cùng quy tắc tiêu hao để dự báo “đủ N ngày”; bỏ dự báo. |
+| Bảng dev | `lastTelemetry.data.state`, `msgSeq`, `uptimeS`, `lastTelemetry.live` và tuổi; `lastStatus`, `statusStale`; `pending`, `lastAck`, `lastResolve`; thông báo chặn từ output 4 `fn-build-cmd`. `fn-resolve-options` lấy requestId trạng thái timeout từ pending. `sel-resolve` gửi chuỗi ID topic resolve tới `fn-resolve`; `btn-resolve` gửi `{topic:'"'resolve',payload:{action:'resolve',confirm:true}}"'`. Nút thử lịch gửi `{topic:'"'source',payload:'schedule'}"'` đến `fn-build-cmd`; không đổi lịch. |
+| Mô hình máy/chén và hạt rơi | Mức thùng có thể từ telemetry hợp lệ; chén không có nguồn trạng thái lượng hạt thực. Hoạt ảnh chỉ được kích hoạt bởi người dùng và không phải bằng chứng hạt đã rơi hoặc đo gram. |
+
+Rủi ro cần giải khi nối: `hist-tab` và tab MyPet có flow context riêng; các tin dashboard, kết quả batch và lệnh chọn khoảng cần chuyển qua wires/link phù hợp. `ui_template` AngularJS có lifecycle và thay thế `msg` trên mỗi tin; phải giữ từng nguồn trạng thái tách biệt. Không thay các node Telegram, MQTT, writer, SQL, guard, lịch hay ledger.
+EOF' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+codex
+Data map đã ghi trước khi sửa flow. Hai giới hạn quan trọng đã xác nhận từ source: lịch sử chỉ chứa các cycle được ghi, nên không thể tự kết luận “lỡ bữa”; biểu đồ mức hạt hiện chỉ giữ dữ liệu trong bộ nhớ và không đủ cơ sở dự báo số ngày.
+exec
+/bin/zsh -lc "node - <<'NODE'
+const a=require('./work/ui-datefix-20261115-r2/flows-datefix-r2.json');for(const id of ['mygroup','mp-control-group','fn-build-cmd','hist-ui-tick','fn-hist-vn-today','mp-ui-tick']) {let n=a.find(x=>x.id===id);console.log(id,JSON.stringify(n,null,2))}
+NODE" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+mygroup {
+  "id": "mygroup",
+  "type": "ui_group",
+  "name": "Mức hạt",
+  "tab": "mytab",
+  "order": 2,
+  "disp": true,
+  "width": "12",
+  "collapse": false
+}
+mp-control-group {
+  "id": "mp-control-group",
+  "type": "ui_group",
+  "name": "Điều khiển",
+  "tab": "mytab",
+  "order": 3,
+  "disp": true,
+  "width": "12",
+  "collapse": false
+}
+fn-build-cmd {
+  "id": "fn-build-cmd",
+  "type": "function",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "build feed cmd",
+  "func": "function pushRow(kind, summary) {\n  var hist = flow.get('history') || [];\n  hist.push({ t: new Date().toISOString(), kind: kind, summary: summary });\n  hist = hist.slice(-30);\n  flow.set('history', hist);\n  return hist;\n}\nconst src = (msg.payload === 'schedule' || msg.payload === 'schedule_minute') ? 'schedule' : 'manual';\nconst pending = flow.get('pending') || {};\nconst ids = Object.keys(pending);\nconst unresolved = ids.filter(function (id) { return pending[id].status === 'pending' || pending[id].status === 'accepted'; });\nconst unknownOutcome = ids.filter(function (id) { return pending[id].status === 'timeout'; });\nconst seenStatus = flow.get('lastStatus') || null;\nconst statusStale = flow.get('statusStale') === true;\nconst statusAgeMs = (seenStatus && typeof seenStatus.at === 'number') ? (Date.now() - seenStatus.at) : Infinity;\nconst staleNow = (statusAgeMs < 0 || statusAgeMs > 45000);\nlet blocked = null;\nif (unresolved.length) blocked = 'Co ' + unresolved.length + ' lenh chua co phan hoi - khong gui lenh moi';\nelse if (unknownOutcome.length) blocked = 'Ket qua lenh truoc chua biet (timeout) - khong gui lai';\nelse if (!seenStatus) blocked = 'Chua co trang thai thiet bi - khong gui lenh';\nelse if (statusStale || staleNow || seenStatus.state !== 'online') blocked = 'Thiet bi khong online (status ' + ((statusStale || staleNow) ? 'cu' : 'offline') + ') - khong gui lenh';\nconst telem = flow.get('lastTelemetry');\nconst td = telem && telem.data;\nconst telemetryAge = telem && typeof telem.at === 'number' ? Date.now() - telem.at : Infinity;\nif (!blocked && (!telem || telem.live !== true || telemetryAge < 0 || telemetryAge > 15000)) blocked = 'Du lieu muc hat chua cap nhat - khong gui lenh';\nif (!blocked && (!td || td.sensorValid !== true || typeof td.levelPct !== 'number' || !Number.isFinite(td.levelPct) || td.levelPct < 0 || td.levelPct > 100 || td.state === 'FAULT')) blocked = 'Cam bien loi - khong gui lenh';\nif (!blocked && td.state === 'FEEDING') blocked = 'Thiet bi dang chay - khong gui lenh';\nif (!blocked && td.levelPct <= 5) blocked = 'Muc hat qua thap - khong gui lenh';\nif (blocked) {\n  const rows = pushRow('blocked', blocked);\n  return [null, { payload: rows }, { payload: { blocked: blocked } }, { payload: blocked, telegram: msg.telegram }, null];\n}\nconst rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);\nconst cmd = { requestId: rid, action: 'feed', source: src, issuedAt: Date.now(), ttlMs: 30000 };\npending[rid] = { ts: Date.now(), source: src, status: 'pending', ttlMs: 30000 };\nflow.set('pending', pending);\nflow.set('lastCmd', cmd);\nconst rows = pushRow('cmd', rid + ' src=' + src);\nmsg.payload = cmd;\nreturn [msg, { payload: rows }, msg, { payload: '' }, { requestId: rid, action: 'pending', params: { atUtc: Date.now(), source: src } }];",
+  "outputs": 5,
+  "timeout": 0,
+  "noerr": 0,
+  "x": 1160,
+  "y": 100,
+  "wires": [
+    [
+      "out-cmd",
+      "tg-feed-reply"
+    ],
+    [
+      "tpl-history"
+    ],
+    [
+      "dbg-cmd"
+    ],
+    [
+      "text-blocked",
+      "tg-blocked-reply"
+    ],
+    [
+      "link-pending"
+    ]
+  ]
+}
+hist-ui-tick {
+  "id": "hist-ui-tick",
+  "type": "inject",
+  "z": "hist-tab",
+  "name": "history UI refresh 30s",
+  "props": [
+    {
+      "p": "payload"
+    }
+  ],
+  "repeat": "30",
+  "crontab": "",
+  "once": true,
+  "onceDelay": 2,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 80,
+  "y": 600,
+  "wires": [
+    [
+      "fn-hist-query"
+    ]
+  ]
+}
+fn-hist-vn-today {
+  "id": "fn-hist-vn-today",
+  "type": "function",
+  "z": "hist-tab",
+  "name": "VN today for date pickers",
+  "func": "// Preserve an applied range at startup and on the midnight tick.\nif (flow.get('histRangeActive')) return null;\nconst vn = new Date(Date.now() + 7 * 3600000);\n// Noon in Vietnam (05:00 UTC) belongs to the same VN day in both consumers.\nconst value = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate(), 5);\nflow.set('histFrom', value);\nflow.set('histTo', value);\nreturn [{ payload: value, topic: 'hist-from' }, { payload: value, topic: 'hist-to' }];",
+  "outputs": 2,
+  "timeout": "",
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 440,
+  "y": 1020,
+  "wires": [
+    [
+      "ui-hist-from"
+    ],
+    [
+      "ui-hist-to"
+    ]
+  ]
+}
+mp-ui-tick {
+  "id": "mp-ui-tick",
+  "type": "inject",
+  "z": "7f3a1b2c9d4e5f61",
+  "name": "Refresh UI state every 2s",
+  "props": [
+    {
+      "p": "payload"
+    }
+  ],
+  "repeat": "2",
+  "crontab": "",
+  "once": true,
+  "onceDelay": 0.5,
+  "payload": "",
+  "payloadType": "date",
+  "x": 120,
+  "y": 1530,
+  "wires": [
+    [
+      "mp-ui-model"
+    ]
+  ]
+}
+
+exec
+/bin/zsh -lc "find /Users/khoado/.npm -iname '*dashboard*3.6.6*' -o -iname 'angular.min.js' 2>/dev/null | head -20" in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 453ms:
+exec
+/bin/zsh -lc "cp work/ui-datefix-20261115-r2/flows-datefix-r2.json work/ui-stage3-20261116/source-flow.json
+cat > work/ui-stage3-20261116/UI_STAGE3_REPORT.md <<'EOF'
+# UI Stage 3 — Implement chưa hoàn thành
+
+Base đã đối chiếu SHA-256 "'`6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271` (144 node); `source-flow.json` là bản sao byte-identical của base. Bản đồ nguồn trước lập trình tại `DATA_MAP.md`.
+
+Chưa tạo `flows-stage3.json`, builder, preview, bộ test, evidence hoặc manifest. Không có candidate hash, không có delta ID. Stage 3 chưa sẵn sàng Review hoặc promote; DATEFIX-F2 vẫn tồn tại trong base. Không khẳng định chức năng hoặc giao diện đã được port.
+
+Các khoảng trống trong dữ liệu: không có bằng chứng bữa dự kiến bị lỡ chỉ từ `range-rows`; không có nguồn để dự báo đủ bao nhiêu ngày; dữ liệu chart mức hạt là in-memory và không có chứng cứ tồn tại sau restart; không có nguồn trạng thái chén thực; gram NULL cần hiện “Chưa cân”. Kết quả chi tiết ở DATA_MAP.
+
+Chưa chạy kiểm thử chức năng, AngularJS, render, runtime, thiết bị, MQTT hoặc E2E. Chưa sửa flow, schema, writer hay runtime; không deploy. Nếu sau này có candidate hoàn chỉnh, cần Review độc lập và quyết định người dùng trước promote; khi promote flow-only cần backup flow hiện tại, lưu lại bản rollback và kiểm tra restore, không thay writer/schema trong slice này.
+EOF
+cmp -s work/ui-stage3-20261116/source-flow.json work/ui-datefix-20261115-r2/flows-datefix-r2.json && shasum -a 256 work/ui-stage3-20261116/source-flow.json' in /Users/khoado/Documents/ChatGPT/IoT_MyPet
+ succeeded in 0ms:
+6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271  work/ui-stage3-20261116/source-flow.json
+
+codex
+**Stage 3 chưa hoàn thành:** chưa có candidate để Review hoặc deploy. Mình mới hoàn tất đối chiếu nguồn dữ liệu và sao chép base; chưa triển khai giao diện hoặc chạy bộ test Stage 3.
+
+- **Candidate SHA-256:** chưa có. Base đã xác minh: `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`, **144 node**.
+- **Delta IDs:** chưa có; flow chưa được sửa.
+- **Test:** 0 Stage 3 tests đã chạy. `source-flow.json` đã được xác nhận giống base từng byte.
+- **Gaps dữ liệu:** chưa có nguồn đáng tin để kết luận một bữa bị lỡ, dự báo số ngày còn hạt, hay thể hiện lượng hạt thực trong chén. Gram `NULL` cần hiển thị “Chưa cân”; lịch sử mức hạt hiện ở bộ nhớ và chưa có bằng chứng tồn tại sau restart.
+- **Giới hạn:** chưa kiểm tra AngularJS, render, runtime hay thiết bị; DATEFIX-F2 vẫn còn trong base.
+
+Bàn giao phần đã làm: [DATA_MAP.md](/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/ui-stage3-20261116/DATA_MAP.md) và [UI_STAGE3_REPORT.md](/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/ui-stage3-20261116/UI_STAGE3_REPORT.md). Chưa deploy hoặc commit.
+
+
+tokens used
+55,618
+**Stage 3 chưa hoàn thành:** chưa có candidate để Review hoặc deploy. Mình mới hoàn tất đối chiếu nguồn dữ liệu và sao chép base; chưa triển khai giao diện hoặc chạy bộ test Stage 3.
+
+- **Candidate SHA-256:** chưa có. Base đã xác minh: `6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271`, **144 node**.
+- **Delta IDs:** chưa có; flow chưa được sửa.
+- **Test:** 0 Stage 3 tests đã chạy. `source-flow.json` đã được xác nhận giống base từng byte.
+- **Gaps dữ liệu:** chưa có nguồn đáng tin để kết luận một bữa bị lỡ, dự báo số ngày còn hạt, hay thể hiện lượng hạt thực trong chén. Gram `NULL` cần hiển thị “Chưa cân”; lịch sử mức hạt hiện ở bộ nhớ và chưa có bằng chứng tồn tại sau restart.
+- **Giới hạn:** chưa kiểm tra AngularJS, render, runtime hay thiết bị; DATEFIX-F2 vẫn còn trong base.
+
+Bàn giao phần đã làm: [DATA_MAP.md](/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/ui-stage3-20261116/DATA_MAP.md) và [UI_STAGE3_REPORT.md](/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/ui-stage3-20261116/UI_STAGE3_REPORT.md). Chưa deploy hoặc commit.
+
+
+exit=0

@@ -1,0 +1,56 @@
+{
+  "artifact": "UI date-range + query-error banner delta",
+  "reviewer": "independent Review (Muse 1.3 Contributor)",
+  "date": "2026-10-26",
+  "scope": "source/function only; no broker/network/services/secrets/Docker/feed/fixes",
+  "pins": {
+    "before": "work/hooks-stage-20261026/real-flows-before-range-ui.json",
+    "before_sha256": "0cae36813e89454a87849dc1f61d8e7c691ce218f997951c2ca9e68074f11ba4",
+    "before_nodes": 126,
+    "after": "work/hooks-stage-20261026/real-flows-range-ui-final.json",
+    "after_sha256": "d3bd502e036217a2e84970b73d42031b01ae4d074fb267d1743f9b55bba446b3",
+    "after_nodes": 132,
+    "intermediate": "work/hooks-stage-20261026/real-flows-range-ui.json",
+    "intermediate_sha256": "ad26efe770efae8d3f04a7da7c727c7ef45385acd42971dfe3aacf642b17bb91",
+    "tabs": ["flow_01", "MyPet", "MyPet History"],
+    "added": ["fn-hist-setrange", "fn-hist-range-query", "ui-hist-error", "ui-hist-from", "ui-hist-to", "ui-hist-range-btn"],
+    "added_count": 6,
+    "removed_count": 0,
+    "modified": ["fn-hist-query", "fn-hist-ui-result", "hist-ui-tick", "ui-hist-refresh"],
+    "writer_config": {"queueCapacity": 2, "maxAttempts": 3, "backoffMs": 20, "allowTestHooks": false},
+    "sql_unchanged": true,
+    "feed_paths_touched": false,
+    "secrets_in_added": "none found"
+  },
+  "tests": {
+    "harness": "/tmp copies only (t1-t11), stubbed flow/node/timers, no broker/network/services",
+    "half_open_25_26": {"start": 1792861200000, "end": 1793034000000, "pass": true},
+    "reversed_normalized": true,
+    "single_day": true,
+    "missing_defaults_today": true,
+    "oversized_2491d_accepted_nocap": true,
+    "zero_epoch_accepted": true,
+    "fail_routes_banner": true,
+    "success_clears_banner": true,
+    "malformed_rows_dropped": true,
+    "unknown_prefix_dropped": true,
+    "prefix_only_routing": true,
+    "hourly_excluded_from_range_batch": true,
+    "tick_once_only": true,
+    "outputs_wires_exact": true
+  },
+  "findings": [
+    {"id": "R-UI1", "severity": "P3", "title": "unbounded span + epoch-zero accepted", "evidence": "T2 2491-day span passes; writer checks only end>start", "correction": "lower bound + span cap + banner"},
+    {"id": "R-UI2", "severity": "P3", "title": "concurrency mixing via prefix-only routing + arrival-time flag", "evidence": "T3/T4; shared ts per batch, parser ignores ts suffix", "correction": "batch-id check + in-flight disable"},
+    {"id": "R-UI3", "severity": "P3/INFO", "title": "hourly table stale in range mode", "evidence": "T4 hourly-excluded true", "correction": "include hourly or blank hourly on range results"},
+    {"id": "R-UI4", "severity": "INFO", "title": "missing/invalid pickers silently default to today", "evidence": "T2 missing/invalid->default; intermediate guard removed", "correction": "optional restore prompt banner"},
+    {"id": "R-UI5", "severity": "INFO", "title": "no floor-to-VN-midnight; picker-epoch row-level unproven (DB 0/0)", "evidence": "T2 midday case", "correction": "future row-level boundary check"}
+  ],
+  "verdict": {
+    "ui_range_delta": "PASS WITH P3s (R-UI1..R-UI3) + INFOs (R-UI4/R-UI5)",
+    "parent_ui_f1": "CLOSED",
+    "p1_p2": "none",
+    "not_tested": ["Wokwi feed", "real feed/hardware", "grams", "UI auth/LAN/phone", "production runtime visual"],
+    "manual_pass": false
+  }
+}

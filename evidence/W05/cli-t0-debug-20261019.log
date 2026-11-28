@@ -1,0 +1,7 @@
+- Connecting...
+✔ Connected
+- Subscribing to iotmypet27/debug/#...
+✔ Subscribed to iotmypet27/debug/#
+topic: iotmypet27/debug/t0, qos: 0
+{"probe":"t0-cli-broker","ts":"2026-10-19T00:00:00Z"}
+

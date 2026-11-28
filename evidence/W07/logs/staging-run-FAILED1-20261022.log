@@ -1,0 +1,81 @@
+== isolated staging ==
+broker=mypet-stg-53103-1792688373-mqtt:58603 nodered=127.0.0.1:58602
+PASS  staging ca exit 0 (0)
+PASS  staging server-cert exit 0 (0)
+PASS  the server certificate lists the staging host
+PASS  staging users exit 0 (0)
+PASS  staging broker up exit 0 (0)
+PASS  staging broker healthy (1)
+PASS  the staging admin password hash was generated
+PASS  staging node-red container created (0)
+PASS  the dashboard module was read from the user's container (0)
+PASS  the dashboard module cache is not empty
+PASS  dashboard module copied (0)
+PASS  settings.js installed (0)
+PASS  staging node-red started (0)
+PASS  staging node-red answers on loopback (0)
+PASS  the editor API requires authentication (HTTP 401)
+OBSERVED  the dashboard /ui answers HTTP 200 without authentication (adminAuth does not protect /ui) - THIS IS WHY THE DASHBOARD MUST NOT BE EXPOSED DIRECTLY: keep it on loopback or put an authenticating proxy in front of it
+PASS  the staging editor token was obtained
+PASS  the import payload was written
+PASS  the CA file is visible in the staging runtime
+PASS  the flow file was deployed (0)
+PASS  the staging runtime was restarted (0)
+FAIL  the broker log contains no authenticated Node-RED session (u'nodered')
+FAIL  the broker logged no NEW authenticated Node-RED session (u'nodered')
+PASS  the options file that holds the staging password is 0600 (600)
+PASS  the device account may publish telemetry (QoS 1, not retained) (0)
+FAIL  the flow runtime state contains the published telemetry sequence (expected='4242' actual='')
+FAIL  the flow runtime state contains the published telemetry level (expected='62.5' actual='')
+FAIL  the rendered dashboard does not show the first telemetry fixture (62.5 / 4242)
+MISSING "62.5 %"
+MISSING "4242"
+---- dashboard text (first 1500 chars) ----
+
+
+Welcome to the Node-RED Dashboard
+
+
+Please add some UI nodes to your flow and redeploy.
+PASS  the device account may publish the second telemetry fixture (0)
+FAIL  the flow runtime state shows the second telemetry sequence (expected='4343' actual='')
+FAIL  the flow runtime state shows the second telemetry level (expected='17.25' actual='')
+FAIL  the rendered dashboard does not show the second telemetry fixture (17.25 / 4343)
+MISSING "17.25 %"
+MISSING "4343"
+---- dashboard text (first 1500 chars) ----
+
+
+Welcome to the Node-RED Dashboard
+
+
+Please add some UI nodes to your flow and redeploy.
+PASS  the one-minute scheduler flow was written
+PASS  the scheduler-proof flow was deployed (0)
+PASS  the device account may publish its status (0)
+PASS  the runtime was restarted with the scheduler proof (0)
+PASS  the command subscriber ran normally (exit 27: it ran and hit its deadline)
+FAIL  no schedule-sourced feed command was captured (captured 0 message(s), exit 27, stderr 'Timed out ')
+PASS  every captured schedule command has a distinct requestId (0)
+PASS  the cron-disabled flow was written
+PASS  the cron-disabled flow was deployed (0)
+PASS  the runtime was restarted with the cron disabled (0)
+PASS  the negative-control subscriber ran normally (exit 27)
+PASS  with the cron disabled NO schedule-sourced command was captured (0)
+FAIL  the flow did not see an online device status during the negative control ()
+FAIL  the device status was stale during the negative control ()
+PASS  no command was pending during the negative control (the gate was open)
+PASS  the shipped morning crontab is 0 0 * * * (0 0 * * *)
+PASS  the shipped evening crontab is 0 11 * * * (0 11 * * *)
+PASS  the effective runtime timezone is UTC (the shipped crontabs assume UTC) (UTC)
+PASS  the morning crontab maps to 07:00 in Asia/Ho_Chi_Minh (07:00)
+PASS  the evening crontab maps to 18:00 in Asia/Ho_Chi_Minh (18:00)
+FAIL  the authenticated Node-RED session was not established before the negative control
+FAIL  with the broker stopped the authenticated-session predicate never became false (broker-log=unknown node-red=unknown)
+PASS  the staging broker is healthy again after the negative control (1)
+FAIL  the runtime reconnected to the broker after the negative control (expected='1' actual='0')
+PASS  the user's node-red container was not touched (exited (137))
+
+---- harness: 56 case(s), 14 failure(s)
+SUMMARY staging: 56 assertion(s), 14 failure(s), 0 skipped, 405s elapsed
+EXIT=1

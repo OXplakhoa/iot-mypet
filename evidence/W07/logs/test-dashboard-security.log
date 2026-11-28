@@ -1,0 +1,340 @@
+PASS  the throwaway runtime directory was created
+exit=0  throwaway test CA
+PASS  the throwaway test CA was created (0)
+exit=0  throwaway server key + CSR
+PASS  the throwaway server key was created (0)
+exit=0  throwaway server certificate
+PASS  the throwaway server certificate was signed (0)
+PASS  the stub site directory was created
+exit=0  create the throwaway network
+PASS  the throwaway network was created (0)
+exit=0  start the stub upstream
+PASS  the stub upstream was started (0)
+PASS  the throwaway credential file was created
+PASS  the throwaway credential file is 0600 (600)
+PASS  the curl config file is 0600 (600)
+exit=0  render the shipped nginx template
+PASS  the shipped template was rendered by the shipped script (0)
+PASS  the rendered config exists
+PASS  the rendered config has no placeholder left (0)
+PASS  the rendered config points at the stub container
+PASS  the rendered config protects the socket.io transport
+exit=0  start the front with the shipped config
+PASS  the front was started (0)
+exit=1  wait for the front
+FAIL  the front answers 401 on /ui/ without credentials (expected='0' actual='1')
+exit=7  GET /ui/ [none]
+FAIL  GET /ui/ without credentials -> 401 (expected='401' actual='000')
+exit=7  GET /ui/ [bad]
+FAIL  GET /ui/ with wrong credentials -> 401 (expected='401' actual='000')
+exit=7  GET /ui/ [good]
+FAIL  GET /ui/ with correct credentials -> 200 (expected='200' actual='000')
+FAIL  GET /ui/ returns the dashboard body (missing 'STUB-DASHBOARD-BODY' in: )
+exit=7  GET /ui [none]
+FAIL  GET /ui without credentials -> 401 (the exact entry point is protected too) (expected='401' actual='000')
+exit=7  GET /ui/manifest.json [none]
+FAIL  GET /ui/manifest.json without credentials -> 401 (expected='401' actual='000')
+exit=7  GET /ui/socket.io/?EIO=4&transport=polling [none]
+FAIL  GET /ui/socket.io/ without credentials -> 401 (expected='401' actual='000')
+exit=7  GET /ui/socket.io/?EIO=4&transport=polling [good]
+FAIL  GET /ui/socket.io/ with correct credentials -> 200 (expected='200' actual='000')
+FAIL  GET /ui/socket.io/ returns the Socket.IO handshake (expected='0{' actual='')
+exit=7  GET /flows [good]
+FAIL  GET /flows with correct credentials -> 404 (expected='404' actual='000')
+exit=7  GET /auth/token [good]
+FAIL  GET /auth/token with correct credentials -> 404 (expected='404' actual='000')
+exit=7  GET /settings [good]
+FAIL  GET /settings with correct credentials -> 404 (expected='404' actual='000')
+exit=7  GET /nodes [good]
+FAIL  GET /nodes with correct credentials -> 404 (expected='404' actual='000')
+exit=7  GET / [good]
+FAIL  GET / with correct credentials -> 404 (expected='404' actual='000')
+exit=7  GET /flows [none]
+FAIL  GET /flows without credentials -> 404 (expected='404' actual='000')
+exit=7  TLS: a client that knows the CA
+FAIL  TLS: curl --cacert <test CA> succeeds (expected='0' actual='7')
+exit=7  TLS: a client that does not know the CA
+PASS  TLS: curl without --cacert fails (verification is on by default) (nonzero)
+exit=7  TLS: a name that is not in the SAN
+PASS  TLS: dialling a name outside the SAN fails (nonzero)
+exit=0  read the certificate SAN
+PASS  the certificate SAN could be read (0)
+PASS  the certificate SAN contains the dashboard name
+PASS  the certificate SAN contains the loopback address
+PASS  the broken configuration was written
+exit=0  start the broken front
+PASS  the broken front was started (0)
+PASS  the throwaway runtime directory was created
+exit=0  throwaway test CA
+PASS  the throwaway test CA was created (0)
+exit=0  throwaway server key + CSR
+PASS  the throwaway server key was created (0)
+exit=0  throwaway server certificate
+PASS  the throwaway server certificate was signed (0)
+PASS  the stub site directory was created
+exit=0  create the throwaway network
+PASS  the throwaway network was created (0)
+exit=1  wait for the broken front
+FAIL  the broken front answers 401 on /ui/ (the breakage is limited to socket.io) (expected='0' actual='1')
+exit=0  start the stub upstream
+PASS  the stub upstream was started (0)
+PASS  the throwaway credential file was created
+PASS  the throwaway credential file is 0600 (600)
+PASS  the curl config file is 0600 (600)
+exit=7  GET /ui/socket.io/?EIO=4&transport=polling [none]
+exit=0  render the shipped nginx template
+PASS  the shipped template was rendered by the shipped script (0)
+PASS  the rendered config exists
+PASS  the rendered config has no placeholder left (0)
+PASS  the rendered config points at the stub container
+PASS  the rendered config protects the socket.io transport
+exit=7  GET /ui/socket.io/?EIO=4&transport=polling [none]
+NEGATIVE CONTROL protected=000 broken=000
+FAIL  negative control 1: without auth_basic on socket.io the transport answers 200 (expected='200' actual='000')
+PASS  negative control 2: the 401-without-credentials assertion fails on the broken config (not-401)
+FAIL  the protected front still answers 401 on socket.io (expected='401' actual='000')
+PASS  the shipped compose file exists
+PASS  the compose file pins the nginx digest
+FAIL  the compose file publishes 8443:8443 (missing '8443:8443' in: # MyPet dashboard front - the ONLY thing this compose file publishes.
+#
+# It publishes the Node-RED dashboard on 8443 of the laptop LAN, behind TLS +
+# HTTP Basic auth. It does NOT publish the Node-RED editor, the admin API or
+# the MQTT broker: the nginx config answers 404 for every path except /ui.
+#
+# No secret lives in this file. The Basic-auth credential is only the
+# read-only mounted htpass)
+PASS  the compose file restarts unless stopped
+PASS  the compose file uses its own project name
+PASS  the compose file carries no inline password (0)
+---- harness: 50 case(s), 21 failure(s)
+exit=0  start the front with the shipped config
+PASS  the front was started (0)
+exit=0  wait for the front
+PASS  the front answers 401 on /ui/ without credentials (0)
+exit=0  GET /ui/ [none]
+PASS  GET /ui/ without credentials -> 401 (401)
+exit=0  GET /ui/ [bad]
+PASS  GET /ui/ with wrong credentials -> 401 (401)
+exit=0  GET /ui/ [good]
+PASS  GET /ui/ with correct credentials -> 200 (200)
+PASS  GET /ui/ returns the dashboard body
+exit=0  GET /ui [none]
+PASS  GET /ui without credentials -> 401 (the exact entry point is protected too) (401)
+exit=0  GET /ui/manifest.json [none]
+PASS  GET /ui/manifest.json without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+PASS  GET /ui/socket.io/ without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [good]
+PASS  GET /ui/socket.io/ with correct credentials -> 200 (200)
+PASS  GET /ui/socket.io/ returns the Socket.IO handshake (0{)
+exit=0  GET /flows [good]
+PASS  GET /flows with correct credentials -> 404 (404)
+exit=0  GET /auth/token [good]
+PASS  GET /auth/token with correct credentials -> 404 (404)
+exit=0  GET /settings [good]
+PASS  GET /settings with correct credentials -> 404 (404)
+exit=0  GET /nodes [good]
+PASS  GET /nodes with correct credentials -> 404 (404)
+exit=0  GET / [good]
+PASS  GET / with correct credentials -> 404 (404)
+exit=0  GET /flows [none]
+PASS  GET /flows without credentials -> 404 (404)
+exit=0  TLS: a client that knows the CA
+PASS  TLS: curl --cacert <test CA> succeeds (0)
+exit=60  TLS: a client that does not know the CA
+PASS  TLS: curl without --cacert fails (verification is on by default) (nonzero)
+exit=60  TLS: a name that is not in the SAN
+PASS  TLS: dialling a name outside the SAN fails (nonzero)
+exit=0  read the certificate SAN
+PASS  the certificate SAN could be read (0)
+PASS  the certificate SAN contains the dashboard name
+PASS  the certificate SAN contains the loopback address
+PASS  the broken configuration was written
+exit=0  start the broken front
+PASS  the broken front was started (0)
+exit=0  wait for the broken front
+PASS  the broken front answers 401 on /ui/ (the breakage is limited to socket.io) (0)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+NEGATIVE CONTROL protected=401 broken=200
+PASS  negative control 1: without auth_basic on socket.io the transport answers 200 (200)
+PASS  negative control 2: the 401-without-credentials assertion fails on the broken config (not-401)
+PASS  the protected front still answers 401 on socket.io (401)
+PASS  the shipped compose file exists
+PASS  the compose file pins the nginx digest
+FAIL  the compose file publishes 8443:8443 (missing '8443:8443' in: # MyPet dashboard front - the ONLY thing this compose file publishes.
+#
+# It publishes the Node-RED dashboard on 8443 of the laptop LAN, behind TLS +
+# HTTP Basic auth. It does NOT publish the Node-RED editor, the admin API or
+# the MQTT broker: the nginx config answers 404 for every path except /ui.
+#
+# No secret lives in this file. The Basic-auth credential is only the
+# read-only mounted htpass)
+PASS  the compose file restarts unless stopped
+PASS  the compose file uses its own project name
+PASS  the compose file carries no inline password (0)
+---- harness: 50 case(s), 1 failure(s)
+PASS  the throwaway runtime directory was created
+exit=0  throwaway test CA
+PASS  the throwaway test CA was created (0)
+exit=0  throwaway server key + CSR
+PASS  the throwaway server key was created (0)
+exit=0  throwaway server certificate
+PASS  the throwaway server certificate was signed (0)
+PASS  the stub site directory was created
+exit=0  create the throwaway network
+PASS  the throwaway network was created (0)
+exit=0  start the stub upstream
+PASS  the stub upstream was started (0)
+PASS  the throwaway credential file was created
+PASS  the throwaway credential file is 0600 (600)
+PASS  the curl config file is 0600 (600)
+exit=0  render the shipped nginx template
+PASS  the shipped template was rendered by the shipped script (0)
+PASS  the rendered config exists
+PASS  the rendered config has no placeholder left (0)
+PASS  the rendered config points at the stub container
+PASS  the rendered config protects the socket.io transport
+exit=0  start the front with the shipped config
+PASS  the front was started (0)
+exit=0  wait for the front
+PASS  the front answers 401 on /ui/ without credentials (0)
+exit=0  GET /ui/ [none]
+PASS  GET /ui/ without credentials -> 401 (401)
+exit=0  GET /ui/ [bad]
+PASS  GET /ui/ with wrong credentials -> 401 (401)
+exit=0  GET /ui/ [good]
+PASS  GET /ui/ with correct credentials -> 200 (200)
+PASS  GET /ui/ returns the dashboard body
+exit=0  GET /ui [none]
+PASS  GET /ui without credentials -> 401 (the exact entry point is protected too) (401)
+exit=0  GET /ui/manifest.json [none]
+PASS  GET /ui/manifest.json without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+PASS  GET /ui/socket.io/ without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [good]
+PASS  GET /ui/socket.io/ with correct credentials -> 200 (200)
+PASS  GET /ui/socket.io/ returns the Socket.IO handshake (0{)
+exit=0  GET /flows [good]
+PASS  GET /flows with correct credentials -> 404 (404)
+exit=0  GET /auth/token [good]
+PASS  GET /auth/token with correct credentials -> 404 (404)
+exit=0  GET /settings [good]
+PASS  GET /settings with correct credentials -> 404 (404)
+exit=0  GET /nodes [good]
+PASS  GET /nodes with correct credentials -> 404 (404)
+exit=0  GET / [good]
+PASS  GET / with correct credentials -> 404 (404)
+exit=0  GET /flows [none]
+PASS  GET /flows without credentials -> 404 (404)
+exit=0  TLS: a client that knows the CA
+PASS  TLS: curl --cacert <test CA> succeeds (0)
+exit=60  TLS: a client that does not know the CA
+PASS  TLS: curl without --cacert fails (verification is on by default) (nonzero)
+exit=60  TLS: a name that is not in the SAN
+PASS  TLS: dialling a name outside the SAN fails (nonzero)
+exit=0  read the certificate SAN
+PASS  the certificate SAN could be read (0)
+PASS  the certificate SAN contains the dashboard name
+PASS  the certificate SAN contains the loopback address
+PASS  the broken configuration was written
+exit=0  start the broken front
+PASS  the broken front was started (0)
+exit=0  wait for the broken front
+PASS  the broken front answers 401 on /ui/ (the breakage is limited to socket.io) (0)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+NEGATIVE CONTROL protected=401 broken=200
+PASS  negative control 1: without auth_basic on socket.io the transport answers 200 (200)
+PASS  negative control 2: the 401-without-credentials assertion fails on the broken config (not-401)
+PASS  the protected front still answers 401 on socket.io (401)
+PASS  the shipped compose file exists
+PASS  the compose file pins the nginx digest
+PASS  the compose file publishes the dashboard port on the LAN
+PASS  the compose file defaults the published port to 8443
+PASS  the compose file restarts unless stopped
+PASS  the compose file uses its own project name
+PASS  the compose file carries no inline password (0)
+---- harness: 51 case(s), 0 failure(s)
+PASS  the throwaway runtime directory was created
+exit=0  throwaway test CA
+PASS  the throwaway test CA was created (0)
+exit=0  throwaway server key + CSR
+PASS  the throwaway server key was created (0)
+exit=0  throwaway server certificate
+PASS  the throwaway server certificate was signed (0)
+PASS  the stub site directory was created
+exit=0  create the throwaway network
+PASS  the throwaway network was created (0)
+exit=0  start the stub upstream
+PASS  the stub upstream was started (0)
+PASS  the throwaway credential file was created
+PASS  the throwaway credential file is 0600 (600)
+PASS  the curl config file is 0600 (600)
+exit=0  render the shipped nginx template
+PASS  the shipped template was rendered by the shipped script (0)
+PASS  the rendered config exists
+PASS  the rendered config has no placeholder left (0)
+PASS  the rendered config points at the stub container
+PASS  the rendered config protects the socket.io transport
+exit=0  start the front with the shipped config
+PASS  the front was started (0)
+exit=0  wait for the front
+PASS  the front answers 401 on /ui/ without credentials (0)
+exit=0  GET /ui/ [none]
+PASS  GET /ui/ without credentials -> 401 (401)
+exit=0  GET /ui/ [bad]
+PASS  GET /ui/ with wrong credentials -> 401 (401)
+exit=0  GET /ui/ [good]
+PASS  GET /ui/ with correct credentials -> 200 (200)
+PASS  GET /ui/ returns the dashboard body
+exit=0  GET /ui [none]
+PASS  GET /ui without credentials -> 401 (the exact entry point is protected too) (401)
+exit=0  GET /ui/manifest.json [none]
+PASS  GET /ui/manifest.json without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+PASS  GET /ui/socket.io/ without credentials -> 401 (401)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [good]
+PASS  GET /ui/socket.io/ with correct credentials -> 200 (200)
+PASS  GET /ui/socket.io/ returns the Socket.IO handshake (0{)
+exit=0  GET /flows [good]
+PASS  GET /flows with correct credentials -> 404 (404)
+exit=0  GET /auth/token [good]
+PASS  GET /auth/token with correct credentials -> 404 (404)
+exit=0  GET /settings [good]
+PASS  GET /settings with correct credentials -> 404 (404)
+exit=0  GET /nodes [good]
+PASS  GET /nodes with correct credentials -> 404 (404)
+exit=0  GET / [good]
+PASS  GET / with correct credentials -> 404 (404)
+exit=0  GET /flows [none]
+PASS  GET /flows without credentials -> 404 (404)
+exit=0  TLS: a client that knows the CA
+PASS  TLS: curl --cacert <test CA> succeeds (0)
+exit=60  TLS: a client that does not know the CA
+PASS  TLS: curl without --cacert fails (verification is on by default) (nonzero)
+exit=60  TLS: a name that is not in the SAN
+PASS  TLS: dialling a name outside the SAN fails (nonzero)
+exit=0  read the certificate SAN
+PASS  the certificate SAN could be read (0)
+PASS  the certificate SAN contains the dashboard name
+PASS  the certificate SAN contains the loopback address
+PASS  the broken configuration was written
+exit=0  start the broken front
+PASS  the broken front was started (0)
+exit=0  wait for the broken front
+PASS  the broken front answers 401 on /ui/ (the breakage is limited to socket.io) (0)
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+exit=0  GET /ui/socket.io/?EIO=4&transport=polling [none]
+NEGATIVE CONTROL protected=401 broken=200
+PASS  negative control 1: without auth_basic on socket.io the transport answers 200 (200)
+PASS  negative control 2: the 401-without-credentials assertion fails on the broken config (not-401)
+PASS  the protected front still answers 401 on socket.io (401)
+PASS  the shipped compose file exists
+PASS  the compose file pins the nginx digest
+PASS  the compose file publishes the dashboard port on the LAN
+PASS  the compose file defaults the published port to 8443
+PASS  the compose file restarts unless stopped
+PASS  the compose file uses its own project name
+PASS  the compose file carries no inline password (0)
+---- harness: 51 case(s), 0 failure(s)

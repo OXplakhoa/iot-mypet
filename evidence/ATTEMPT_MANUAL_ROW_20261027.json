@@ -1,0 +1,34 @@
+{
+ "artifact": "Manual-source E2E attempt (blocked)",
+ "at": "2026-10-27T14:59:25+0700",
+ "goal": "one production row with source=manual and a completed cycle",
+ "commands_created": [
+  "mvqdsc099jxptq",
+  "mvqdv5sdddcr6b"
+ ],
+ "outcome": "both rejected/expired by the simulated device; Node-RED recorded source=manual correctly in the commands table",
+ "why": "Wokwi simulated clock was not wall-synced (NTP did not sync in the last sessions, TLS handshake aborted, and the 5-minute free session cap ended), so the device rejected the command age; the free Wokwi CI quota is now exhausted (\"You have used up your Free plan monthly CI minute quota\")",
+ "state": {
+  "production_flow": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "temp_shim": "removed and flow restored",
+  "db_commands": 4,
+  "db_cycles": 4,
+  "rows": [
+   "mvq8hfzp9nc8rt rejected (legacy, source NULL)",
+   "mvq8kebbsuvpi6 completed (legacy, source NULL)",
+   "mvqdsc099jxptq rejected manual",
+   "mvqdv5sdddcr6b rejected manual"
+  ]
+ },
+ "ledger": "shows Nguồn Thủ công for the two manual rows, status Từ chối · expired",
+ "screenshots": {
+  "manual_1440": "63eb5ffa5be644c4a7d97c9223f6018998e1a82bd1df8920edbe91a76fcaca2b"
+ },
+ "cleanup": "tunnel closed, temp Wokwi builds deleted, production flow restored to fb381b55",
+ "not_done": "no completed manual cycle yet",
+ "options": [
+  "plug a real ESP32 and run the production firmware",
+  "use a clearly-labelled protocol simulator (not the firmware)",
+  "wait for the Wokwi quota reset"
+ ]
+}

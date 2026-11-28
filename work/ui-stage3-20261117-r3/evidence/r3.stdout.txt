@@ -1,0 +1,17 @@
+PASS production base hash, node count and ids
+PASS raw-slice delta: only s3-history, s3-template, s3-theme differ; 109 nodes byte-identical
+PASS inside the changed nodes only the declared field differs, key order kept
+PASS changed nodes keep the production serialisation (2-space, indented slice)
+PASS fn-build-cmd, s3-correlate, s3-dispatch, tg-*, MQTT, sqlite, inject and link nodes byte-identical
+PASS builder is idempotent from the production file (two runs in fresh copies)
+PASS S3R2-F1: rejected_after_timeout -> scheduled "Lỡ bữa", manual "Máy không cho ăn" (same as rejected)
+PASS late refusal receipt outside ±30 min: no extra dot, slot stays "Không có ghi nhận", record stays in the day detail
+PASS late refusal inside the window still marks the evening slot "Lỡ bữa"
+PASS day total: "—" without records or without completed meals, "Chưa cân" only for a completed meal without grams
+PASS "Hôm nay": "0 bữa" when nothing today; short value plus separate detail line
+PASS "Hôm nay" never claims "0 bữa" before history has loaded
+PASS NULL grams never become 0 g
+PASS bowl markup: value then optional detail line, one-line value style
+PASS theme: every rule outside .s3 is scoped to s3-group / s3-template; constants match dashboard sizing
+PASS copy: no "xả"; required words present in the changed nodes
+R3: 16 PASS / 0 FAIL

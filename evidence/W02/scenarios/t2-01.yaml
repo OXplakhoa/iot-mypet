@@ -1,0 +1,11 @@
+name: 'T2-01 level full at 5cm'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 5
+  - delay: 2500ms
+  - wait-serial: '"sensorValid":true'

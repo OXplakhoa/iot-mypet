@@ -1,0 +1,30 @@
+1792403396: auto-832C0819-FBF7-EE0C-DBDC-CD2ED7E851FD 1 iotmypet27/testbed/feederT1/lwt
+1792403434: Info: running mosquitto as user: mosquitto.
+1792403434: Restored 1 base messages
+1792403434: Restored 1 retained messages
+1792403434: Restored 0 clients
+1792403434: Restored 0 subscriptions
+1792403434: Restored 0 client messages
+1792403439: New connection from 127.0.0.1:32802 on port 8883.
+1792403440: New client connected from 127.0.0.1:32802 as auto-21A24FC3-70EF-D678-0A11-B4BFE7C01FCE (p4, c1, k60, u'healthcheck').
+1792403440: Client auto-21A24FC3-70EF-D678-0A11-B4BFE7C01FCE negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1792403440: Client auto-21A24FC3-70EF-D678-0A11-B4BFE7C01FCE [127.0.0.1:32802] disconnected: connection closed by client.
+1792403443: New connection from 127.0.0.1:32816 on port 8883.
+1792403443: New client connected from 127.0.0.1:32816 as auto-C44EAB5C-EF4E-C054-EDD1-126F566C9789 (p4, c1, k60, u'healthcheck').
+1792403443: Client auto-C44EAB5C-EF4E-C054-EDD1-126F566C9789 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1792403443: Client auto-C44EAB5C-EF4E-C054-EDD1-126F566C9789 [127.0.0.1:32816] disconnected: connection closed by client.
+1792403453: Info: running mosquitto as user: mosquitto.
+1792403453: Restored 1 base messages
+1792403453: Restored 1 retained messages
+1792403453: Restored 0 clients
+1792403453: Restored 0 subscriptions
+1792403453: Restored 0 client messages
+1792403458: New connection from 127.0.0.1:41384 on port 8883.
+1792403458: New client connected from 127.0.0.1:41384 as auto-75B23660-B74F-393C-2D99-886293A1F5B1 (p4, c1, k60, u'healthcheck').
+1792403458: Client auto-75B23660-B74F-393C-2D99-886293A1F5B1 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1792403458: Client auto-75B23660-B74F-393C-2D99-886293A1F5B1 [127.0.0.1:41384] disconnected: connection closed by client.
+1792403463: New connection from 172.18.0.1:61466 on port 8883.
+1792403463: New client connected from 172.18.0.1:61466 as auto-D11C28CA-FAB0-68AA-298B-3C7D6D360BC9 (p5, c1, k60, u'observer').
+1792403463: Client auto-D11C28CA-FAB0-68AA-298B-3C7D6D360BC9 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1792403463: auto-D11C28CA-FAB0-68AA-298B-3C7D6D360BC9 1 iotmypet27/testbed/feederT1/status
+1792403471: Client auto-D11C28CA-FAB0-68AA-298B-3C7D6D360BC9 [172.18.0.1:61466] disconnected.

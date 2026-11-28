@@ -1,0 +1,226 @@
+exit=0  staging ca
+PASS  staging ca exit 0 (0)
+exit=0  staging server-cert (with the staging SAN)
+PASS  staging server-cert exit 0 (0)
+PASS  the server certificate lists the staging host
+exit=0  staging users
+PASS  staging users exit 0 (0)
+exit=0  staging broker up
+PASS  staging broker up exit 0 (0)
+PASS  staging broker healthy (1)
+exit=0  generate the staging admin password hash
+PASS  the staging admin password hash was generated
+PASS  staging node-red container created (0)
+exit=0  read the dashboard module from the user's container
+PASS  the dashboard module was read from the user's container (0)
+PASS  the dashboard module cache is not empty
+exit=0  copy the dashboard module into the staging volume
+PASS  dashboard module copied (0)
+exit=0  install the staging settings.js
+PASS  settings.js installed (0)
+exit=0  start the staging node-red
+PASS  staging node-red started (0)
+exit=0  wait for the staging node-red
+PASS  staging node-red answers on loopback (0)
+exit=0  probe the editor API without credentials
+PASS  the editor API requires authentication (HTTP 401)
+exit=0  probe the dashboard without credentials
+dashboard /ui without authentication: HTTP 200
+OBSERVED dashboard /ui unauthenticated: HTTP 200 - the dashboard must not be exposed directly
+exit=0  request an editor token
+POST /auth/token -> HTTP 200
+PASS  the staging editor token was obtained
+PASS  the import payload was written
+PASS  the CA file is visible in the staging runtime
+PASS  the deployment token was obtained
+PASS  the deployment token is non-empty (1)
+exit=0  deploy the flow through the admin API
+PASS  the flow was deployed through the authenticated admin API (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the staging runtime was restarted (0)
+PASS  the broker log contains an authenticated Node-RED session (u'nodered')
+PASS  the broker logged a NEW authenticated Node-RED session (u'nodered')
+PASS  the options file that holds the staging password is 0600 (600)
+exit=0  publish the telemetry fixture as feeder01
+PASS  the device account may publish telemetry (QoS 1, not retained) (0)
+exit=0  read the flow context through the admin API
+PASS  the flow runtime state contains the published telemetry sequence (4242)
+PASS  the flow runtime state contains the published telemetry level (62.5)
+exit=0  render the dashboard (first fixture)
+PASS  the rendered dashboard shows the first telemetry fixture (62.5 / 4242)
+exit=0  publish the second telemetry fixture as feeder01
+PASS  the device account may publish the second telemetry fixture (0)
+exit=0  read the flow context through the admin API
+PASS  the flow runtime state shows the second telemetry sequence (4343)
+PASS  the flow runtime state shows the second telemetry level (17.25)
+exit=0  render the dashboard (second fixture)
+PASS  the rendered dashboard shows the second telemetry fixture (17.25 / 4343)
+PASS  the rendered dashboard no longer shows the old level as the current value
+PASS  the one-minute scheduler flow was written
+exit=0  deploy the one-minute scheduler copy
+PASS  the scheduler-proof flow was deployed (0)
+exit=0  publish the device status (retained) as feeder01
+PASS  the device account may publish its status (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the runtime was restarted with the scheduler proof (0)
+exit=27  capture the scheduled command (positive)
+positive capture subscriber exit=27 client=stg-capture-positive-68193-1792809517-22744 stderr='Timed out '
+positive capture: total=1 schedule=1 schedule_any=1 distinct=1
+PASS  the command subscriber ran normally (exit 27: it ran and hit its deadline)
+PASS  the CLOCK scheduler published a feed command that an independent subscriber captured (1 message(s))
+PASS  every captured schedule command has a distinct requestId (1)
+PASS  the cron-disabled flow was written
+exit=0  deploy the cron-disabled copy
+PASS  the cron-disabled flow was deployed (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the runtime was restarted with the cron disabled (0)
+exit=0  device status heartbeat
+exit=27  capture the scheduled command (negative control)
+negative capture subscriber exit=27 client=stg-capture-negative-68193-1792809595-25954 stderr='Timed out '
+negative capture: total=0 schedule=0 schedule_any=0
+PASS  the negative-control subscriber ran normally (exit 27)
+PASS  with the cron disabled NO schedule-sourced command was captured (0)
+exit=0  read the flow context (negative control)
+negative control gate: lastStatus={"at":1792809672071,"state":"online","uptimeS":4242,"msgSeq":4242} statusStale=false pending={}
+PASS  the flow saw an online device status during the negative control
+PASS  the device status was fresh during the negative control
+PASS  no command was pending during the negative control (the gate was open)
+PASS  the shipped morning crontab is 0 0 * * * (0 0 * * *)
+PASS  the shipped evening crontab is 0 11 * * * (0 11 * * *)
+exit=0  read the effective runtime timezone
+PASS  the effective runtime timezone is UTC (the shipped crontabs assume UTC) (UTC)
+computed schedule in Asia/Ho_Chi_Minh: morning=07:00 evening=18:00
+PASS  the morning crontab maps to 07:00 in Asia/Ho_Chi_Minh (07:00)
+PASS  the evening crontab maps to 18:00 in Asia/Ho_Chi_Minh (18:00)
+NOTE real 07:00/18:00 Asia/Ho_Chi_Minh firing was NOT observed in this run; the mapping is computed and the clock dispatch is proven by the one-minute cron
+before the broker stop: broker-log session=alive node-red link=alive
+PASS  the authenticated Node-RED session is established before the negative control
+exit=0  stop the staging broker
+PASS  with the broker stopped the authenticated-session predicate became false
+negative control signal: node-red log (the mqtt node reports the dropped broker connection) (broker-log=alive node-red=gone)
+exit=0  start the staging broker again
+exit=0  device status heartbeat
+PASS  the staging broker is healthy again after the negative control (1)
+PASS  the runtime reconnected to the broker after the negative control (1)
+PASS  the user's node-red container was not touched (exited (137))
+counts: assertions=59 failures=0 skipped=0 elapsed=218s
+---- harness: 59 case(s), 0 failure(s)
+exit=0  staging ca
+PASS  staging ca exit 0 (0)
+exit=0  staging server-cert (with the staging SAN)
+PASS  staging server-cert exit 0 (0)
+PASS  the server certificate lists the staging host
+exit=0  staging users
+PASS  staging users exit 0 (0)
+exit=0  staging broker up
+PASS  staging broker up exit 0 (0)
+PASS  staging broker healthy (1)
+exit=0  generate the staging admin password hash
+PASS  the staging admin password hash was generated
+PASS  staging node-red container created (0)
+exit=0  read the dashboard module from the user's container
+PASS  the dashboard module was read from the user's container (0)
+PASS  the dashboard module cache is not empty
+exit=0  copy the dashboard module into the staging volume
+PASS  dashboard module copied (0)
+exit=0  install the staging settings.js
+PASS  settings.js installed (0)
+exit=0  start the staging node-red
+PASS  staging node-red started (0)
+exit=0  wait for the staging node-red
+PASS  staging node-red answers on loopback (0)
+exit=0  probe the editor API without credentials
+PASS  the editor API requires authentication (HTTP 401)
+exit=0  probe the dashboard without credentials
+dashboard /ui without authentication: HTTP 200
+OBSERVED dashboard /ui unauthenticated: HTTP 200 - the dashboard must not be exposed directly
+exit=0  request an editor token
+POST /auth/token -> HTTP 200
+PASS  the staging editor token was obtained
+PASS  the import payload was written
+PASS  the CA file is visible in the staging runtime
+PASS  the deployment token was obtained
+PASS  the deployment token is non-empty (1)
+exit=0  deploy the flow through the admin API
+PASS  the flow was deployed through the authenticated admin API (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the staging runtime was restarted (0)
+PASS  the broker log contains an authenticated Node-RED session (u'nodered')
+PASS  the broker logged a NEW authenticated Node-RED session (u'nodered')
+PASS  the options file that holds the staging password is 0600 (600)
+exit=0  publish the telemetry fixture as feeder01
+PASS  the device account may publish telemetry (QoS 1, not retained) (0)
+exit=0  read the flow context through the admin API
+PASS  the flow runtime state contains the published telemetry sequence (4242)
+PASS  the flow runtime state contains the published telemetry level (62.5)
+exit=0  render the dashboard (first fixture)
+PASS  the rendered dashboard shows the first telemetry fixture (62.5 / 4242)
+exit=0  publish the second telemetry fixture as feeder01
+PASS  the device account may publish the second telemetry fixture (0)
+exit=0  read the flow context through the admin API
+PASS  the flow runtime state shows the second telemetry sequence (4343)
+PASS  the flow runtime state shows the second telemetry level (17.25)
+exit=0  render the dashboard (second fixture)
+PASS  the rendered dashboard shows the second telemetry fixture (17.25 / 4343)
+PASS  the rendered dashboard no longer shows the old level as the current value
+PASS  the one-minute scheduler flow was written
+exit=0  deploy the one-minute scheduler copy
+PASS  the scheduler-proof flow was deployed (0)
+exit=0  publish the device status (retained) as feeder01
+PASS  the device account may publish its status (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the runtime was restarted with the scheduler proof (0)
+exit=27  capture the scheduled command (positive)
+positive capture subscriber exit=27 client=stg-capture-positive-71830-1792810492-9466 stderr='Timed out '
+positive capture: total=1 schedule=1 schedule_any=1 distinct=1
+PASS  the command subscriber ran normally (exit 27: it ran and hit its deadline)
+PASS  the CLOCK scheduler published a feed command that an independent subscriber captured (1 message(s))
+PASS  every captured schedule command has a distinct requestId (1)
+PASS  the cron-disabled flow was written
+exit=0  deploy the cron-disabled copy
+PASS  the cron-disabled flow was deployed (0)
+exit=0  stop the runtime before wiping the flow context
+exit=0  wipe the persisted flow context
+exit=0  start the runtime again
+PASS  the runtime was restarted with the cron disabled (0)
+exit=0  device status heartbeat
+exit=27  capture the scheduled command (negative control)
+negative capture subscriber exit=27 client=stg-capture-negative-71830-1792810570-15300 stderr='Timed out '
+negative capture: total=0 schedule=0 schedule_any=0
+PASS  the negative-control subscriber ran normally (exit 27)
+PASS  with the cron disabled NO schedule-sourced command was captured (0)
+exit=0  read the flow context (negative control)
+negative control gate: lastStatus={"at":1792810642670,"state":"online","uptimeS":4242,"msgSeq":4242} statusStale=false pending={}
+PASS  the flow saw an online device status during the negative control
+PASS  the device status was fresh during the negative control
+PASS  no command was pending during the negative control (the gate was open)
+PASS  the shipped morning crontab is 0 0 * * * (0 0 * * *)
+PASS  the shipped evening crontab is 0 11 * * * (0 11 * * *)
+exit=0  read the effective runtime timezone
+PASS  the effective runtime timezone is UTC (the shipped crontabs assume UTC) (UTC)
+computed schedule in Asia/Ho_Chi_Minh: morning=07:00 evening=18:00
+PASS  the morning crontab maps to 07:00 in Asia/Ho_Chi_Minh (07:00)
+PASS  the evening crontab maps to 18:00 in Asia/Ho_Chi_Minh (18:00)
+NOTE real 07:00/18:00 Asia/Ho_Chi_Minh firing was NOT observed in this run; the mapping is computed and the clock dispatch is proven by the one-minute cron
+before the broker stop: broker-log session=alive node-red link=alive
+PASS  the authenticated Node-RED session is established before the negative control
+exit=0  stop the staging broker
+PASS  with the broker stopped the authenticated-session predicate became false
+negative control signal: node-red log (the mqtt node reports the dropped broker connection) (broker-log=alive node-red=gone)
+exit=0  start the staging broker again
+PASS  the staging broker is healthy again after the negative control (1)
+PASS  the runtime reconnected to the broker after the negative control (1)
+PASS  the user's node-red container was not touched (exited (137))
+counts: assertions=59 failures=0 skipped=0 elapsed=206s
+---- harness: 59 case(s), 0 failure(s)
+exit=0  device status heartbeat

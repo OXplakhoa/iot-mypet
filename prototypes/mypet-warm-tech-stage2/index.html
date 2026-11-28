@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MyPet — Lịch sử cân · Stage 2</title>
+<style>
+:root{
+  --paper:#F3EDE1; --panel:#FBF7EF; --white:#FFFDF8;
+  --ink:#22201C; --muted:#6F685C;
+  --pine:#23584C; --pine-soft:#E2EEE7; --pine-ink:#1B463D;
+  --ember:#C2603C; --ember-ink:#8F3F24; --ember-soft:#F5E2D8;
+  --brass:#C9A227; --brass-ink:#7A5F12; --brass-soft:#F1E5C5;
+  --line:#DED3BF; --line-strong:#C9BBA3;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-ui:"Avenir Next","SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:15px/1.55 var(--font-ui);
+  padding-bottom:64px;
+  -webkit-font-smoothing:antialiased;
+}
+body.proto-hidden{padding-bottom:0}
+body.proto-hidden .proto-bar{display:none}
+a{color:var(--pine); text-underline-offset:3px}
+button{font:inherit}
+[hidden]{display:none!important}
+.sr-only{
+  position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+.skip{
+  position:absolute; left:16px; top:-60px; z-index:80; background:var(--ink);
+  color:var(--paper); padding:10px 14px; border-radius:8px; text-decoration:none;
+}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+.shell{width:min(1080px, calc(100% - 48px)); margin:0 auto}
+
+/* top */
+.site-top{
+  position:sticky; top:0; z-index:30;
+  background:var(--paper); border-bottom:1px solid var(--line);
+}
+.top-in{display:flex; align-items:center; gap:24px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+.brand-mark{
+  width:34px; height:34px; display:grid; place-items:center;
+  background:var(--pine); color:var(--paper);
+  font:600 19px/1 var(--font-display); border-radius:9px;
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.05}
+.brand-name{font:600 21px/1.05 var(--font-display); letter-spacing:-.01em}
+.brand-sub{font-size:10px; color:var(--muted); letter-spacing:.02em; margin-top:3px}
+.nav{display:flex; align-items:center; gap:22px; margin-left:auto}
+.nav a{
+  color:var(--muted); text-decoration:none; font-size:13px; font-weight:600;
+  padding:8px 1px; border-bottom:2px solid transparent;
+}
+.nav a:hover{color:var(--ink)}
+.nav a.is-active{color:var(--ink); border-bottom-color:var(--brass)}
+.top-meta{display:flex; align-items:center; gap:14px; margin-left:6px}
+.top-date{font-size:11px; color:var(--muted); white-space:nowrap}
+.status-chip{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:11px; font-weight:600; color:var(--pine-ink);
+  background:var(--pine-soft); border:1px solid #B9D3C6;
+  border-radius:999px; padding:5px 9px; white-space:nowrap;
+}
+.status-dot{width:7px; height:7px; border-radius:50%; background:var(--pine)}
+
+/* hero */
+.hero{
+  display:grid; grid-template-columns:1.35fr 1fr .85fr;
+  border-bottom:1px solid var(--line);
+}
+.hero-cell{padding:30px 26px}
+.hero-cell:first-child{padding-left:0}
+.hero-cell:last-child{padding-right:0}
+.hero-cell + .hero-cell{border-left:1px solid var(--line)}
+.eyebrow{
+  margin:0 0 10px; color:var(--muted); font-size:11px;
+  font-weight:700; letter-spacing:.02em;
+}
+.hero-number{
+  display:flex; align-items:baseline; gap:8px;
+  font-family:var(--font-display); color:var(--ink);
+  line-height:.9; letter-spacing:-.035em;
+}
+.hero-number .num{font-size:66px; font-variant-numeric:tabular-nums}
+.hero-number .unit{font-size:22px; letter-spacing:0; color:var(--muted)}
+.hero-note{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.hero-note strong{color:var(--pine-ink); font-weight:700}
+.fine{margin:8px 0 0; font-size:11.5px; line-height:1.55; color:var(--muted); max-width:42ch}
+.next-time{
+  font:600 42px/1 var(--font-display); letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.next-note{margin:8px 0 0; font-size:13px; color:var(--pine-ink); font-weight:600}
+.side-value{
+  font:600 40px/1 var(--font-display); letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.side-value span{font-size:18px; color:var(--muted); margin-left:2px}
+.meter{
+  height:8px; border-radius:999px; background:var(--pine-soft);
+  margin-top:12px; overflow:hidden; position:relative;
+}
+.meter span{display:block; height:100%; width:62%; background:var(--pine); border-radius:999px}
+.meter::after{
+  content:""; position:absolute; left:20%; top:-3px; width:1px; height:14px;
+  background:var(--brass); opacity:.8;
+}
+
+/* command */
+.command{
+  display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center;
+  margin-top:26px; padding:20px 24px;
+  background:var(--panel); border:1px solid var(--line);
+  border-left:4px solid var(--pine); border-radius:14px;
+}
+.command-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.command-head .eyebrow{margin:0}
+.req{
+  font:600 10.5px/1.4 var(--font-ui); letter-spacing:.03em;
+  color:var(--muted); background:var(--paper);
+  border:1px solid var(--line); border-radius:6px; padding:3px 7px;
+  font-variant-numeric:tabular-nums;
+}
+.steps{
+  list-style:none; padding:0; margin:16px 0 0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+}
+.step{
+  position:relative; padding-top:13px; border-top:1px solid var(--line);
+  display:flex; flex-direction:column; gap:2px; min-width:0;
+}
+.step-dot{
+  position:absolute; top:-5px; left:0; width:9px; height:9px;
+  border-radius:50%; background:var(--pine); border:2px solid var(--panel);
+}
+.step.measure .step-dot{background:var(--brass)}
+.step.gram .step-dot{background:var(--pine)}
+.step-label{font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap}
+.step time{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.step.gram .step-label{white-space:normal}
+.step.gram small{display:block; font-size:10.5px; font-weight:600; color:var(--muted)}
+.gate{
+  margin:14px 0 0; font-size:12.5px; color:var(--pine-ink);
+  display:flex; align-items:flex-start; gap:7px;
+}
+.gate::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--pine); margin-top:7px; flex:none;
+}
+.command-action{text-align:right; min-width:190px}
+.btn-primary{
+  min-height:48px; min-width:176px; padding:12px 18px;
+  background:var(--pine); color:var(--white);
+  border:1px solid var(--pine); border-radius:10px;
+  font:700 14px/1.2 var(--font-ui); cursor:pointer;
+}
+.btn-primary:hover{background:var(--pine-ink)}
+.btn-primary:active{transform:translateY(1px)}
+.command-action .fine{text-align:right; margin-left:auto; max-width:220px}
+
+/* split */
+.split{display:grid; grid-template-columns:1.12fr .88fr; gap:24px; margin-top:26px}
+.panel{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:14px; padding:20px 22px;
+}
+.panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+.panel h2, .history h2{
+  margin:0; font:600 22px/1.15 var(--font-display); letter-spacing:-.015em;
+}
+.panel-head .fine{margin:0; text-align:right}
+
+/* chart */
+.chart{
+  margin-top:14px; height:196px; display:grid; grid-template-columns:repeat(7,1fr);
+  gap:10px; align-items:end; border-bottom:1px solid var(--line);
+  padding:0 2px 0;
+}
+.bar-col{height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; min-width:0}
+.bar-value{font:600 10.5px/1 var(--font-ui); color:var(--muted); font-variant-numeric:tabular-nums}
+.bar{
+  width:100%; max-width:38px; background:var(--pine); border-radius:4px 4px 0 0;
+  min-height:4px;
+}
+.bar.is-missing{
+  background:repeating-linear-gradient(135deg, var(--ember-soft) 0 6px, #E4BFAE 6px 7px);
+  border:1px dashed var(--ember); border-bottom:0;
+}
+.bar-value.is-missing{color:var(--ember-ink)}
+.bar-day{font-size:10px; color:var(--muted); font-weight:600}
+.chart-data{margin-top:10px}
+.chart-data summary{cursor:pointer; font-size:11px; color:var(--muted); width:max-content}
+.chart-data table{width:100%; border-collapse:collapse; margin-top:6px; font-size:11px}
+.chart-data th,.chart-data td{padding:4px 6px; border-bottom:1px solid var(--line); text-align:left}
+.chart-data td.num{text-align:right; font-variant-numeric:tabular-nums}
+
+/* activity */
+.activity-list{list-style:none; margin:12px 0 0; padding:0}
+.activity-list li{
+  display:grid; grid-template-columns:46px 1fr auto; gap:10px; align-items:baseline;
+  padding:12px 0; border-top:1px solid var(--line);
+}
+.activity-list li:first-child{border-top:0; padding-top:4px}
+.activity-list time{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+.activity-list .what{font-size:13px; font-weight:700}
+.activity-list .how{display:block; font-size:11px; color:var(--muted); font-weight:400; margin-top:1px}
+.activity-list .grams{
+  font:600 16px/1.2 var(--font-display); font-variant-numeric:tabular-nums;
+  color:var(--pine-ink); white-space:nowrap;
+}
+.activity-list .grams.missing{color:var(--ember-ink); font-size:15px}
+
+/* history */
+.history{
+  margin-top:26px; padding:24px;
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  scroll-margin-top:78px;
+}
+.history-head{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.history-title-block .fine{margin-top:5px}
+.range{display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end}
+.range-btn{
+  min-height:38px; padding:8px 11px; border-radius:8px;
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  font:600 12px/1.2 var(--font-ui); cursor:pointer; white-space:nowrap;
+}
+.range-btn:hover{color:var(--ink); border-color:var(--line-strong)}
+.range-btn.is-on{background:var(--pine-soft); border-color:#B9D3C6; color:var(--pine-ink)}
+.range-custom{
+  display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;
+  margin-top:14px; padding:12px; border:1px dashed var(--line-strong);
+  border-radius:10px; background:var(--paper);
+}
+.range-custom label{font-size:11px; color:var(--muted); font-weight:600}
+.range-custom input{
+  display:block; margin-top:5px; min-height:40px; padding:8px 10px;
+  border:1px solid var(--line); border-radius:8px; background:var(--white);
+  color:var(--ink); font:13px var(--font-ui);
+}
+.btn-ghost{
+  min-height:40px; padding:9px 14px; border-radius:8px;
+  border:1px solid var(--pine); background:transparent; color:var(--pine-ink);
+  font:700 12px var(--font-ui); cursor:pointer;
+}
+.btn-ghost:hover{background:var(--pine-soft)}
+.history-summary{
+  display:flex; align-items:baseline; gap:18px; flex-wrap:wrap;
+  margin-top:18px; padding-top:12px; border-top:1px solid var(--brass);
+  font-size:12.5px; color:var(--muted);
+}
+.history-summary b{color:var(--ink); font-variant-numeric:tabular-nums}
+.history-summary .updated{margin-left:auto; font-size:11px; color:var(--muted)}
+.alert{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin:14px 0 0; padding:10px 12px;
+  background:var(--ember-soft); border:1px solid #E4BFAE; border-radius:10px;
+  color:var(--ember-ink); font-size:12.5px;
+}
+.alert .btn-ghost{border-color:var(--ember-ink); color:var(--ember-ink); min-height:34px; padding:6px 10px}
+.table-wrap{margin-top:14px}
+.table-wrap.is-stale table{ }
+.table-wrap.is-stale .stale-tag{display:inline-flex}
+.stale-tag{
+  display:none; align-items:center; gap:6px; margin-bottom:8px;
+  font-size:10.5px; font-weight:700; color:var(--ember-ink);
+}
+.stale-tag::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--ember)}
+table{width:100%; border-collapse:separate; border-spacing:0}
+caption{text-align:left}
+.hist-table thead th{
+  position:sticky; top:65px; z-index:2;
+  background:var(--panel); color:var(--muted);
+  font:700 10.5px/1.3 var(--font-ui); letter-spacing:.02em;
+  text-align:left; padding:10px 12px; border-bottom:1px solid var(--brass);
+}
+.hist-table thead th.num{text-align:right}
+.hist-table col.c-time{width:92px}
+.hist-table col.c-source{width:112px}
+.hist-table col.c-state{width:150px}
+.hist-table col.c-grams{width:110px}
+.hist-table tbody th.day-row{
+  padding:0; background:var(--pine-soft); border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.day-cell{
+  display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+  padding:11px 12px; color:var(--pine-ink); font:700 12px/1.35 var(--font-ui);
+}
+.day-total{font-weight:600; font-variant-numeric:tabular-nums; color:var(--pine-ink); opacity:.9}
+.hist-table tbody td{
+  padding:14px 12px; border-bottom:1px solid var(--line);
+  background:var(--white); vertical-align:middle;
+}
+.hist-table tbody tr:not(.day-row):hover td{background:#F8F1E4}
+.time{font:600 13px/1.3 var(--font-ui); font-variant-numeric:tabular-nums; color:var(--ink)}
+.chip{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1px solid var(--line); border-radius:999px;
+  padding:4px 9px; font:600 11px/1.3 var(--font-ui); white-space:nowrap;
+}
+.chip svg{width:12px; height:12px; flex:none}
+.chip-source{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+.chip-source.tay{background:var(--brass-soft); border-color:#DDCB93; color:var(--brass-ink)}
+.chip-ok{background:var(--pine-soft); border-color:#B9D3C6; color:var(--pine-ink)}
+.chip-missing{background:var(--ember-soft); border-color:#E4BFAE; color:var(--ember-ink)}
+.chip-blocked{background:var(--brass-soft); border-color:#DDCB93; color:var(--brass-ink)}
+.grams-cell{text-align:right; white-space:nowrap}
+.gram-value{font:600 21px/1 var(--font-display); font-variant-numeric:tabular-nums; color:var(--ink)}
+.gram-unit{font:600 11px/1 var(--font-ui); color:var(--muted); margin-left:2px}
+.gram-value.missing{color:var(--ember-ink)}
+.note-cell{font-size:12px; color:var(--muted); line-height:1.45}
+.table-note{margin:12px 0 0; font-size:11px; color:var(--muted); line-height:1.5}
+.empty{
+  border:1px dashed var(--line-strong); border-radius:10px;
+  padding:30px 20px; text-align:center; background:var(--white);
+}
+.empty h3{margin:6px 0 4px; font:600 19px/1.2 var(--font-display)}
+.empty p{margin:0 auto; max-width:40ch; font-size:12.5px; color:var(--muted)}
+.empty .btn-ghost{margin-top:14px}
+.skeleton{padding:6px 0}
+.skel-row{
+  display:grid; grid-template-columns:90px 1fr 140px 100px; gap:14px;
+  padding:14px 12px; border-bottom:1px solid var(--line); background:var(--white);
+}
+.skel{height:11px; border-radius:4px; background:var(--paper); border:1px solid var(--line)}
+.skel.short{width:60%}
+.skel.num{margin-left:auto; width:52px}
+
+/* device + footer */
+.device{
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  margin-top:26px; padding:18px 22px; background:var(--panel);
+  border:1px solid var(--line); border-radius:14px;
+}
+.device h2{margin:0 0 8px; font:600 18px/1.2 var(--font-display)}
+.device-grid{display:flex; gap:32px; margin:0; flex-wrap:wrap}
+.device-grid div{min-width:90px}
+.device-grid dt{font-size:10.5px; color:var(--muted); font-weight:600}
+.device-grid dd{margin:3px 0 0; font:600 16px/1.2 var(--font-display); font-variant-numeric:tabular-nums}
+.device-actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.linklike{
+  appearance:none; border:0; background:none; padding:0; cursor:pointer;
+  color:var(--pine); font:600 12px var(--font-ui); text-decoration:underline; text-underline-offset:3px;
+}
+.tool-note{margin:0; flex-basis:100%; text-align:right; font-size:11px; color:var(--muted)}
+.foot{border-top:1px solid var(--line); margin-top:30px; padding:20px 0 30px}
+.foot-in{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:11px; color:var(--muted)}
+.foot a{color:var(--muted)}
+
+/* prototype bar */
+.proto-bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:var(--ink); color:var(--paper);
+  border-top:1px solid #3A3630;
+}
+.proto-inner{display:flex; align-items:center; gap:16px; min-height:56px; flex-wrap:wrap; padding-top:7px; padding-bottom:7px}
+.proto-tag{font:700 10.5px/1.2 var(--font-ui); letter-spacing:.03em; color:#E7DCC6; white-space:nowrap}
+.proto-states{display:flex; gap:6px; flex-wrap:wrap}
+.proto-states button{
+  border:1px solid #5A544A; border-radius:6px; background:transparent;
+  color:#E7DCC6; padding:5px 9px; font:600 11px/1.2 var(--font-ui); cursor:pointer;
+}
+.proto-states button.is-on{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+.proto-hint{font-size:10.5px; color:#B9AE9B; margin-left:auto}
+
+@media (max-width:900px){
+  .top-in{flex-wrap:wrap; gap:12px}
+  .nav{order:3; width:100%; margin-left:0; gap:18px; overflow-x:auto; padding-bottom:2px}
+  .top-meta{margin-left:auto}
+  .hero{grid-template-columns:1.25fr 1fr}
+  .hero-cell:last-child{grid-column:1 / -1; border-left:0; border-top:1px solid var(--line); padding:20px 0 0}
+  .hero-cell:nth-child(2){padding-right:0}
+  .split{grid-template-columns:1fr}
+  .command{grid-template-columns:1fr}
+  .command-action{text-align:left; border-top:1px solid var(--line); padding-top:16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .command-action .fine{text-align:left; margin:0; max-width:32ch}
+  .btn-primary{min-width:160px}
+  .hist-table thead th{top:109px}
+}
+@media (max-width:640px){
+  .shell{width:calc(100% - 32px)}
+  .top-in{padding:12px 0}
+  .top-meta{width:100%; margin-left:0; justify-content:space-between; order:2}
+  .nav{order:4}
+  .hero{grid-template-columns:1fr}
+  .hero-cell{padding:20px 0}
+  .hero-cell + .hero-cell{border-left:0; border-top:1px solid var(--line)}
+  .hero-cell:last-child{padding-top:20px}
+  .hero-number .num{font-size:54px}
+  .next-time{font-size:36px}
+  .command{padding:16px}
+  .steps{grid-template-columns:1fr 1fr; gap:12px 14px}
+  .step-label{white-space:normal}
+  .history{padding:16px}
+  .history-head{gap:12px}
+  .range{justify-content:flex-start}
+  .range-btn{min-height:44px}
+  .range-custom label{flex:1 1 130px}
+  .range-custom input{width:100%}
+  .history-summary{gap:8px 14px}
+  .history-summary .updated{margin-left:0; flex-basis:100%}
+  .hist-table thead{display:none}
+  .hist-table, .hist-table tbody, .hist-table tr, .hist-table th, .hist-table td{display:block}
+  .hist-table colgroup{display:none}
+  .hist-table tbody th.day-row{border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .day-cell{display:flex; flex-direction:column; gap:2px; padding:12px 0}
+  .hist-table tbody tr:not(.day-row){
+    display:grid; grid-template-columns:1fr auto; gap:2px 12px;
+    padding:14px 0; border-bottom:1px solid var(--line); background:var(--white);
+  }
+  .hist-table tbody tr:not(.day-row):hover td{background:transparent}
+  .hist-table tbody td{border:0; padding:0; background:transparent}
+  .hist-table tbody td.time{grid-column:1; grid-row:1; padding-top:1px}
+  .hist-table tbody td.source{grid-column:1; grid-row:2; justify-self:start}
+  .hist-table tbody td.state{grid-column:1; grid-row:3; justify-self:start; margin-top:5px}
+  .hist-table tbody td.grams-cell{grid-column:2; grid-row:1 / span 2; align-self:center; text-align:right; padding-right:2px}
+  .hist-table tbody td.note-cell{grid-column:1 / -1; grid-row:4; margin-top:7px}
+  .gram-value{font-size:25px}
+  .chip{font-size:10.5px; padding:4px 8px}
+  .activity-list li{grid-template-columns:44px 1fr auto; gap:8px}
+  .device{flex-direction:column; align-items:flex-start; gap:14px; padding:16px}
+  .device-grid{gap:22px}
+  .device-actions{width:100%; justify-content:space-between}
+  .tool-note{text-align:left}
+  .proto-hint{display:none}
+  .proto-inner{gap:8px}
+  .proto-tag{flex-basis:100%}
+  body{padding-bottom:82px}
+  body.proto-hidden{padding-bottom:0}
+  .empty{padding:24px 16px}
+  .skeleton .skel-row{grid-template-columns:1fr 70px; gap:10px}
+  .skel-row .skel:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important; animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="site-top">
+  <div class="shell top-in">
+    <a class="brand" href="#today" aria-label="MyPet, về phần hôm nay">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">
+        <span class="brand-name">MyPet</span>
+        <span class="brand-sub">Chăm bữa ăn</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="is-active" href="#today">Hôm nay</a>
+      <a href="#history">Lịch sử cân</a>
+      <a href="#device">Thiết bị</a>
+    </nav>
+    <div class="top-meta">
+      <span class="top-date">Thứ Ba, 27/10/2026</span>
+      <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Thiết bị ổn · 4 giây trước</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="shell">
+  <section class="hero" id="today" aria-labelledby="today-title">
+    <div class="hero-cell">
+      <p class="eyebrow" id="today-title">Hôm nay</p>
+      <div class="hero-number"><span class="num">32,5</span><span class="unit">g</span></div>
+      <p class="hero-note"><strong>đo được</strong> · 2 cữ có số đo · 1 cữ thiếu số đo</p>
+      <p class="fine">Chỉ cộng gram máy báo hợp lệ. Cữ thiếu số đo không bị tính là 0 g.</p>
+    </div>
+    <div class="hero-cell">
+      <p class="eyebrow">Bữa kế tiếp</p>
+      <div class="next-time">18:00</div>
+      <p class="next-note">còn 6 giờ 12 phút · theo lịch</p>
+      <p class="fine">Lịch chạy khi laptop và Node-RED hoạt động. Cữ đã lỡ không được xả bù.</p>
+    </div>
+    <div class="hero-cell">
+      <p class="eyebrow">Thùng hạt</p>
+      <div class="side-value">62<span>%</span></div>
+      <div class="meter" role="progressbar" aria-label="Mức hạt ước tính" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><span></span></div>
+      <p class="fine">Ước tính theo chiều cao hạt, không phải khối lượng.</p>
+    </div>
+  </section>
+
+  <section class="command" aria-labelledby="cmd-title">
+    <div>
+      <div class="command-head">
+        <h2 class="eyebrow" id="cmd-title">Lệnh gần nhất</h2>
+        <span class="req" aria-label="Mã lệnh m3k2x9ab">m3k2x9ab</span>
+      </div>
+      <ol class="steps" aria-label="Tiến trình lệnh">
+        <li class="step done">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-label">Đã gửi</span>
+          <time datetime="2026-10-27T06:58:12+07:00">06:58:12</time>
+        </li>
+        <li class="step done">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-label">Thiết bị nhận</span>
+          <time datetime="2026-10-27T06:58:13+07:00">06:58:13</time>
+        </li>
+        <li class="step measure">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-label">Xong</span>
+          <time datetime="2026-10-27T06:58:16+07:00">06:58:16</time>
+        </li>
+        <li class="step gram">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-label">12,5 g<small>đo được</small></span>
+        </li>
+      </ol>
+      <p class="gate" id="gate" aria-live="polite">Sẵn sàng cho ăn. Thiết bị online, cảm biến ổn.</p>
+    </div>
+    <div class="command-action">
+      <button class="btn-primary" id="feedBtn" type="button">Cho ăn ngay</button>
+      <p class="fine" id="feedNote">Lệnh được kiểm tra trước khi mở cửa xả.</p>
+    </div>
+  </section>
+
+  <div class="split">
+    <section class="panel" aria-labelledby="rhythm-title">
+      <div class="panel-head">
+        <h2 id="rhythm-title">Nhịp 7 ngày</h2>
+        <p class="fine">7 ngày gần nhất · gram đo được mỗi ngày</p>
+      </div>
+      <div class="chart" role="img" aria-label="Biểu đồ gram đo được bảy ngày gần nhất: thứ Tư 21/10 28,5; thứ Năm 22/10 31,0; thứ Sáu 23/10 26,5; thứ Bảy 24/10 thiếu số đo; Chủ nhật 25/10 34,0; thứ Hai 26/10 29,5; thứ Ba 27/10 32,5.">
+        <div class="bar-col"><span class="bar-value">28,5</span><div class="bar" style="height:71%"></div><span class="bar-day">T4</span></div>
+        <div class="bar-col"><span class="bar-value">31,0</span><div class="bar" style="height:77%"></div><span class="bar-day">T5</span></div>
+        <div class="bar-col"><span class="bar-value">26,5</span><div class="bar" style="height:66%"></div><span class="bar-day">T6</span></div>
+        <div class="bar-col"><span class="bar-value is-missing">thiếu</span><div class="bar is-missing" style="height:74%"></div><span class="bar-day">T7</span></div>
+        <div class="bar-col"><span class="bar-value">34,0</span><div class="bar" style="height:85%"></div><span class="bar-day">CN</span></div>
+        <div class="bar-col"><span class="bar-value">29,5</span><div class="bar" style="height:74%"></div><span class="bar-day">T2</span></div>
+        <div class="bar-col"><span class="bar-value">32,5</span><div class="bar" style="height:81%"></div><span class="bar-day">T3</span></div>
+      </div>
+      <details class="chart-data">
+        <summary>Xem số liệu 7 ngày</summary>
+        <table>
+          <thead><tr><th scope="col">Ngày</th><th scope="col">Gram đo được</th></tr></thead>
+          <tbody>
+            <tr><td>Thứ Tư 21/10</td><td class="num">28,5 g</td></tr>
+            <tr><td>Thứ Năm 22/10</td><td class="num">31,0 g</td></tr>
+            <tr><td>Thứ Sáu 23/10</td><td class="num">26,5 g</td></tr>
+            <tr><td>Thứ Bảy 24/10</td><td class="num">Thiếu số đo</td></tr>
+            <tr><td>Chủ nhật 25/10</td><td class="num">34,0 g</td></tr>
+            <tr><td>Thứ Hai 26/10</td><td class="num">29,5 g</td></tr>
+            <tr><td>Thứ Ba 27/10</td><td class="num">32,5 g</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="activity-title">
+      <div class="panel-head">
+        <h2 id="activity-title">Hoạt động gần đây</h2>
+        <p class="fine">3 mục mới nhất</p>
+      </div>
+      <ol class="activity-list">
+        <li>
+          <time datetime="2026-10-27T18:00:00+07:00">18:00</time>
+          <span class="what">Theo lịch<span class="how">Cữ chiều</span></span>
+          <span class="grams">12,5 g</span>
+        </li>
+        <li>
+          <time datetime="2026-10-27T12:40:00+07:00">12:40</time>
+          <span class="what">Cho ăn tay<span class="how">Bạn gửi lệnh</span></span>
+          <span class="grams">20,0 g</span>
+        </li>
+        <li>
+          <time datetime="2026-10-27T07:00:00+07:00">07:00</time>
+          <span class="what">Theo lịch<span class="how">Cữ sáng</span></span>
+          <span class="grams missing">—</span>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="history" id="history" aria-labelledby="history-title">
+    <div class="history-head">
+      <div class="history-title-block">
+        <h2 id="history-title">Lịch sử cân</h2>
+        <p class="fine">Tổng hợp theo ngày; chỉ tính gram đo được.</p>
+      </div>
+      <div class="range" role="group" aria-label="Khoảng thời gian">
+        <button class="range-btn" type="button" data-range="today">Hôm nay</button>
+        <button class="range-btn is-on" type="button" data-range="7">7 ngày</button>
+        <button class="range-btn" type="button" data-range="30">30 ngày</button>
+        <button class="range-btn" type="button" data-range="custom">Tùy chọn</button>
+      </div>
+    </div>
+    <div class="range-custom" id="rangeCustom" hidden>
+      <label>Từ ngày<input type="date" id="fromDate" value="2026-10-01"></label>
+      <label>Đến ngày<input type="date" id="toDate" value="2026-10-27"></label>
+      <button class="btn-ghost" type="button" id="applyRange">Xem khoảng</button>
+    </div>
+    <div class="history-summary" id="historySummary" aria-live="polite">
+      <span><b><span id="sumC">5</span> cữ</b> <span id="rangeLabel">trong 7 ngày</span></span>
+      <span><b id="sumG">62,0 g</b> đo được</span>
+      <span><b id="sumM">1</b> thiếu số đo</span>
+      <span class="updated">cập nhật 10:31</span>
+    </div>
+    <div class="alert" id="historyAlert" role="alert" hidden>
+      <span>Không đọc được lịch sử. Đang hiển thị dữ liệu lần đọc trước.</span>
+      <button class="btn-ghost" type="button" id="retryBtn">Thử lại</button>
+    </div>
+    <div class="table-wrap" id="tableWrap">
+      <span class="stale-tag">dữ liệu cũ</span>
+      <table class="hist-table" id="historyTable">
+        <caption class="sr-only">Lịch sử các cữ ăn; gram chỉ cộng các cữ có số đo hợp lệ.</caption>
+        <colgroup>
+          <col class="c-time"><col class="c-source"><col class="c-state"><col class="c-grams"><col class="c-note">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Thời gian</th>
+            <th scope="col">Nguồn</th>
+            <th scope="col">Trạng thái</th>
+            <th scope="col" class="num">Gram</th>
+            <th scope="col">Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="day-row" data-day-group="27">
+            <th colspan="5" scope="colgroup">
+              <div class="day-cell"><span>Thứ Ba, 27/10/2026</span><span class="day-total">3 cữ · 32,5 g · 1 thiếu</span></div>
+            </th>
+          </tr>
+          <tr data-day-group="27">
+            <td class="time" data-label="Thời gian"><time datetime="2026-10-27T18:00:00+07:00">18:00</time></td>
+            <td class="source" data-label="Nguồn"><span class="chip chip-source"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor"></rect><path d="M2.5 6.5h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor"></path></svg>Lịch</span></td>
+            <td class="state" data-label="Trạng thái"><span class="chip chip-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>Đo được</span></td>
+            <td class="grams-cell" data-label="Gram"><span class="gram-value">12,5</span><span class="gram-unit">g</span></td>
+            <td class="note-cell" data-label="Ghi chú">Đo hợp lệ trong 3,8 giây.</td>
+          </tr>
+          <tr data-day-group="27">
+            <td class="time" data-label="Thời gian"><time datetime="2026-10-27T12:40:00+07:00">12:40</time></td>
+            <td class="source" data-label="Nguồn"><span class="chip chip-source tay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 9.5V5.2a1 1 0 012 0v3.1V4.2a1 1 0 012 0v4.1V5a1 1 0 012 0v5.2c0 2.2-1.5 3.8-3.6 3.8H8.5c-1 0-1.8-.4-2.5-1.2L3.4 9.4a1 1 0 011.6-1.2L5 9.5z" fill="none" stroke="currentColor"></path></svg>Tay</span></td>
+            <td class="state" data-label="Trạng thái"><span class="chip chip-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>Đo được</span></td>
+            <td class="grams-cell" data-label="Gram"><span class="gram-value">20,0</span><span class="gram-unit">g</span></td>
+            <td class="note-cell" data-label="Ghi chú">Bạn gửi từ dashboard.</td>
+          </tr>
+          <tr data-day-group="27">
+            <td class="time" data-label="Thời gian"><time datetime="2026-10-27T07:00:00+07:00">07:00</time></td>
+            <td class="source" data-label="Nguồn"><span class="chip chip-source"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor"></rect><path d="M2.5 6.5h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor"></path></svg>Lịch</span></td>
+            <td class="state" data-label="Trạng thái"><span class="chip chip-missing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>Thiếu số đo</span></td>
+            <td class="grams-cell" data-label="Gram"><span class="gram-value missing">—</span></td>
+            <td class="note-cell" data-label="Ghi chú">Chưa có HX711 trong bản này; không tính là 0 g.</td>
+          </tr>
+          <tr class="day-row" data-day-group="26">
+            <th colspan="5" scope="colgroup">
+              <div class="day-cell"><span>Thứ Hai, 26/10/2026</span><span class="day-total">2 cữ · 29,5 g</span></div>
+            </th>
+          </tr>
+          <tr data-day-group="26">
+            <td class="time" data-label="Thời gian"><time datetime="2026-10-26T18:00:00+07:00">18:00</time></td>
+            <td class="source" data-label="Nguồn"><span class="chip chip-source"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor"></rect><path d="M2.5 6.5h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor"></path></svg>Lịch</span></td>
+            <td class="state" data-label="Trạng thái"><span class="chip chip-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>Đo được</span></td>
+            <td class="grams-cell" data-label="Gram"><span class="gram-value">14,5</span><span class="gram-unit">g</span></td>
+            <td class="note-cell" data-label="Ghi chú">Cữ chiều theo lịch.</td>
+          </tr>
+          <tr data-day-group="26">
+            <td class="time" data-label="Thời gian"><time datetime="2026-10-26T07:00:00+07:00">07:00</time></td>
+            <td class="source" data-label="Nguồn"><span class="chip chip-source"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor"></rect><path d="M2.5 6.5h11M5.5 2.5v3M10.5 2.5v3" fill="none" stroke="currentColor"></path></svg>Lịch</span></td>
+            <td class="state" data-label="Trạng thái"><span class="chip chip-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg>Đo được</span></td>
+            <td class="grams-cell" data-label="Gram"><span class="gram-value">15,0</span><span class="gram-unit">g</span></td>
+            <td class="note-cell" data-label="Ghi chú">Cữ sáng theo lịch.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="empty" id="historyEmpty" hidden>
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11l3 3V20.5H5z" fill="none" stroke="currentColor"></path><path d="M8 9h8M8 12.5h8M8 16h5" fill="none" stroke="currentColor"></path></svg>
+        <h3>Chưa có cữ trong khoảng này</h3>
+        <p>Thử xem 7 ngày, hoặc chọn khoảng khác. Cữ mới sẽ xuất hiện ngay khi máy ghi xong.</p>
+        <button class="btn-ghost" type="button" id="emptySeven">Xem 7 ngày</button>
+      </div>
+      <div class="skeleton" id="historyLoading" hidden>
+        <div class="skel-row"><span class="skel"></span><span class="skel short"></span><span class="skel"></span><span class="skel num"></span></div>
+        <div class="skel-row"><span class="skel"></span><span class="skel short"></span><span class="skel"></span><span class="skel num"></span></div>
+        <div class="skel-row"><span class="skel"></span><span class="skel short"></span><span class="skel"></span><span class="skel num"></span></div>
+      </div>
+    </div>
+    <p class="table-note">Gram chỉ cộng các cữ có số đo hợp lệ; cữ thiếu số đo hiển thị “—” và không bị tính là 0 g.</p>
+  </section>
+
+  <section class="device" id="device" aria-labelledby="device-title">
+    <div>
+      <h2 id="device-title">Thiết bị</h2>
+      <dl class="device-grid">
+        <div><dt>Thùng hạt</dt><dd>62 %</dd></div>
+        <div><dt>Cảm biến</dt><dd>Ổn định</dd></div>
+        <div><dt>Cập nhật</dt><dd>4 giây trước</dd></div>
+        <div><dt>Kết nối</dt><dd>Online</dd></div>
+      </dl>
+    </div>
+    <div class="device-actions">
+      <a href="#history">Xem lịch sử</a>
+      <button class="linklike" type="button" id="toolsBtn">Công cụ</button>
+      <p class="tool-note" id="toolNote" hidden>Prototype: mục Công cụ sẽ chứa resolve UNKNOWN ở slice sau.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <span>MyPet · Stage 2 prototype</span>
+    <span>Dữ liệu minh hoạ, chưa nối broker.</span>
+    <a href="#main">Về đầu trang</a>
+  </div>
+</footer>
+
+<div class="proto-bar" id="protoBar" role="region" aria-label="Trạng thái prototype">
+  <div class="shell proto-inner">
+    <span class="proto-tag">Stage 2 · dữ liệu mẫu</span>
+    <div class="proto-states" role="group" aria-label="Chọn trạng thái mẫu">
+      <button type="button" data-state="data" class="is-on">Có dữ liệu</button>
+      <button type="button" data-state="empty">Trống</button>
+      <button type="button" data-state="error">Lỗi đọc</button>
+      <button type="button" data-state="loading">Đang tải</button>
+    </div>
+    <span class="proto-hint">?clean=1 để ẩn thanh này khi chụp ảnh.</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var body = document.body;
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("clean") === "1") body.classList.add("proto-hidden");
+
+  var stateButtons = Array.prototype.slice.call(document.querySelectorAll(".proto-states button"));
+  var table = document.getElementById("historyTable");
+  var empty = document.getElementById("historyEmpty");
+  var loading = document.getElementById("historyLoading");
+  var alertBox = document.getElementById("historyAlert");
+  var summary = document.getElementById("historySummary");
+  var wrap = document.getElementById("tableWrap");
+  var sumC = document.getElementById("sumC");
+  var sumG = document.getElementById("sumG");
+  var sumM = document.getElementById("sumM");
+  var rangeLabel = document.getElementById("rangeLabel");
+  var group26 = Array.prototype.slice.call(document.querySelectorAll('[data-day-group="26"]'));
+
+  function setRange(name) {
+    var isToday = name === "today";
+    group26.forEach(function (el) { el.hidden = isToday; });
+    if (isToday) {
+      sumC.textContent = "3";
+      sumG.textContent = "32,5 g";
+      sumM.textContent = "1";
+      rangeLabel.textContent = "hôm nay";
+    } else {
+      sumC.textContent = "5";
+      sumG.textContent = "62,0 g";
+      sumM.textContent = "1";
+      rangeLabel.textContent = name === "7" ? "trong 7 ngày" : (name === "30" ? "trong 30 ngày" : "trong khoảng đã chọn");
+    }
+  }
+
+  function fmtDate(value) {
+    if (!value) return "";
+    var parts = value.split("-");
+    return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : value;
+  }
+
+  function setCustomLabel() {
+    var from = fmtDate(document.getElementById("fromDate").value);
+    var to = fmtDate(document.getElementById("toDate").value);
+    rangeLabel.textContent = from && to ? "trong khoảng " + from + " – " + to : "trong khoảng đã chọn";
+  }
+
+  function setState(name) {
+    stateButtons.forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-state") === name);
+    });
+    table.hidden = false;
+    empty.hidden = true;
+    loading.hidden = true;
+    alertBox.hidden = true;
+    summary.hidden = false;
+    wrap.classList.remove("is-stale");
+    if (name === "empty") {
+      table.hidden = true;
+      summary.hidden = true;
+      empty.hidden = false;
+    } else if (name === "loading") {
+      table.hidden = true;
+      summary.hidden = true;
+      loading.hidden = false;
+    } else if (name === "error") {
+      alertBox.hidden = false;
+      wrap.classList.add("is-stale");
+    }
+  }
+
+  stateButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setState(b.getAttribute("data-state")); });
+  });
+
+  var rangeButtons = Array.prototype.slice.call(document.querySelectorAll(".range-btn"));
+  var rangeCustom = document.getElementById("rangeCustom");
+  rangeButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      rangeButtons.forEach(function (x) { x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      rangeCustom.hidden = b.getAttribute("data-range") !== "custom";
+      setRange(b.getAttribute("data-range"));
+      setState("data");
+    });
+  });
+
+  document.getElementById("applyRange").addEventListener("click", function () {
+    rangeCustom.hidden = true;
+    setRange("custom");
+    setCustomLabel();
+    setState("data");
+  });
+
+  document.getElementById("emptySeven").addEventListener("click", function () {
+    rangeButtons.forEach(function (x) {
+      x.classList.toggle("is-on", x.getAttribute("data-range") === "7");
+    });
+    rangeCustom.hidden = true;
+    setRange("7");
+    setState("data");
+  });
+
+  document.getElementById("retryBtn").addEventListener("click", function () {
+    setState("data");
+  });
+
+  var feedNote = document.getElementById("feedNote");
+  document.getElementById("feedBtn").addEventListener("click", function () {
+    feedNote.textContent = "Đã gửi lệnh mẫu — prototype không gửi MQTT.";
+  });
+
+  var toolNote = document.getElementById("toolNote");
+  document.getElementById("toolsBtn").addEventListener("click", function () {
+    toolNote.hidden = false;
+    toolNote.textContent = "Prototype: mục Công cụ sẽ chứa resolve UNKNOWN ở slice sau.";
+  });
+})();
+</script>
+</body>
+</html>

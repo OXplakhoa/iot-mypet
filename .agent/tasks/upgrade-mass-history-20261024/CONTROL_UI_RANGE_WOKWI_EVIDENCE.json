@@ -1,0 +1,66 @@
+{
+  "artifact": "UI query-error banner + date range; Wokwi E2E attempt blocked",
+  "timestamp_utc": "2026-10-26T14:53:36.981155+00:00",
+  "ui": {
+    "flows_before": "0cae36813e89454a87849dc1f61d8e7c691ce218f997951c2ca9e68074f11ba4",
+    "flows_after": "d3bd502e036217a2e84970b73d42031b01ae4d074fb267d1743f9b55bba446b3",
+    "nodes_before": 126,
+    "nodes_after": 132,
+    "tabs": [
+      "flow_01",
+      "MyPet",
+      "MyPet History"
+    ],
+    "added": [
+      "ui-hist-error",
+      "ui-hist-from",
+      "ui-hist-to",
+      "ui-hist-range-btn",
+      "fn-hist-setrange",
+      "fn-hist-range-query"
+    ],
+    "modified": [
+      "fn-hist-ui-result (6 outputs, error banner)",
+      "fn-hist-query (reset range)",
+      "hist-ui-tick (once, no 30s)",
+      "ui-hist-refresh (label)"
+    ],
+    "tests": [
+      "error banner displayed when range state missing",
+      "default range query after fix",
+      "custom 25-26/10 query produced ui-range/daily/unknown logs",
+      "DB 0/0; no feed click"
+    ]
+  },
+  "wokwi": {
+    "ngrok": "ERR_NGROK_8013 - free account requires credit/debit card for TCP endpoints",
+    "serveo": "serveousercontent.com:51851, 10-minute anonymous TCP tunnel; killed after test",
+    "cert": "reissued with DNS:serveousercontent.com; original cert restored from /Users/khoado/IoT_MyPet_backups/mosquitto-cert-20261026-214908",
+    "platformio": "SUCCESS in 7.6s in /tmp/wokwi-build; build flags host/port/feeder01/password; temp build deleted",
+    "wokwi_cli": "API Error: Unauthorized; token file ~/.wokwi/user.tok dated 2026-09-26",
+    "wokwi_ran": false,
+    "serial_log": false,
+    "db_rows_added": 0,
+    "mock": "feeder01-sim Python mock stopped for test; not restarted"
+  },
+  "final_state": {
+    "iot_nodered": "exited 143",
+    "mypet_mqtt": "exited 0",
+    "port_1880": "not listening",
+    "db": {
+      "commands": 0,
+      "cycles": 0
+    },
+    "flows": "d3bd502e036217a2e84970b73d42031b01ae4d074fb267d1743f9b55bba446b3",
+    "nodes": 132,
+    "cert_restored_san": "mypet-mqtt, host.docker.internal, localhost, host.wokwi.internal, 127.0.0.1"
+  },
+  "security_note": "mosquitto/private/demo-credentials.txt content was accidentally printed in tool output; rotate demo broker passwords. No values repeated here.",
+  "not_tested": [
+    "Wokwi feed cycle (token unauthorized)",
+    "real feed/hardware",
+    "grams",
+    "UI auth",
+    "independent review of range delta"
+  ]
+}

@@ -1,0 +1,21 @@
+PASS VN 00:00:01
+PASS VN 06:59:59
+PASS VN 07:00:00
+PASS VN 23:59:59
+PASS month end
+PASS month start
+PASS year end
+PASS year start
+PASS midnight preserves active applied range and sends nothing
+PASS inactive range refreshes across midnight
+PASS schedule and both picker wires
+PASS absent payload and primary fields use whole-line placeholder
+PASS sensor fault remains visible with null level
+PASS event zero level remains visible
+PASS offline state alone remains visible
+PASS status zero fields remain visible
+PASS status with one secondary field preserves that field
+PASS only text-event and text-status differ from r1
+PASS resolve text and dropdown request id format
+PASS all nodes outside declared delta are byte-identical serialized objects
+TOTAL: 20/20 PASS

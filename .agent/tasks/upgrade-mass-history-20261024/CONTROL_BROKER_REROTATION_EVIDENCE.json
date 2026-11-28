@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-26T23:04:39.111897",
+  "backup": "/Users/khoado/IoT_MyPet_backups/broker-rerotation-20261026-230432",
+  "backupFiles": 2435,
+  "reason": "Implement disclosed rotated demo credentials while inspecting their format; previous set revoked again",
+  "checks": [
+    {
+      "user": "healthcheck",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "feeder01",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "nodered",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "observer",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "testpub",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "feedertest",
+      "newAccepted": true,
+      "previousRejected": true
+    },
+    {
+      "user": "testcmd",
+      "newAccepted": true,
+      "previousRejected": true
+    }
+  ],
+  "nodeRedCredentialRoundtrip": true,
+  "flowSettingsSystemKeyUnchanged": true,
+  "healthOptionsPublish": true,
+  "brokerLeftRunningForTestbed": true,
+  "realNodeRedStillStopped": true,
+  "feedCommandPublished": false
+}

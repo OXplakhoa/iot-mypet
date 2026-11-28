@@ -1,0 +1,67 @@
+{
+ "artifact": "Port B — Control check in real Node-RED 3.6.6 stage",
+ "at": "2026-10-27T14:32:23+0700",
+ "role": "Control verification (not Implement claim, not independent Review)",
+ "flow": {
+  "source_sha256": "ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421",
+  "candidate_sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "candidate_nodes": 134,
+  "stage_nodes": 124,
+  "stage_adaptation": "MQTT/tls/http-request nodes removed, sqlitedb repointed to /data/history.sqlite; /data/nodes/mypet-history-writer.js replaced with the candidate writer"
+ },
+ "db": {
+  "stage": "migrated copy of /Users/khoado/IoT_MyPet_backups/portA-p3-20261027-141146/history-before-p3.sqlite",
+  "commands": 2,
+  "cycles": 2,
+  "legacy_source": "NULL → rendered Không rõ"
+ },
+ "critical_finding": {
+  "id": "C-4",
+  "what": "The flow alone is not enough: the runtime custom node /data/nodes/mypet-history-writer.js carries the query whitelist. The shipped version rejects params.query=range-rows with QUERY_INVALID, so the ledger query never runs and the batch (which now expects rows) never completes - the whole history card would sit at Đang tải.",
+  "measured_before_writer_update": "batch 1 logged daily/range/hourly/unknown but no rows result; batch never reached complete",
+  "measured_after_writer_update": "batch 1 rows ok rows=2; batch complete",
+  "promotion_implication": "promote must install history/history-writer.cjs as /data/nodes/mypet-history-writer.js together with flows.json, and the backup must include the old module"
+ },
+ "render": {
+  "1440": {
+   "rows": 2,
+   "cardH": 264,
+   "contentH": 258,
+   "scrollH": 236,
+   "scrollSH": 234,
+   "footVisible": true,
+   "overflowPx": -5,
+   "scrollW": 1440,
+   "clientW": 1440
+  },
+  "390": {
+   "rows": 2,
+   "cardH": 302,
+   "contentH": 296,
+   "footVisible": true,
+   "overflowPx": -5,
+   "scrollW": 390,
+   "clientW": 390
+  }
+ },
+ "strings": {
+  "row1": "12:19 27/10/2026 · Không rõ · Hoàn tất · — Thiếu số đo · not_reported",
+  "row2": "12:17 27/10/2026 · Không rõ · Từ chối · expired · — Thiếu số đo · —",
+  "note": "Mỗi dòng là một chu kỳ; NULL gram là “—”, không phải 0 g. Tối đa 120 cữ mới nhất."
+ },
+ "screenshots": {
+  "ledger_1440": "8d601c4dd55f3faec407426f71c6230fa4892d9e31a1bc6dbee8332d84696136",
+  "ledger_390": "0c88ed3216ab034dcee71ec48dff91bdbb163e44a44c264e44a39c2244b8ba55"
+ },
+ "not_proven": [
+  "new E2E feed cycle with a non-NULL source",
+  "real hardware grams",
+  "manual acceptance",
+  "promotion"
+ ],
+ "limits": [
+  "Stage writer module replaced by hand for the check; production still runs the old module",
+  "Legacy rows therefore render Không rõ, which is the intended fallback",
+  "No MQTT path exercised in the stage"
+ ]
+}

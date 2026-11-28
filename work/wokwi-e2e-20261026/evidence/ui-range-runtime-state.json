@@ -1,0 +1,12 @@
+{
+  "run_id": "mvq2q0zi-c396a8",
+  "status": "PASS",
+  "started_at_utc": "2026-10-27T02:35:56.672Z",
+  "stage_port": 50101,
+  "ui_url": "http://127.0.0.1:50101/ui",
+  "evidence": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/wokwi-e2e-20261026/evidence/ui-range-runtime-20261027.json",
+  "log": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/wokwi-e2e-20261026/evidence/ui-range-runtime-20261027.node-red.log",
+  "source_flow": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/hooks-stage-20261026/real-flows-range-ui-fixed.json",
+  "source_flow_sha256": "6f9581f26a2a3b1d5dfb43abd5bd64c3c770ad71097c4f6acd2617c9b53f33ab",
+  "finished_at_utc": "2026-10-27T02:40:04.333Z"
+}

@@ -1,0 +1,93 @@
+{
+  "artifact": "Port A stage render evidence (27/10/2026)",
+  "status": "UI_RENDER_STAGE_ONLY",
+  "note": "Stage UI rendered with the real one-cycle testbed DB row; no new E2E cycle and no production promotion.",
+  "candidate_source": {
+    "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed-portA.json",
+    "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+    "nodes": 132,
+    "changed_nodes": [
+      "mp-theme",
+      "fn-hist-ui-result",
+      "hist-ui-tick",
+      "ui-hist-daily",
+      "ui-hist-hourly"
+    ],
+    "base": {
+      "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed.json",
+      "sha256": "6f9581f26a2a3b1d5dfb43abd5bd64c3c770ad71097c4f6acd2617c9b53f33ab",
+      "nodes": 132,
+      "review": "REVIEW_UI_RANGE_FIX.md PASS; prior UI range flow"
+    }
+  },
+  "stage": {
+    "port": 61427,
+    "source_flow_sha256": "a0e5f7a85c257ec00dc45f6b3dbc9f0ca2c8804c7fed6fdb855508bec701b346",
+    "stage_flow_sha256": "e986e8236cf955c2fd6ca13ce99715f62e5aea6a26229604be3a6fe7e613c878",
+    "stage_nodes": 119,
+    "db_counts": {
+      "commands": 1,
+      "cycles": 1
+    },
+    "request_id": "mvq4o8ne6pit0k",
+    "event_at_utc": 1793071835706,
+    "dispensed_g": null,
+    "mass_status": "not_reported",
+    "stage_flow_path": "work/portA-20261027/stage-flows-portA.json",
+    "stage_db_copy": {
+      "path": "work/portA-20261027/stage-history-portA.sqlite",
+      "sha256": "90c979f9a46b70a6256def261f2f753cfd9ff0ed7d52be7014fbd035bfd8b899"
+    },
+    "render_candidate_sha256": "a0e5f7a85c257ec00dc45f6b3dbc9f0ca2c8804c7fed6fdb855508bec701b346",
+    "p2_refresh": "hist-ui-tick repeat 30 restored after render; visual UI identical"
+  },
+  "ui": {
+    "today": "Hôm nay: 1 cữ · — · thiếu 1",
+    "seven_days": "7 ngày: 1 cữ · — · thiếu 1 · trễ 0",
+    "daily": "Thứ Ba, 27/10/2026 | Cữ 1 | Gram — | Thiếu 1 | Trễ 0",
+    "hourly": "27/10 · 10h | Cữ 1 | Gram — | Thiếu 1",
+    "screenshot_history": {
+      "path": "evidence/portA-stage-history-20261027.jpg",
+      "sha256": "f5aa3b1197779c24323f45e7c5b8e382169a746b0320b8248329c13b02e5e005"
+    },
+    "screenshot_tables": {
+      "path": "evidence/portA-stage-tables-20261027.jpg",
+      "sha256": "8cf8cd01e1f6ecd58a48de5d4fda15b8a16d85936ebdb0e437edac66ab876c26"
+    }
+  },
+  "font": {
+    "status": "PASS",
+    "chars": 178,
+    "check_json_sha256": "b0a609fd87fa6747428fad27d575c212ee408de7d08cd21ccb7c39657279766d",
+    "stack": {
+      "ui": "Avenir Next, SF Pro Text, Segoe UI, Helvetica Neue, Arial",
+      "display": "Georgia, Times New Roman"
+    },
+    "weights": "400/500/600/700; no 720/750/800"
+  },
+  "scope": {
+    "production": "unchanged",
+    "schema": "unchanged",
+    "sql": "unchanged",
+    "writer": "unchanged",
+    "feed_schedule_mqtt": "unchanged"
+  },
+  "limitations": [
+    "Stage DB was seeded from the saved real cycle DB; this is not a fresh E2E run.",
+    "No independent Review yet.",
+    "No measured grams/HX711; gram is em dash.",
+    "Large gap between cards is dashboard 3.6.6 card height, not the table."
+  ],
+  "runner_evidence": {
+    "path": "work/wokwi-e2e-20261026/evidence/portA-render-20261027.json",
+    "status": "FAIL",
+    "reason": "no live testbed device during 420 s; this was a UI render with seeded DB, not a new E2E run"
+  },
+  "review": {
+    "file": "REVIEW_PORTA.md",
+    "verdict": "PASS WITH INFO",
+    "p2_1": "report baseline corrected (base 132 was prior reviewed UI range flow; delta 5 nodes)",
+    "p2_2": "auto-refresh 30 restored",
+    "delta_review": "pending"
+  }
+}

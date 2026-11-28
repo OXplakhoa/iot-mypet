@@ -1,0 +1,11 @@
+R3 test totals (17/11/2026)
+R3: 16 PASS / 0 FAIL
+LAYOUT: 129 PASS / 0 FAIL
+TOTAL: 40 PASS / 0 FAIL
+FIX4: 41 PASS / 0 FAIL
+CALENDAR: 10 PASS / 0 FAIL
+DIGEST: 6 PASS / 0 FAIL
+PREVIEW: 12 PASS / 0 FAIL
+NODE-RED RUNTIME: 8 PASS / 0 FAIL
+preview-chromium (previous): 39 renders, 0 console errors, 0 raw {{, 0 horizontal scroll
+TOTAL: 262 PASS / 0 FAIL

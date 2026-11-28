@@ -1,0 +1,95 @@
+{
+  "review": "REVIEW_EMQX_MONGO",
+  "date": "2026-11-23",
+  "verdict": "PASS WITH INFO",
+  "stage_eligible": {
+    "isolated_mock_stage_atlas_emqx": true,
+    "isolated_local_docker_mongo_unchanged": false,
+    "real_esp32_hardware": false,
+    "promote_production": false,
+    "manual_pass": false
+  },
+  "candidate": {
+    "flow_path": "work/emqx-mongo-20261123/flows-emqx-mongo.json",
+    "flow_sha256": "934ab12caa88b5de3b8bc3b5daecea48f25ea832a54b4d69d10f8b76c7395253",
+    "node_count": 93,
+    "manifest": "work/emqx-mongo-20261123/EMQX_MONGO_MANIFEST.sha256",
+    "manifest_verified": "20/20 OK"
+  },
+  "base": {
+    "flow_path": "work/ui-stage3-20261117-r3/flows-stage3.json",
+    "flow_sha256": "605ad4000a3bbccb2c22f3cdff08f3025cf3b729d960867ca74c49a34de815b3",
+    "node_count": 112,
+    "writer_path": "work/portb-20261027-rebase/history/history-writer.cjs",
+    "writer_sha256": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272"
+  },
+  "checks": {
+    "scratch_dir": "/private/tmp/claude-501/rev-emqx-mongo-20261123",
+    "manifest_sha256": { "pass": 20, "fail": 0 },
+    "candidate_unit_tests": { "command": "node --test tests/*.test.mjs", "pass": 32, "fail": 0, "skipped": 0 },
+    "nodered_runtime_side_by_side": {
+      "nodered_version": "5.0.8",
+      "script": "/private/tmp/claude-501/rev-emqx-mongo-20261123/nodered-side-by-side.mjs",
+      "pass": 8,
+      "fail": 0
+    },
+    "mosquitto_fallback_build": { "nodes": 93, "status": "PASS" },
+    "firmware_patch_dry_run": { "target": "firmware/pet_feeder_esp32/src/main.cpp", "status": "PASS" },
+    "mock_python_compile": { "file": "mock_esp32_emqx.py", "status": "PASS" }
+  },
+  "findings": [
+    {
+      "id": "EMQX-F1",
+      "severity": "P1",
+      "location": "firmware/pet_feeder_esp32/src/main.cpp:558-559",
+      "summary": "Confirmed baseline firmware F-05 violation: mqttClient.poll() can synchronously open servo (state=FEEDING) and enqueue accepted ACK, then loop immediately calls drainOutbox() without re-checking controller.state() != FEEDING, blocking on QoS1 PUBACK during the 800 ms open window."
+    },
+    {
+      "id": "EMQX-F2",
+      "severity": "P2",
+      "location": "work/emqx-mongo-20261123/history/store.cjs:73,106; history/repository.cjs:187; migrate-sqlite-to-mongo.mjs:70,111",
+      "summary": "Candidate does not work unchanged against a standalone non-TLS local Docker MongoDB container: validUri() requires mongodb+srv://, MongoClient hardcodes tls:true, and transaction() requires a replica set."
+    },
+    {
+      "id": "EMQX-F3",
+      "severity": "P2",
+      "location": "work/emqx-mongo-20261123/package.json:7; tests/fake-mongo.mjs",
+      "summary": "mongodb@6.20.0 driver not in local npm cache; Mongo queries, transactions, and TTL indexes were verified only against an in-memory fake, not a real mongod."
+    },
+    {
+      "id": "EMQX-F4",
+      "severity": "P3",
+      "location": "work/emqx-mongo-20261123/firmware/emqx-serverless.patch; nodes/history.js",
+      "summary": "Unproven live: ESP32 compilation, node-red-dashboard 3.6.6 browser render, EMQX Cloud Serverless TLS/SNI/ACL, and live Telegram."
+    },
+    {
+      "id": "EMQX-F5",
+      "severity": "P3",
+      "location": "work/emqx-mongo-20261123/flows-emqx-mongo.json (s3-correlate); nodes/history.js:245",
+      "summary": "s3-correlate lacks a friendly() regex for 'Lịch sử cho ăn hoặc kết nối chưa sẵn sàng.', falling back to 'Chưa cho ăn được lúc này.' on dashboard while Telegram gets the specific reason."
+    },
+    {
+      "id": "EMQX-F6",
+      "severity": "P3",
+      "location": "work/emqx-mongo-20261123/build-emqx-mongo.mjs:74-76",
+      "summary": "s3-template shows both 'Chưa đọc được mức hạt 7 ngày.' and 'Chưa đủ dữ liệu để dự tính số ngày còn hạt.' when s3.levelHistory.error is true."
+    },
+    {
+      "id": "EMQX-F7",
+      "severity": "P3",
+      "location": "work/emqx-mongo-20261123/mock_esp32_emqx.py:162-167,192",
+      "summary": "Mock skips TTL check if issuedAt/ttlMs is omitted and does not enforce <=5% low-level block when MYPET_LEVEL_START <= 5."
+    }
+  ],
+  "local_docker_mongo_requirements": [
+    "Allow mongodb:// scheme in validUri() alongside mongodb+srv://",
+    "Make tls configurable (tls=false or local CA for self-signed TLS) instead of hardcoding tls:true",
+    "Run Docker MongoDB as a single-node replica set (--replSet rs0 + rs.initiate() or mongodb-atlas-local) because repository.cjs and migrate-sqlite-to-mongo.mjs use multi-document withTransaction()"
+  ],
+  "unproven": [
+    "Real mongodb@6.20.0 driver, Atlas/Docker replica-set transactions, TTL index expiry, and $dateToString on real mongod",
+    "Live EMQX Cloud Serverless TLS/SNI/ACL, retained/LWT, and Telegram polling",
+    "Browser rendering of s3-template in node-red-dashboard 3.6.6",
+    "ESP32 firmware compilation and live hardware/servo testing"
+  ]
+}

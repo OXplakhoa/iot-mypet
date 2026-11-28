@@ -1,0 +1,11 @@
+name: 'Probe HC-SR04 distance control'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - delay: 1500ms
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 5
+  - delay: 2000ms

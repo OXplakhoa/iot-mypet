@@ -1,0 +1,13 @@
+{
+  "name": "mypet-s3a-probe",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated actual node-red-node-sqlite 2.0.1 compatibility probe for MyPet",
+  "scripts": {
+    "test": "node probe/run.mjs"
+  },
+  "dependencies": {
+    "node-red-node-sqlite": "2.0.1"
+  }
+}

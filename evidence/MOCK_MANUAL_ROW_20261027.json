@@ -1,0 +1,56 @@
+{
+ "artifact": "Manual-source row produced with the local MOCK simulator",
+ "at": "2026-10-27T15:06:46+0700",
+ "device": {
+  "kind": "MOCK",
+  "script": "simulation/mock_esp32_local.py",
+  "mqtt_client": "feeder01-sim",
+  "host": "127.0.0.1:8883",
+  "tls": "broker CA, feeder01 credential from the private file"
+ },
+ "not_evidence_for": [
+  "ESP32 firmware behaviour",
+  "hardware actuation",
+  "servo motion",
+  "grams/HX711"
+ ],
+ "why_mock": "Wokwi CLI free monthly CI minutes were exhausted (\"You have used up your Free plan monthly CI minute quota\") and no ESP32 board is attached; the user explicitly approved the mock with this labelling (D-26).",
+ "flow": {
+  "production_sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "nodes": 134,
+  "shim_present": false
+ },
+ "command": {
+  "request_id": "mvqehjm0q12dj4",
+  "status": "completed",
+  "source": "manual",
+  "cycle_status": "completed",
+  "dispensed_g": null,
+  "mass_status": "not_reported"
+ },
+ "db": {
+  "commands": 5,
+  "cycles": 5,
+  "rows": [
+   "mvq8hfzp9nc8rt rejected (legacy, source NULL)",
+   "mvq8kebbsuvpi6 completed (legacy, source NULL)",
+   "mvqdsc099jxptq rejected manual (Wokwi attempt)",
+   "mvqdv5sdddcr6b rejected manual (Wokwi attempt)",
+   "mvqehjm0q12dj4 completed manual (THIS MOCK RUN)"
+  ]
+ },
+ "ledger": {
+  "top_row": "15:05 27/10/2026 · Thủ công · Hoàn tất · — Thiếu số đo · not_reported",
+  "summary": "Hôm nay 2 cữ · — · thiếu 2"
+ },
+ "screenshots": {
+  "mock_1440": "163b2e89c8f8c50164ec90d2d9fb1316fd69a286e4d3911d8cf99489b22ad85a",
+  "mock_390": "59634920ac73e08f20368641482b65604eb808b03467ab64df61204b2fc88ca4"
+ },
+ "limits": [
+  "The ACK came from the Python mock, not the ESP32 firmware; the firmware command path is not proven by this row.",
+  "No servo, no load cell, no grams; dispensed_g stays NULL.",
+  "The two rejected manual rows from the Wokwi attempts are kept as honest history."
+ ],
+ "wokwi_note": "The browser simulator stays free for public projects; the CLI/CI simulator (wokwi-cli) draws on a monthly minute quota and free sessions are capped at 5 minutes, which is what blocked the firmware run."
+}

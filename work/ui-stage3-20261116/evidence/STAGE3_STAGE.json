@@ -1,0 +1,107 @@
+{
+  "role": "Implement",
+  "status": "FIX3_CANDIDATE_NEEDS_REVIEW",
+  "candidate_sha256": "3eeb7ce96be0994045787c800b4e38f7980be833b2e90958d0fbfafdb7a0c709",
+  "previous_sha256": "df67ce85589eaa96f342a5732d6f80917f52aa7227c185ec1215d18006fc5f10",
+  "base_sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+  "node_count": 111,
+  "delta": {
+    "added": [
+      "s3-group",
+      "s3-theme",
+      "s3-template",
+      "s3-dispatch",
+      "s3-range-out",
+      "s3-range-in",
+      "s3-history",
+      "s3-history-out",
+      "s3-history-in"
+    ],
+    "changed": [
+      "fn-ack",
+      "fn-build-cmd",
+      "fn-event",
+      "fn-freshness",
+      "fn-hist-query",
+      "fn-hist-ui-result",
+      "fn-hist-vn-today",
+      "fn-resolve",
+      "fn-resolve-options",
+      "fn-status",
+      "fn-status-age",
+      "fn-sweep",
+      "fn-telemetry",
+      "mp-chart-value",
+      "mp-ui-model"
+    ],
+    "removed": [
+      "btn-feed",
+      "btn-resolve",
+      "btn-testsched",
+      "chart-level",
+      "hist-db-group",
+      "mp-chart-group",
+      "mp-control",
+      "mp-control-group",
+      "mp-details-group",
+      "mp-header",
+      "mp-header-group",
+      "mp-history-group",
+      "mp-resolve-group",
+      "mp-resolve-help",
+      "mp-schedule",
+      "mp-schedule-group",
+      "mp-theme",
+      "mygroup",
+      "sel-resolve",
+      "text-ack",
+      "text-blocked",
+      "text-event",
+      "text-freshness",
+      "text-state",
+      "text-status",
+      "text-status-age",
+      "text-timeout",
+      "text-unknown",
+      "text-updated",
+      "tpl-history",
+      "tpl-level",
+      "ui-hist-daily",
+      "ui-hist-error",
+      "ui-hist-from",
+      "ui-hist-hourly",
+      "ui-hist-ledger",
+      "ui-hist-range-btn",
+      "ui-hist-refresh",
+      "ui-hist-to",
+      "ui-hist-today",
+      "ui-hist-unknown",
+      "ui-hist-week"
+    ]
+  },
+  "tests": {
+    "stage3": {
+      "passed": 39,
+      "failed": 0
+    },
+    "preview": {
+      "passed": 12,
+      "failed": 0
+    },
+    "calendar": {
+      "passed": 10,
+      "failed": 0
+    },
+    "digest": {
+      "passed": 6,
+      "failed": 0
+    },
+    "method": "real AngularJS scopes/digest with mocked DOM and compile; fake node inputs"
+  },
+  "build_idempotent": true,
+  "real_render": "FIX3 not run",
+  "node_red_runtime": "not run",
+  "mqtt": "not run",
+  "device": "not run",
+  "production_promoted": false
+}

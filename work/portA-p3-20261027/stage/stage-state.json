@@ -1,0 +1,12 @@
+{
+  "stage_flow": "stage/stage-flows.json",
+  "stage_flow_sha256": "95d3c83cbd988a60f251f1b5d59a6581cce385b98a4341711571d5aa0df75df1",
+  "db_copy": "stage/stage-history.sqlite",
+  "db_counts": {
+    "commands": 1,
+    "cycles": 1
+  },
+  "runtime": "not_run",
+  "port": null,
+  "screenshots": "prototype-harness"
+}

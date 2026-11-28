@@ -1,0 +1,19 @@
+exit=0  provision a throwaway CA
+PASS  provision ca exit 0 (0)
+exit=0  provision fw-header into a temp dir
+PASS  fw-header exit 0 (0)
+PASS  the generated header exists
+exit=1  pio run without ca_cert.h (expected failure)
+PASS  a build without the CA header fails (yes)
+PASS  the failure names the missing header
+exit=0  pio run with the generated CA header (cached build)
+PASS  the cached build succeeds (0)
+PASS  the build reports SUCCESS
+PASS  firmware.bin was produced
+PASS  the resolved dependency list names ArduinoJson
+PASS  resolved version 7.4.3 present
+PASS  resolved version 0.1.8 present
+PASS  resolved version 3.2.1 present
+PASS  ca_cert.h is gitignored
+PASS  ca_cert.h is also ignored at the firmware level
+---- harness: 14 case(s), 0 failure(s)

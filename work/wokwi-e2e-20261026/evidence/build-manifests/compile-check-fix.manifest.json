@@ -1,0 +1,33 @@
+{
+  "manifest_for": "compile-check-fix",
+  "status": "READY",
+  "created_at_utc": "2026-10-26T16:15:40.999Z",
+  "project_basename": "compile-check-fix",
+  "host": "localhost",
+  "port": 8883,
+  "account": "feedertest",
+  "client_id": "iotmypet27-feederT1-mvpgk5zi-755269",
+  "topics": {
+    "telemetry": "iotmypet27/testbed/feederT1/telemetry",
+    "cmd": "iotmypet27/testbed/feederT1/cmd"
+  },
+  "firmware_bin_bytes": 936944,
+  "firmware_bin_sha256": "3e7de9ec624c7a4d99b6c511f139cd758ee7e8249b79d000cf023a9726db1e0f",
+  "firmware_elf_sha256": "4e6cf99e4498acfbdae3ea7293ca944eba128c55a3beef9db3a8b32261723c8c",
+  "wokwi_toml_has_elf": false,
+  "firmware_has_testbed_telemetry": true,
+  "firmware_has_testbed_cmd": true,
+  "firmware_has_production_topic": false,
+  "firmware_has_embedded_password": true,
+  "firmware_has_ca": true,
+  "outbox_topic_len": 48,
+  "longest_testbed_topic": "iotmypet27/testbed/feederT1/telemetry",
+  "longest_testbed_topic_len": 37,
+  "source_main_sha256_before": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+  "source_main_sha256_after": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+  "source_platformio_sha256_before": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8",
+  "source_platformio_sha256_after": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8",
+  "source_unchanged": true,
+  "secret_header_mode": "600",
+  "purpose": "throwaway compile check for WiFi/MQTT fix"
+}

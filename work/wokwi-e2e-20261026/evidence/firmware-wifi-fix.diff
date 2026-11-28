@@ -1,0 +1,64 @@
+--- work/wokwi-e2e-20261026/pre-fix/main.cpp.pre-wifi-fix	2026-10-26 23:04:16
++++ firmware/pet_feeder_esp32/src/main.cpp	2026-10-26 23:04:32
+@@ -8,6 +8,7 @@
+ #include "feed_controller.h"
+ #include "cmd_parser.h"
+ #include "mqtt_outbox.h"
++#include "net_retry.h"
+ 
+ // IoT MyPet #27 — V2 networked prototype (checkpoint B + local-broker fixes)
+ // Week-2 behaviour preserved (thresholds, FEED/FAULT, servo cycle, debounce)
+@@ -125,7 +126,8 @@
+ bool timeSynced = false;
+ unsigned long lastTelemetryMs = 0;
+ unsigned long lastStatusMs = 0;
+-unsigned long lastNetRetryMs = 0;
++mypet::RetryGate wifiRetry;
++mypet::RetryGate mqttRetry;
+ unsigned long msgSeq = 0;
+ unsigned long localFeedSeq = 0;
+ 
+@@ -422,10 +424,16 @@
+ }
+ 
+ void ensureWifi() {
+-  if (WiFi.status() == WL_CONNECTED) return;
+-  unsigned long now = millis();
+-  if (now - lastNetRetryMs < WIFI_RETRY_MS && WiFi.status() != WL_IDLE_STATUS) return;
+-  lastNetRetryMs = now;
++  if (WiFi.status() == WL_CONNECTED) {
++    wifiRetry.reset();
++    return;
++  }
++  // Never reset an in-progress association from the main loop. The first
++  // attempt after boot/disconnect is immediate; every later attempt is spaced
++  // by WIFI_RETRY_MS for ALL non-connected states, including WL_IDLE_STATUS
++  // and WL_DISCONNECTED. The old `WL_IDLE_STATUS` bypass called WiFi.begin()
++  // every loop and starved association (observed in Wokwi 2026-10-26).
++  if (!wifiRetry.shouldAttempt(millis(), WIFI_RETRY_MS)) return;
+   Serial.print("NET wifi connecting ssid=");
+   Serial.println(WIFI_SSID);
+   WiFi.begin(WIFI_SSID, WIFI_PASS);
+@@ -442,11 +450,17 @@
+ }
+ 
+ void ensureMqtt() {
+-  if (mqttClient.connected()) return;
+-  if (WiFi.status() != WL_CONNECTED) return;
+-  unsigned long now = millis();
+-  if (now - lastNetRetryMs < MQTT_RETRY_MS) return;
+-  lastNetRetryMs = now;
++  if (mqttClient.connected()) {
++    mqttRetry.reset();
++    return;
++  }
++  if (WiFi.status() != WL_CONNECTED) {
++    // A reconnect after WiFi loss gets an immediate MQTT attempt; it does not
++    // inherit the WiFi retry clock.
++    mqttRetry.reset();
++    return;
++  }
++  if (!mqttRetry.shouldAttempt(millis(), MQTT_RETRY_MS)) return;
+   Serial.print("NET mqtt connecting host=");
+   Serial.println(MQTT_HOST);
+   mqttClient.setId("iotmypet27-feeder01");

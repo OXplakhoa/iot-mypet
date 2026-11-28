@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-27T11:57:07+07:00",
+  "artifact": "Port A Lịch sử cân promotion",
+  "reviews": {
+    "source": "REVIEW_PORTA.md PASS WITH INFO; P2-1 baseline corrected, P2-2 auto-refresh restored",
+    "delta": "REVIEW_PORTA_DELTA.md PROMOTE; 5-node delta verified, tick identical to base-126"
+  },
+  "candidate": {
+    "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed-portA.json",
+    "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+    "nodes": 132
+  },
+  "base_before": {
+    "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed.json",
+    "sha256": "6f9581f26a2a3b1d5dfb43abd5bd64c3c770ad71097c4f6acd2617c9b53f33ab"
+  },
+  "base_after": {
+    "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed.json",
+    "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+    "nodes": 132
+  },
+  "production_before": {
+    "flows_sha256": "6f9581f26a2a3b1d5dfb43abd5bd64c3c770ad71097c4f6acd2617c9b53f33ab"
+  },
+  "production_after": {
+    "flows_sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+    "nodes": 132
+  },
+  "backup": {
+    "dir": "/Users/khoado/IoT_MyPet_backups/portA-20261027-114840",
+    "flows_sha256": "6f9581f26a2a3b1d5dfb43abd5bd64c3c770ad71097c4f6acd2617c9b53f33ab",
+    "pre_portA_workspace_copy": "work/portA-20261027/real-flows-range-ui-fixed-pre-portA-6f9581f2.json"
+  },
+  "changed_nodes": [
+    "mp-theme",
+    "fn-hist-ui-result",
+    "hist-ui-tick",
+    "ui-hist-daily",
+    "ui-hist-hourly"
+  ],
+  "runtime": {
+    "health": "healthy",
+    "ui_http": 200,
+    "settings_http": 401,
+    "flow_nodes": 132,
+    "mqtt": "Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883",
+    "db": {
+      "commands": 0,
+      "cycles": 0
+    },
+    "history_batch": "daily rows=0; range summary row=1 (all zeros); hourly rows=0",
+    "auto_refresh": "hist-ui-tick repeat 30s restored; batch 2 logged"
+  },
+  "font": {
+    "status": "PASS",
+    "chars": 178,
+    "check": "prototypes/mypet-warm-tech-stage2/visual-qa/font-check.json"
+  },
+  "screenshots": {
+    "production_summary": {
+      "path": "evidence/portA-production-summary-20261027.jpg",
+      "sha256": "87df004e4d91edc588fa42defa4ffdc8b0b5c61f1d64544ac0025edd88a8bcfb"
+    },
+    "production_empty_state": {
+      "path": "evidence/portA-production-history-20261027.jpg",
+      "sha256": "e9c29dafdfd4efe0a55dd817aba07e7d8655fd741650b54281fa1f0594889605"
+    },
+    "stage_with_row": {
+      "path": "evidence/portA-stage-history-20261027.jpg",
+      "sha256": "f5aa3b1197779c24323f45e7c5b8e382169a746b0320b8248329c13b02e5e005"
+    }
+  },
+  "feed_published": false,
+  "limitations": [
+    "Production DB is 0 commands/0 cycles; the real table shows the empty state, not a data row.",
+    "The one-row render is the separate testbed stage, not production.",
+    "No new E2E, real grams, or manual acceptance.",
+    "P3 known: hourly rows uncapped for very long ranges, dual-mode labels, contrast/screen-reader/mobile real render not measured.",
+    "test.mosquitto.org env-tab errors are pre-existing and unrelated."
+  ],
+  "after_production_demo": {
+    "requestId": "mvq8kebbsuvpi6",
+    "db": {
+      "commands": 2,
+      "cycles": 2,
+      "completed": 1,
+      "rejected_expired": 1
+    },
+    "dashboard": "1 cữ/—/thiếu 1/trễ 0",
+    "evidence": "evidence/PRODUCTION_DEMO_ROW_20261027.json",
+    "note": "Wokwi simulated production device; temporary clock-align restored; no hardware/grams"
+  }
+}

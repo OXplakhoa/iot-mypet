@@ -1,0 +1,29 @@
+{
+  "command": {
+    "request_id": "mvq3ja461tr5kq",
+    "status": "completed",
+    "reason": "ok",
+    "accepted_at_utc": 1793069922327,
+    "ended_at_utc": 1793069925095,
+    "created_at_utc": 1793069921526
+  },
+  "cycle": {
+    "request_id": "mvq3ja461tr5kq",
+    "status": "completed",
+    "accepted_at_utc": 1793069922327,
+    "dispensed_g": null,
+    "mass_status": "not_reported",
+    "event_at_utc": 1793069925095,
+    "late_ack": 0
+  },
+  "counts": {
+    "commands": 1,
+    "cycles": 1
+  },
+  "commands": [
+    {
+      "request_id": "mvq3ja461tr5kq",
+      "status": "completed"
+    }
+  ]
+}

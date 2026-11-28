@@ -1,0 +1,46 @@
+
+=== first 2026-10-26T09:06:05.495Z ===
+26 Oct 16:06:05 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 16:06:05 - [info] Node-RED version: v5.0.8
+26 Oct 16:06:05 - [info] Node.js  version: v26.7.0
+26 Oct 16:06:05 - [info] Darwin 25.4.0 arm64 LE
+26 Oct 16:06:05 - [info] Loading palette nodes
+26 Oct 16:06:06 - [info] Settings file  : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/settings.js
+26 Oct 16:06:06 - [info] Context store  : 'default' [module=memory]
+26 Oct 16:06:06 - [info] User directory : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/user
+26 Oct 16:06:06 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Oct 16:06:06 - [info] Flows file     : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/user/flows.json
+26 Oct 16:06:06 - [warn] Using unencrypted credentials
+26 Oct 16:06:06 - [info] Starting flows
+26 Oct 16:06:06 - [info] Started flows
+26 Oct 16:06:06 - [info] [sqlitedb:s3b-db] opened /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/history.sqlite ok
+26 Oct 16:06:06 - [info] Server now running at http://127.0.0.1:60718/
+26 Oct 16:06:07 - [info] Stopping flows
+26 Oct 16:06:07 - [info] Stopped flows
+
+=== restart 2026-10-26T09:06:07.684Z ===
+26 Oct 16:06:07 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 16:06:07 - [info] Node-RED version: v5.0.8
+26 Oct 16:06:07 - [info] Node.js  version: v26.7.0
+26 Oct 16:06:07 - [info] Darwin 25.4.0 arm64 LE
+26 Oct 16:06:07 - [info] Loading palette nodes
+26 Oct 16:06:08 - [info] Settings file  : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/settings.js
+26 Oct 16:06:08 - [info] Context store  : 'default' [module=memory]
+26 Oct 16:06:08 - [info] User directory : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/user
+26 Oct 16:06:08 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Oct 16:06:08 - [info] Flows file     : /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/user/flows.json
+26 Oct 16:06:08 - [warn] Using unencrypted credentials
+26 Oct 16:06:08 - [info] Server now running at http://127.0.0.1:60718/
+26 Oct 16:06:08 - [info] Starting flows
+26 Oct 16:06:08 - [info] Started flows
+26 Oct 16:06:08 - [info] [sqlitedb:s3b-db] opened /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-trial-NJUwwQ/history.sqlite ok
+26 Oct 16:06:08 - [info] Stopping flows
+26 Oct 16:06:08 - [info] Stopped flows

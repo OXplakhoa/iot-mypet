@@ -1,0 +1,21 @@
+name: 'T2-07 hold FEED single cycle'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 15
+  - delay: 2000ms
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 1
+  - wait-serial: 'ACTION completed servo=closed'
+  - delay: 700ms
+  - set-control:
+      part-id: button1
+      control: pressed
+      value: 0
+  - delay: 1200ms

@@ -1,0 +1,3046 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-15T03:05:00.317082+00:00",
+  "role": "Independent Review R2 under D-29",
+  "verdict": "PASS WITH INFO",
+  "may_promote_subject_to_user_approval": true,
+  "promotable_sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+  "promotion_executed": false,
+  "manual_pass": false,
+  "scope": {
+    "read_only_candidate": true,
+    "workspace_writes": [
+      ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_DATEFIX_R2.md",
+      ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_DATEFIX_R2_EVIDENCE.json"
+    ],
+    "scratch": "/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle",
+    "no_network": true,
+    "no_docker": true,
+    "no_runtime_volume": true,
+    "no_telegram_mqtt": true,
+    "no_secrets": true,
+    "no_commit": true,
+    "no_other_sessions_started": true
+  },
+  "instructions_read": [
+    "AGENTS.md",
+    "SOURCE_OF_TRUTH.md",
+    ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_DATEFIX.md",
+    ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_UI_DATEFIX_R2_PROMPT.md"
+  ],
+  "node_version": "v26.7.0",
+  "integrity_and_builds": {
+    "manifest_sha256": "5ed114bf4b4bd61b8985820a951e231699074f8adb45b398f3badb042da535b8",
+    "manifest": [
+      {
+        "path": "build-datefix-r2.mjs",
+        "expected": "e7e4a79f8eaae8b9935a7d8e533d1d2e091e06e170c222f41843cac969e93af5",
+        "actual": "e7e4a79f8eaae8b9935a7d8e533d1d2e091e06e170c222f41843cac969e93af5",
+        "pass": true
+      },
+      {
+        "path": "source-flow.json",
+        "expected": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+        "actual": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+        "pass": true
+      },
+      {
+        "path": "flows-datefix-r2.json",
+        "expected": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+        "actual": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+        "pass": true
+      },
+      {
+        "path": "tests/datefix-r2.mjs",
+        "expected": "2feef9d7c98063127d2c8510c73ed3aa44db44b4930dcc501688b8dcd27022bb",
+        "actual": "2feef9d7c98063127d2c8510c73ed3aa44db44b4930dcc501688b8dcd27022bb",
+        "pass": true
+      },
+      {
+        "path": "evidence/tests.stdout.txt",
+        "expected": "e05c73e9dbebde76d35e1d428bb629540238117bfb623bee883098dba6a5564c",
+        "actual": "e05c73e9dbebde76d35e1d428bb629540238117bfb623bee883098dba6a5564c",
+        "pass": true
+      },
+      {
+        "path": "UI_DATEFIX_R2_REPORT.md",
+        "expected": "ca1095ce0fc588e856b36f1564b51c38ae772c302824b7b2eaad69c509a66420",
+        "actual": "ca1095ce0fc588e856b36f1564b51c38ae772c302824b7b2eaad69c509a66420",
+        "pass": true
+      }
+    ],
+    "base": {
+      "path": "work/telegram-cmd-20261027/flows-telegram.json",
+      "sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+      "nodes": 142
+    },
+    "r1": {
+      "sha256": "599cb27827723ffe5e2dc8dedf209691adad14fece0577e195ff5ef21cad9211",
+      "nodes": 144
+    },
+    "r2": {
+      "sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+      "nodes": 144,
+      "unique_ids": 144
+    },
+    "source_equals_base": true,
+    "r2_vs_r1": {
+      "changed_raw": [
+        "text-event",
+        "text-status"
+      ],
+      "changed_fields": {
+        "text-event": [
+          "format"
+        ],
+        "text-status": [
+          "format"
+        ]
+      },
+      "added": [],
+      "removed": [],
+      "order_preserved": true,
+      "unchanged_count": 142,
+      "nodes": [
+        {
+          "id": "f6f2187d.f17ca8",
+          "before_sha256": "6c0248aa260b4e2d23f2382fe554280dd63a2b49f515edc7cb79bc1b21ab42f4",
+          "after_sha256": "6c0248aa260b4e2d23f2382fe554280dd63a2b49f515edc7cb79bc1b21ab42f4"
+        },
+        {
+          "id": "7f3a1b2c9d4e5f61",
+          "before_sha256": "e5451b3f85586ec52780786c2e5510cd9282ba166b4a3742037dd51789005b6c",
+          "after_sha256": "e5451b3f85586ec52780786c2e5510cd9282ba166b4a3742037dd51789005b6c"
+        },
+        {
+          "id": "b10k27test.mq0",
+          "before_sha256": "3ae611403d770751d4e910df4729af64139b642440e78a6422937a0e51fa0089",
+          "after_sha256": "3ae611403d770751d4e910df4729af64139b642440e78a6422937a0e51fa0089"
+        },
+        {
+          "id": "a7tabenv.01",
+          "before_sha256": "9a86d8174e2ff4b19dace9acf99424b7fb9203eed81be644a3de91647f260ecf",
+          "after_sha256": "9a86d8174e2ff4b19dace9acf99424b7fb9203eed81be644a3de91647f260ecf"
+        },
+        {
+          "id": "b7groupth.02",
+          "before_sha256": "759e91dbab52c30261ec95149808ea3fe595ef9a9f92fb865e6db11a330fd217",
+          "after_sha256": "759e91dbab52c30261ec95149808ea3fe595ef9a9f92fb865e6db11a330fd217"
+        },
+        {
+          "id": "fbeedbf068738124",
+          "before_sha256": "df6c64ae3832797c1f07c5b696d204b36b926448b5051d282180f526727da523",
+          "after_sha256": "df6c64ae3832797c1f07c5b696d204b36b926448b5051d282180f526727da523"
+        },
+        {
+          "id": "mytab",
+          "before_sha256": "6ff0203319f314c96511d5bd5f6928122521f8ce4786ecdf196ccf65385369c3",
+          "after_sha256": "6ff0203319f314c96511d5bd5f6928122521f8ce4786ecdf196ccf65385369c3"
+        },
+        {
+          "id": "mygroup",
+          "before_sha256": "f58f2185ceea547849ee6c4004b8cd5d43fb64b68bdb9e286c72011f7854095e",
+          "after_sha256": "f58f2185ceea547849ee6c4004b8cd5d43fb64b68bdb9e286c72011f7854095e"
+        },
+        {
+          "id": "a1b2c3d4.ef567891",
+          "before_sha256": "f3c962e5e9edcfa749215a2b8febaadec692c6f1f9ff79a43f1a4631b0aa1df2",
+          "after_sha256": "f3c962e5e9edcfa749215a2b8febaadec692c6f1f9ff79a43f1a4631b0aa1df2"
+        },
+        {
+          "id": "mp-header-group",
+          "before_sha256": "00b66087f5d0083465a21905de2705b4eae2a22de94f096ce5a9c9d5ba15363c",
+          "after_sha256": "00b66087f5d0083465a21905de2705b4eae2a22de94f096ce5a9c9d5ba15363c"
+        },
+        {
+          "id": "mp-control-group",
+          "before_sha256": "c3d72790cece83c9981c7aea5727d0d351eed5e9e53824988e555df3a624a132",
+          "after_sha256": "c3d72790cece83c9981c7aea5727d0d351eed5e9e53824988e555df3a624a132"
+        },
+        {
+          "id": "mp-chart-group",
+          "before_sha256": "f27df92b85d6eff2e16a6e32b3d94dd215cd67ddc3fd9edfb573d92a487ad676",
+          "after_sha256": "f27df92b85d6eff2e16a6e32b3d94dd215cd67ddc3fd9edfb573d92a487ad676"
+        },
+        {
+          "id": "mp-schedule-group",
+          "before_sha256": "0b54db37b526bc80555abb9481082151f64700d2c6db35eb7b26fb68e55d671f",
+          "after_sha256": "0b54db37b526bc80555abb9481082151f64700d2c6db35eb7b26fb68e55d671f"
+        },
+        {
+          "id": "mp-history-group",
+          "before_sha256": "ff67554c80efd302e77fca701cffd68da84739fa5a7eb58d4d3953bf56bb5ace",
+          "after_sha256": "ff67554c80efd302e77fca701cffd68da84739fa5a7eb58d4d3953bf56bb5ace"
+        },
+        {
+          "id": "mp-resolve-group",
+          "before_sha256": "10f6686440146e1b4ea867c401ba85d98d7d7b8a6d3c08de32f321110bb979be",
+          "after_sha256": "10f6686440146e1b4ea867c401ba85d98d7d7b8a6d3c08de32f321110bb979be"
+        },
+        {
+          "id": "mp-details-group",
+          "before_sha256": "249acbd7336b74c736a280bd9feba8f619870b608d1b6d949783a4ce22aa3bc4",
+          "after_sha256": "249acbd7336b74c736a280bd9feba8f619870b608d1b6d949783a4ce22aa3bc4"
+        },
+        {
+          "id": "e7a1c201.4f5b6d",
+          "before_sha256": "97c1d4b37cac8cde7f6e5ccc45cea983a91996dec44a8a7891fd216772ea85de",
+          "after_sha256": "97c1d4b37cac8cde7f6e5ccc45cea983a91996dec44a8a7891fd216772ea85de"
+        },
+        {
+          "id": "d4e5f607.18ab2c",
+          "before_sha256": "cf56764e48dd432956c83239fbd03fd6f3995c377c34440c4ada3840b1739d5e",
+          "after_sha256": "cf56764e48dd432956c83239fbd03fd6f3995c377c34440c4ada3840b1739d5e"
+        },
+        {
+          "id": "c3d4e5f6.a7b8c9",
+          "before_sha256": "cfde36ce0237e3eaf995ed1419b88cf4330698c3033c72c4d3423552b390fb54",
+          "after_sha256": "cfde36ce0237e3eaf995ed1419b88cf4330698c3033c72c4d3423552b390fb54"
+        },
+        {
+          "id": "d4e5f6a7.b8c9d0",
+          "before_sha256": "5321511ed342e1b246d502205c6537c67a2aa20358b0d816efde406b43f52e2e",
+          "after_sha256": "5321511ed342e1b246d502205c6537c67a2aa20358b0d816efde406b43f52e2e"
+        },
+        {
+          "id": "e5f6a7b8.c9d0e1",
+          "before_sha256": "6691276b1112f9f4a4e67612584bfb1d1fefdf8846910910462d929211bf8cf1",
+          "after_sha256": "6691276b1112f9f4a4e67612584bfb1d1fefdf8846910910462d929211bf8cf1"
+        },
+        {
+          "id": "c27iotmqtt.in1",
+          "before_sha256": "6b1194f3389a18b168885704fe2b0b02dd2b5492734da403d675ba3c389a0180",
+          "after_sha256": "6b1194f3389a18b168885704fe2b0b02dd2b5492734da403d675ba3c389a0180"
+        },
+        {
+          "id": "d27mqttdbg.out1",
+          "before_sha256": "befb4146242fccbec2b6f910a5a38c7ef3e5633a67557dcf4e49c59eeb30043e",
+          "after_sha256": "befb4146242fccbec2b6f910a5a38c7ef3e5633a67557dcf4e49c59eeb30043e"
+        },
+        {
+          "id": "e27funcparse.01",
+          "before_sha256": "d6bfc4cf2f7eb37a3488d1187b59db8000104797434fa4bc868dade100b85b8e",
+          "after_sha256": "d6bfc4cf2f7eb37a3488d1187b59db8000104797434fa4bc868dade100b85b8e"
+        },
+        {
+          "id": "f27parsedbg.02",
+          "before_sha256": "832499dff1069be39a9a290ff1eda3753dd82a9c44d002a854aeb49ccb24d66e",
+          "after_sha256": "832499dff1069be39a9a290ff1eda3753dd82a9c44d002a854aeb49ccb24d66e"
+        },
+        {
+          "id": "c7chartht.03",
+          "before_sha256": "1e552f90c76fa7e7118550425ebbf1b7596ad5e9f328e07c9a100f9ce8bdecd3",
+          "after_sha256": "1e552f90c76fa7e7118550425ebbf1b7596ad5e9f328e07c9a100f9ce8bdecd3"
+        },
+        {
+          "id": "in-telemetry",
+          "before_sha256": "ea7f55659f7693225de9169f8907f2eb93bd69c53b9a469b81272a4a59bbdf9d",
+          "after_sha256": "ea7f55659f7693225de9169f8907f2eb93bd69c53b9a469b81272a4a59bbdf9d"
+        },
+        {
+          "id": "fn-telemetry",
+          "before_sha256": "b22569b981a116a7e80c96cc6c2bb787006a46fefa71d4089de0990fa03aa4b9",
+          "after_sha256": "b22569b981a116a7e80c96cc6c2bb787006a46fefa71d4089de0990fa03aa4b9"
+        },
+        {
+          "id": "tpl-level",
+          "before_sha256": "5aa169dfba5d62f8254db48d3051ef9fe716f7660f056dd1aca6af64b88d9596",
+          "after_sha256": "5aa169dfba5d62f8254db48d3051ef9fe716f7660f056dd1aca6af64b88d9596"
+        },
+        {
+          "id": "text-state",
+          "before_sha256": "adc0271f226382bbb114fb90cd88d589feb5cb03113e1cebf4a29fd3c2dff400",
+          "after_sha256": "adc0271f226382bbb114fb90cd88d589feb5cb03113e1cebf4a29fd3c2dff400"
+        },
+        {
+          "id": "text-updated",
+          "before_sha256": "5d4878817aa96e0bac2f398b9dddbfdd5ac1746aeecc76108b4fad5ff92c1013",
+          "after_sha256": "5d4878817aa96e0bac2f398b9dddbfdd5ac1746aeecc76108b4fad5ff92c1013"
+        },
+        {
+          "id": "chart-level",
+          "before_sha256": "1dcb900a5961351686af124b11e6a6079b73e10a35e1a27674d296426499e9da",
+          "after_sha256": "1dcb900a5961351686af124b11e6a6079b73e10a35e1a27674d296426499e9da"
+        },
+        {
+          "id": "dbg-telemetry",
+          "before_sha256": "b983bb8741e9288612f24069ae3c1d9de171f5a37cb90911e817f7a83547a2bb",
+          "after_sha256": "b983bb8741e9288612f24069ae3c1d9de171f5a37cb90911e817f7a83547a2bb"
+        },
+        {
+          "id": "in-event",
+          "before_sha256": "815054d615b63e4c00f0014b6ef4f720f3d2cab819c2b5014db84dfeea95aa38",
+          "after_sha256": "815054d615b63e4c00f0014b6ef4f720f3d2cab819c2b5014db84dfeea95aa38"
+        },
+        {
+          "id": "fn-event",
+          "before_sha256": "4fcea48ec5c5bad715dddcb4bf37bc79bc2735d618b3fd55544e67937f68244d",
+          "after_sha256": "4fcea48ec5c5bad715dddcb4bf37bc79bc2735d618b3fd55544e67937f68244d"
+        },
+        {
+          "id": "text-event",
+          "before_sha256": "d7c143684cd03914533fd957ed46b4ed28c9bc4e5850ddf3f27847638d0c379e",
+          "after_sha256": "85e2ce551d0d573a5b280c26afce3abb67d7c599a5932fbb91e7e7779b02c05f"
+        },
+        {
+          "id": "dbg-event",
+          "before_sha256": "ea1568ea8de7d4f89e56e37aabef91ea6f38c8c08872aa48fc12d74ff136097e",
+          "after_sha256": "ea1568ea8de7d4f89e56e37aabef91ea6f38c8c08872aa48fc12d74ff136097e"
+        },
+        {
+          "id": "toast-alert",
+          "before_sha256": "3d451c1196a46c60f727d66949dfffdcaeb8eef2193f8b250d76f28746bcd53b",
+          "after_sha256": "3d451c1196a46c60f727d66949dfffdcaeb8eef2193f8b250d76f28746bcd53b"
+        },
+        {
+          "id": "toast-recover",
+          "before_sha256": "2b46970b4b2b81a046f9272fea921986c1b244462c535513f94e30020122cb60",
+          "after_sha256": "2b46970b4b2b81a046f9272fea921986c1b244462c535513f94e30020122cb60"
+        },
+        {
+          "id": "in-ack",
+          "before_sha256": "ff265599bb1bdc8b2778be5b87af9004662055befca14519e2ab99855c479e83",
+          "after_sha256": "ff265599bb1bdc8b2778be5b87af9004662055befca14519e2ab99855c479e83"
+        },
+        {
+          "id": "fn-ack",
+          "before_sha256": "dcb0b40c57377841a2bd0e46f624c2723d2bbb9989f87c8bd1034c62b6341150",
+          "after_sha256": "dcb0b40c57377841a2bd0e46f624c2723d2bbb9989f87c8bd1034c62b6341150"
+        },
+        {
+          "id": "text-ack",
+          "before_sha256": "7a7e51eef635772e1b78bfcaf29c00b96d2769ce16637a6116da5780c78f60e0",
+          "after_sha256": "7a7e51eef635772e1b78bfcaf29c00b96d2769ce16637a6116da5780c78f60e0"
+        },
+        {
+          "id": "dbg-ack",
+          "before_sha256": "843e13e23b4fb53583034cad02a9b27bedce7c7d625389b229790c4efef57ec2",
+          "after_sha256": "843e13e23b4fb53583034cad02a9b27bedce7c7d625389b229790c4efef57ec2"
+        },
+        {
+          "id": "in-status",
+          "before_sha256": "02daadda22c48ddd7e46f684d09b80033e47566440b15fb6d89a0dad1309c7e0",
+          "after_sha256": "02daadda22c48ddd7e46f684d09b80033e47566440b15fb6d89a0dad1309c7e0"
+        },
+        {
+          "id": "text-status",
+          "before_sha256": "c6d83665bc50c30a3b29d0e59f233f62939e33486092cd6d012c3357287677a1",
+          "after_sha256": "f04d0e7d27d271f88eb2152f72d4decf0ca216d32835ba2cd9b865ab1ff79e18"
+        },
+        {
+          "id": "dbg-status",
+          "before_sha256": "2cc0c4df20248cd50f7e9022e806016e439dc3331885a63392855af6705c61c5",
+          "after_sha256": "2cc0c4df20248cd50f7e9022e806016e439dc3331885a63392855af6705c61c5"
+        },
+        {
+          "id": "btn-feed",
+          "before_sha256": "16beecfb084317e3d7f8b1f9447d3f6472752bc958f23bfbb2bc3363bc6d904f",
+          "after_sha256": "16beecfb084317e3d7f8b1f9447d3f6472752bc958f23bfbb2bc3363bc6d904f"
+        },
+        {
+          "id": "btn-testsched",
+          "before_sha256": "0535f54edcc509b0344b5e237d53fa466bfd7502c211a319c14b2b2e729b3529",
+          "after_sha256": "0535f54edcc509b0344b5e237d53fa466bfd7502c211a319c14b2b2e729b3529"
+        },
+        {
+          "id": "sched-morning",
+          "before_sha256": "7ea0bb4e1ec1dd55f39d69f943f76cc5457b9fd138e15453605a848117ea0c4e",
+          "after_sha256": "7ea0bb4e1ec1dd55f39d69f943f76cc5457b9fd138e15453605a848117ea0c4e"
+        },
+        {
+          "id": "sched-evening",
+          "before_sha256": "53e78d38cca88dad67d51e94c4ec584fbc0f454cb343cb1cbf72008a3bc6f583",
+          "after_sha256": "53e78d38cca88dad67d51e94c4ec584fbc0f454cb343cb1cbf72008a3bc6f583"
+        },
+        {
+          "id": "fn-build-cmd",
+          "before_sha256": "31c47372e4edce6d5cca1e4e16b6392f26be2f7a5bacd12e3058ad008d54f7e7",
+          "after_sha256": "31c47372e4edce6d5cca1e4e16b6392f26be2f7a5bacd12e3058ad008d54f7e7"
+        },
+        {
+          "id": "out-cmd",
+          "before_sha256": "4b6582d6827dfac0ac065de5e3a9b990da8eeb107f82da2e1f492977049dbbe7",
+          "after_sha256": "4b6582d6827dfac0ac065de5e3a9b990da8eeb107f82da2e1f492977049dbbe7"
+        },
+        {
+          "id": "dbg-cmd",
+          "before_sha256": "20f5fcd9371ab51776a18ae486523949ee0942b1d35059fb9e80703f2a3795a2",
+          "after_sha256": "20f5fcd9371ab51776a18ae486523949ee0942b1d35059fb9e80703f2a3795a2"
+        },
+        {
+          "id": "sweep-tick",
+          "before_sha256": "79d681e3ded2444378f7604805a843090fa50c9766550eed163a111fdec4531d",
+          "after_sha256": "79d681e3ded2444378f7604805a843090fa50c9766550eed163a111fdec4531d"
+        },
+        {
+          "id": "fn-sweep",
+          "before_sha256": "a9a35e5c63550b62deb0e9385d0b54c3b5db755a1518e8512ca8fcd245364603",
+          "after_sha256": "a9a35e5c63550b62deb0e9385d0b54c3b5db755a1518e8512ca8fcd245364603"
+        },
+        {
+          "id": "text-timeout",
+          "before_sha256": "ff46b90265fd0b5e9adac9f4ec00a2df8792d253fd048b97fc4eba9f6916f533",
+          "after_sha256": "ff46b90265fd0b5e9adac9f4ec00a2df8792d253fd048b97fc4eba9f6916f533"
+        },
+        {
+          "id": "tpl-history",
+          "before_sha256": "8568d94cf54ab5d48c7a194c0df85013933c2d6ef21a1212ac08d5c101a9f59c",
+          "after_sha256": "8568d94cf54ab5d48c7a194c0df85013933c2d6ef21a1212ac08d5c101a9f59c"
+        },
+        {
+          "id": "fresh-tick",
+          "before_sha256": "7eff309b0a7d08eff619c40af68499afbc99e2c73c6f55dd3b7425a240b92643",
+          "after_sha256": "7eff309b0a7d08eff619c40af68499afbc99e2c73c6f55dd3b7425a240b92643"
+        },
+        {
+          "id": "fn-freshness",
+          "before_sha256": "145dc932fba59f80cc1aa467e4083de526bd7cb3396293eeaf46680544a9a136",
+          "after_sha256": "145dc932fba59f80cc1aa467e4083de526bd7cb3396293eeaf46680544a9a136"
+        },
+        {
+          "id": "text-freshness",
+          "before_sha256": "d8cb3adf2b8e751cdadca3ac9b3e9a98daaec3cae1a90abac2d4d67ff327ee52",
+          "after_sha256": "d8cb3adf2b8e751cdadca3ac9b3e9a98daaec3cae1a90abac2d4d67ff327ee52"
+        },
+        {
+          "id": "fn-status",
+          "before_sha256": "ab07fb6a7c25633aa62553608c561216b2ae8461ccbd4c9e5aca68dadab0a51e",
+          "after_sha256": "ab07fb6a7c25633aa62553608c561216b2ae8461ccbd4c9e5aca68dadab0a51e"
+        },
+        {
+          "id": "fn-status-age",
+          "before_sha256": "213e87b4f0928ce0a2d5530bac6e42272624d515299bae6313917708b3780449",
+          "after_sha256": "213e87b4f0928ce0a2d5530bac6e42272624d515299bae6313917708b3780449"
+        },
+        {
+          "id": "text-status-age",
+          "before_sha256": "fb1698925986e4dbc4bac60bc6ab71eac243dd006058c43f95ec67d5ee60bed1",
+          "after_sha256": "fb1698925986e4dbc4bac60bc6ab71eac243dd006058c43f95ec67d5ee60bed1"
+        },
+        {
+          "id": "text-blocked",
+          "before_sha256": "8323f06dd1f210c9f8b8f04cc761612602f510522dc679cb831afe8669d803c0",
+          "after_sha256": "8323f06dd1f210c9f8b8f04cc761612602f510522dc679cb831afe8669d803c0"
+        },
+        {
+          "id": "inject-resolve-refresh",
+          "before_sha256": "f236803b6324ce8c98dc60ac214faacc44928a203b85d916c17e2d84b99760ef",
+          "after_sha256": "f236803b6324ce8c98dc60ac214faacc44928a203b85d916c17e2d84b99760ef"
+        },
+        {
+          "id": "fn-resolve-options",
+          "before_sha256": "3882a87e9e5654265049832a5cfca3a49a1c6cb87e871fca33491783ab1abbc2",
+          "after_sha256": "3882a87e9e5654265049832a5cfca3a49a1c6cb87e871fca33491783ab1abbc2"
+        },
+        {
+          "id": "sel-resolve",
+          "before_sha256": "0be201ebfb1c25a55db1983d10dfbda0dad968d318ea8c86a64174b681a03b90",
+          "after_sha256": "0be201ebfb1c25a55db1983d10dfbda0dad968d318ea8c86a64174b681a03b90"
+        },
+        {
+          "id": "btn-resolve",
+          "before_sha256": "d5c2e4fea123af750cead4c975ebfeb075317c1481afdd684c53dfde652d0a5f",
+          "after_sha256": "d5c2e4fea123af750cead4c975ebfeb075317c1481afdd684c53dfde652d0a5f"
+        },
+        {
+          "id": "fn-resolve",
+          "before_sha256": "aee6860b7a4b5139335cb4ccaf42bdb0764d49484ba076a6647634fc9a79f326",
+          "after_sha256": "aee6860b7a4b5139335cb4ccaf42bdb0764d49484ba076a6647634fc9a79f326"
+        },
+        {
+          "id": "dbg-resolve",
+          "before_sha256": "9559ff77ff14d88bfa3ec29581506674645b1d6630d0d1a5ed2458c8943d058b",
+          "after_sha256": "9559ff77ff14d88bfa3ec29581506674645b1d6630d0d1a5ed2458c8943d058b"
+        },
+        {
+          "id": "text-unknown",
+          "before_sha256": "afb15280abebf3eb922173da44e1c467338bba83f4db72ee2d9b7244a826fd22",
+          "after_sha256": "afb15280abebf3eb922173da44e1c467338bba83f4db72ee2d9b7244a826fd22"
+        },
+        {
+          "id": "fn-telegram",
+          "before_sha256": "a777846b5b32a8c457bfb0b3051dfc2566a5291bb584ab98b75c82c94e4de6bd",
+          "after_sha256": "a777846b5b32a8c457bfb0b3051dfc2566a5291bb584ab98b75c82c94e4de6bd"
+        },
+        {
+          "id": "http-telegram",
+          "before_sha256": "ec489b3310d80d9d582d85d53f386aa2f2eed663291a45ddb270cc12663f9aab",
+          "after_sha256": "ec489b3310d80d9d582d85d53f386aa2f2eed663291a45ddb270cc12663f9aab"
+        },
+        {
+          "id": "mp-theme",
+          "before_sha256": "512575e4995ee482506338008d39946e68f6d9e78b20d7bfe8e5fcbffa75de55",
+          "after_sha256": "512575e4995ee482506338008d39946e68f6d9e78b20d7bfe8e5fcbffa75de55"
+        },
+        {
+          "id": "mp-header",
+          "before_sha256": "87009820ac801075f9e51ba4d6e5e5ea3d51df491e25551e63d2075552b93156",
+          "after_sha256": "87009820ac801075f9e51ba4d6e5e5ea3d51df491e25551e63d2075552b93156"
+        },
+        {
+          "id": "mp-control",
+          "before_sha256": "10bb5cbdba500c30a2ab472f281e3a00c62b0d45de8d5c10377a9f91fc25f5b5",
+          "after_sha256": "10bb5cbdba500c30a2ab472f281e3a00c62b0d45de8d5c10377a9f91fc25f5b5"
+        },
+        {
+          "id": "mp-schedule",
+          "before_sha256": "f18c774d13d0d70e34fa7ac4c5ee9f55feb5b85381907d2492006eae15509c90",
+          "after_sha256": "f18c774d13d0d70e34fa7ac4c5ee9f55feb5b85381907d2492006eae15509c90"
+        },
+        {
+          "id": "mp-chart-value",
+          "before_sha256": "a931ab3d0b7c51255b19f08637a7139d11c78df0f241867d5026a882ba1ded56",
+          "after_sha256": "a931ab3d0b7c51255b19f08637a7139d11c78df0f241867d5026a882ba1ded56"
+        },
+        {
+          "id": "mp-resolve-help",
+          "before_sha256": "d0f878645ad7d8011b371206c07f9fe63b943d2b723c3dee0b7903c5476c4ae0",
+          "after_sha256": "d0f878645ad7d8011b371206c07f9fe63b943d2b723c3dee0b7903c5476c4ae0"
+        },
+        {
+          "id": "mp-ui-tick",
+          "before_sha256": "26390c68c62929db335d687a34b483a738d15bc3dfb9a0f6cd8c6f4335e70c0a",
+          "after_sha256": "26390c68c62929db335d687a34b483a738d15bc3dfb9a0f6cd8c6f4335e70c0a"
+        },
+        {
+          "id": "mp-ui-model",
+          "before_sha256": "022419139e592e7935fd8035885e64b44179d8fbeedc535235148c921e311402",
+          "after_sha256": "022419139e592e7935fd8035885e64b44179d8fbeedc535235148c921e311402"
+        },
+        {
+          "id": "a1b2c3d4.ef567894",
+          "before_sha256": "65be26ff794f5450c21f51e5097088946fadcb24cf87d33199aadd46190312fb",
+          "after_sha256": "65be26ff794f5450c21f51e5097088946fadcb24cf87d33199aadd46190312fb"
+        },
+        {
+          "id": "hist-tab",
+          "before_sha256": "0ed14c2778dca5b1d6074fb934a4d41011779d756d7eb16201cb2ecd28c1c519",
+          "after_sha256": "0ed14c2778dca5b1d6074fb934a4d41011779d756d7eb16201cb2ecd28c1c519"
+        },
+        {
+          "id": "hist-db",
+          "before_sha256": "91dc537efde73d587467469590a1270df7830ef37c4d667ac65594854f4f1fe1",
+          "after_sha256": "91dc537efde73d587467469590a1270df7830ef37c4d667ac65594854f4f1fe1"
+        },
+        {
+          "id": "hist-sql-begin",
+          "before_sha256": "848d794c85a4b71ca9c37ea1fb3700b93c5b557949f58a9fb855167fd980f784",
+          "after_sha256": "848d794c85a4b71ca9c37ea1fb3700b93c5b557949f58a9fb855167fd980f784"
+        },
+        {
+          "id": "hist-sql-commit",
+          "before_sha256": "afb68ea4303cb3167e52acfc5a0c14b12e90d8325c3f4410396a1eff1f0715f1",
+          "after_sha256": "afb68ea4303cb3167e52acfc5a0c14b12e90d8325c3f4410396a1eff1f0715f1"
+        },
+        {
+          "id": "hist-sql-rollback",
+          "before_sha256": "34762b5b74d61b160c30206cf3c10ad58b6c5fc6891dd6714b5acca0f1947d5d",
+          "after_sha256": "34762b5b74d61b160c30206cf3c10ad58b6c5fc6891dd6714b5acca0f1947d5d"
+        },
+        {
+          "id": "hist-sql-read-state",
+          "before_sha256": "10668d0a6ee447bb0fddc2c60f06a0800dfcd44d648d5868e7e0aff7850f9e5b",
+          "after_sha256": "10668d0a6ee447bb0fddc2c60f06a0800dfcd44d648d5868e7e0aff7850f9e5b"
+        },
+        {
+          "id": "hist-sql-insert-command",
+          "before_sha256": "e7220e361382b99f1c72d92068cae84979b7429cf67cc2ae0161982014ef9160",
+          "after_sha256": "e7220e361382b99f1c72d92068cae84979b7429cf67cc2ae0161982014ef9160"
+        },
+        {
+          "id": "hist-sql-accept-command",
+          "before_sha256": "94fec63a5c254c26425df138b8c5670cf52751b39fa60d44c8bfaa6f4d819fcf",
+          "after_sha256": "94fec63a5c254c26425df138b8c5670cf52751b39fa60d44c8bfaa6f4d819fcf"
+        },
+        {
+          "id": "hist-sql-insert-cycle",
+          "before_sha256": "69e23ab1023a3d02d3424a522cc3c0b6e4156a067e866cb65300466d25399e53",
+          "after_sha256": "69e23ab1023a3d02d3424a522cc3c0b6e4156a067e866cb65300466d25399e53"
+        },
+        {
+          "id": "hist-sql-complete-command",
+          "before_sha256": "408ccb655ab6453ad4b86423bc3f8e80395926aa5276873c048f786692f3e2a1",
+          "after_sha256": "408ccb655ab6453ad4b86423bc3f8e80395926aa5276873c048f786692f3e2a1"
+        },
+        {
+          "id": "hist-sql-complete-cycle",
+          "before_sha256": "8e96836b9930a6b3cc718490d7024281d7d16dc13c66d3d86540b644fc443bea",
+          "after_sha256": "8e96836b9930a6b3cc718490d7024281d7d16dc13c66d3d86540b644fc443bea"
+        },
+        {
+          "id": "hist-sql-fallback-cycle",
+          "before_sha256": "2e9de8fd3a9e7bdef634de1f8e6e3abc354cc4384a6c635c5657405902f7e9f0",
+          "after_sha256": "2e9de8fd3a9e7bdef634de1f8e6e3abc354cc4384a6c635c5657405902f7e9f0"
+        },
+        {
+          "id": "hist-sql-timeout-command",
+          "before_sha256": "81efe6836273c932539722f07fa8b6b9d5c308de950a097a6d66ef9da70866b6",
+          "after_sha256": "81efe6836273c932539722f07fa8b6b9d5c308de950a097a6d66ef9da70866b6"
+        },
+        {
+          "id": "hist-sql-timeout-cycle",
+          "before_sha256": "0427036f05a2cbb0baff8fe12f63cf21df096182e267dc5d616c58ec68fcea8f",
+          "after_sha256": "0427036f05a2cbb0baff8fe12f63cf21df096182e267dc5d616c58ec68fcea8f"
+        },
+        {
+          "id": "hist-sql-resolve-command",
+          "before_sha256": "0076a13d41b1203550a98c6f339930a3d1f732b9a600fb56f8edae403564b7a9",
+          "after_sha256": "0076a13d41b1203550a98c6f339930a3d1f732b9a600fb56f8edae403564b7a9"
+        },
+        {
+          "id": "hist-sql-resolve-cycle",
+          "before_sha256": "c8a6701e9c3f22bdba7605083e13b52780a649b99d10a7703d8b5eb378ec3f20",
+          "after_sha256": "c8a6701e9c3f22bdba7605083e13b52780a649b99d10a7703d8b5eb378ec3f20"
+        },
+        {
+          "id": "hist-sql-fail",
+          "before_sha256": "1fcc9dcd0d633fb197cc0c88e7ce77348099b205b9710ecdd93564a552449e77",
+          "after_sha256": "1fcc9dcd0d633fb197cc0c88e7ce77348099b205b9710ecdd93564a552449e77"
+        },
+        {
+          "id": "hist-sql-hourly",
+          "before_sha256": "b6076c3ca572595c3b56670eee6eead5757488aca9d35bb398423d129f5a830c",
+          "after_sha256": "b6076c3ca572595c3b56670eee6eead5757488aca9d35bb398423d129f5a830c"
+        },
+        {
+          "id": "hist-sql-daily",
+          "before_sha256": "70860b34255f70838e6496793b0566af475f3c496f52b2b47d1a5ed650b60846",
+          "after_sha256": "70860b34255f70838e6496793b0566af475f3c496f52b2b47d1a5ed650b60846"
+        },
+        {
+          "id": "hist-sql-range",
+          "before_sha256": "e2ca09d0e50435a769701f5c467d633150f52bd2da80dbf0e0913369a6329f82",
+          "after_sha256": "e2ca09d0e50435a769701f5c467d633150f52bd2da80dbf0e0913369a6329f82"
+        },
+        {
+          "id": "hist-sql-unknown",
+          "before_sha256": "8bef9c90af988037b8f12fa3f9bc68afddef7a8cfc4d19f99db0f37e1ef758d3",
+          "after_sha256": "8bef9c90af988037b8f12fa3f9bc68afddef7a8cfc4d19f99db0f37e1ef758d3"
+        },
+        {
+          "id": "hist-sql-request",
+          "before_sha256": "fe3df819ad6c37b979b2d52f596dd7ff53757b690c61c2799badbb9c683875ea",
+          "after_sha256": "fe3df819ad6c37b979b2d52f596dd7ff53757b690c61c2799badbb9c683875ea"
+        },
+        {
+          "id": "hist-sql-all",
+          "before_sha256": "33b7c714a6bb4e3d38aa4b78433ca51ce1d5704056cd4db90a7428d407030f85",
+          "after_sha256": "33b7c714a6bb4e3d38aa4b78433ca51ce1d5704056cd4db90a7428d407030f85"
+        },
+        {
+          "id": "hist-sql-counts",
+          "before_sha256": "0a3162d1885af11c352c2e9bb217aa57425c069e16a6f920d7cd19cba8a91114",
+          "after_sha256": "0a3162d1885af11c352c2e9bb217aa57425c069e16a6f920d7cd19cba8a91114"
+        },
+        {
+          "id": "hist-sql-schema",
+          "before_sha256": "f368d06793d107a845760d716d550189926c4410c89be3c7f6459e5c98ec696e",
+          "after_sha256": "f368d06793d107a845760d716d550189926c4410c89be3c7f6459e5c98ec696e"
+        },
+        {
+          "id": "hist-writer",
+          "before_sha256": "e0ad8b1576a39e30296546aeb28ea9c72b0c277d64d4d767e72f73105d0cb87b",
+          "after_sha256": "e0ad8b1576a39e30296546aeb28ea9c72b0c277d64d4d767e72f73105d0cb87b"
+        },
+        {
+          "id": "hist-router",
+          "before_sha256": "315cd4b159d53c735e4f16b651e8d2c466909b83143697115a63ae89180fc260",
+          "after_sha256": "315cd4b159d53c735e4f16b651e8d2c466909b83143697115a63ae89180fc260"
+        },
+        {
+          "id": "hist-catch",
+          "before_sha256": "4bc1b26be3820b396c958dab85f3aa84e45664212bfe8cf575e8dde1412ce417",
+          "after_sha256": "4bc1b26be3820b396c958dab85f3aa84e45664212bfe8cf575e8dde1412ce417"
+        },
+        {
+          "id": "hist-debug",
+          "before_sha256": "b238b3fb8fa6a1c9a443859f01238c25017522e2369fd82c30f1cd29c6132ddb",
+          "after_sha256": "b238b3fb8fa6a1c9a443859f01238c25017522e2369fd82c30f1cd29c6132ddb"
+        },
+        {
+          "id": "link-pending",
+          "before_sha256": "7c24d59c0e2c6c5b4ba30e9e75e404e94c4f9adca6fa7fd03a70b132da4a944f",
+          "after_sha256": "7c24d59c0e2c6c5b4ba30e9e75e404e94c4f9adca6fa7fd03a70b132da4a944f"
+        },
+        {
+          "id": "link-ack",
+          "before_sha256": "144ceac13701f1a9fdd9f212e237854b8ea7810e261b5cb087f59e35ea123a6d",
+          "after_sha256": "144ceac13701f1a9fdd9f212e237854b8ea7810e261b5cb087f59e35ea123a6d"
+        },
+        {
+          "id": "link-timeout",
+          "before_sha256": "24d5550c19c610f1847e53d93dcaecddf57ff68a1196932965833588812d6f7b",
+          "after_sha256": "24d5550c19c610f1847e53d93dcaecddf57ff68a1196932965833588812d6f7b"
+        },
+        {
+          "id": "link-resolve",
+          "before_sha256": "dba46e0f2195194894486c224029d96fa1371fc910b6b346d2bed1c49dac494f",
+          "after_sha256": "dba46e0f2195194894486c224029d96fa1371fc910b6b346d2bed1c49dac494f"
+        },
+        {
+          "id": "hist-link-in",
+          "before_sha256": "18202391c6b3c1aa84526ba5aa01a9d11bde2533fedda6e483d6275820e354f4",
+          "after_sha256": "18202391c6b3c1aa84526ba5aa01a9d11bde2533fedda6e483d6275820e354f4"
+        },
+        {
+          "id": "hist-db-group",
+          "before_sha256": "ca5bf5d9a0114bddc47af69a29dad29cae33c0831a9eff951a0d2e5b6fee2692",
+          "after_sha256": "ca5bf5d9a0114bddc47af69a29dad29cae33c0831a9eff951a0d2e5b6fee2692"
+        },
+        {
+          "id": "fn-hist-query",
+          "before_sha256": "3f2a54cd7ce523da3658c04f68e11fba666d170c2dc065f842aad7b4a3faf8fb",
+          "after_sha256": "3f2a54cd7ce523da3658c04f68e11fba666d170c2dc065f842aad7b4a3faf8fb"
+        },
+        {
+          "id": "fn-hist-ui-result",
+          "before_sha256": "d0424491ad5dfc61377b4342497b6705361e372ad233b6a9562a303ea533ad6c",
+          "after_sha256": "d0424491ad5dfc61377b4342497b6705361e372ad233b6a9562a303ea533ad6c"
+        },
+        {
+          "id": "hist-ui-tick",
+          "before_sha256": "be36cb23266766b1cba886a67c816b5135535535920b64bce4ee28b56edd43cc",
+          "after_sha256": "be36cb23266766b1cba886a67c816b5135535535920b64bce4ee28b56edd43cc"
+        },
+        {
+          "id": "ui-hist-refresh",
+          "before_sha256": "4b2ed8cfaeba9f0e5a849e23baa9161a6aa93ea1891c2e485d57b23953a1300c",
+          "after_sha256": "4b2ed8cfaeba9f0e5a849e23baa9161a6aa93ea1891c2e485d57b23953a1300c"
+        },
+        {
+          "id": "ui-hist-today",
+          "before_sha256": "8c5614003d27ae056155e01fbbdc296f40fe260b475fcdaf64591eb9b6dcaf7a",
+          "after_sha256": "8c5614003d27ae056155e01fbbdc296f40fe260b475fcdaf64591eb9b6dcaf7a"
+        },
+        {
+          "id": "ui-hist-week",
+          "before_sha256": "3d4c3a8f5596f23a852913bd9404b0a625c691c29039464ed64a714a800129dd",
+          "after_sha256": "3d4c3a8f5596f23a852913bd9404b0a625c691c29039464ed64a714a800129dd"
+        },
+        {
+          "id": "ui-hist-unknown",
+          "before_sha256": "7b6ad3c82e226b4b8d66f11076aa7b0c5169c7df7a88d68ef6f28884bb34ab3b",
+          "after_sha256": "7b6ad3c82e226b4b8d66f11076aa7b0c5169c7df7a88d68ef6f28884bb34ab3b"
+        },
+        {
+          "id": "ui-hist-daily",
+          "before_sha256": "c56cdc411862924f35d3ec73a5bbde793d66bdb3d23f52550a918b1e1232c509",
+          "after_sha256": "c56cdc411862924f35d3ec73a5bbde793d66bdb3d23f52550a918b1e1232c509"
+        },
+        {
+          "id": "ui-hist-hourly",
+          "before_sha256": "5b44811233cd3335d3c6e7c9352d78288718308cc5e595d78d25b0806bafd4ae",
+          "after_sha256": "5b44811233cd3335d3c6e7c9352d78288718308cc5e595d78d25b0806bafd4ae"
+        },
+        {
+          "id": "ui-hist-error",
+          "before_sha256": "f86dd8432ac4bc9b422a33a4ad6dcfbe8944b4979c6f3aa7d94bd689c7634503",
+          "after_sha256": "f86dd8432ac4bc9b422a33a4ad6dcfbe8944b4979c6f3aa7d94bd689c7634503"
+        },
+        {
+          "id": "ui-hist-from",
+          "before_sha256": "f25e9def599a18e01ffb0b5b72277fd43f46a1d5198b99d3495cbc3fcedb2ff8",
+          "after_sha256": "f25e9def599a18e01ffb0b5b72277fd43f46a1d5198b99d3495cbc3fcedb2ff8"
+        },
+        {
+          "id": "ui-hist-to",
+          "before_sha256": "f4ee37fad0f681c62369a8138ed4b4ec95bf08ac7d6ba5045a35d6c750c4ec3a",
+          "after_sha256": "f4ee37fad0f681c62369a8138ed4b4ec95bf08ac7d6ba5045a35d6c750c4ec3a"
+        },
+        {
+          "id": "ui-hist-range-btn",
+          "before_sha256": "1633bcf7a8858e2cbd5931829c049818850a4988c7489abc11b354258782b0e3",
+          "after_sha256": "1633bcf7a8858e2cbd5931829c049818850a4988c7489abc11b354258782b0e3"
+        },
+        {
+          "id": "fn-hist-setrange",
+          "before_sha256": "c15dbb0ecdda2dd2a44aa4b38c47155ba615c39b68c5308580004ef771a4c805",
+          "after_sha256": "c15dbb0ecdda2dd2a44aa4b38c47155ba615c39b68c5308580004ef771a4c805"
+        },
+        {
+          "id": "fn-hist-range-query",
+          "before_sha256": "599b845c0a9c328f3dafb648401de6e7319a5d33ec1e959d512217f3a344ddf9",
+          "after_sha256": "599b845c0a9c328f3dafb648401de6e7319a5d33ec1e959d512217f3a344ddf9"
+        },
+        {
+          "id": "hist-sql-range-rows",
+          "before_sha256": "ffe3c538e9b96089cb955d475b208f02aa661dad9fdd83cac147232368a886e5",
+          "after_sha256": "ffe3c538e9b96089cb955d475b208f02aa661dad9fdd83cac147232368a886e5"
+        },
+        {
+          "id": "ui-hist-ledger",
+          "before_sha256": "5efaace7db7df2b2e367ee9528c75e97c914163ef564a3c785071257c742f430",
+          "after_sha256": "5efaace7db7df2b2e367ee9528c75e97c914163ef564a3c785071257c742f430"
+        },
+        {
+          "id": "tg-poll-tick",
+          "before_sha256": "75835b2ddce354933a931fc776a44b84bcf97ec0cc0a5e6c8f178f41bbda4648",
+          "after_sha256": "75835b2ddce354933a931fc776a44b84bcf97ec0cc0a5e6c8f178f41bbda4648"
+        },
+        {
+          "id": "tg-poll",
+          "before_sha256": "e31e008121c761f3b90ed2438c2f2a6cc182d03b6fb08adefa259c035b4acd3c",
+          "after_sha256": "e31e008121c761f3b90ed2438c2f2a6cc182d03b6fb08adefa259c035b4acd3c"
+        },
+        {
+          "id": "tg-getupdates",
+          "before_sha256": "0ab04990fdf7d099c679cc1e1c00c3f1a58bafb66cf50d47d545714a2ebb9bde",
+          "after_sha256": "0ab04990fdf7d099c679cc1e1c00c3f1a58bafb66cf50d47d545714a2ebb9bde"
+        },
+        {
+          "id": "tg-dispatch",
+          "before_sha256": "e61d6c7527a62e05d8a552c5c80474855d6f50a50430c9a417c98dde9d0a3417",
+          "after_sha256": "e61d6c7527a62e05d8a552c5c80474855d6f50a50430c9a417c98dde9d0a3417"
+        },
+        {
+          "id": "tg-menu-tick",
+          "before_sha256": "079642aa613f66b7e2fee8b881b19669de07741f9ee2b09bead8bac6e88c68a6",
+          "after_sha256": "079642aa613f66b7e2fee8b881b19669de07741f9ee2b09bead8bac6e88c68a6"
+        },
+        {
+          "id": "tg-menu",
+          "before_sha256": "d19e2b6f4150fc2337771e7f18ccec6b5f659e8db99a754811e11803ada8c062",
+          "after_sha256": "d19e2b6f4150fc2337771e7f18ccec6b5f659e8db99a754811e11803ada8c062"
+        },
+        {
+          "id": "tg-feed-reply",
+          "before_sha256": "f905ab070eb14bcddfbd043bfb8aeeade78e80ddb2555980dc5792322822d74b",
+          "after_sha256": "f905ab070eb14bcddfbd043bfb8aeeade78e80ddb2555980dc5792322822d74b"
+        },
+        {
+          "id": "tg-blocked-reply",
+          "before_sha256": "f35326577f4e40a0f35e451a0675820add3981cd0612d58b0c7057419c5bdce0",
+          "after_sha256": "f35326577f4e40a0f35e451a0675820add3981cd0612d58b0c7057419c5bdce0"
+        },
+        {
+          "id": "inject-hist-vn-today",
+          "before_sha256": "e5abb4c97e88d8ac0bd96c4348b5fa58cf8d044e8dbc05afc7704b79e8b368ff",
+          "after_sha256": "e5abb4c97e88d8ac0bd96c4348b5fa58cf8d044e8dbc05afc7704b79e8b368ff"
+        },
+        {
+          "id": "fn-hist-vn-today",
+          "before_sha256": "f1a2e49e91287eb630b14042225273ddf2ca1f0d1556e5157b6b651b97623dfb",
+          "after_sha256": "f1a2e49e91287eb630b14042225273ddf2ca1f0d1556e5157b6b651b97623dfb"
+        }
+      ]
+    },
+    "r2_vs_base": {
+      "changed_raw": [
+        "text-event",
+        "text-status",
+        "fn-resolve-options"
+      ],
+      "changed_fields": {
+        "text-event": [
+          "format"
+        ],
+        "text-status": [
+          "format"
+        ],
+        "fn-resolve-options": [
+          "func"
+        ]
+      },
+      "added": [
+        "inject-hist-vn-today",
+        "fn-hist-vn-today"
+      ],
+      "removed": [],
+      "order_preserved": true,
+      "unchanged_count": 139,
+      "nodes": [
+        {
+          "id": "f6f2187d.f17ca8",
+          "before_sha256": "6c0248aa260b4e2d23f2382fe554280dd63a2b49f515edc7cb79bc1b21ab42f4",
+          "after_sha256": "6c0248aa260b4e2d23f2382fe554280dd63a2b49f515edc7cb79bc1b21ab42f4"
+        },
+        {
+          "id": "7f3a1b2c9d4e5f61",
+          "before_sha256": "e5451b3f85586ec52780786c2e5510cd9282ba166b4a3742037dd51789005b6c",
+          "after_sha256": "e5451b3f85586ec52780786c2e5510cd9282ba166b4a3742037dd51789005b6c"
+        },
+        {
+          "id": "b10k27test.mq0",
+          "before_sha256": "3ae611403d770751d4e910df4729af64139b642440e78a6422937a0e51fa0089",
+          "after_sha256": "3ae611403d770751d4e910df4729af64139b642440e78a6422937a0e51fa0089"
+        },
+        {
+          "id": "a7tabenv.01",
+          "before_sha256": "9a86d8174e2ff4b19dace9acf99424b7fb9203eed81be644a3de91647f260ecf",
+          "after_sha256": "9a86d8174e2ff4b19dace9acf99424b7fb9203eed81be644a3de91647f260ecf"
+        },
+        {
+          "id": "b7groupth.02",
+          "before_sha256": "759e91dbab52c30261ec95149808ea3fe595ef9a9f92fb865e6db11a330fd217",
+          "after_sha256": "759e91dbab52c30261ec95149808ea3fe595ef9a9f92fb865e6db11a330fd217"
+        },
+        {
+          "id": "fbeedbf068738124",
+          "before_sha256": "df6c64ae3832797c1f07c5b696d204b36b926448b5051d282180f526727da523",
+          "after_sha256": "df6c64ae3832797c1f07c5b696d204b36b926448b5051d282180f526727da523"
+        },
+        {
+          "id": "mytab",
+          "before_sha256": "6ff0203319f314c96511d5bd5f6928122521f8ce4786ecdf196ccf65385369c3",
+          "after_sha256": "6ff0203319f314c96511d5bd5f6928122521f8ce4786ecdf196ccf65385369c3"
+        },
+        {
+          "id": "mygroup",
+          "before_sha256": "f58f2185ceea547849ee6c4004b8cd5d43fb64b68bdb9e286c72011f7854095e",
+          "after_sha256": "f58f2185ceea547849ee6c4004b8cd5d43fb64b68bdb9e286c72011f7854095e"
+        },
+        {
+          "id": "a1b2c3d4.ef567891",
+          "before_sha256": "f3c962e5e9edcfa749215a2b8febaadec692c6f1f9ff79a43f1a4631b0aa1df2",
+          "after_sha256": "f3c962e5e9edcfa749215a2b8febaadec692c6f1f9ff79a43f1a4631b0aa1df2"
+        },
+        {
+          "id": "mp-header-group",
+          "before_sha256": "00b66087f5d0083465a21905de2705b4eae2a22de94f096ce5a9c9d5ba15363c",
+          "after_sha256": "00b66087f5d0083465a21905de2705b4eae2a22de94f096ce5a9c9d5ba15363c"
+        },
+        {
+          "id": "mp-control-group",
+          "before_sha256": "c3d72790cece83c9981c7aea5727d0d351eed5e9e53824988e555df3a624a132",
+          "after_sha256": "c3d72790cece83c9981c7aea5727d0d351eed5e9e53824988e555df3a624a132"
+        },
+        {
+          "id": "mp-chart-group",
+          "before_sha256": "f27df92b85d6eff2e16a6e32b3d94dd215cd67ddc3fd9edfb573d92a487ad676",
+          "after_sha256": "f27df92b85d6eff2e16a6e32b3d94dd215cd67ddc3fd9edfb573d92a487ad676"
+        },
+        {
+          "id": "mp-schedule-group",
+          "before_sha256": "0b54db37b526bc80555abb9481082151f64700d2c6db35eb7b26fb68e55d671f",
+          "after_sha256": "0b54db37b526bc80555abb9481082151f64700d2c6db35eb7b26fb68e55d671f"
+        },
+        {
+          "id": "mp-history-group",
+          "before_sha256": "ff67554c80efd302e77fca701cffd68da84739fa5a7eb58d4d3953bf56bb5ace",
+          "after_sha256": "ff67554c80efd302e77fca701cffd68da84739fa5a7eb58d4d3953bf56bb5ace"
+        },
+        {
+          "id": "mp-resolve-group",
+          "before_sha256": "10f6686440146e1b4ea867c401ba85d98d7d7b8a6d3c08de32f321110bb979be",
+          "after_sha256": "10f6686440146e1b4ea867c401ba85d98d7d7b8a6d3c08de32f321110bb979be"
+        },
+        {
+          "id": "mp-details-group",
+          "before_sha256": "249acbd7336b74c736a280bd9feba8f619870b608d1b6d949783a4ce22aa3bc4",
+          "after_sha256": "249acbd7336b74c736a280bd9feba8f619870b608d1b6d949783a4ce22aa3bc4"
+        },
+        {
+          "id": "e7a1c201.4f5b6d",
+          "before_sha256": "97c1d4b37cac8cde7f6e5ccc45cea983a91996dec44a8a7891fd216772ea85de",
+          "after_sha256": "97c1d4b37cac8cde7f6e5ccc45cea983a91996dec44a8a7891fd216772ea85de"
+        },
+        {
+          "id": "d4e5f607.18ab2c",
+          "before_sha256": "cf56764e48dd432956c83239fbd03fd6f3995c377c34440c4ada3840b1739d5e",
+          "after_sha256": "cf56764e48dd432956c83239fbd03fd6f3995c377c34440c4ada3840b1739d5e"
+        },
+        {
+          "id": "c3d4e5f6.a7b8c9",
+          "before_sha256": "cfde36ce0237e3eaf995ed1419b88cf4330698c3033c72c4d3423552b390fb54",
+          "after_sha256": "cfde36ce0237e3eaf995ed1419b88cf4330698c3033c72c4d3423552b390fb54"
+        },
+        {
+          "id": "d4e5f6a7.b8c9d0",
+          "before_sha256": "5321511ed342e1b246d502205c6537c67a2aa20358b0d816efde406b43f52e2e",
+          "after_sha256": "5321511ed342e1b246d502205c6537c67a2aa20358b0d816efde406b43f52e2e"
+        },
+        {
+          "id": "e5f6a7b8.c9d0e1",
+          "before_sha256": "6691276b1112f9f4a4e67612584bfb1d1fefdf8846910910462d929211bf8cf1",
+          "after_sha256": "6691276b1112f9f4a4e67612584bfb1d1fefdf8846910910462d929211bf8cf1"
+        },
+        {
+          "id": "c27iotmqtt.in1",
+          "before_sha256": "6b1194f3389a18b168885704fe2b0b02dd2b5492734da403d675ba3c389a0180",
+          "after_sha256": "6b1194f3389a18b168885704fe2b0b02dd2b5492734da403d675ba3c389a0180"
+        },
+        {
+          "id": "d27mqttdbg.out1",
+          "before_sha256": "befb4146242fccbec2b6f910a5a38c7ef3e5633a67557dcf4e49c59eeb30043e",
+          "after_sha256": "befb4146242fccbec2b6f910a5a38c7ef3e5633a67557dcf4e49c59eeb30043e"
+        },
+        {
+          "id": "e27funcparse.01",
+          "before_sha256": "d6bfc4cf2f7eb37a3488d1187b59db8000104797434fa4bc868dade100b85b8e",
+          "after_sha256": "d6bfc4cf2f7eb37a3488d1187b59db8000104797434fa4bc868dade100b85b8e"
+        },
+        {
+          "id": "f27parsedbg.02",
+          "before_sha256": "832499dff1069be39a9a290ff1eda3753dd82a9c44d002a854aeb49ccb24d66e",
+          "after_sha256": "832499dff1069be39a9a290ff1eda3753dd82a9c44d002a854aeb49ccb24d66e"
+        },
+        {
+          "id": "c7chartht.03",
+          "before_sha256": "1e552f90c76fa7e7118550425ebbf1b7596ad5e9f328e07c9a100f9ce8bdecd3",
+          "after_sha256": "1e552f90c76fa7e7118550425ebbf1b7596ad5e9f328e07c9a100f9ce8bdecd3"
+        },
+        {
+          "id": "in-telemetry",
+          "before_sha256": "ea7f55659f7693225de9169f8907f2eb93bd69c53b9a469b81272a4a59bbdf9d",
+          "after_sha256": "ea7f55659f7693225de9169f8907f2eb93bd69c53b9a469b81272a4a59bbdf9d"
+        },
+        {
+          "id": "fn-telemetry",
+          "before_sha256": "b22569b981a116a7e80c96cc6c2bb787006a46fefa71d4089de0990fa03aa4b9",
+          "after_sha256": "b22569b981a116a7e80c96cc6c2bb787006a46fefa71d4089de0990fa03aa4b9"
+        },
+        {
+          "id": "tpl-level",
+          "before_sha256": "5aa169dfba5d62f8254db48d3051ef9fe716f7660f056dd1aca6af64b88d9596",
+          "after_sha256": "5aa169dfba5d62f8254db48d3051ef9fe716f7660f056dd1aca6af64b88d9596"
+        },
+        {
+          "id": "text-state",
+          "before_sha256": "adc0271f226382bbb114fb90cd88d589feb5cb03113e1cebf4a29fd3c2dff400",
+          "after_sha256": "adc0271f226382bbb114fb90cd88d589feb5cb03113e1cebf4a29fd3c2dff400"
+        },
+        {
+          "id": "text-updated",
+          "before_sha256": "5d4878817aa96e0bac2f398b9dddbfdd5ac1746aeecc76108b4fad5ff92c1013",
+          "after_sha256": "5d4878817aa96e0bac2f398b9dddbfdd5ac1746aeecc76108b4fad5ff92c1013"
+        },
+        {
+          "id": "chart-level",
+          "before_sha256": "1dcb900a5961351686af124b11e6a6079b73e10a35e1a27674d296426499e9da",
+          "after_sha256": "1dcb900a5961351686af124b11e6a6079b73e10a35e1a27674d296426499e9da"
+        },
+        {
+          "id": "dbg-telemetry",
+          "before_sha256": "b983bb8741e9288612f24069ae3c1d9de171f5a37cb90911e817f7a83547a2bb",
+          "after_sha256": "b983bb8741e9288612f24069ae3c1d9de171f5a37cb90911e817f7a83547a2bb"
+        },
+        {
+          "id": "in-event",
+          "before_sha256": "815054d615b63e4c00f0014b6ef4f720f3d2cab819c2b5014db84dfeea95aa38",
+          "after_sha256": "815054d615b63e4c00f0014b6ef4f720f3d2cab819c2b5014db84dfeea95aa38"
+        },
+        {
+          "id": "fn-event",
+          "before_sha256": "4fcea48ec5c5bad715dddcb4bf37bc79bc2735d618b3fd55544e67937f68244d",
+          "after_sha256": "4fcea48ec5c5bad715dddcb4bf37bc79bc2735d618b3fd55544e67937f68244d"
+        },
+        {
+          "id": "text-event",
+          "before_sha256": "b9b19043e792e368bca609ec048e2bfaf10bb919ae00db095bd1a5bd5b7e5965",
+          "after_sha256": "85e2ce551d0d573a5b280c26afce3abb67d7c599a5932fbb91e7e7779b02c05f"
+        },
+        {
+          "id": "dbg-event",
+          "before_sha256": "ea1568ea8de7d4f89e56e37aabef91ea6f38c8c08872aa48fc12d74ff136097e",
+          "after_sha256": "ea1568ea8de7d4f89e56e37aabef91ea6f38c8c08872aa48fc12d74ff136097e"
+        },
+        {
+          "id": "toast-alert",
+          "before_sha256": "3d451c1196a46c60f727d66949dfffdcaeb8eef2193f8b250d76f28746bcd53b",
+          "after_sha256": "3d451c1196a46c60f727d66949dfffdcaeb8eef2193f8b250d76f28746bcd53b"
+        },
+        {
+          "id": "toast-recover",
+          "before_sha256": "2b46970b4b2b81a046f9272fea921986c1b244462c535513f94e30020122cb60",
+          "after_sha256": "2b46970b4b2b81a046f9272fea921986c1b244462c535513f94e30020122cb60"
+        },
+        {
+          "id": "in-ack",
+          "before_sha256": "ff265599bb1bdc8b2778be5b87af9004662055befca14519e2ab99855c479e83",
+          "after_sha256": "ff265599bb1bdc8b2778be5b87af9004662055befca14519e2ab99855c479e83"
+        },
+        {
+          "id": "fn-ack",
+          "before_sha256": "dcb0b40c57377841a2bd0e46f624c2723d2bbb9989f87c8bd1034c62b6341150",
+          "after_sha256": "dcb0b40c57377841a2bd0e46f624c2723d2bbb9989f87c8bd1034c62b6341150"
+        },
+        {
+          "id": "text-ack",
+          "before_sha256": "7a7e51eef635772e1b78bfcaf29c00b96d2769ce16637a6116da5780c78f60e0",
+          "after_sha256": "7a7e51eef635772e1b78bfcaf29c00b96d2769ce16637a6116da5780c78f60e0"
+        },
+        {
+          "id": "dbg-ack",
+          "before_sha256": "843e13e23b4fb53583034cad02a9b27bedce7c7d625389b229790c4efef57ec2",
+          "after_sha256": "843e13e23b4fb53583034cad02a9b27bedce7c7d625389b229790c4efef57ec2"
+        },
+        {
+          "id": "in-status",
+          "before_sha256": "02daadda22c48ddd7e46f684d09b80033e47566440b15fb6d89a0dad1309c7e0",
+          "after_sha256": "02daadda22c48ddd7e46f684d09b80033e47566440b15fb6d89a0dad1309c7e0"
+        },
+        {
+          "id": "text-status",
+          "before_sha256": "208462648b59f1cb37f188fe4ed388fed291e5a732f3e1636ef0a6588111884f",
+          "after_sha256": "f04d0e7d27d271f88eb2152f72d4decf0ca216d32835ba2cd9b865ab1ff79e18"
+        },
+        {
+          "id": "dbg-status",
+          "before_sha256": "2cc0c4df20248cd50f7e9022e806016e439dc3331885a63392855af6705c61c5",
+          "after_sha256": "2cc0c4df20248cd50f7e9022e806016e439dc3331885a63392855af6705c61c5"
+        },
+        {
+          "id": "btn-feed",
+          "before_sha256": "16beecfb084317e3d7f8b1f9447d3f6472752bc958f23bfbb2bc3363bc6d904f",
+          "after_sha256": "16beecfb084317e3d7f8b1f9447d3f6472752bc958f23bfbb2bc3363bc6d904f"
+        },
+        {
+          "id": "btn-testsched",
+          "before_sha256": "0535f54edcc509b0344b5e237d53fa466bfd7502c211a319c14b2b2e729b3529",
+          "after_sha256": "0535f54edcc509b0344b5e237d53fa466bfd7502c211a319c14b2b2e729b3529"
+        },
+        {
+          "id": "sched-morning",
+          "before_sha256": "7ea0bb4e1ec1dd55f39d69f943f76cc5457b9fd138e15453605a848117ea0c4e",
+          "after_sha256": "7ea0bb4e1ec1dd55f39d69f943f76cc5457b9fd138e15453605a848117ea0c4e"
+        },
+        {
+          "id": "sched-evening",
+          "before_sha256": "53e78d38cca88dad67d51e94c4ec584fbc0f454cb343cb1cbf72008a3bc6f583",
+          "after_sha256": "53e78d38cca88dad67d51e94c4ec584fbc0f454cb343cb1cbf72008a3bc6f583"
+        },
+        {
+          "id": "fn-build-cmd",
+          "before_sha256": "31c47372e4edce6d5cca1e4e16b6392f26be2f7a5bacd12e3058ad008d54f7e7",
+          "after_sha256": "31c47372e4edce6d5cca1e4e16b6392f26be2f7a5bacd12e3058ad008d54f7e7"
+        },
+        {
+          "id": "out-cmd",
+          "before_sha256": "4b6582d6827dfac0ac065de5e3a9b990da8eeb107f82da2e1f492977049dbbe7",
+          "after_sha256": "4b6582d6827dfac0ac065de5e3a9b990da8eeb107f82da2e1f492977049dbbe7"
+        },
+        {
+          "id": "dbg-cmd",
+          "before_sha256": "20f5fcd9371ab51776a18ae486523949ee0942b1d35059fb9e80703f2a3795a2",
+          "after_sha256": "20f5fcd9371ab51776a18ae486523949ee0942b1d35059fb9e80703f2a3795a2"
+        },
+        {
+          "id": "sweep-tick",
+          "before_sha256": "79d681e3ded2444378f7604805a843090fa50c9766550eed163a111fdec4531d",
+          "after_sha256": "79d681e3ded2444378f7604805a843090fa50c9766550eed163a111fdec4531d"
+        },
+        {
+          "id": "fn-sweep",
+          "before_sha256": "a9a35e5c63550b62deb0e9385d0b54c3b5db755a1518e8512ca8fcd245364603",
+          "after_sha256": "a9a35e5c63550b62deb0e9385d0b54c3b5db755a1518e8512ca8fcd245364603"
+        },
+        {
+          "id": "text-timeout",
+          "before_sha256": "ff46b90265fd0b5e9adac9f4ec00a2df8792d253fd048b97fc4eba9f6916f533",
+          "after_sha256": "ff46b90265fd0b5e9adac9f4ec00a2df8792d253fd048b97fc4eba9f6916f533"
+        },
+        {
+          "id": "tpl-history",
+          "before_sha256": "8568d94cf54ab5d48c7a194c0df85013933c2d6ef21a1212ac08d5c101a9f59c",
+          "after_sha256": "8568d94cf54ab5d48c7a194c0df85013933c2d6ef21a1212ac08d5c101a9f59c"
+        },
+        {
+          "id": "fresh-tick",
+          "before_sha256": "7eff309b0a7d08eff619c40af68499afbc99e2c73c6f55dd3b7425a240b92643",
+          "after_sha256": "7eff309b0a7d08eff619c40af68499afbc99e2c73c6f55dd3b7425a240b92643"
+        },
+        {
+          "id": "fn-freshness",
+          "before_sha256": "145dc932fba59f80cc1aa467e4083de526bd7cb3396293eeaf46680544a9a136",
+          "after_sha256": "145dc932fba59f80cc1aa467e4083de526bd7cb3396293eeaf46680544a9a136"
+        },
+        {
+          "id": "text-freshness",
+          "before_sha256": "d8cb3adf2b8e751cdadca3ac9b3e9a98daaec3cae1a90abac2d4d67ff327ee52",
+          "after_sha256": "d8cb3adf2b8e751cdadca3ac9b3e9a98daaec3cae1a90abac2d4d67ff327ee52"
+        },
+        {
+          "id": "fn-status",
+          "before_sha256": "ab07fb6a7c25633aa62553608c561216b2ae8461ccbd4c9e5aca68dadab0a51e",
+          "after_sha256": "ab07fb6a7c25633aa62553608c561216b2ae8461ccbd4c9e5aca68dadab0a51e"
+        },
+        {
+          "id": "fn-status-age",
+          "before_sha256": "213e87b4f0928ce0a2d5530bac6e42272624d515299bae6313917708b3780449",
+          "after_sha256": "213e87b4f0928ce0a2d5530bac6e42272624d515299bae6313917708b3780449"
+        },
+        {
+          "id": "text-status-age",
+          "before_sha256": "fb1698925986e4dbc4bac60bc6ab71eac243dd006058c43f95ec67d5ee60bed1",
+          "after_sha256": "fb1698925986e4dbc4bac60bc6ab71eac243dd006058c43f95ec67d5ee60bed1"
+        },
+        {
+          "id": "text-blocked",
+          "before_sha256": "8323f06dd1f210c9f8b8f04cc761612602f510522dc679cb831afe8669d803c0",
+          "after_sha256": "8323f06dd1f210c9f8b8f04cc761612602f510522dc679cb831afe8669d803c0"
+        },
+        {
+          "id": "inject-resolve-refresh",
+          "before_sha256": "f236803b6324ce8c98dc60ac214faacc44928a203b85d916c17e2d84b99760ef",
+          "after_sha256": "f236803b6324ce8c98dc60ac214faacc44928a203b85d916c17e2d84b99760ef"
+        },
+        {
+          "id": "fn-resolve-options",
+          "before_sha256": "d8867954c0e18ebf53c1750893b462f6dac15847cea5f0c215c7fcf9cd116037",
+          "after_sha256": "3882a87e9e5654265049832a5cfca3a49a1c6cb87e871fca33491783ab1abbc2"
+        },
+        {
+          "id": "sel-resolve",
+          "before_sha256": "0be201ebfb1c25a55db1983d10dfbda0dad968d318ea8c86a64174b681a03b90",
+          "after_sha256": "0be201ebfb1c25a55db1983d10dfbda0dad968d318ea8c86a64174b681a03b90"
+        },
+        {
+          "id": "btn-resolve",
+          "before_sha256": "d5c2e4fea123af750cead4c975ebfeb075317c1481afdd684c53dfde652d0a5f",
+          "after_sha256": "d5c2e4fea123af750cead4c975ebfeb075317c1481afdd684c53dfde652d0a5f"
+        },
+        {
+          "id": "fn-resolve",
+          "before_sha256": "aee6860b7a4b5139335cb4ccaf42bdb0764d49484ba076a6647634fc9a79f326",
+          "after_sha256": "aee6860b7a4b5139335cb4ccaf42bdb0764d49484ba076a6647634fc9a79f326"
+        },
+        {
+          "id": "dbg-resolve",
+          "before_sha256": "9559ff77ff14d88bfa3ec29581506674645b1d6630d0d1a5ed2458c8943d058b",
+          "after_sha256": "9559ff77ff14d88bfa3ec29581506674645b1d6630d0d1a5ed2458c8943d058b"
+        },
+        {
+          "id": "text-unknown",
+          "before_sha256": "afb15280abebf3eb922173da44e1c467338bba83f4db72ee2d9b7244a826fd22",
+          "after_sha256": "afb15280abebf3eb922173da44e1c467338bba83f4db72ee2d9b7244a826fd22"
+        },
+        {
+          "id": "fn-telegram",
+          "before_sha256": "a777846b5b32a8c457bfb0b3051dfc2566a5291bb584ab98b75c82c94e4de6bd",
+          "after_sha256": "a777846b5b32a8c457bfb0b3051dfc2566a5291bb584ab98b75c82c94e4de6bd"
+        },
+        {
+          "id": "http-telegram",
+          "before_sha256": "ec489b3310d80d9d582d85d53f386aa2f2eed663291a45ddb270cc12663f9aab",
+          "after_sha256": "ec489b3310d80d9d582d85d53f386aa2f2eed663291a45ddb270cc12663f9aab"
+        },
+        {
+          "id": "mp-theme",
+          "before_sha256": "512575e4995ee482506338008d39946e68f6d9e78b20d7bfe8e5fcbffa75de55",
+          "after_sha256": "512575e4995ee482506338008d39946e68f6d9e78b20d7bfe8e5fcbffa75de55"
+        },
+        {
+          "id": "mp-header",
+          "before_sha256": "87009820ac801075f9e51ba4d6e5e5ea3d51df491e25551e63d2075552b93156",
+          "after_sha256": "87009820ac801075f9e51ba4d6e5e5ea3d51df491e25551e63d2075552b93156"
+        },
+        {
+          "id": "mp-control",
+          "before_sha256": "10bb5cbdba500c30a2ab472f281e3a00c62b0d45de8d5c10377a9f91fc25f5b5",
+          "after_sha256": "10bb5cbdba500c30a2ab472f281e3a00c62b0d45de8d5c10377a9f91fc25f5b5"
+        },
+        {
+          "id": "mp-schedule",
+          "before_sha256": "f18c774d13d0d70e34fa7ac4c5ee9f55feb5b85381907d2492006eae15509c90",
+          "after_sha256": "f18c774d13d0d70e34fa7ac4c5ee9f55feb5b85381907d2492006eae15509c90"
+        },
+        {
+          "id": "mp-chart-value",
+          "before_sha256": "a931ab3d0b7c51255b19f08637a7139d11c78df0f241867d5026a882ba1ded56",
+          "after_sha256": "a931ab3d0b7c51255b19f08637a7139d11c78df0f241867d5026a882ba1ded56"
+        },
+        {
+          "id": "mp-resolve-help",
+          "before_sha256": "d0f878645ad7d8011b371206c07f9fe63b943d2b723c3dee0b7903c5476c4ae0",
+          "after_sha256": "d0f878645ad7d8011b371206c07f9fe63b943d2b723c3dee0b7903c5476c4ae0"
+        },
+        {
+          "id": "mp-ui-tick",
+          "before_sha256": "26390c68c62929db335d687a34b483a738d15bc3dfb9a0f6cd8c6f4335e70c0a",
+          "after_sha256": "26390c68c62929db335d687a34b483a738d15bc3dfb9a0f6cd8c6f4335e70c0a"
+        },
+        {
+          "id": "mp-ui-model",
+          "before_sha256": "022419139e592e7935fd8035885e64b44179d8fbeedc535235148c921e311402",
+          "after_sha256": "022419139e592e7935fd8035885e64b44179d8fbeedc535235148c921e311402"
+        },
+        {
+          "id": "a1b2c3d4.ef567894",
+          "before_sha256": "65be26ff794f5450c21f51e5097088946fadcb24cf87d33199aadd46190312fb",
+          "after_sha256": "65be26ff794f5450c21f51e5097088946fadcb24cf87d33199aadd46190312fb"
+        },
+        {
+          "id": "hist-tab",
+          "before_sha256": "0ed14c2778dca5b1d6074fb934a4d41011779d756d7eb16201cb2ecd28c1c519",
+          "after_sha256": "0ed14c2778dca5b1d6074fb934a4d41011779d756d7eb16201cb2ecd28c1c519"
+        },
+        {
+          "id": "hist-db",
+          "before_sha256": "91dc537efde73d587467469590a1270df7830ef37c4d667ac65594854f4f1fe1",
+          "after_sha256": "91dc537efde73d587467469590a1270df7830ef37c4d667ac65594854f4f1fe1"
+        },
+        {
+          "id": "hist-sql-begin",
+          "before_sha256": "848d794c85a4b71ca9c37ea1fb3700b93c5b557949f58a9fb855167fd980f784",
+          "after_sha256": "848d794c85a4b71ca9c37ea1fb3700b93c5b557949f58a9fb855167fd980f784"
+        },
+        {
+          "id": "hist-sql-commit",
+          "before_sha256": "afb68ea4303cb3167e52acfc5a0c14b12e90d8325c3f4410396a1eff1f0715f1",
+          "after_sha256": "afb68ea4303cb3167e52acfc5a0c14b12e90d8325c3f4410396a1eff1f0715f1"
+        },
+        {
+          "id": "hist-sql-rollback",
+          "before_sha256": "34762b5b74d61b160c30206cf3c10ad58b6c5fc6891dd6714b5acca0f1947d5d",
+          "after_sha256": "34762b5b74d61b160c30206cf3c10ad58b6c5fc6891dd6714b5acca0f1947d5d"
+        },
+        {
+          "id": "hist-sql-read-state",
+          "before_sha256": "10668d0a6ee447bb0fddc2c60f06a0800dfcd44d648d5868e7e0aff7850f9e5b",
+          "after_sha256": "10668d0a6ee447bb0fddc2c60f06a0800dfcd44d648d5868e7e0aff7850f9e5b"
+        },
+        {
+          "id": "hist-sql-insert-command",
+          "before_sha256": "e7220e361382b99f1c72d92068cae84979b7429cf67cc2ae0161982014ef9160",
+          "after_sha256": "e7220e361382b99f1c72d92068cae84979b7429cf67cc2ae0161982014ef9160"
+        },
+        {
+          "id": "hist-sql-accept-command",
+          "before_sha256": "94fec63a5c254c26425df138b8c5670cf52751b39fa60d44c8bfaa6f4d819fcf",
+          "after_sha256": "94fec63a5c254c26425df138b8c5670cf52751b39fa60d44c8bfaa6f4d819fcf"
+        },
+        {
+          "id": "hist-sql-insert-cycle",
+          "before_sha256": "69e23ab1023a3d02d3424a522cc3c0b6e4156a067e866cb65300466d25399e53",
+          "after_sha256": "69e23ab1023a3d02d3424a522cc3c0b6e4156a067e866cb65300466d25399e53"
+        },
+        {
+          "id": "hist-sql-complete-command",
+          "before_sha256": "408ccb655ab6453ad4b86423bc3f8e80395926aa5276873c048f786692f3e2a1",
+          "after_sha256": "408ccb655ab6453ad4b86423bc3f8e80395926aa5276873c048f786692f3e2a1"
+        },
+        {
+          "id": "hist-sql-complete-cycle",
+          "before_sha256": "8e96836b9930a6b3cc718490d7024281d7d16dc13c66d3d86540b644fc443bea",
+          "after_sha256": "8e96836b9930a6b3cc718490d7024281d7d16dc13c66d3d86540b644fc443bea"
+        },
+        {
+          "id": "hist-sql-fallback-cycle",
+          "before_sha256": "2e9de8fd3a9e7bdef634de1f8e6e3abc354cc4384a6c635c5657405902f7e9f0",
+          "after_sha256": "2e9de8fd3a9e7bdef634de1f8e6e3abc354cc4384a6c635c5657405902f7e9f0"
+        },
+        {
+          "id": "hist-sql-timeout-command",
+          "before_sha256": "81efe6836273c932539722f07fa8b6b9d5c308de950a097a6d66ef9da70866b6",
+          "after_sha256": "81efe6836273c932539722f07fa8b6b9d5c308de950a097a6d66ef9da70866b6"
+        },
+        {
+          "id": "hist-sql-timeout-cycle",
+          "before_sha256": "0427036f05a2cbb0baff8fe12f63cf21df096182e267dc5d616c58ec68fcea8f",
+          "after_sha256": "0427036f05a2cbb0baff8fe12f63cf21df096182e267dc5d616c58ec68fcea8f"
+        },
+        {
+          "id": "hist-sql-resolve-command",
+          "before_sha256": "0076a13d41b1203550a98c6f339930a3d1f732b9a600fb56f8edae403564b7a9",
+          "after_sha256": "0076a13d41b1203550a98c6f339930a3d1f732b9a600fb56f8edae403564b7a9"
+        },
+        {
+          "id": "hist-sql-resolve-cycle",
+          "before_sha256": "c8a6701e9c3f22bdba7605083e13b52780a649b99d10a7703d8b5eb378ec3f20",
+          "after_sha256": "c8a6701e9c3f22bdba7605083e13b52780a649b99d10a7703d8b5eb378ec3f20"
+        },
+        {
+          "id": "hist-sql-fail",
+          "before_sha256": "1fcc9dcd0d633fb197cc0c88e7ce77348099b205b9710ecdd93564a552449e77",
+          "after_sha256": "1fcc9dcd0d633fb197cc0c88e7ce77348099b205b9710ecdd93564a552449e77"
+        },
+        {
+          "id": "hist-sql-hourly",
+          "before_sha256": "b6076c3ca572595c3b56670eee6eead5757488aca9d35bb398423d129f5a830c",
+          "after_sha256": "b6076c3ca572595c3b56670eee6eead5757488aca9d35bb398423d129f5a830c"
+        },
+        {
+          "id": "hist-sql-daily",
+          "before_sha256": "70860b34255f70838e6496793b0566af475f3c496f52b2b47d1a5ed650b60846",
+          "after_sha256": "70860b34255f70838e6496793b0566af475f3c496f52b2b47d1a5ed650b60846"
+        },
+        {
+          "id": "hist-sql-range",
+          "before_sha256": "e2ca09d0e50435a769701f5c467d633150f52bd2da80dbf0e0913369a6329f82",
+          "after_sha256": "e2ca09d0e50435a769701f5c467d633150f52bd2da80dbf0e0913369a6329f82"
+        },
+        {
+          "id": "hist-sql-unknown",
+          "before_sha256": "8bef9c90af988037b8f12fa3f9bc68afddef7a8cfc4d19f99db0f37e1ef758d3",
+          "after_sha256": "8bef9c90af988037b8f12fa3f9bc68afddef7a8cfc4d19f99db0f37e1ef758d3"
+        },
+        {
+          "id": "hist-sql-request",
+          "before_sha256": "fe3df819ad6c37b979b2d52f596dd7ff53757b690c61c2799badbb9c683875ea",
+          "after_sha256": "fe3df819ad6c37b979b2d52f596dd7ff53757b690c61c2799badbb9c683875ea"
+        },
+        {
+          "id": "hist-sql-all",
+          "before_sha256": "33b7c714a6bb4e3d38aa4b78433ca51ce1d5704056cd4db90a7428d407030f85",
+          "after_sha256": "33b7c714a6bb4e3d38aa4b78433ca51ce1d5704056cd4db90a7428d407030f85"
+        },
+        {
+          "id": "hist-sql-counts",
+          "before_sha256": "0a3162d1885af11c352c2e9bb217aa57425c069e16a6f920d7cd19cba8a91114",
+          "after_sha256": "0a3162d1885af11c352c2e9bb217aa57425c069e16a6f920d7cd19cba8a91114"
+        },
+        {
+          "id": "hist-sql-schema",
+          "before_sha256": "f368d06793d107a845760d716d550189926c4410c89be3c7f6459e5c98ec696e",
+          "after_sha256": "f368d06793d107a845760d716d550189926c4410c89be3c7f6459e5c98ec696e"
+        },
+        {
+          "id": "hist-writer",
+          "before_sha256": "e0ad8b1576a39e30296546aeb28ea9c72b0c277d64d4d767e72f73105d0cb87b",
+          "after_sha256": "e0ad8b1576a39e30296546aeb28ea9c72b0c277d64d4d767e72f73105d0cb87b"
+        },
+        {
+          "id": "hist-router",
+          "before_sha256": "315cd4b159d53c735e4f16b651e8d2c466909b83143697115a63ae89180fc260",
+          "after_sha256": "315cd4b159d53c735e4f16b651e8d2c466909b83143697115a63ae89180fc260"
+        },
+        {
+          "id": "hist-catch",
+          "before_sha256": "4bc1b26be3820b396c958dab85f3aa84e45664212bfe8cf575e8dde1412ce417",
+          "after_sha256": "4bc1b26be3820b396c958dab85f3aa84e45664212bfe8cf575e8dde1412ce417"
+        },
+        {
+          "id": "hist-debug",
+          "before_sha256": "b238b3fb8fa6a1c9a443859f01238c25017522e2369fd82c30f1cd29c6132ddb",
+          "after_sha256": "b238b3fb8fa6a1c9a443859f01238c25017522e2369fd82c30f1cd29c6132ddb"
+        },
+        {
+          "id": "link-pending",
+          "before_sha256": "7c24d59c0e2c6c5b4ba30e9e75e404e94c4f9adca6fa7fd03a70b132da4a944f",
+          "after_sha256": "7c24d59c0e2c6c5b4ba30e9e75e404e94c4f9adca6fa7fd03a70b132da4a944f"
+        },
+        {
+          "id": "link-ack",
+          "before_sha256": "144ceac13701f1a9fdd9f212e237854b8ea7810e261b5cb087f59e35ea123a6d",
+          "after_sha256": "144ceac13701f1a9fdd9f212e237854b8ea7810e261b5cb087f59e35ea123a6d"
+        },
+        {
+          "id": "link-timeout",
+          "before_sha256": "24d5550c19c610f1847e53d93dcaecddf57ff68a1196932965833588812d6f7b",
+          "after_sha256": "24d5550c19c610f1847e53d93dcaecddf57ff68a1196932965833588812d6f7b"
+        },
+        {
+          "id": "link-resolve",
+          "before_sha256": "dba46e0f2195194894486c224029d96fa1371fc910b6b346d2bed1c49dac494f",
+          "after_sha256": "dba46e0f2195194894486c224029d96fa1371fc910b6b346d2bed1c49dac494f"
+        },
+        {
+          "id": "hist-link-in",
+          "before_sha256": "18202391c6b3c1aa84526ba5aa01a9d11bde2533fedda6e483d6275820e354f4",
+          "after_sha256": "18202391c6b3c1aa84526ba5aa01a9d11bde2533fedda6e483d6275820e354f4"
+        },
+        {
+          "id": "hist-db-group",
+          "before_sha256": "ca5bf5d9a0114bddc47af69a29dad29cae33c0831a9eff951a0d2e5b6fee2692",
+          "after_sha256": "ca5bf5d9a0114bddc47af69a29dad29cae33c0831a9eff951a0d2e5b6fee2692"
+        },
+        {
+          "id": "fn-hist-query",
+          "before_sha256": "3f2a54cd7ce523da3658c04f68e11fba666d170c2dc065f842aad7b4a3faf8fb",
+          "after_sha256": "3f2a54cd7ce523da3658c04f68e11fba666d170c2dc065f842aad7b4a3faf8fb"
+        },
+        {
+          "id": "fn-hist-ui-result",
+          "before_sha256": "d0424491ad5dfc61377b4342497b6705361e372ad233b6a9562a303ea533ad6c",
+          "after_sha256": "d0424491ad5dfc61377b4342497b6705361e372ad233b6a9562a303ea533ad6c"
+        },
+        {
+          "id": "hist-ui-tick",
+          "before_sha256": "be36cb23266766b1cba886a67c816b5135535535920b64bce4ee28b56edd43cc",
+          "after_sha256": "be36cb23266766b1cba886a67c816b5135535535920b64bce4ee28b56edd43cc"
+        },
+        {
+          "id": "ui-hist-refresh",
+          "before_sha256": "4b2ed8cfaeba9f0e5a849e23baa9161a6aa93ea1891c2e485d57b23953a1300c",
+          "after_sha256": "4b2ed8cfaeba9f0e5a849e23baa9161a6aa93ea1891c2e485d57b23953a1300c"
+        },
+        {
+          "id": "ui-hist-today",
+          "before_sha256": "8c5614003d27ae056155e01fbbdc296f40fe260b475fcdaf64591eb9b6dcaf7a",
+          "after_sha256": "8c5614003d27ae056155e01fbbdc296f40fe260b475fcdaf64591eb9b6dcaf7a"
+        },
+        {
+          "id": "ui-hist-week",
+          "before_sha256": "3d4c3a8f5596f23a852913bd9404b0a625c691c29039464ed64a714a800129dd",
+          "after_sha256": "3d4c3a8f5596f23a852913bd9404b0a625c691c29039464ed64a714a800129dd"
+        },
+        {
+          "id": "ui-hist-unknown",
+          "before_sha256": "7b6ad3c82e226b4b8d66f11076aa7b0c5169c7df7a88d68ef6f28884bb34ab3b",
+          "after_sha256": "7b6ad3c82e226b4b8d66f11076aa7b0c5169c7df7a88d68ef6f28884bb34ab3b"
+        },
+        {
+          "id": "ui-hist-daily",
+          "before_sha256": "c56cdc411862924f35d3ec73a5bbde793d66bdb3d23f52550a918b1e1232c509",
+          "after_sha256": "c56cdc411862924f35d3ec73a5bbde793d66bdb3d23f52550a918b1e1232c509"
+        },
+        {
+          "id": "ui-hist-hourly",
+          "before_sha256": "5b44811233cd3335d3c6e7c9352d78288718308cc5e595d78d25b0806bafd4ae",
+          "after_sha256": "5b44811233cd3335d3c6e7c9352d78288718308cc5e595d78d25b0806bafd4ae"
+        },
+        {
+          "id": "ui-hist-error",
+          "before_sha256": "f86dd8432ac4bc9b422a33a4ad6dcfbe8944b4979c6f3aa7d94bd689c7634503",
+          "after_sha256": "f86dd8432ac4bc9b422a33a4ad6dcfbe8944b4979c6f3aa7d94bd689c7634503"
+        },
+        {
+          "id": "ui-hist-from",
+          "before_sha256": "f25e9def599a18e01ffb0b5b72277fd43f46a1d5198b99d3495cbc3fcedb2ff8",
+          "after_sha256": "f25e9def599a18e01ffb0b5b72277fd43f46a1d5198b99d3495cbc3fcedb2ff8"
+        },
+        {
+          "id": "ui-hist-to",
+          "before_sha256": "f4ee37fad0f681c62369a8138ed4b4ec95bf08ac7d6ba5045a35d6c750c4ec3a",
+          "after_sha256": "f4ee37fad0f681c62369a8138ed4b4ec95bf08ac7d6ba5045a35d6c750c4ec3a"
+        },
+        {
+          "id": "ui-hist-range-btn",
+          "before_sha256": "1633bcf7a8858e2cbd5931829c049818850a4988c7489abc11b354258782b0e3",
+          "after_sha256": "1633bcf7a8858e2cbd5931829c049818850a4988c7489abc11b354258782b0e3"
+        },
+        {
+          "id": "fn-hist-setrange",
+          "before_sha256": "c15dbb0ecdda2dd2a44aa4b38c47155ba615c39b68c5308580004ef771a4c805",
+          "after_sha256": "c15dbb0ecdda2dd2a44aa4b38c47155ba615c39b68c5308580004ef771a4c805"
+        },
+        {
+          "id": "fn-hist-range-query",
+          "before_sha256": "599b845c0a9c328f3dafb648401de6e7319a5d33ec1e959d512217f3a344ddf9",
+          "after_sha256": "599b845c0a9c328f3dafb648401de6e7319a5d33ec1e959d512217f3a344ddf9"
+        },
+        {
+          "id": "hist-sql-range-rows",
+          "before_sha256": "ffe3c538e9b96089cb955d475b208f02aa661dad9fdd83cac147232368a886e5",
+          "after_sha256": "ffe3c538e9b96089cb955d475b208f02aa661dad9fdd83cac147232368a886e5"
+        },
+        {
+          "id": "ui-hist-ledger",
+          "before_sha256": "5efaace7db7df2b2e367ee9528c75e97c914163ef564a3c785071257c742f430",
+          "after_sha256": "5efaace7db7df2b2e367ee9528c75e97c914163ef564a3c785071257c742f430"
+        },
+        {
+          "id": "tg-poll-tick",
+          "before_sha256": "75835b2ddce354933a931fc776a44b84bcf97ec0cc0a5e6c8f178f41bbda4648",
+          "after_sha256": "75835b2ddce354933a931fc776a44b84bcf97ec0cc0a5e6c8f178f41bbda4648"
+        },
+        {
+          "id": "tg-poll",
+          "before_sha256": "e31e008121c761f3b90ed2438c2f2a6cc182d03b6fb08adefa259c035b4acd3c",
+          "after_sha256": "e31e008121c761f3b90ed2438c2f2a6cc182d03b6fb08adefa259c035b4acd3c"
+        },
+        {
+          "id": "tg-getupdates",
+          "before_sha256": "0ab04990fdf7d099c679cc1e1c00c3f1a58bafb66cf50d47d545714a2ebb9bde",
+          "after_sha256": "0ab04990fdf7d099c679cc1e1c00c3f1a58bafb66cf50d47d545714a2ebb9bde"
+        },
+        {
+          "id": "tg-dispatch",
+          "before_sha256": "e61d6c7527a62e05d8a552c5c80474855d6f50a50430c9a417c98dde9d0a3417",
+          "after_sha256": "e61d6c7527a62e05d8a552c5c80474855d6f50a50430c9a417c98dde9d0a3417"
+        },
+        {
+          "id": "tg-menu-tick",
+          "before_sha256": "079642aa613f66b7e2fee8b881b19669de07741f9ee2b09bead8bac6e88c68a6",
+          "after_sha256": "079642aa613f66b7e2fee8b881b19669de07741f9ee2b09bead8bac6e88c68a6"
+        },
+        {
+          "id": "tg-menu",
+          "before_sha256": "d19e2b6f4150fc2337771e7f18ccec6b5f659e8db99a754811e11803ada8c062",
+          "after_sha256": "d19e2b6f4150fc2337771e7f18ccec6b5f659e8db99a754811e11803ada8c062"
+        },
+        {
+          "id": "tg-feed-reply",
+          "before_sha256": "f905ab070eb14bcddfbd043bfb8aeeade78e80ddb2555980dc5792322822d74b",
+          "after_sha256": "f905ab070eb14bcddfbd043bfb8aeeade78e80ddb2555980dc5792322822d74b"
+        },
+        {
+          "id": "tg-blocked-reply",
+          "before_sha256": "f35326577f4e40a0f35e451a0675820add3981cd0612d58b0c7057419c5bdce0",
+          "after_sha256": "f35326577f4e40a0f35e451a0675820add3981cd0612d58b0c7057419c5bdce0"
+        },
+        {
+          "id": "inject-hist-vn-today",
+          "before_sha256": null,
+          "after_sha256": "e5abb4c97e88d8ac0bd96c4348b5fa58cf8d044e8dbc05afc7704b79e8b368ff"
+        },
+        {
+          "id": "fn-hist-vn-today",
+          "before_sha256": null,
+          "after_sha256": "f1a2e49e91287eb630b14042225273ddf2ca1f0d1556e5157b6b651b97623dfb"
+        }
+      ]
+    },
+    "builds": [
+      {
+        "run": 1,
+        "exit": 0,
+        "sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+        "stdout": "Built 144 nodes from 9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2\n"
+      },
+      {
+        "run": 2,
+        "exit": 0,
+        "sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+        "stdout": "Built 144 nodes from 9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2\n"
+      }
+    ],
+    "suites": {
+      "r2": {
+        "exit": 0,
+        "stdout": "PASS VN 00:00:01\nPASS VN 06:59:59\nPASS VN 07:00:00\nPASS VN 23:59:59\nPASS month end\nPASS month start\nPASS year end\nPASS year start\nPASS midnight preserves active applied range and sends nothing\nPASS inactive range refreshes across midnight\nPASS schedule and both picker wires\nPASS absent payload and primary fields use whole-line placeholder\nPASS sensor fault remains visible with null level\nPASS event zero level remains visible\nPASS offline state alone remains visible\nPASS status zero fields remain visible\nPASS status with one secondary field preserves that field\nPASS only text-event and text-status differ from r1\nPASS resolve text and dropdown request id format\nPASS all nodes outside declared delta are byte-identical serialized objects\nTOTAL: 20/20 PASS\n",
+        "stderr": "",
+        "matches_implement_stdout": true
+      },
+      "r1": {
+        "exit": 0,
+        "stdout": "PASS VN 00:00:01\nPASS VN 06:59:59\nPASS VN 07:00:00\nPASS VN 23:59:59\nPASS month end\nPASS month start\nPASS year end\nPASS year start\nPASS midnight preserves active applied range and sends nothing\nPASS inactive range refreshes across midnight\nPASS schedule and both picker wires\nPASS event placeholder for absent and partial fields; zero is present\nPASS status placeholder for absent and partial fields; zero is present\nPASS resolve text and dropdown request id format\nPASS all nodes outside declared delta are byte-identical serialized objects\nTOTAL: 15/15 PASS\n",
+        "stderr": "",
+        "matches_implement_stdout": true
+      }
+    },
+    "mutations": {
+      "revert_F1": {
+        "exit": 1,
+        "stdout": "PASS VN 00:00:01\nPASS VN 06:59:59\nPASS VN 07:00:00\nPASS VN 23:59:59\nPASS month end\nPASS month start\nPASS year end\nPASS year start\nPASS midnight preserves active applied range and sends nothing\nPASS inactive range refreshes across midnight\nPASS schedule and both picker wires\nPASS absent payload and primary fields use whole-line placeholder\nPASS event zero level remains visible\nPASS status zero fields remain visible\nPASS resolve text and dropdown request id format\nPASS all nodes outside declared delta are byte-identical serialized objects\nTOTAL: 16/20 PASS\n",
+        "stderr": "FAIL sensor fault remains visible with null level: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Chưa có dữ liệu'\n- 'sensor_fault (lvl —)'\n\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:33:65\n    at test (file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:12:28)\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:33:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\nFAIL offline state alone remains visible: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Chưa có dữ liệu'\n- 'offline (uptime —s, seq —)'\n\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:35:56\n    at test (file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:12:28)\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:35:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\nFAIL status with one secondary field preserves that field: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Chưa có dữ liệu'\n- 'online (uptime 0s, seq —)'\n\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:37:73\n    at test (file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:12:28)\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:37:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\nFAIL only text-event and text-status differ from r1: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'text-event',\n-   'text-status'\n- ]\n\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:38:212\n    at test (file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:12:28)\n    at file:///private/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle/revert_F1/ui-datefix-20261115-r2/tests/datefix-r2.mjs:38:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n"
+      },
+      "js_only_optional_chaining": {
+        "exit": 0,
+        "stdout": "PASS VN 00:00:01\nPASS VN 06:59:59\nPASS VN 07:00:00\nPASS VN 23:59:59\nPASS month end\nPASS month start\nPASS year end\nPASS year start\nPASS midnight preserves active applied range and sends nothing\nPASS inactive range refreshes across midnight\nPASS schedule and both picker wires\nPASS absent payload and primary fields use whole-line placeholder\nPASS sensor fault remains visible with null level\nPASS event zero level remains visible\nPASS offline state alone remains visible\nPASS status zero fields remain visible\nPASS status with one secondary field preserves that field\nPASS only text-event and text-status differ from r1\nPASS resolve text and dropdown request id format\nPASS all nodes outside declared delta are byte-identical serialized objects\nTOTAL: 20/20 PASS\n",
+        "stderr": ""
+      }
+    }
+  },
+  "final_manifest_recheck": [
+    {
+      "path": "build-datefix-r2.mjs",
+      "sha256": "e7e4a79f8eaae8b9935a7d8e533d1d2e091e06e170c222f41843cac969e93af5",
+      "pass": true
+    },
+    {
+      "path": "source-flow.json",
+      "sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+      "pass": true
+    },
+    {
+      "path": "flows-datefix-r2.json",
+      "sha256": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+      "pass": true
+    },
+    {
+      "path": "tests/datefix-r2.mjs",
+      "sha256": "2feef9d7c98063127d2c8510c73ed3aa44db44b4930dcc501688b8dcd27022bb",
+      "pass": true
+    },
+    {
+      "path": "evidence/tests.stdout.txt",
+      "sha256": "e05c73e9dbebde76d35e1d428bb629540238117bfb623bee883098dba6a5564c",
+      "pass": true
+    },
+    {
+      "path": "UI_DATEFIX_R2_REPORT.md",
+      "sha256": "ca1095ce0fc588e856b36f1564b51c38ae772c302824b7b2eaad69c509a66420",
+      "pass": true
+    }
+  ],
+  "dashboard_cache": {
+    "key": "make-fetch-happen:request-cache:https://registry.npmjs.org/node-red-dashboard/-/node-red-dashboard-3.6.6.tgz",
+    "integrity": "sha512-+77TiX0CwFQkEVKqYZz5Xacsf2ycGl8ZVXXXIVvm51bol9ILzaOh0WyxWjWHrpYk8hPUhs2H34avD8l6Lx9ELw==",
+    "blob": "/Users/khoado/.npm/_cacache/content-v2/sha512/fb/be/d3897d02c054241152aa619cf95da72c7f6c9c1a5f195575d7215be6e756e897d20bcda3a1d16cb15a3587ae9624f213d486cd87df86af0fc97a2f1f442f",
+    "verified": true
+  },
+  "angular_verification": {
+    "dashboardVersion": "3.6.6",
+    "angularVersion": "1.8.3",
+    "method": "Execute unmodified AngularJS 1.8.3 core extracted from cached dashboard dist, with minimal inert DOM, $parse and $interpolate in generated-code and CSP-interpreter modes. Execute exact ui_text, ui.add and uiComponentController sources with RED/socket stubs; no server/browser/network.",
+    "caseCount": 23,
+    "modes": 2,
+    "totalChecks": 46,
+    "checks": [
+      {
+        "id": "text-event",
+        "name": "absent payload",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "msg": {},
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "absent payload",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "msg": {},
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "null payload",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": null,
+          "msg": {},
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "null payload",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": null,
+          "msg": {},
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "primary undefined",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {}
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "primary undefined",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {}
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "primary null",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": null,
+              "levelPct": 9
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "primary null",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": null,
+              "uptimeS": 9,
+              "msgSeq": 1
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "sensor_fault null level",
+        "csp": false,
+        "parse": "sensor_fault (lvl —)",
+        "interpolation": "sensor_fault (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "sensor_fault",
+              "levelPct": null
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "sensor_fault (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "zero level",
+        "csp": false,
+        "parse": "feed (lvl 0)",
+        "interpolation": "feed (lvl 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "feed",
+              "levelPct": 0
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "feed (lvl 0)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "undefined level",
+        "csp": false,
+        "parse": "feed (lvl —)",
+        "interpolation": "feed (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "feed"
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "feed (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "offline only",
+        "csp": false,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline"
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "zero metadata",
+        "csp": false,
+        "parse": "online (uptime 0s, seq 0)",
+        "interpolation": "online (uptime 0s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "uptimeS": 0,
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime 0s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "uptime only zero",
+        "csp": false,
+        "parse": "online (uptime 0s, seq —)",
+        "interpolation": "online (uptime 0s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "uptimeS": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime 0s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "seq only zero",
+        "csp": false,
+        "parse": "online (uptime —s, seq 0)",
+        "interpolation": "online (uptime —s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime —s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "seq only nonzero",
+        "csp": false,
+        "parse": "online (uptime —s, seq 4)",
+        "interpolation": "online (uptime —s, seq 4)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "msgSeq": 4
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime —s, seq 4)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "null metadata",
+        "csp": false,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": null,
+              "msgSeq": null
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "empty primary",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "",
+              "levelPct": 0
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty primary",
+        "csp": false,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "",
+              "uptimeS": 0,
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "empty secondary",
+        "csp": false,
+        "parse": "sensor_fault (lvl —)",
+        "interpolation": "sensor_fault (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "sensor_fault",
+              "levelPct": ""
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "sensor_fault (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty secondaries",
+        "csp": false,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": "",
+              "msgSeq": ""
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty uptime zero seq",
+        "csp": false,
+        "parse": "offline (uptime —s, seq 0)",
+        "interpolation": "offline (uptime —s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": "",
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "literal unicode payload",
+        "csp": false,
+        "parse": "lỗi_cảm_biến (lvl —)",
+        "interpolation": "lỗi_cảm_biến (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "lỗi_cảm_biến",
+              "levelPct": null
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "lỗi_cảm_biến (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "absent payload",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "msg": {},
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "absent payload",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "msg": {},
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "null payload",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": null,
+          "msg": {},
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "null payload",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": null,
+          "msg": {},
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "primary undefined",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {}
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "primary undefined",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {}
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "primary null",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": null,
+              "levelPct": 9
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "primary null",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": null,
+              "uptimeS": 9,
+              "msgSeq": 1
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "sensor_fault null level",
+        "csp": true,
+        "parse": "sensor_fault (lvl —)",
+        "interpolation": "sensor_fault (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "sensor_fault",
+              "levelPct": null
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "sensor_fault (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "zero level",
+        "csp": true,
+        "parse": "feed (lvl 0)",
+        "interpolation": "feed (lvl 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "feed",
+              "levelPct": 0
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "feed (lvl 0)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "undefined level",
+        "csp": true,
+        "parse": "feed (lvl —)",
+        "interpolation": "feed (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "feed"
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "feed (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "offline only",
+        "csp": true,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline"
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "zero metadata",
+        "csp": true,
+        "parse": "online (uptime 0s, seq 0)",
+        "interpolation": "online (uptime 0s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "uptimeS": 0,
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime 0s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "uptime only zero",
+        "csp": true,
+        "parse": "online (uptime 0s, seq —)",
+        "interpolation": "online (uptime 0s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "uptimeS": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime 0s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "seq only zero",
+        "csp": true,
+        "parse": "online (uptime —s, seq 0)",
+        "interpolation": "online (uptime —s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime —s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "seq only nonzero",
+        "csp": true,
+        "parse": "online (uptime —s, seq 4)",
+        "interpolation": "online (uptime —s, seq 4)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "online",
+              "msgSeq": 4
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "online (uptime —s, seq 4)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "null metadata",
+        "csp": true,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": null,
+              "msgSeq": null
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "empty primary",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "",
+              "levelPct": 0
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty primary",
+        "csp": true,
+        "parse": "Chưa có dữ liệu",
+        "interpolation": "Chưa có dữ liệu",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "",
+              "uptimeS": 0,
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "empty secondary",
+        "csp": true,
+        "parse": "sensor_fault (lvl —)",
+        "interpolation": "sensor_fault (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "sensor_fault",
+              "levelPct": ""
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "sensor_fault (lvl —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty secondaries",
+        "csp": true,
+        "parse": "offline (uptime —s, seq —)",
+        "interpolation": "offline (uptime —s, seq —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": "",
+              "msgSeq": ""
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq —)",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "name": "empty uptime zero seq",
+        "csp": true,
+        "parse": "offline (uptime —s, seq 0)",
+        "interpolation": "offline (uptime —s, seq 0)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline",
+              "uptimeS": "",
+              "msgSeq": 0
+            }
+          },
+          "id": "text-status"
+        },
+        "controllerText": "offline (uptime —s, seq 0)",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "name": "literal unicode payload",
+        "csp": true,
+        "parse": "lỗi_cảm_biến (lvl —)",
+        "interpolation": "lỗi_cảm_biến (lvl —)",
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "lỗi_cảm_biến",
+              "levelPct": null
+            }
+          },
+          "id": "text-event"
+        },
+        "controllerText": "lỗi_cảm_biến (lvl —)",
+        "pass": true
+      }
+    ],
+    "initial": [
+      {
+        "id": "text-event",
+        "csp": false,
+        "msg": "absent from scope",
+        "actual": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "csp": false,
+        "msg": "absent from scope",
+        "actual": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-event",
+        "csp": true,
+        "msg": "absent from scope",
+        "actual": "Chưa có dữ liệu",
+        "pass": true
+      },
+      {
+        "id": "text-status",
+        "csp": true,
+        "msg": "absent from scope",
+        "actual": "Chưa có dữ liệu",
+        "pass": true
+      }
+    ],
+    "sequence": [
+      {
+        "id": "text-event",
+        "input": {
+          "payload": {
+            "event": "sensor_fault",
+            "levelPct": null
+          }
+        },
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "event": "sensor_fault",
+              "levelPct": null
+            }
+          },
+          "id": "text-event"
+        },
+        "actual": "sensor_fault (lvl —)"
+      },
+      {
+        "id": "text-event",
+        "input": {},
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": "[object Object]"
+          },
+          "id": "text-event"
+        },
+        "actual": "Chưa có dữ liệu"
+      },
+      {
+        "id": "text-event",
+        "input": {
+          "payload": null
+        },
+        "wire": {
+          "value": null,
+          "msg": {
+            "payload": "[object Object]"
+          },
+          "id": "text-event"
+        },
+        "actual": "Chưa có dữ liệu"
+      },
+      {
+        "id": "text-status",
+        "input": {
+          "payload": {
+            "state": "offline"
+          }
+        },
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": {
+              "state": "offline"
+            }
+          },
+          "id": "text-status"
+        },
+        "actual": "offline (uptime —s, seq —)"
+      },
+      {
+        "id": "text-status",
+        "input": {},
+        "wire": {
+          "value": "[object Object]",
+          "msg": {
+            "payload": "[object Object]"
+          },
+          "id": "text-status"
+        },
+        "actual": "Chưa có dữ liệu"
+      },
+      {
+        "id": "text-status",
+        "input": {
+          "payload": null
+        },
+        "wire": {
+          "value": null,
+          "msg": {
+            "payload": "[object Object]"
+          },
+          "id": "text-status"
+        },
+        "actual": "Chưa có dữ liệu"
+      }
+    ],
+    "optionalChainingMutation": {
+      "rejected": true,
+      "error": "[$parse:syntax] http://errors.angularjs.org/1.8.3/$parse/syntax?p0=.&p1=not%20a%20primary%20expression&p2=5&p3=msg%3F.payload%20%26%26%20msg.payload.event%20!%3D%20null%20%26%26%20msg.payload.event%20!%3D%3D%20''%20%3F%20msg.payload.event%20%2B%20'%20(lvl%20'%20%2B%20(msg.payload.levelPct%20!%3D%20null%20%26%26%20msg.payload.levelPct%20!%3D%3D%20''%20%3F%20msg.payload.levelPct%20%3A%20'%E2%80%94')%20%2B%20')'%20%3A%20'Ch%C6%B0a%20c%C3%B3%20d%E1%BB%AF%20li%E1%BB%87u'&p4=.payload%20%26%26%20msg.payload.event%20!%3D%20null%20%26%26%20msg.payload.event%20!%3D%3D%20''%20%3F%20msg.payload.event%20%2B%20'%20(lvl%20'%20%2B%20(msg.payload.levelPct%20!%3D%20null%20%26%26%20msg.payload.levelPct%20!%3D%3D%20''%20%3F%20msg.payload.levelPct%20%3A%20'%E2%80%94')%20%2B%20')'%20%3A%20'Ch%C6%B0a%20c%C3%B3%20d%E1%BB%AF%20li%E1%BB%87u'"
+    },
+    "sources": [
+      {
+        "path": "ui.js",
+        "sha256": "d1bfb907094213082f34237c29054e2352131856fcfe2e77e0df46b709564e05"
+      },
+      {
+        "path": "ui_text.js",
+        "sha256": "7c1d5e3fc99c8c0cd2752a7c9d111e252b0d0a52d80879187756ef3a026f386d"
+      },
+      {
+        "path": "app.min.js",
+        "sha256": "464ac2a9ee41890ac358b2072004711ec88eac169d38032c81b4bfdcf359a668"
+      },
+      {
+        "path": "angular.min.js",
+        "sha256": "a345a5f1be5cb3865c89d533d4c720de76a7f8cfb42f9e26ed59529f82ae1353"
+      }
+    ]
+  },
+  "round1_sections_1_3_and_other_regressions": {
+    "method": "Đọc lại harness lưu trong evidence R1, dùng làm regression oracle; đổi candidate sang R2, dùng source dashboard vừa trích từ cache đã xác minh, chuyển text assertions sang AngularJS và kỳ vọng đã sửa. Thực thi lại toàn bộ; không dùng kết quả cũ làm bằng chứng hiện hành. Hash raw nodes được tính độc lập bằng script mới.",
+    "result": {
+      "harness": "VM execution of candidate functions and cached dashboard 3.6.6 picker + exact ui.add source; socket and RED services stubbed, no server started",
+      "checks": [
+        {
+          "name": "VN day through real picker source and range query: 00:00:01",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: 06:59:59",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: 07:00:00",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: 23:59:59",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: month end",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: month start",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: year end",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: year start",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: leap day",
+          "pass": true
+        },
+        {
+          "name": "VN day through real picker source and range query: after leap day",
+          "pass": true
+        },
+        {
+          "name": "passthrough stores both dates without executing a query",
+          "pass": true
+        },
+        {
+          "name": "active flag directly protects dates at midnight",
+          "pass": true
+        },
+        {
+          "name": "startup query remains seven days despite today picker defaults",
+          "pass": true
+        },
+        {
+          "name": "30-second tick clears range protection, midnight then overwrites stored selection",
+          "pass": true
+        },
+        {
+          "name": "editing without apply does not protect dates from midnight defaults",
+          "pass": true
+        },
+        {
+          "name": "late batch is dropped and only current complete batch is rendered",
+          "pass": true
+        },
+        {
+          "name": "text absence and numeric zero render distinctly",
+          "pass": true
+        },
+        {
+          "name": "F1 corrected event and status survive consumer functions and real Angular interpolation",
+          "pass": true
+        },
+        {
+          "name": "retained status is still blocked by unchanged function",
+          "pass": true
+        },
+        {
+          "name": "resolve options preserve exact ids and sort while changing only label copy",
+          "pass": true
+        },
+        {
+          "name": "timezone counterexample: west coast browser shows previous day",
+          "pass": true
+        }
+      ],
+      "totals": {
+        "reproductionChecksPassed": 21,
+        "reproductionChecksFailed": 0,
+        "requirementsPassed": 3,
+        "requirementsFailed": 0
+      },
+      "requirements": [
+        {
+          "id": "documented-active-flag-guard",
+          "pass": true,
+          "reason": "Literal active=true guard works. Persistence across the inherited 30-second reset is a separately reported integration limitation."
+        },
+        {
+          "id": "do-not-hide-real-event-when-level-missing",
+          "pass": true,
+          "reason": "sensor_fault survives null secondary level."
+        },
+        {
+          "id": "do-not-hide-real-status-when-metadata-missing",
+          "pass": true,
+          "reason": "offline state survives absent metadata."
+        }
+      ],
+      "observations": {
+        "dates": [
+          {
+            "label": "00:00:01",
+            "instant": "2026-11-14T17:00:01Z",
+            "day": "2026-11-15",
+            "pickerValue": 1794718800000,
+            "queryStartUtc": 1794675600000,
+            "queryEndUtc": 1794762000000
+          },
+          {
+            "label": "06:59:59",
+            "instant": "2026-11-14T23:59:59Z",
+            "day": "2026-11-15",
+            "pickerValue": 1794718800000,
+            "queryStartUtc": 1794675600000,
+            "queryEndUtc": 1794762000000
+          },
+          {
+            "label": "07:00:00",
+            "instant": "2026-11-15T00:00:00Z",
+            "day": "2026-11-15",
+            "pickerValue": 1794718800000,
+            "queryStartUtc": 1794675600000,
+            "queryEndUtc": 1794762000000
+          },
+          {
+            "label": "23:59:59",
+            "instant": "2026-11-15T16:59:59Z",
+            "day": "2026-11-15",
+            "pickerValue": 1794718800000,
+            "queryStartUtc": 1794675600000,
+            "queryEndUtc": 1794762000000
+          },
+          {
+            "label": "month end",
+            "instant": "2026-11-30T16:59:59Z",
+            "day": "2026-11-30",
+            "pickerValue": 1796014800000,
+            "queryStartUtc": 1795971600000,
+            "queryEndUtc": 1796058000000
+          },
+          {
+            "label": "month start",
+            "instant": "2026-11-30T17:00:01Z",
+            "day": "2026-12-01",
+            "pickerValue": 1796101200000,
+            "queryStartUtc": 1796058000000,
+            "queryEndUtc": 1796144400000
+          },
+          {
+            "label": "year end",
+            "instant": "2026-12-31T16:59:59Z",
+            "day": "2026-12-31",
+            "pickerValue": 1798693200000,
+            "queryStartUtc": 1798650000000,
+            "queryEndUtc": 1798736400000
+          },
+          {
+            "label": "year start",
+            "instant": "2026-12-31T17:00:01Z",
+            "day": "2027-01-01",
+            "pickerValue": 1798779600000,
+            "queryStartUtc": 1798736400000,
+            "queryEndUtc": 1798822800000
+          },
+          {
+            "label": "leap day",
+            "instant": "2028-02-28T17:00:01Z",
+            "day": "2028-02-29",
+            "pickerValue": 1835413200000,
+            "queryStartUtc": 1835370000000,
+            "queryEndUtc": 1835456400000
+          },
+          {
+            "label": "after leap day",
+            "instant": "2028-02-29T17:00:01Z",
+            "day": "2028-03-01",
+            "pickerValue": 1835499600000,
+            "queryStartUtc": 1835456400000,
+            "queryEndUtc": 1835542800000
+          }
+        ],
+        "passthrough": {
+          "setrangeCalls": 2,
+          "queryCalls": 0,
+          "batchCreated": false,
+          "topics": [
+            "hist-from",
+            "hist-to"
+          ]
+        },
+        "startup": {
+          "pickerVnDay": "2026-11-15",
+          "queryMode": "default",
+          "queryStartUtc": 1794157200000,
+          "queryEndUtc": 1794675602001
+        },
+        "midnightAfterTick": {
+          "applied": {
+            "active": true,
+            "from": "2026-10-27",
+            "to": "2026-10-28",
+            "batchId": 1
+          },
+          "afterTick": {
+            "active": false,
+            "from": "2026-10-27",
+            "to": "2026-10-28",
+            "batchId": 2,
+            "mode": "default",
+            "endUtc": 1794675590001
+          },
+          "afterMidnight": {
+            "active": false,
+            "from": 1794718800000,
+            "to": 1794718800000,
+            "batchId": 2,
+            "mode": "default",
+            "endUtc": 1794675590001,
+            "queryTriggered": false
+          }
+        },
+        "lateBatch": {
+          "oldBatchDropped": true,
+          "partialBatchesRender": false,
+          "completeBatchOutputs": 7,
+          "duplicateDropped": true
+        },
+        "hiddenRealValues": {
+          "sensorFault": {
+            "input": {
+              "event": "sensor_fault",
+              "levelPct": null,
+              "msgSeq": 1
+            },
+            "actual": "sensor_fault (lvl —)"
+          },
+          "partialStatus": {
+            "input": {
+              "state": "offline"
+            },
+            "actual": "offline (uptime —s, seq —)"
+          }
+        },
+        "resolveOptions": [
+          {
+            "value": "older",
+            "label": "older (timeout, 9s)"
+          },
+          {
+            "value": "newer",
+            "label": "newer (timeout, 8s)"
+          }
+        ],
+        "browserDates": [
+          {
+            "timeZone": "Asia/Ho_Chi_Minh",
+            "day": "2026-11-15"
+          },
+          {
+            "timeZone": "UTC",
+            "day": "2026-11-15"
+          },
+          {
+            "timeZone": "Europe/Berlin",
+            "day": "2026-11-15"
+          },
+          {
+            "timeZone": "America/New_York",
+            "day": "2026-11-15"
+          },
+          {
+            "timeZone": "America/Los_Angeles",
+            "day": "2026-11-14"
+          },
+          {
+            "timeZone": "Pacific/Honolulu",
+            "day": "2026-11-14"
+          },
+          {
+            "timeZone": "Pacific/Kiritimati",
+            "day": "2026-11-15"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "path": "cached node-red-dashboard@3.6.6/package/ui.js",
+          "sha256": "d1bfb907094213082f34237c29054e2352131856fcfe2e77e0df46b709564e05"
+        },
+        {
+          "path": "cached node-red-dashboard@3.6.6/package/nodes/ui_date_picker.js",
+          "sha256": "d3519955c262fad7f7a22cc5a21ea4c6b2acc75909c4361b7e952d84d0a44fd2"
+        }
+      ]
+    }
+  },
+  "grammar": {
+    "actually_evaluated": true,
+    "engine": "AngularJS 1.8.3 bundled with node-red-dashboard 3.6.6",
+    "operators": [
+      "member access .",
+      "&&",
+      "!=",
+      "!==",
+      "ternary ?:",
+      "+",
+      "parentheses"
+    ],
+    "literals": [
+      "null",
+      "empty string",
+      "single-quoted UTF-8 strings including em dash U+2014"
+    ],
+    "unsupported_operators_in_candidate": []
+  },
+  "F1": {
+    "status": "closed",
+    "event_source_path_checked": "fn-event -> text-event, sensor_fault/levelPct:null",
+    "status_source_path_checked": "fn-status -> text-status, offline without metadata",
+    "primary_absent_rule": "undefined/null/empty string -> Chưa có dữ liệu",
+    "secondary_absent_rule": "undefined/null/empty string -> em dash U+2014 per slot",
+    "numeric_zero_preserved": true,
+    "em_dash_utf8_hex": "e28094",
+    "object_payload": "ui_text.convert returns value=[object Object] but ui.add.addField(format) copies original object into emitted msg.payload before forwarding. uiComponentController interpolates format against item; exact source executed with stubs. JSON wire serialization and interpolation preserve em dash."
+  },
+  "findings": [
+    {
+      "id": "DATEFIX-R2-INFO1",
+      "severity": "P3",
+      "status": "open_non_blocking",
+      "file": "work/ui-datefix-20261115-r2/tests/datefix-r2.mjs",
+      "line": 31,
+      "reason": "render() dùng vm.runInNewContext cho JavaScript, không dùng AngularJS $parse/$interpolate. Mutation chỉ thêm optional chaining msg?.payload vẫn 20/20 PASS nhưng AngularJS báo $parse:syntax. Candidate hiện tại đã được Review xác minh bằng parser thực, nên không phải lỗi candidate và không chặn SHA này.",
+      "recommendation": "Dùng AngularJS cùng phiên bản dashboard cho test format, thêm empty strings và trường hợp không có msg; kiểm raw bytes riêng nếu cần khóa bất biến byte-level."
+    },
+    {
+      "id": "DATEFIX-F2",
+      "severity": "P3",
+      "status": "open_out_of_scope",
+      "files": [
+        {
+          "file": "work/ui-datefix-20261115-r2/flows-datefix-r2.json",
+          "line": 2320,
+          "node": "fn-hist-query.func"
+        },
+        {
+          "file": "work/ui-datefix-20261115-r2/flows-datefix-r2.json",
+          "line": 2375,
+          "node": "hist-ui-tick"
+        },
+        {
+          "file": "work/ui-datefix-20261115-r2/flows-datefix-r2.json",
+          "line": 2889,
+          "node": "fn-hist-vn-today.func"
+        }
+      ],
+      "reason": "Timer 30 giây có sẵn chuyển sang batch 7 ngày, đặt histRangeActive=false; default nửa đêm tiếp theo có thể thay ngày đã chọn. Không đổi so với r1/base ở các node có sẵn; đã tái hiện, không chặn verdict R2 theo chỉ thị Control.",
+      "owner": "Control/user quyết định slice riêng hoặc chấp nhận giới hạn."
+    }
+  ],
+  "P1_count": 0,
+  "P2_count": 0,
+  "P3_count": 2,
+  "not_proven": [
+    "Docker/container, production và runtime volume",
+    "Node-RED server, scheduler thực, socket/browser runtime thực, DOM render/visual QA",
+    "Qua nửa đêm thật; nhập ngày bằng tay; tương tác laptop/mobile; kiểm timezone runtime hiện tại",
+    "SQL/DB thật, HTTP/auth/deploy/rollback",
+    "Telegram, MQTT, Wokwi/device, firmware E2E",
+    "Servo/actuator, hardware, lượng gram thật, manual acceptance"
+  ],
+  "promotion": {
+    "eligible_exact_sha": "6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271",
+    "requires": "Người dùng duyệt riêng theo D-29; Control ghi rõ F2 còn mở. Chỉ flow, không writer/schema.",
+    "future_checks": "Backup flow và DB nhất quán + hash; xác minh base runtime trước promote, deploy flow-only, kiểm hash/HTTP/auth/history batch; rollback flow nếu không đạt; browser/manual handoff riêng. Chưa làm trong Review này."
+  },
+  "reproduction": {
+    "scripts": {
+      "integrity.py": {
+        "sha256": "77fba39f0cc4a1f50ad5261a79803761122c7a79a7320ac2ceef00f47b227816",
+        "source": "import pathlib,json,hashlib,os,shutil,subprocess\ns=pathlib.Path(__file__).parent;root=pathlib.Path((s/'workspace.txt').read_text());r2=root/'work/ui-datefix-20261115-r2';r1=root/'work/ui-datefix-20261115';base=root/'work/telegram-cmd-20261027/flows-telegram.json'\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef entries(p):\n text=p.read_text();dec=json.JSONDecoder();i=0\n while text[i].isspace():i+=1\n assert text[i]=='[';i+=1;out=[]\n while True:\n  while text[i].isspace() or text[i]==',':i+=1\n  if text[i]==']':break\n  obj,end=dec.raw_decode(text,i);raw=text[i:end].encode();out.append((obj,raw));i=end\n return out\ndef compare(a,b):\n ea,eb=entries(a),entries(b);aa={n['id']:(n,raw) for n,raw in ea};bb={n['id']:(n,raw) for n,raw in eb};assert len(aa)==len(ea);assert len(bb)==len(eb)\n changed=[k for k in aa if k in bb and aa[k][1]!=bb[k][1]]\n fields={k:[f for f in set(aa[k][0])|set(bb[k][0]) if aa[k][0].get(f)!=bb[k][0].get(f)] for k in changed}\n return {'changed_raw':changed,'changed_fields':fields,'added':[k for k in bb if k not in aa],'removed':[k for k in aa if k not in bb],'order_preserved':list(aa)==[k for k in bb if k in aa],'unchanged_count':sum(k in bb and aa[k][1]==bb[k][1] for k in aa),'nodes':[{'id':k,'before_sha256':hashlib.sha256(aa[k][1]).hexdigest() if k in aa else None,'after_sha256':hashlib.sha256(bb[k][1]).hexdigest()} for k in bb]}\nmanifest=[]\nfor line in (r2/'DATEFIX_R2_MANIFEST.sha256').read_text().splitlines():\n expected,rel=line.split(None,1);actual=sha(r2/rel);assert actual==expected;manifest.append({'path':rel,'expected':expected,'actual':actual,'pass':True})\nassert sha(r2/'flows-datefix-r2.json')=='6ba212c403125ff8e2ab1b7f2e3c85711ba9547a44476a2d1e84ba9215d01271'\nassert sha(r1/'flows-datefix.json')=='599cb27827723ffe5e2dc8dedf209691adad14fece0577e195ff5ef21cad9211'\nassert sha(base)=='9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2'\nassert (r2/'source-flow.json').read_bytes()==base.read_bytes()\na=compare(r1/'flows-datefix.json',r2/'flows-datefix-r2.json');b=compare(base,r2/'flows-datefix-r2.json')\nassert set(a['changed_raw'])=={'text-event','text-status'} and not a['added'] and not a['removed'];assert all(v==['format'] for v in a['changed_fields'].values())\nassert set(b['changed_raw'])=={'text-event','text-status','fn-resolve-options'} and set(b['added'])=={'inject-hist-vn-today','fn-hist-vn-today'} and not b['removed'];assert b['unchanged_count']==139\nbuild=s/'build-copy';(build/'telegram-cmd-20261027').mkdir(parents=True);(build/'ui-datefix-20261115-r2').mkdir();shutil.copy2(base,build/'telegram-cmd-20261027/flows-telegram.json');shutil.copy2(r2/'build-datefix-r2.mjs',build/'ui-datefix-20261115-r2/build-datefix-r2.mjs')\nbuilds=[]\nfor i in range(2):\n p=subprocess.run(['node',str(build/'ui-datefix-20261115-r2/build-datefix-r2.mjs')],capture_output=True,text=True);h=sha(build/'ui-datefix-20261115-r2/flows-datefix-r2.json');assert p.returncode==0 and h==sha(r2/'flows-datefix-r2.json');assert sha(build/'ui-datefix-20261115-r2/source-flow.json')==sha(base);builds.append({'run':i+1,'exit':p.returncode,'sha256':h,'stdout':p.stdout})\nsuites={}\nfor name,p in [('r2',r2/'tests/datefix-r2.mjs'),('r1',r1/'tests/datefix.mjs')]:\n x=subprocess.run(['node',str(p)],capture_output=True,text=True);assert x.returncode==0;suites[name]={'exit':x.returncode,'stdout':x.stdout,'stderr':x.stderr,'matches_implement_stdout':x.stdout==(p.parent.parent/'evidence/tests.stdout.txt').read_text()}\nmutations={}\nfor name in ['revert_F1','js_only_optional_chaining']:\n d=s/name;rr=d/'ui-datefix-20261115-r2';(rr/'tests').mkdir(parents=True);(d/'ui-datefix-20261115').mkdir();shutil.copy2(r2/'tests/datefix-r2.mjs',rr/'tests/datefix-r2.mjs');shutil.copy2(r2/'source-flow.json',rr/'source-flow.json');shutil.copy2(r1/'flows-datefix.json',d/'ui-datefix-20261115/flows-datefix.json');f=json.loads((r2/'flows-datefix-r2.json').read_text());one={n['id']:n for n in json.loads((r1/'flows-datefix.json').read_text())}\n for n in f:\n  if n['id'] in ['text-event','text-status']:\n   n['format']=one[n['id']]['format'] if name=='revert_F1' else n['format'].replace('msg.payload &&','msg?.payload &&',1)\n (rr/'flows-datefix-r2.json').write_text(json.dumps(f,ensure_ascii=False,indent=2)+'\\n');x=subprocess.run(['node',str(rr/'tests/datefix-r2.mjs')],capture_output=True,text=True);mutations[name]={'exit':x.returncode,'stdout':x.stdout,'stderr':x.stderr}\n assert (x.returncode!=0 if name=='revert_F1' else x.returncode==0)\nresult={'manifest_sha256':sha(r2/'DATEFIX_R2_MANIFEST.sha256'),'manifest':manifest,'base':{'path':str(base.relative_to(root)),'sha256':sha(base),'nodes':len(entries(base))},'r1':{'sha256':sha(r1/'flows-datefix.json'),'nodes':144},'r2':{'sha256':sha(r2/'flows-datefix-r2.json'),'nodes':len(entries(r2/'flows-datefix-r2.json')),'unique_ids':144},'source_equals_base':True,'r2_vs_r1':a,'r2_vs_base':b,'builds':builds,'suites':suites,'mutations':mutations}\n(s/'integrity-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps({k:result[k] for k in ['manifest_sha256','base','r1','r2','builds']},ensure_ascii=False,indent=2));print('delta',a['changed_fields'],b['changed_fields']);print('mutations',[(k,v['exit'],v['stdout'].splitlines()[-1]) for k,v in mutations.items()])\n"
+      },
+      "load-angular.cjs": {
+        "sha256": "0b88c978fade55467f532d895ee90570d2943b1a8c01ca096f1309e36cbf623b",
+        "source": "const fs=require('node:fs'), vm=require('node:vm');\nfunction loadAngular(csp=false){\n const noop=()=>{};\n function element(name){const e={nodeName:name.toUpperCase(),nodeType:1,style:{},childNodes:[],appendChild:noop,removeChild:noop,addEventListener:noop,removeEventListener:noop,getAttribute:()=>null,setAttribute(k,v){this[k]=v;if(k==='href'){const u=new URL(v,'http://offline.invalid/');for(const p of ['href','protocol','host','search','hash','hostname','port','pathname'])this[p]=u[p];}},querySelector:()=>null,querySelectorAll:()=>[]};return e;}\n const doc={nodeType:9,readyState:'loading',createElement:element,querySelector:q=>q.includes('ng-csp')?{getAttribute:()=>csp?'no-unsafe-eval;no-inline-style':'no-inline-style'}:null,querySelectorAll:()=>[],addEventListener:noop,removeEventListener:noop,getElementsByTagName:()=>[]};doc.documentElement=element('html');doc.head=element('head');doc.body=element('body');\n const win={document:doc,location:{href:'http://offline.invalid/'},Node:function(){},addEventListener:noop,removeEventListener:noop,setTimeout:noop,clearTimeout:noop,console};win.Node.prototype.contains=noop;win.window=win;doc.defaultView=win;\n vm.runInNewContext(fs.readFileSync(__dirname+'/angular.min.js','utf8'),{window:win,document:doc,console,URL,setTimeout:noop,clearTimeout:noop},{filename:'dashboard-bundled-angular-1.8.3.js'});\n const inj=win.angular.injector(['ng',function($provide){$provide.value('$rootElement',win.angular.element(doc));}]);\n return {angular:win.angular,parse:inj.get('$parse'),interpolate:inj.get('$interpolate')};\n}\nmodule.exports=loadAngular;\nif(require.main===module){for(const csp of [false,true]){const a=loadAngular(csp);console.log(a.angular.version.full,csp,a.parse('true ? 0 : 1')({}),a.interpolate('{{x}}')({x:'—'}));}}\n"
+      },
+      "angular-review.cjs": {
+        "sha256": "4130894822cd92f8f5e531cade54f441db8f10b56cb183712a745b45aaf2c6be",
+        "source": "const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),load=require('./load-angular.cjs'),crypto=require('node:crypto');\nconst root=fs.readFileSync(__dirname+'/workspace.txt','utf8'),candidate=JSON.parse(fs.readFileSync(root+'/work/ui-datefix-20261115-r2/flows-datefix-r2.json')),by=Object.fromEntries(candidate.map(n=>[n.id,n]));\nconst ui=fs.readFileSync(__dirname+'/ui.js','utf8'),text=fs.readFileSync(__dirname+'/ui_text.js','utf8'),app=fs.readFileSync(__dirname+'/app.min.js','utf8');\nconst add=ui.slice(ui.indexOf('function add(opt) {'),ui.indexOf('//from: https://stackoverflow.com/a/28592528/3016654'));\nconst controller=app.slice(app.indexOf('angular.module(\"ui\").controller(\"uiComponentController\"'),app.indexOf('angular.module(\"ui\").directive(\"uiGauge\"'));\nlet ctor;vm.runInNewContext(controller,{angular:{module:n=>({controller:(n,x)=>{ctor=x.at(-1)}})}});assert.equal(typeof ctor,'function');\nfunction harness(id){const emits=[],listeners={},controls=[];const scope={Buffer,Date,clearTimeout:()=>{},setTimeout:()=>0,removeStateTimers:{},currentValues:{},replayMessages:{},settings:{readOnly:false},updateValueEventName:'update-value',removeStateTimeout:0,noConvert:x=>x,beforeEmit:(msg,value)=>({value}),beforeSend:()=>{},addControl:(t,g,c)=>{controls.push(c);return ()=>{}},emitSocket:(name,msg)=>emits.push(JSON.parse(JSON.stringify(msg))),io:{emit:()=>{}},ev:{on:()=>{},removeListener:()=>{}}};vm.createContext(scope);vm.runInContext(add,scope);const types={};const RED={nodes:{createNode(node,c){node.id=c.id;node._wireCount=0;node.on=(event,fn)=>listeners[event]=fn;},getNode:k=>({config:{tab:'mytab',width:12}}),registerType:(type,c)=>types[type]=c}};const module={exports:{}};vm.runInNewContext(text,{module,Buffer,require:n=>{assert.equal(n,'../ui');return ()=>({add:scope.add});}});module.exports(RED);new types.ui_text(by[id]);return {emits,controls,input:msg=>listeners.input(msg)};}\nconst cases=[\n ['text-event','absent payload',{},'Chưa có dữ liệu'],\n ['text-status','absent payload',{},'Chưa có dữ liệu'],\n ['text-event','null payload',{payload:null},'Chưa có dữ liệu'],\n ['text-status','null payload',{payload:null},'Chưa có dữ liệu'],\n ['text-event','primary undefined',{payload:{}},'Chưa có dữ liệu'],\n ['text-status','primary undefined',{payload:{}},'Chưa có dữ liệu'],\n ['text-event','primary null',{payload:{event:null,levelPct:9}},'Chưa có dữ liệu'],\n ['text-status','primary null',{payload:{state:null,uptimeS:9,msgSeq:1}},'Chưa có dữ liệu'],\n ['text-event','sensor_fault null level',{payload:{event:'sensor_fault',levelPct:null}},'sensor_fault (lvl —)'],\n ['text-event','zero level',{payload:{event:'feed',levelPct:0}},'feed (lvl 0)'],\n ['text-event','undefined level',{payload:{event:'feed'}},'feed (lvl —)'],\n ['text-status','offline only',{payload:{state:'offline'}},'offline (uptime —s, seq —)'],\n ['text-status','zero metadata',{payload:{state:'online',uptimeS:0,msgSeq:0}},'online (uptime 0s, seq 0)'],\n ['text-status','uptime only zero',{payload:{state:'online',uptimeS:0}},'online (uptime 0s, seq —)'],\n ['text-status','seq only zero',{payload:{state:'online',msgSeq:0}},'online (uptime —s, seq 0)'],\n ['text-status','seq only nonzero',{payload:{state:'online',msgSeq:4}},'online (uptime —s, seq 4)'],\n ['text-status','null metadata',{payload:{state:'offline',uptimeS:null,msgSeq:null}},'offline (uptime —s, seq —)'],\n ['text-event','empty primary',{payload:{event:'',levelPct:0}},'Chưa có dữ liệu'],\n ['text-status','empty primary',{payload:{state:'',uptimeS:0,msgSeq:0}},'Chưa có dữ liệu'],\n ['text-event','empty secondary',{payload:{event:'sensor_fault',levelPct:''}},'sensor_fault (lvl —)'],\n ['text-status','empty secondaries',{payload:{state:'offline',uptimeS:'',msgSeq:''}},'offline (uptime —s, seq —)'],\n ['text-status','empty uptime zero seq',{payload:{state:'offline',uptimeS:'',msgSeq:0}},'offline (uptime —s, seq 0)'],\n ['text-event','literal unicode payload',{payload:{event:'lỗi_cảm_biến',levelPct:null}},'lỗi_cảm_biến (lvl —)'],\n];\nconst checks=[];let optional;const initial=[];\nfor(const csp of [false,true]){const a=load(csp);for(const id of ['text-event','text-status']){const parsed=a.parse(by[id].format.slice(2,-2))({});const interpolated=a.interpolate(by[id].format)({});assert.equal(parsed,'Chưa có dữ liệu');assert.equal(interpolated,'Chưa có dữ liệu');initial.push({id,csp,msg:'absent from scope',actual:interpolated,pass:true});}for(const [id,name,msg,expected]of cases){const parsed=a.parse(by[id].format.slice(2,-2));assert.equal(parsed({msg}),expected);const interp=a.interpolate(by[id].format);assert.equal(interp({msg}),expected);const h=harness(id);h.input(structuredClone(msg));assert.equal(h.emits.length,1);const wire=JSON.parse(JSON.stringify(h.emits[0]));if(msg.payload&&typeof msg.payload==='object'){assert.deepEqual(wire.msg.payload,msg.payload);assert.equal(wire.value,'[object Object]');}const item={...h.controls[0],...wire};const ctrl={item};ctor.call(ctrl,{}, {emit:()=>{}},a.interpolate,()=>{});ctrl.$onInit();assert.equal(item.getText(),expected);checks.push({id,name,csp,parse:expected,interpolation:expected,wire,controllerText:item.getText(),pass:true});}\n // Real parser rejects the JS-only mutation which the Implement suite accepts.\n const f=JSON.parse(fs.readFileSync(__dirname+'/js_only_optional_chaining/ui-datefix-20261115-r2/flows-datefix-r2.json')).find(n=>n.id==='text-event').format;let error;try{a.parse(f.slice(2,-2));}catch(e){error=e.message;}assert.ok(error?.includes('$parse:syntax'));optional={rejected:true,error};\n}\n// After a previous object, an absent/null payload follows ui_text's oldValue fallback.\nconst a=load(),sequence=[];for(const id of ['text-event','text-status']){const h=harness(id);for(const msg of [{payload:id==='text-event'?{event:'sensor_fault',levelPct:null}:{state:'offline'}},{},{payload:null}]){h.input(structuredClone(msg));const wire=h.emits.at(-1),actual=a.interpolate(by[id].format)({...h.controls[0],...wire});sequence.push({id,input:msg,wire,actual});}assert.equal(sequence.at(-1).actual,'Chưa có dữ liệu');}\nconst sources=['ui.js','ui_text.js','app.min.js','angular.min.js'].map(path=>({path,sha256:crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/'+path)).digest('hex')}));\nconst result={dashboardVersion:JSON.parse(fs.readFileSync(__dirname+'/package.json')).version,angularVersion:a.angular.version.full,method:'Execute unmodified AngularJS 1.8.3 core extracted from cached dashboard dist, with minimal inert DOM, $parse and $interpolate in generated-code and CSP-interpreter modes. Execute exact ui_text, ui.add and uiComponentController sources with RED/socket stubs; no server/browser/network.',caseCount:cases.length,modes:2,totalChecks:checks.length,checks,initial,sequence,optionalChainingMutation:optional,sources};fs.writeFileSync(__dirname+'/angular-result.json',JSON.stringify(result,null,2));console.log(JSON.stringify({dashboardVersion:result.dashboardVersion,angularVersion:result.angularVersion,caseCount:result.caseCount,totalChecks:checks.length,pass:true,optionalChainingRejected:optional.rejected,objectPayloadPreserved:true}));\n"
+      },
+      "date-regression.mjs": {
+        "sha256": "607ab3e1b3931ba747590ec510b63669f0d63ec6fd1e409ebee12c0fcd0575ca",
+        "source": "import fs from 'node:fs';\nimport {createRequire} from 'node:module';\nconst require=createRequire(import.meta.url);\nconst angular=require('./load-angular.cjs')();\nimport vm from 'node:vm';\nimport assert from 'node:assert/strict';\nimport {createHash} from 'node:crypto';\nconst root='/Users/khoado/Documents/ChatGPT/IoT_MyPet';\nconst scratch='/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T/mypet-datefix-r2-review-p4zfmcle';\nconst flow=JSON.parse(fs.readFileSync(root+'/work/ui-datefix-20261115-r2/flows-datefix-r2.json'));\nconst by=Object.fromEntries(flow.map(n=>[n.id,n]));\nconst checks=[], observations={};\nfunction check(name,fn){fn();checks.push({name,pass:true});}\nfunction call(id,instant,state={},msg={}){\n const now=typeof instant==='number'?instant:Date.parse(instant), sent=[], scheduled=[];\n class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}\n const scope={Date:Clock,flow:{get:k=>state[k],set:(k,v)=>state[k]=v},msg,node:{send:x=>sent.push(x),log:()=>{},warn:()=>{}},setTimeout:(fn,delay)=>scheduled.push({fn,delay})};\n const result=vm.runInNewContext('(function(){'+by[id].func+'\\n})()',scope);\n for(const x of scheduled)x.fn();\n return {result,sent,delays:scheduled.map(x=>x.delay),state};\n}\nfunction render(id,payload){return angular.interpolate(by[id].format)({msg:{payload}});}\nconst uiSource=fs.readFileSync(scratch+'/ui.js','utf8');\nconst pickerSource=fs.readFileSync(scratch+'/ui_date_picker.js','utf8');\nconst uiAddSource=uiSource.slice(uiSource.indexOf('function add(opt) {'),uiSource.indexOf('//from: https://stackoverflow.com/a/28592528/3016654'));\nassert.ok(uiAddSource.endsWith('\\n\\n'));\nfunction pickerHarness(state,instant){\n const emits=[],outputs=[],controls=[],listeners={};\n const scope={Buffer,Date,clearTimeout:()=>{},setTimeout:()=>0,removeStateTimers:{},currentValues:{},replayMessages:{},settings:{readOnly:false},updateValueEventName:'update-value',removeStateTimeout:0,noConvert:x=>x,beforeEmit:(msg,value)=>({value}),beforeSend:()=>{},addControl:(tab,group,control)=>{controls.push(control);return ()=>{}},emitSocket:(name,msg)=>emits.push({name,msg}),io:{emit:(name,msg)=>emits.push({name,msg})},ev:{on:()=>{},removeListener:()=>{}}};\n vm.createContext(scope);vm.runInContext(uiAddSource,scope);\n const types={};\n const RED={nodes:{createNode(node,config){node.id=config.id;node._wireCount=1;node.on=(name,fn)=>{(listeners[node.id+':'+name]??=[]).push(fn);};node.send=msg=>{outputs.push({id:node.id,msg});call('fn-hist-setrange',instant,state,msg);};},getNode(id){if(id==='hist-db-group')return {config:{tab:'mytab',width:12}};if(id==='mytab')return {config:{}};},registerType:(type,ctor)=>types[type]=ctor},util:{evaluateNodeProperty:value=>value}};\n const module={exports:{}};\n vm.runInNewContext(pickerSource,{module,Date,require(name){assert.equal(name,'../ui');return ()=>({add:scope.add});}});\n module.exports(RED);\n for(const id of ['ui-hist-from','ui-hist-to'])new types.ui_date_picker(by[id]);\n function deliver(result){if(!result)return;result.forEach((msg,i)=>{if(!msg)return;for(const fn of listeners[['ui-hist-from','ui-hist-to'][i]+':input'])fn(msg);});}\n return {emits,outputs,controls,deliver};\n}\nconst clocks=[\n ['00:00:01','2026-11-14T17:00:01Z','2026-11-15'],\n ['06:59:59','2026-11-14T23:59:59Z','2026-11-15'],\n ['07:00:00','2026-11-15T00:00:00Z','2026-11-15'],\n ['23:59:59','2026-11-15T16:59:59Z','2026-11-15'],\n ['month end','2026-11-30T16:59:59Z','2026-11-30'],\n ['month start','2026-11-30T17:00:01Z','2026-12-01'],\n ['year end','2026-12-31T16:59:59Z','2026-12-31'],\n ['year start','2026-12-31T17:00:01Z','2027-01-01'],\n ['leap day','2028-02-28T17:00:01Z','2028-02-29'],\n ['after leap day','2028-02-29T17:00:01Z','2028-03-01']];\nobservations.dates=[];\nfor(const [label,instant,day]of clocks)check('VN day through real picker source and range query: '+label,()=>{\n const state={},h=pickerHarness(state,instant),x=call('fn-hist-vn-today',instant,state);h.deliver(x.result);\n const value=Date.parse(day+'T05:00:00Z');assert.equal(state.histFrom,value);assert.equal(state.histTo,value);\n assert.equal(h.outputs.length,2);assert.equal(state.histBatch,undefined);assert.equal(state.histRangeActive,undefined);\n const q=call('fn-hist-range-query',instant,state);assert.equal(q.sent.length,5);\n assert.equal(state.histBatch.startUtc,Date.parse(day+'T00:00:00+07:00'));assert.equal(state.histBatch.endUtc,state.histBatch.startUtc+86400000);\n observations.dates.push({label,instant,day,pickerValue:value,queryStartUtc:state.histBatch.startUtc,queryEndUtc:state.histBatch.endUtc});\n});\ncheck('passthrough stores both dates without executing a query',()=>{\n const state={},instant='2026-11-14T17:00:01Z',h=pickerHarness(state,instant);h.deliver(call('fn-hist-vn-today',instant,state).result);\n assert.equal(h.outputs.length,2);assert.equal(state.histBatch,undefined);assert.equal(state.histBatchSeq,undefined);\n observations.passthrough={setrangeCalls:h.outputs.length,queryCalls:0,batchCreated:false,topics:h.outputs.map(x=>x.msg.topic)};\n});\ncheck('active flag directly protects dates at midnight',()=>{\n const state={histRangeActive:true,histFrom:'2026-10-27',histTo:'2026-10-28'};const before=JSON.stringify(state);\n assert.equal(call('fn-hist-vn-today','2026-11-14T17:00:00Z',state).result,null);assert.equal(JSON.stringify(state),before);\n});\ncheck('startup query remains seven days despite today picker defaults',()=>{\n const state={};call('fn-hist-vn-today','2026-11-14T17:00:01Z',state);const q=call('fn-hist-query','2026-11-14T17:00:02Z',state);\n assert.equal(state.histRangeActive,false);assert.equal(state.histBatch.mode,'default');assert.equal(q.sent.length,5);\n assert.equal(state.histBatch.startUtc,Date.parse('2026-11-09T00:00:00+07:00'));\n observations.startup={pickerVnDay:'2026-11-15',queryMode:state.histBatch.mode,queryStartUtc:state.histBatch.startUtc,queryEndUtc:state.histBatch.endUtc};\n});\ncheck('30-second tick clears range protection, midnight then overwrites stored selection',()=>{\n const state={histFrom:'2026-10-27',histTo:'2026-10-28'};call('fn-hist-range-query','2026-11-14T16:59:20Z',state);const applied=JSON.parse(JSON.stringify(state));\n call('fn-hist-query','2026-11-14T16:59:50Z',state);const tick=JSON.parse(JSON.stringify(state));\n const h=pickerHarness(state,'2026-11-14T17:00:00Z');h.deliver(call('fn-hist-vn-today','2026-11-14T17:00:00Z',state).result);\n assert.equal(applied.histRangeActive,true);assert.equal(tick.histRangeActive,false);assert.equal(state.histFrom,Date.parse('2026-11-15T05:00:00Z'));assert.equal(h.outputs.length,2);\n assert.equal(state.histBatch.id,tick.histBatch.id);assert.equal(state.histBatch.endUtc,tick.histBatch.endUtc);\n observations.midnightAfterTick={applied:{active:applied.histRangeActive,from:applied.histFrom,to:applied.histTo,batchId:applied.histBatch.id},afterTick:{active:tick.histRangeActive,from:tick.histFrom,to:tick.histTo,batchId:tick.histBatch.id,mode:tick.histBatch.mode,endUtc:tick.histBatch.endUtc},afterMidnight:{active:state.histRangeActive,from:state.histFrom,to:state.histTo,batchId:state.histBatch.id,mode:state.histBatch.mode,endUtc:state.histBatch.endUtc,queryTriggered:false}};\n});\ncheck('editing without apply does not protect dates from midnight defaults',()=>{\n const state={};call('fn-hist-setrange','2026-11-14T16:59:59Z',state,{topic:'hist-from',payload:'2026-10-27'});call('fn-hist-vn-today','2026-11-14T17:00:00Z',state);assert.equal(state.histFrom,Date.parse('2026-11-15T05:00:00Z'));\n});\ncheck('late batch is dropped and only current complete batch is rendered',()=>{\n const state={histFrom:'2026-10-27',histTo:'2026-10-27'};const old=call('fn-hist-range-query','2026-11-14T16:59:20Z',state);call('fn-hist-query','2026-11-14T16:59:50Z',state);\n const before=JSON.stringify(state.histBatch);const first=old.sent[0][0];assert.equal(call('fn-hist-ui-result','2026-11-14T16:59:51Z',state,{type:'result',action:'query',requestId:first.requestId,ok:true,result:{rows:[]}}).result,null);assert.equal(JSON.stringify(state.histBatch),before);\n const current=state.histBatch.id;let last;\n for(const [i,kind]of ['daily','range','hourly','unknown','rows'].entries()){\n  last=call('fn-hist-ui-result','2026-11-14T16:59:52Z',state,{type:'result',action:'query',requestId:`ui-b${current}-${kind}-test`,ok:true,result:{rows:[]}});\n  if(i<4)assert.equal(last.result,null);\n }\n assert.equal(state.histBatch.complete,true);assert.equal(last.result.length,7);\n assert.equal(call('fn-hist-ui-result','2026-11-14T16:59:53Z',state,{type:'result',action:'query',requestId:`ui-b${current}-rows-test`,ok:true,result:{rows:[]}}).result,null);\n observations.lateBatch={oldBatchDropped:true,partialBatchesRender:false,completeBatchOutputs:last.result.length,duplicateDropped:true};\n});\ncheck('text absence and numeric zero render distinctly',()=>{\n assert.equal(render('text-event',undefined),'Chưa có dữ liệu');assert.equal(render('text-event',{event:'low_food_enter',levelPct:0}),'low_food_enter (lvl 0)');assert.equal(render('text-status',{state:'online',uptimeS:0,msgSeq:0}),'online (uptime 0s, seq 0)');\n});\ncheck('F1 corrected event and status survive consumer functions and real Angular interpolation',()=>{\n const e=call('fn-event',0,{},{payload:{event:'sensor_fault',levelPct:null,msgSeq:1}}).result[0];\n const s=call('fn-status',0,{},{payload:{state:'offline'}}).result;\n observations.hiddenRealValues={sensorFault:{input:e.payload,actual:render('text-event',e.payload)},partialStatus:{input:s.payload,actual:render('text-status',s.payload)}};\n assert.equal(observations.hiddenRealValues.sensorFault.actual,'sensor_fault (lvl —)');assert.equal(observations.hiddenRealValues.partialStatus.actual,'offline (uptime —s, seq —)');\n});\ncheck('retained status is still blocked by unchanged function',()=>{\n const state={};assert.equal(call('fn-status',0,state,{retain:true,payload:{state:'online',uptimeS:1,msgSeq:1}}).result,null);assert.equal(state.statusStale,true);assert.equal(state.deviceOnline,false);assert.equal(state.lastStatus,undefined);\n});\ncheck('resolve options preserve exact ids and sort while changing only label copy',()=>{\n const state={pending:{older:{status:'timeout',ts:1000},newer:{status:'timeout',ts:2000},done:{status:'completed',ts:1000}},lastResolve:'resolved older'};\n const r=call('fn-resolve-options',10000,state).result;assert.deepEqual(Array.from(r.options,x=>x.value),['older','newer']);assert.ok(r.payload.startsWith('resolved older | Chưa rõ kết quả: '));\n observations.resolveOptions=JSON.parse(JSON.stringify(r.options));\n});\ncheck('timezone counterexample: west coast browser shows previous day',()=>{\n const value=Date.parse('2026-11-15T05:00:00Z');const zones=['Asia/Ho_Chi_Minh','UTC','Europe/Berlin','America/New_York','America/Los_Angeles','Pacific/Honolulu','Pacific/Kiritimati'];\n observations.browserDates=zones.map(timeZone=>({timeZone,day:new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value))}));\n assert.equal(observations.browserDates.find(x=>x.timeZone==='America/Los_Angeles').day,'2026-11-14');\n});\nconst requirements=[\n {id:'documented-active-flag-guard',pass:checks.some(x=>x.name==='active flag directly protects dates at midnight'&&x.pass),reason:'Literal active=true guard works. Persistence across the inherited 30-second reset is a separately reported integration limitation.'},\n {id:'do-not-hide-real-event-when-level-missing',pass:observations.hiddenRealValues.sensorFault.actual.includes('sensor_fault'),reason:'sensor_fault survives null secondary level.'},\n {id:'do-not-hide-real-status-when-metadata-missing',pass:observations.hiddenRealValues.partialStatus.actual.includes('offline'),reason:'offline state survives absent metadata.'}\n];\nconsole.log(JSON.stringify({harness:'VM execution of candidate functions and cached dashboard 3.6.6 picker + exact ui.add source; socket and RED services stubbed, no server started',checks,totals:{reproductionChecksPassed:checks.length,reproductionChecksFailed:0,requirementsPassed:requirements.filter(x=>x.pass).length,requirementsFailed:requirements.filter(x=>!x.pass).length},requirements,observations,sources:[{path:'cached node-red-dashboard@3.6.6/package/ui.js',sha256:createHash('sha256').update(uiSource).digest('hex')},{path:'cached node-red-dashboard@3.6.6/package/nodes/ui_date_picker.js',sha256:createHash('sha256').update(pickerSource).digest('hex')}]},null,2));\n"
+      }
+    },
+    "harness_origin": "date-regression.mjs adapted from round-1 recorded harness after source inspection; integrity.py and angular-review.cjs independently written for R2.",
+    "offline_setup": "Đọc cache key/blob trong dashboard_cache; xác minh SHA512; trích package/package.json, package/ui.js, package/nodes/ui_text.js, package/nodes/ui_date_picker.js, package/dist/js/app.min.js sang scratch. Trích Angular core từ marker /* newline AngularJS v1.8.3 tới //# sourceMappingURL=angular.min.js.map. Tạo workspace.txt chứa root workspace. Chạy integrity.py trên scratch sạch, load-angular.cjs, angular-review.cjs, date-regression.mjs. Tất cả file sinh dưới scratch; tests gốc chỉ đọc flow."
+  }
+}

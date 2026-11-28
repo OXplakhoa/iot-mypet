@@ -1,0 +1,21 @@
+PASS candidate has inbound nodes and menu
+PASS poll URL uses env token and offset, no token in flow
+PASS missing token stops poll/menu silently
+PASS poll is gated during 409/429 backoff (no HTTP attempt)
+PASS expired backoff clears stale error and resumes poll
+PASS http getUpdates has explicit reqTimeout
+PASS allowlist miss is silent
+PASS dedupe by update_id
+PASS /status online
+PASS /status offline
+PASS /status missing data
+PASS /status clamps future status age to 0 in text
+PASS /feed creates marker; reply includes request id
+PASS blocked reason keeps telegram and reply node emits it
+PASS rate limit 15s per chat
+PASS /help, /id, unknown command
+PASS malformed update ignored
+PASS 409/429 backoff no reply
+PASS setMyCommands payload
+PASS stub HTTP send path records body
+{"status":"PASS","checks":20,"stub_requests":1}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port B — sample ledger (test data)</title>
+<style>
+:root{--ink:#18364b;--muted:#526b7c;--line:#dce6ed;--bg:#f2f6fa;--card:#fff;--teal:#087f8c;--warn:#985e0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",sans-serif;padding:24px}
+.wrap{max-width:980px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+h1{font:650 24px Georgia,serif;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:9px 8px}
+td{padding:12px 8px;border-bottom:1px solid #eef3f6;vertical-align:top}.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3f7;color:#37566c;font-size:12px}
+.chip.manual{background:#e3f4ee;color:#17624b}.chip.schedule{background:#e8eefc;color:#294d8f}.chip.unknown{background:#fff2db;color:var(--warn)}
+.gram.missing{color:var(--warn)}.note{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:650px){thead{display:none}tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:8px}td{display:flex;justify-content:space-between;border:0;padding:5px 4px}td:before{content:attr(data-label);color:var(--muted);font-size:12px}}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<h1>Lịch sử cân — từng cữ</h1>
+<p class="sub">Sample/test data only · Port B candidate · không phải production</p>
+<table>
+<caption style="position:absolute;left:-9999px">Sample ledger: thời gian, nguồn, trạng thái, gram, ghi chú</caption>
+<thead><tr><th>Thời gian</th><th>Nguồn</th><th>Trạng thái</th><th class="num">Gram đo</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td data-label="Thời gian">27/10 · 12:39</td><td data-label="Nguồn"><span class="chip manual">Thủ công</span></td><td data-label="Trạng thái">completed</td><td data-label="Gram đo" class="num gram missing">—</td><td data-label="Ghi chú">Thiếu số đo · not_reported</td></tr>
+<tr><td data-label="Thời gian">27/10 · 12:37</td><td data-label="Nguồn"><span class="chip schedule">Theo lịch</span></td><td data-label="Trạng thái">rejected</td><td data-label="Gram đo" class="num gram missing">—</td><td data-label="Ghi chú">expired · ACK muộn 0</td></tr>
+<tr><td data-label="Thời gian">27/10 · 12:36</td><td data-label="Nguồn"><span class="chip unknown">Không rõ</span></td><td data-label="Trạng thái">completed</td><td data-label="Gram đo" class="num">12,5 g</td><td data-label="Ghi chú">test fixture only</td></tr>
+<tr><td data-label="Thời gian">27/10 · 12:34</td><td data-label="Nguồn"><span class="chip unknown">Không rõ</span></td><td data-label="Trạng thái">completed</td><td data-label="Gram đo" class="num gram missing">—</td><td data-label="Ghi chú">legacy NULL source · thiếu số đo</td></tr>
+</tbody></table>
+<p class="note">Range half-open [start,end); NULL event không thuộc khoảng. NULL gram luôn là “—”, không phải 0 g.</p>
+</section></main></body></html>

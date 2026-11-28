@@ -1,0 +1,7 @@
+T2-01: d=5cm -> levelPct=100.0 | lowFood_enter(<20)=False | block_feed(<=5)=False
+T2-02: d=15cm -> levelPct=50.0 | lowFood_enter(<20)=False | block_feed(<=5)=False
+T2-03: d=22cm -> levelPct=15.0 | lowFood_enter(<20)=True | block_feed(<=5)=False
+T2-04: d=24cm -> levelPct=5.0 | lowFood_enter(<20)=True | block_feed(<=5)=True
+T2-06: d=15cm -> levelPct=50.0 | lowFood_enter(<20)=False | block_feed(<=5)=False
+T2-05: forceSensorFault -> readDistance()=false -> sensorValid=false -> state=FAULT (nếu không FEEDING), LED GPIO2 ON — khớp code updateSensor/updateIndicators
+T2-07: debounce 35ms + phát hiện sườn stableButton==LOW một lần/nhấn -> một chu kỳ — khớp code updateButton

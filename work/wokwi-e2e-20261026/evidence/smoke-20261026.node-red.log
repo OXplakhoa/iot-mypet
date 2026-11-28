@@ -1,0 +1,31 @@
+26 Oct 22:50:24 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Oct 22:50:24 - [info] Node-RED version: v5.0.8
+26 Oct 22:50:24 - [info] Node.js  version: v26.7.0
+26 Oct 22:50:24 - [info] Darwin 25.4.0 arm64 LE
+26 Oct 22:50:24 - [info] Loading palette nodes
+26 Oct 22:50:24 - [info] Dashboard version 3.6.6 started at /ui
+26 Oct 22:50:24 - [info] Settings file  : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvpfnuhn-a84b99/userDir/settings.js
+26 Oct 22:50:24 - [info] Context store  : 'default' [module=memory]
+26 Oct 22:50:24 - [info] User directory : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvpfnuhn-a84b99/userDir
+26 Oct 22:50:24 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Oct 22:50:24 - [info] Flows file     : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvpfnuhn-a84b99/userDir/flows.json
+26 Oct 22:50:24 - [warn] Encrypted credentials not found
+26 Oct 22:50:24 - [info] Starting flows
+26 Oct 22:50:24 - [info] Started flows
+26 Oct 22:50:24 - [info] Server now running at http://127.0.0.1:52303/
+26 Oct 22:50:25 - [info] Stopping flows
+26 Oct 22:50:25 - [info] Stopped flows
+26 Oct 22:50:25 - [info] Updated flows
+26 Oct 22:50:25 - [info] Starting flows
+26 Oct 22:50:25 - [info] Started flows
+26 Oct 22:50:25 - [error] [sqlitedb:history-db] failed to open /data/mypet/history.sqlite
+26 Oct 22:50:25 - [info] Stopping flows
+26 Oct 22:50:25 - [info] [mqtt-broker:stage testbed broker] Connected to broker: mypet-stage-nr-mvpfnuhn-a84b99@mqtts://localhost:8883
+26 Oct 22:50:25 - [info] [mqtt-broker:stage testbed broker] Disconnected from broker: mypet-stage-nr-mvpfnuhn-a84b99@mqtts://localhost:8883
+26 Oct 22:50:25 - [info] Stopped flows
+
+[child exit code=0 signal=null]

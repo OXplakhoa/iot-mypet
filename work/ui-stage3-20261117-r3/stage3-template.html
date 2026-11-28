@@ -1,0 +1,102 @@
+<div class="s3"><div class="page">
+  <header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span>MyPet</div><div class="chip" role="status" ng-attr-data-s="{{s3.ui.online ? 'on' : 'off'}}"><i></i><b>{{s3.ui.online ? 'Đã kết nối' : 'Mất kết nối'}}</b><span>{{s3.ui.online ? s3.ui.ageText : ''}}</span></div></header>
+  <section class="card hero"><div class="say"><div class="who"><span class="cat" aria-hidden="true"><i></i><i></i></span><div><b>Mun</b><span>Mèo, 2 bữa mỗi ngày</span></div></div><h1>{{s3.ui.online ? s3.view.title : 'Máy đang mất kết nối'}}</h1><p>{{s3.ui.online ? s3.view.lead : 'Kiểm tra nguồn điện và kết nối của máy.'}}</p><div class="feed"><button class="btn" type="button" ng-disabled="!s3.ui.canFeed || !!s3.token" ng-click="s3feed()">Cho Mun ăn ngay</button><ol class="steps" ng-if="s3.step"><li ng-attr-data-on="{{s3.step >= 1 ? 1 : 0}}">Gửi lệnh</li><li ng-attr-data-on="{{s3.step >= 2 ? 1 : 0}}">Máy đã nhận</li><li ng-attr-data-on="{{s3.step === 3 ? 1 : 0}}">Đã cho ăn</li></ol><p role="status">{{s3.message || (s3.ui.online ? 'Thêm một bữa ngoài lịch.' : 'Cần máy kết nối lại mới cho ăn được.')}}</p></div></div><div class="twin"><canvas id="s3-cv" role="img" aria-label="Hình cắt máy cho ăn; chén minh họa số bữa hoàn tất đã ghi nhận, không phải lượng hạt còn trong chén"></canvas><div class="lab silo"><span>Hạt còn lại</span><b>{{s3.ui.levelText}}</b><i class="tag" ng-attr-data-k="{{s3.ui.fresh ? 'ok' : ''}}">{{s3.ui.fresh ? 'Mới' : 'Cũ'}}</i></div><div class="lab bowl"><span>Hôm nay</span><b>{{s3.history.todayText}}</b><span ng-if="s3.history.todayNote">{{s3.history.todayNote}}</span><span>Minh họa bữa đã ghi nhận</span></div></div></section>
+  <section class="main"><div class="card"><div class="head"><div><h2>Lịch bữa ăn</h2><p class="sub">Theo giờ Việt Nam · {{s3.history.range}} ngày qua</p></div><div class="seg" role="group" aria-label="Khoảng thời gian"><button type="button" ng-click="s3range(7)" ng-attr-aria-pressed="{{s3.range === 7}}">7 ngày</button><button type="button" ng-click="s3range(30)" ng-attr-aria-pressed="{{s3.range === 30}}">30 ngày</button></div></div><p class="sub" role="status" ng-attr-data-state="{{s3.history.state}}">{{s3.history.note}}</p><div class="cal" ng-attr-data-dense="{{s3.range === 30 ? 1 : 0}}"><div class="axis" aria-hidden="true"><span></span><div class="lane"><span style="left:5.88%">06:00</span><span style="left:23.53%">09:00</span><span style="left:41.18%">12:00</span><span style="left:58.82%">15:00</span><span style="left:76.47%">18:00</span><span style="left:94.12%">21:00</span></div><span class="tot">Tổng</span></div>
+    <details ng-repeat="day in s3.view.days track by day.key"><summary class="crow" ng-class="day.classes"><span class="d">{{day.label}}<small>{{day.shortDate}}</small></span><span class="lane"><i class="gl" style="left:5.88%"></i><i class="gl" style="left:41.18%"></i><i class="gl" style="left:76.47%"></i><i class="k" ng-repeat="mark in day.marks track by $index" ng-class="mark.classes" ng-style="mark.style" ng-attr-aria-label="{{mark.label}}"></i></span><span class="tot">{{day.stats.label}}<i ng-attr-title="{{day.stats.barTitle}}"><b ng-style="day.stats.barStyle"></b></i></span></summary><div class="detail" ng-if="!day.meals.length">Không có ghi nhận</div><div class="detail" ng-if="day.meals.length"><div ng-repeat="meal in day.meals track by $index"><time>{{meal.time}}</time><span>{{meal.source}} · {{meal.status}}</span><span class="g" ng-class="{none:meal.grams === 'Chưa cân'}">{{meal.grams}}</span></div></div></details></div><div class="legend"><span><i class="k" style="--s:12px"></i><i class="k big" style="--s:20px"></i>Hạt càng to, lượng đo càng nhiều</span><span><i class="k pm" style="--s:12px"></i>Bữa chiều</span><span><i class="k extra" style="--s:12px"></i>Cho ăn thêm</span><span><i class="k miss" style="--s:12px"></i>Lỡ bữa</span><span><i class="k wait" style="--s:12px"></i>Không có ghi nhận / chưa rõ</span><span><i class="k future" style="--s:12px"></i>Chưa tới</span><span>Bấm vào một ngày để xem chi tiết</span></div><p class="sub s3-note">Mốc hiển thị 40 g, không phải khẩu phần. Cữ theo lịch được ghép theo giờ ghi nhận trong vòng 30 phút, có thể sai; không có ghi nhận không đồng nghĩa với lỡ bữa.</p></div>
+  <div class="card"><div class="head"><h2>Hạt trong thùng</h2></div><p class="big">{{s3.ui.levelText}}</p><p class="sub">{{s3.ui.fresh ? 'Mới' : 'Cũ'}}</p><p class="sub">Chưa đủ dữ liệu để dự tính số ngày còn hạt.</p></div></section>
+  <details class="dev"><summary><span>Dành cho nhà phát triển</span></summary><div class="dev-body"><div><h3>Thiết bị</h3><dl class="kv"><dt>State</dt><dd>{{s3.ui.state}}</dd><dt>seq</dt><dd>{{s3.ui.seq}}</dd><dt>uptime</dt><dd>{{s3.ui.uptime}} s</dd><dt>Freshness</dt><dd>{{s3.ui.ageText}}</dd><dt>Guard</dt><dd>{{s3.ui.gateText}}</dd><dt>Blocked</dt><dd>{{s3.ui.blocked}}</dd></dl></div><div><h3>Lệnh chưa rõ kết quả: {{s3.ui.unknown}}</h3><p>Chỉ xác nhận sau khi kiểm tra thiết bị. Không gửi lại lệnh.</p><label for="s3-resolve">Chọn requestId</label> <select id="s3-resolve" ng-model="s3.selected" ng-options="o.value as o.label for o in s3.options" ng-change="s3select()"><option value="">Chọn lệnh</option></select><button type="button" ng-disabled="!s3.selected" ng-click="s3resolve()">Tôi đã kiểm tra thiết bị</button><p>{{s3.resolveText}}</p><button type="button" ng-disabled="!s3.ui.canFeed" ng-click="s3test()">Thử một cữ theo lịch</button></div></div></details>
+</div></div>
+<script>
+(function(scope){
+  scope.s3init=function(){if(scope.s3)return;scope.s3={ui:{online:false,fresh:false,canFeed:false,levelText:'Chưa rõ',nextMeal:'',state:'—',seq:'—',uptime:'—',unknown:0,blocked:'—'},history:{todayText:'—',todayNote:'',days:[],note:'Đang tải…',count:0,range:7,state:'loading',hasData:false},view:{title:'Chưa có ghi nhận hôm nay',lead:'Bữa tiếp theo theo lịch.',days:[]},range:7,options:[],selected:'',step:0,message:'',token:'',request:''};};scope.s3init();
+  function kindOf(m){if(m.kind==='done'||m.kind==='miss'||m.kind==='unknown')return m.kind;return m.status==='Hoàn tất'?'done':m.status==='Lỡ bữa'?'miss':'unknown';}
+  function minute(m){if(typeof m.minute==='number'&&Number.isFinite(m.minute))return m.minute;var t=String(m.time||'').split(':');return (Number(t[0])||0)*60+(Number(t[1])||0);}
+  scope.s3marks=function(day){var meals=day.meals||[],used={},marks=[],slots=[{slot:'morning',m:420,name:'Bữa sáng'},{slot:'evening',m:1080,name:'Bữa chiều'}],now=scope.s3.history.nowMinutes;
+    slots.forEach(function(slot){var best=-1,diff=31;meals.forEach(function(m,i){var d=Math.abs(minute(m)-slot.m);if(!used[i]&&m.source==='Theo lịch'&&d<diff){best=i;diff=d;}});var isFuture=day.key===scope.s3.history.todayKey&&typeof now==='number'&&slot.m>now;if(isFuture){if(best>=0)used[best]=true;marks.push({slot:slot.slot,minute:slot.m,gramsValue:null,kind:'future',label:slot.name+' · Chưa tới'});return;}if(best>=0){used[best]=true;var m=meals[best],kind=kindOf(m);marks.push({slot:slot.slot,minute:minute(m),gramsValue:m.gramsValue===undefined?null:m.gramsValue,kind:kind,label:slot.name+' · '+m.status+' · giờ ghi nhận '+m.time});}else{var future=day.key===scope.s3.history.todayKey&&typeof now==='number'&&slot.m>now;marks.push({slot:slot.slot,minute:slot.m,gramsValue:null,kind:future?'future':'unknown',label:slot.name+' · '+(future?'Chưa tới':'Không có ghi nhận')});}});
+    meals.forEach(function(m,i){if(used[i])return;if(m.source==='Theo lịch'&&kindOf(m)==='miss')return;if(day.key===scope.s3.history.todayKey&&typeof now==='number'&&m.source==='Theo lịch'&&slots.some(function(slot){return slot.m>now&&Math.abs(minute(m)-slot.m)<=30;}))return;marks.push({minute:minute(m),gramsValue:m.gramsValue===undefined?null:m.gramsValue,kind:kindOf(m),extra:m.source==='Cho ăn thêm',label:m.source+' · '+m.status});});return marks;};
+  scope.s3dot=function(m){var mins=minute(m),g=typeof m.gramsValue==='number'&&Number.isFinite(m.gramsValue)?m.gramsValue:null,size=g===null?14:Math.max(10,Math.min(28,Math.round(8+g*.55))),round=m.kind==='unknown'||m.kind==='future'||m.kind==='miss',h=round?size:size*.84;return {left:(Math.max(0,Math.min(1,(mins-300)/1020))*100)+'%',width:size+'px',height:h+'px',marginLeft:(-size/2)+'px',marginTop:(-h/2)+'px'};};
+  scope.s3day=function(day){var n=0,sum=0,missing=0,count=0;(day.meals||[]).forEach(function(m){if(m.status!=='Hoàn tất')return;if(day.key===scope.s3.history.todayKey&&typeof scope.s3.history.nowMinutes==='number'&&minute(m)>scope.s3.history.nowMinutes)return;count++;var g=m.gramsValue;if(typeof g!=='number'||!Number.isFinite(g))missing++;else{n++;sum+=g;}});var bar=n?Math.min(100,sum/40*100):Math.min(100,count/2*100);return {label:n?(sum.toLocaleString('vi-VN',{maximumFractionDigits:1})+' g'+(missing?' đã cân':'')):(missing?'Chưa cân':'—'),measured:n,bar:bar+'%',barTitle:n?'Mốc hiển thị 40 g':count+' bữa / 2',barStyle:{width:bar+'%'}};};
+  scope.s3title=function(){var h=scope.s3.history,d=h.days&&h.days[0];if(!d||d.key!==h.todayKey)return 'Chưa có ghi nhận hôm nay';var marks=scope.s3marks(d),a=marks[0],b=marks[1];if(a.kind==='done'&&b.kind==='done')return 'Mun đã được cho ăn đủ 2 bữa hôm nay';if(a.kind==='miss')return 'Mun lỡ bữa sáng';if(b.kind==='miss')return 'Mun lỡ bữa chiều';if(a.kind==='unknown')return 'Chưa có ghi nhận bữa sáng';if(b.kind==='unknown')return 'Chưa có ghi nhận bữa chiều';if(a.kind==='done')return 'Mun đã được cho ăn bữa sáng';return 'Mun chưa tới bữa nào hôm nay';};
+  scope.s3lead=function(){var n=scope.s3.history.nowMinutes;if(typeof n!=='number')return scope.s3.ui.nextMeal||'Bữa tiếp theo theo lịch.';if(n>=1080)return 'Bữa tiếp theo lúc 07:00 sáng mai.';var target=n<420?420:1080,d=target-n,h=Math.floor(d/60),m=d%60;return (target===420?'Bữa sáng':'Bữa chiều')+' lúc '+(target===420?'07:00':'18:00')+', còn '+(h?h+' giờ ':'')+m+' phút.';};
+  function updateView(){var s=scope.s3,h=s.history,days=h.days||[];s.view={title:scope.s3title(),lead:scope.s3lead(),days:days.map(function(day,i){var d=Object.assign({},day);d.classes={today:i===0};d.shortDate=day.key.slice(8,10)+'/'+day.key.slice(5,7);d.stats=scope.s3day(day);d.marks=scope.s3marks(day).map(function(mark){mark.style=scope.s3dot(mark);mark.classes={wait:mark.kind==='unknown',future:mark.kind==='future',miss:mark.kind==='miss',extra:!!mark.extra,pm:mark.slot==='evening'&&mark.kind==='done',nog:mark.gramsValue===null};return mark;});return d;})};}
+  var twin=null;function updateTwin(){if(!twin)twin=makeTwin();if(twin){twin.setMode(scope.s3.ui.fresh);twin.setTwin(scope.s3.ui.levelValid?scope.s3.ui.level:0,(scope.s3.history.count||0)*10);}}
+  function makeTwin(){
+  var $=function(id){return document.getElementById(id)},S={conn:'on'};
+  if(!$('s3-cv'))return null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rng(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+  var cv=$('s3-cv'),cx=cv && cv.getContext('2d'),CW=300,CH=330,silo=[],bowl=[],fall=[],siloN=0,bowlN=0,gate=0;
+  (function(){
+    var r=rng(7),x,y,row=0;
+    for(y=176;y>=160;y-=8,row++){var half=8+(176-y)*1.9;for(x=96-half+4+(row%2)*4;x<=96+half-4;x+=8)silo.push([x+(r()-.5)*2,y+(r()-.5)*2,3.3+r()*1.1,r()])}
+    for(y=152;y>=36;y-=8,row++){for(x=54+(row%2)*4;x<=138;x+=8)silo.push([x+(r()-.5)*2.2,y+(r()-.5)*2.2,3.3+r()*1.1,r()])}
+    for(y=300,row=0;y>=270;y-=7.5,row++){var hw=34+(300-y)*1.6;for(x=96-hw+(row%2)*4;x<=96+hw;x+=7.8)bowl.push([x+(r()-.5)*2,y+(r()-.5)*1.4,3.2+r()*1,r()])}
+  })();
+  function css(v){return getComputedStyle(document.querySelector('.s3')).getPropertyValue(v).trim()}
+  function fit(){var dpr=window.devicePixelRatio||1,b=cv.getBoundingClientRect();cv.width=Math.round(b.width*dpr);cv.height=Math.round(b.height*dpr);cx.setTransform(cv.width/CW,0,0,cv.height/CH,0,0)}
+  function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+  function kib(x,y,r,t,c1,c2){cx.beginPath();cx.ellipse(x,y,r*1.12,r*.88,t*3.14,0,6.283);cx.fillStyle=t>.62?c2:c1;cx.fill()}
+  function draw(){
+    var on=S.conn==='on',ink=css('--ink'),g2=css('--g2'),g3=css('--g3'),g5=css('--g9'),c1=on?css('--kib'):g5,c2=on?css('--kib-dark'):css('--g9'),i;
+    cx.clearRect(0,0,CW,CH);
+    // hopper glass
+    cx.beginPath();cx.moveTo(46,32);cx.lineTo(146,32);cx.lineTo(146,156);cx.lineTo(108,186);cx.lineTo(84,186);cx.lineTo(46,156);cx.closePath();
+    cx.fillStyle=g2;cx.fill();
+    for(i=0;i<siloN&&i<silo.length;i++){var s=silo[i];kib(s[0],s[1],s[2],s[3],c1,c2)}
+    cx.lineWidth=2;cx.strokeStyle=g5;cx.stroke();
+    // glass highlight
+    cx.fillStyle='rgba(255,255,255,.35)';rr(52,40,6,104,3);cx.fill();
+    // lid and neck (solid)
+    cx.fillStyle=ink;rr(38,18,116,16,6);cx.fill();
+    rr(82,184,28,14,3);cx.fill();
+    // gate
+    cx.fillStyle=on?css('--kib'):g5;rr(84-gate*24,197,24,4,2);cx.fill();
+    // falling kibble
+    fall.forEach(function(p){kib(p.x,p.y,p.r,p.t,c1,c2)});
+    // bowl: back wall, food, front body
+    cx.fillStyle=g3;cx.beginPath();cx.ellipse(96,266,72,9,0,0,6.283);cx.fill();
+    for(i=0;i<bowlN&&i<bowl.length;i++){var b=bowl[i];kib(b[0],b[1],b[2],b[3],c1,c2)}
+    cx.fillStyle=ink;cx.beginPath();cx.moveTo(22,266);cx.quadraticCurveTo(30,316,96,316);cx.quadraticCurveTo(162,316,170,266);
+    cx.lineTo(164,266);cx.quadraticCurveTo(156,306,96,306);cx.quadraticCurveTo(36,306,28,266);cx.closePath();cx.fill();
+    cx.fillStyle=ink;rr(18,262,156,6,3);cx.fill();
+    // level ticks
+    cx.strokeStyle=g5;cx.lineWidth=1;[0,.5,1].forEach(function(f){var y=154-f*118;cx.beginPath();cx.moveTo(152,y);cx.lineTo(160,y);cx.stroke()});
+  }
+  function setTwin(pct,pieces){siloN=Math.round(silo.length*pct/100);bowlN=Math.min(bowl.length,pieces);draw()}
+  function drop(count,done){
+    if(reduce){bowlN=Math.min(bowl.length,bowlN+count);draw();done();return}
+    var spawned=0,t0=performance.now(),next=0;
+    function tick(t){
+      var el=t-t0;gate=Math.min(1,el/160);
+      if(spawned<count&&el>=next){var tg=bowl[Math.min(bowl.length-1,bowlN+spawned)];
+        fall.push({x:96+(Math.random()-.5)*12,y:202,vy:1+Math.random(),r:tg[2],t:tg[3],tx:tg[0],ty:tg[1]});spawned++;next+=70}
+      fall=fall.filter(function(p){p.vy+=.55;p.y+=p.vy;p.x+=(p.tx-p.x)*.1;if(p.y>=p.ty){bowlN=Math.min(bowl.length,bowlN+1);return false}return true});
+      if(spawned>=count&&!fall.length){gate=0;draw();done();return}
+      draw();requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+
+  fit();if(window.addEventListener){var resize=function(){fit();draw();};window.addEventListener('resize',resize);if(scope.$on)scope.$on('$destroy',function(){window.removeEventListener('resize',resize);});}return {setTwin:setTwin,drop:drop,setMode:function(fresh){S.conn=fresh?'on':'off';}};
+}
+  // S3-R2: progress follows only the requestId that the server tied to this page's click token.
+  function follow(){var s=scope.s3,p=s.request&&s.ui&&s.ui.pending&&s.ui.pending[s.request];if(!p)return;
+    if(p.status==='pending'){s.step=1;s.message='Đang gửi lệnh…';}
+    else if(p.status==='accepted'){s.step=2;s.message='Máy đã nhận lệnh.';}
+    else if(p.status==='completed'||p.status==='completed_after_timeout'){s.step=3;s.message='Đã ghi nhận máy hoàn tất.';s.request='';updateTwin();s.dropping=true;if(twin)twin.drop(10,function(){});setTimeout(function(){scope.$evalAsync(function(){s.dropping=false;updateTwin();});},900);}
+    else if(p.status==='timeout'||p.status==='resolved_unknown'){s.step=0;s.message='Chưa rõ kết quả';s.request='';}
+    else if(p.status==='rejected'||p.status==='rejected_after_timeout'){s.step=0;s.message='Máy không cho ăn được lần này.';s.request='';}}
+  function takeHistory(h){var s=scope.s3,old=s.history||{};
+    // S3-R1: a loading or error message never empties what is already on screen.
+    if(h.state!=='ready'&&old.hasData&&(!h.days||!h.days.length)){old.note=h.note;old.state=h.state;}
+    else s.history=h;
+    if(h.state==='ready')s.range=h.range;else if(h.pendingRange===7||h.pendingRange===30)s.range=h.pendingRange;}
+  scope.$watch('msg',function(m){if(!m)return;var s=scope.s3;if(m.ui){s.ui=m.ui;s.ui.levelText=m.levelValid?String(m.level)+'%':'Chưa rõ';s.ui.levelValid=m.levelValid;s.ui.level=m.level;follow();}else if(m.s3feed){if(s.token&&m.s3feed.token===s.token){s.token='';if(typeof m.s3feed.requestId==='string'&&m.s3feed.requestId){s.request=m.s3feed.requestId;s.step=1;s.message='Đang gửi lệnh…';follow();}else{s.request='';s.step=0;s.message=m.s3feed.message||'Chưa cho ăn được lúc này.';}}}else if(m.s3history){takeHistory(m.s3history);}else if(m.options){s.options=m.options;if(s.selected && !s.options.some(function(o){return o.value===s.selected}))s.selected='';s.resolveText=m.payload||'';}updateView();if(!s.dropping)updateTwin();});
+  function newToken(){var a='',c=(typeof window!=='undefined'&&window.crypto&&window.crypto.getRandomValues)?window.crypto:null;if(c){var b=new Uint8Array(12);c.getRandomValues(b);for(var i=0;i<b.length;i++)a+=('0'+b[i].toString(16)).slice(-2);return 'c'+a;}for(var j=0;j<3;j++)a+=Math.random().toString(36).slice(2,10);return ('c'+a+'00000000').slice(0,25);}
+  scope.s3feed=function(){var s=scope.s3;if(!s.ui.canFeed||s.token)return;var tok=newToken();s.token=tok;s.request='';s.step=1;s.message='Đang gửi lệnh…';scope.send({stage3:'feed',token:tok});
+    // Waiting is bounded by the page's own timer only; no comparison with server time.
+    setTimeout(function(){scope.$evalAsync(function(){if(s.token===tok){s.token='';s.step=0;s.message='Chưa rõ lệnh đã tới máy chưa. Xem lịch bữa ăn trước khi thử lại.';}});},15000);};
+  scope.s3range=function(n){scope.s3.range=n;scope.send({stage3:'range',value:n});};scope.s3select=function(){if(scope.s3.selected)scope.send({stage3:'select',value:scope.s3.selected});};scope.s3resolve=function(){if(scope.s3.selected)scope.send({stage3:'resolve'});};scope.s3test=function(){if(scope.s3.ui.canFeed)scope.send({stage3:'test'});};
+})(scope);
+</script>

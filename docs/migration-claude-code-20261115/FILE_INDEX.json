@@ -1,0 +1,1840 @@
+{
+  "prepared_date": "2026-11-15",
+  "original_workdir": "/Users/khoado/Documents/ChatGPT/IoT_MyPet",
+  "model_preferences": [
+    "Fable 5.2, effort Medium",
+    "GPT 6.1 Sol",
+    "GPT 6.1 Terra"
+  ],
+  "provider_ids_verified": false,
+  "inference_run": false,
+  "runtime_checked_today": false,
+  "scope": "Curated source/reference snapshot; no private credentials or runtime DB/volumes.",
+  "file_count_excluding_index_manifest": 304,
+  "files": [
+    {
+      "path": ".agent/tasks/deadline-2026-10-22/PLAN.md",
+      "category": "historical_deadline",
+      "bytes": 9027,
+      "sha256": "2f6828732b6b6d730737753aa8caedfaae6232aa29c1b9632d58dc64d85c82b4"
+    },
+    {
+      "path": ".agent/tasks/iot-pet-feeder/REVIEW.md",
+      "category": "task_review_and_evidence",
+      "bytes": 8441,
+      "sha256": "b234ba2a4cb21a183de8b148025e920bab609deaa2cd50220bb16dd7c2958a2b"
+    },
+    {
+      "path": ".agent/tasks/iot-pet-feeder/STATUS.md",
+      "category": "task_review_and_evidence",
+      "bytes": 64992,
+      "sha256": "7372b6f0287fe20734610e618bbc6bf2b7b0f0d4780ef5938716ce4bd12eafb2"
+    },
+    {
+      "path": ".agent/tasks/iot-pet-feeder/TASK.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9593,
+      "sha256": "2384fda3d930bff7e68379a221a0cd8789cbd5a0bbd2f931d152bb23a3fdd131"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_BROKER_REROTATION_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1181,
+      "sha256": "ec2a03c6ebf58ef6f685109a7beb2495604b85ca0502fa3dcd5f06968ab4c599"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_BROKER_ROTATION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2550,
+      "sha256": "33b11e70afdbd8fd90707894772be01e8ef14e42f80b41a6d4c4c68de378d743"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_BROKER_ROTATION_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1071,
+      "sha256": "fa152db4d6f7d4ab82adad510040cd1b68ca94e1affd4f20d5479140d3356f89"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_HOOKS_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 6474,
+      "sha256": "c19f2428b0e4a2a454d5e77305d1ae70f12b4b31d05abd8cf0794a56211fd747"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_HOOKS_IMPLEMENTATION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3775,
+      "sha256": "2d6715205d28e20579dc9eb17e19fe43463b2776aa4c1629bfc8f0471a312536"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_PROD_RECONNECT_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 864,
+      "sha256": "ebc87db3894425dc8e3f0dbd19875d147cd46b45f4d7167cd1c0a4fcbe17f5c2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_PROMOTION_READINESS.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5632,
+      "sha256": "d2621db97ad5d8ae03cf285fe5e92d06f0ce32931fa328d6f0c1ea7766bb5bea"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_REALBROKER_UI_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 4241,
+      "sha256": "0685609781d5b0bf2bb9ba9e8c44b7a88b8f1740edf47f788e10ba749d9a93d3"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_RESEARCH_A.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3189,
+      "sha256": "e7bd35feb128306e1c29faae086e3ce2d9ad5723e5b646a7823d4ac21079fcd2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_RESEARCH_A_SUPPLEMENT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4591,
+      "sha256": "0718f1d932ab0ddb614494c98a79310ab492f29b63721116c609c5d06c536164"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_RESUME_20261027.json",
+      "category": "task_review_and_evidence",
+      "bytes": 3933,
+      "sha256": "06de6021f1f0ee763b3d9157a79cfb812ba99414f6708506b5a9c4296460f5f9"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_REVIEW_A_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4670,
+      "sha256": "88dcd5d28d06b648ef5a9f73b75ca2ef3d2582c5f1462441045d894a6cf66084"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_REVIEW_S0_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4723,
+      "sha256": "2eaff53257a588ee33ef87ea55a6aa1be0d7efb74ce53b9aecbe393d61a79951"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_S2_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3082,
+      "sha256": "041bd4e77eedeb26cdec23afedb630bb6be3d99c801fa19a275a1427bf3fc48b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_S3A_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4959,
+      "sha256": "585410b24919cee9638770fd4f59575437fc974c17fa65732e9110a2bf49b69b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_S3B1_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2899,
+      "sha256": "07b5db238cc92f58fd8a5781092263f39ccf9cdc9a7507938d29b77b68fa09d9"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_S3B2_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2550,
+      "sha256": "defc3e0e196fc2bd4f75fea3f108842dbdef37b5fdec6f7c827d822d706d35f5"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_S3B_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3978,
+      "sha256": "5f6f63fb69a33093c6fcffc2e6486c6ef81886bb2b04040c08eb03e68899a09f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_SQLITE_MODULE_RESEARCH.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11553,
+      "sha256": "abf26df9e2cb32f156b12022d6d0f23e4997367e555b23f0f19158cea7d8fa2d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_TRIAL_DISPOSITION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 1488,
+      "sha256": "a663afffe16b4dd1cce4d07439341dfde3264a30d1323802f1599b179ed68250"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_UI_IMPLEMENTATION.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3611,
+      "sha256": "0241ad3298dbb2ece07406cd79dd5877bbef5dd4a4a92e6f95190bb8be5e7f35"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_UI_RANGE_FIX_BACKUP.json",
+      "category": "task_review_and_evidence",
+      "bytes": 346,
+      "sha256": "3a4dd33d4c83b2f99b41f17ec3143a9ebd18e05dac59b94496777640a04ab200"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_UI_RANGE_FIX_PROMOTION.json",
+      "category": "task_review_and_evidence",
+      "bytes": 855,
+      "sha256": "5d59b4bcd81d03bb2cabeeac4a6910adc19954c6ebb1929345359276df61d3dd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_UI_RANGE_WOKWI.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3328,
+      "sha256": "cb84c71a3b33d27f6ee68a6ac01a09aa6afb2cbfdfc8595fecc2484016eac1b9"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_UI_RANGE_WOKWI_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2431,
+      "sha256": "4b6d92b7ef22ff5ea9a44e5847bdbeec55e8f26d3e6fa95097759b78a49f0b15"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_WOKWI_CLOCK_DIAG_20261027.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2982,
+      "sha256": "45afe637bf3598c2cf8cedb7ca16225b32f59cc95ef046b5b4db82c7c2899ac0"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_WOKWI_E2E_PASS_20261027.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4352,
+      "sha256": "965c6d6b6087ff2abf06480c443095d1db1a409d2b26ee2852d1983e06f16f0d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/CONTROL_WOKWI_PROD_BEFORE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 56,
+      "sha256": "ef3e41bd2778db29ae82d60e761de91afdae2a41a6caae3c270530c4f86cb31a"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_HOOKS_REVIEW_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 622,
+      "sha256": "35ad957e38bd35814edf11d924bcc625d5e47afa8346f8e31a55220f419ec4a2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S0_1_20261025.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1470,
+      "sha256": "a0b4a5605e3c2c3f7969285ffb682ca1ab6566af0beab301843f96abe9ee4f1d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S2_20261025.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1449,
+      "sha256": "15028c4f69d18b8dc523b4d3bb65a3e0ef5663147215bfe6b3a3021dfa74d4ea"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3A_20261025.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1972,
+      "sha256": "1581f79f28ff35b5550fda5e54a3bf742bfca929850a6df4cf80c582c5ed765c"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3A_REVIEW_RESUME_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1399,
+      "sha256": "5e0f0f58b9431ae3e9f661a79777779d3f5f7fb36244013db2301835ea0229ec"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3B1_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1920,
+      "sha256": "894e6eedb66dda139e809640d3d3aa6c20f9ed6c33218d7e0844ade181e91beb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3B1_REVIEW_RESUME_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1995,
+      "sha256": "da5fb4da95a433e8440880bf511c280524940adc74269df7ac5abbe904677f2b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3B2_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2392,
+      "sha256": "8a57fe2a4203510913b5ecdd305a54361bce31172b6bef1f064ac1e808425d5f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3B_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2092,
+      "sha256": "32103853dd5ec0a6dd0920d8b38fcd160ca22082fdde4ea2c84b58ff2569c715"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_S3B_REVIEW_RESUME_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1295,
+      "sha256": "c5e0c812a144370d9bad2a8826dfed10f577db43c29e325ded92a5a5326ddc18"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_TRIAL_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2375,
+      "sha256": "a8ac8e1e02350f3738d44819646bfee4de5090d554cebf323f7d225bd0f042de"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_UI_REVIEW_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 601,
+      "sha256": "ad84596035d00e34601ac06a9385f600e991ff670a2731f48808804d70c4b2f8"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/DELEGATION_WOKWI_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 473,
+      "sha256": "6e9c37fd02d299cca9ae9af66d496355db2ee149ec604785b4aa2efe8ac0bb6f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_A.md",
+      "category": "task_review_and_evidence",
+      "bytes": 17231,
+      "sha256": "3eaea21f63595a07d8da37954f589c1fa863eb543d18b08b8a8d65145e21be72"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_P3_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5443,
+      "sha256": "0df46998f7677dae37ba9d0a1cbfc7dc99f368b85d8f43ae063b0bed81d4fd44"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_PORB.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5018,
+      "sha256": "9b2a6025e9143299cdea169224ddb9e05723ae7af3fc1fb6d7df33316d9fa0f5"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_PORTB_REBASE_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5097,
+      "sha256": "23c29fe346d2662c6d748e87f48fc67cfd234cfc43846601a3a35da07e74256d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_RUNNER_READY_YIELD.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6324,
+      "sha256": "421706ba6e57f1409b7927a0ad8b9c1b9a9a62d35d286e1f5df49f714cebc547"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S0.md",
+      "category": "task_review_and_evidence",
+      "bytes": 18901,
+      "sha256": "cd8e501852c3a66e193e636be86b58c70eea3d1362863562f049033097779b4f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S0_1.md",
+      "category": "task_review_and_evidence",
+      "bytes": 10377,
+      "sha256": "e86af6f76c61c0e2504f19896b177baa33b8e2d81fc158898a5f9365121907b1"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S0_1_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6675,
+      "sha256": "73f2e4fdd9d4d0934d5796401501d5102461d983b2e24c710e92061c4f3841c3"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S0_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5942,
+      "sha256": "25854d7c5fd758b7d96378e0073e9d0cbd6ada92faefe2f871912851bff2cd70"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S2.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11083,
+      "sha256": "0bc2d34a1555449cb07405c7bcc97f1bf56e5dadaa6be254afb4c4cd61e733c1"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S2_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9555,
+      "sha256": "126e6ec9d45fadbf916d5f322acae01cb06249264639998938b9b567881f4826"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3A.md",
+      "category": "task_review_and_evidence",
+      "bytes": 12404,
+      "sha256": "bb0832a732fc0295b9a967e6be9044d9fb692f9d46ae3c13b7c5bfbe415d652f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3A_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9627,
+      "sha256": "7fa909cc81e89b135f741354f65eadcb8757b1a20689a30ef28bb1ca0f7217ca"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B.md",
+      "category": "task_review_and_evidence",
+      "bytes": 16034,
+      "sha256": "a06f08f1d1eda5ef19f520ba1460c940fb021a9ab8c076c6f06c8a58d07653f7"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B1.md",
+      "category": "task_review_and_evidence",
+      "bytes": 12470,
+      "sha256": "4a130d97f0c068a3f65fd7f596bac5f4736ac66044749015f878aff27d7fa5cf"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B1_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6892,
+      "sha256": "c3663d24a4f04a99fa7d7fa288145e933e295c905e5ca76857f2403b4eb1cab0"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B2.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9297,
+      "sha256": "553e387e95393c0ceee8b18fe9b7fb6d369916371062677757ac4f8be39bca84"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B2_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5874,
+      "sha256": "46e0a5f5e882359ad7a49c12f5f940eba80dfddca23eac7cc314d7cdee5229fe"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_S3B_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11145,
+      "sha256": "0ea9e59033d2f74d8d5323b4674291cd0579354d9656c6de1811337afa68a4d6"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_STAGE1_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6668,
+      "sha256": "ad107f7014450340bc48d814f896f8d64d532d31c5cdb5413ca1529c939dd5b4"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_TELEGRAM_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4588,
+      "sha256": "f15e418bde991cc2c3ec689c6653eeb217377ef56a8f7a96136c5bfb2ee54f2e"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_TRIAL.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9065,
+      "sha256": "8d869147aa008fe99d141cb28ed57b926c3f5999d196314bbcbc7e1fe883c115"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_TRIAL_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5995,
+      "sha256": "7f7e8edd32e3876c3c68d8a6975f60d88efd3d97de1311575c84f3aa1740d0d9"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_UI_RANGE_FIX.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4926,
+      "sha256": "9ace3679a7cedc20421e141a6935252401da7318b9123decf66b7d0a17651487"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/IMPLEMENT_WOKWI_E2E.md",
+      "category": "task_review_and_evidence",
+      "bytes": 14171,
+      "sha256": "7df8ac1f1fee8c806fe27866bb5f96f6dfc1bbb4f6581b01ca9ed2450b4f3bd0"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/PLAN_3_BUOC_20261027.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4532,
+      "sha256": "89f4807ebd7abefc385863d3109cf9df3c80ddeb6b099ff006988d1908c9bafa"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/PORTA_UI_REPORT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6502,
+      "sha256": "cdb86955119d7088280b8da1705071503f68991d09bbfc05e4a969e433f68d10"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/PROMOTION_20261026_DB_SNAPSHOT.json",
+      "category": "task_review_and_evidence",
+      "bytes": 400,
+      "sha256": "2bf1ce37222f475aa3c63d6b294e2073f6737d9b70026190c2c8f358bdbd1271"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/PROMOTION_20261026_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2680,
+      "sha256": "989ce8cbfd22fd5906089b4d399a7eb0b5b327698691e2abc0b30b043ac3d45b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_A.md",
+      "category": "task_review_and_evidence",
+      "bytes": 36960,
+      "sha256": "299da982adc16185fc2c0230cabad1284b1ab2ee92648622010b772a230be401"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_E2E_DELTA_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3866,
+      "sha256": "da7f197189140c5be8cdfc96bb1bbbefe9a5d062994c35bbb23211be82d95211"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_HOOKS.md",
+      "category": "task_review_and_evidence",
+      "bytes": 7185,
+      "sha256": "bf585a718fe8fad7ad471a56b230f9dd08d5e92e0df1865edb82d05ffd28cf57"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_HOOKS_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2821,
+      "sha256": "b4c3a9cddf333704a26cb1551b9bd4e2a97feb547da5e993e94649bb1bf106f2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_HOOKS_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2487,
+      "sha256": "9e53ac5e9cc8830d3ebf3524af69aa93a62e4dde6d844f28f411634f19604751"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_P3.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5615,
+      "sha256": "5a334a1ff3073062b5cb88de7b4d7f787bf83366f5857f4ac2d502c35e689994"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_P3_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1166,
+      "sha256": "8d3a2c1456d2eac994569cff59132de6156e8a14e135c2f4e493c0eb24cf09b7"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_P3_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2836,
+      "sha256": "fea552c79bd1ae2bb22b42a2c9ec929620c00ead4162a9bc377a5644b5d72f6c"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA.md",
+      "category": "task_review_and_evidence",
+      "bytes": 7970,
+      "sha256": "4b994f4decc6bd2460ad91818678d7e13129646b37e32c7bfe48bc375a697beb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA_DELTA.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3963,
+      "sha256": "bc2deb21d02eb530968aeaeb2cb1c2d1cffc32c06cc20e664227029bec504dfd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA_DELTA_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 981,
+      "sha256": "02699a7548eed9773fcd73fc2eb656ccfe043977caff4fda55bba12d615394dd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA_DELTA_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2624,
+      "sha256": "64b09e7b67f1c191451fec80b9586728c4102a8bd897e0a91f2fb1c39580de37"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1836,
+      "sha256": "b4b7bf8e0824bb80ab0d0b375fe3907818c565f649192143054baca9625d455b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTA_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3342,
+      "sha256": "53b661f40170618607c38866f4fcaf3c0312b9c4b76d3cb62321427c2803034d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5525,
+      "sha256": "4088190e3611bd640cfcfc5f5ab8c7ed206c23dc2e33386b3b563c30be82edf4"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_DELTA.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4571,
+      "sha256": "5343a836fb205c5ded2325c767c6b359c53e41c27ab3c4bba2b459bb465097b0"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_DELTA_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 746,
+      "sha256": "8e0d3d397eafaa7df98d6054c48a12c91609981069ecadc4214f550714aa2687"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1389,
+      "sha256": "c3318a0afc7fae6e684b058e59ef29e42381d75ab261af5a5f3cdf6bae7a64dd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2112,
+      "sha256": "efc5d80547cb2c64c2cc1d8229363c1f441320f9e9f60c106211d771de689128"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_REBASE.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5233,
+      "sha256": "ec18e9b64a37991c50309b41e8491b66cdc67fb53bdec315d3e8fa3bdc33c7d6"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_REBASE_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1205,
+      "sha256": "631084ec383f954411cdb1e82f0966e6507f91d4fd99cdffd7d917e6f7fe0169"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_REBASE_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3183,
+      "sha256": "0563a654756c8cad66067d2f78157e4f8ef640924012401c92a5800fed1094c5"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PRODUCTION_DEMO.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4167,
+      "sha256": "b27769c95bc34028993c6dc971fb1edce00ae37af0407fb9411a46159b649936"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PRODUCTION_DEMO_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1705,
+      "sha256": "dcb2097bea21e81d728eec251e3ee49e3817ee0d1ab4c9707d1a428f3aebe516"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PRODUCTION_DEMO_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2211,
+      "sha256": "fb591c87ca7db448c1012c4c5d2008de6481cc401928528d3150a35adfa6fa19"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S0.md",
+      "category": "task_review_and_evidence",
+      "bytes": 21285,
+      "sha256": "a8434e5f101165fd1969572b211b085c453a837b2e4798872fbe6287317067ba"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S0_1.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11342,
+      "sha256": "7078f30aeaefaa2a5e7beed803549c2d7c1141b014777571e6edbefc53e8c82f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S0_1_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6376,
+      "sha256": "5bb782a0cae794718360163febf11087b7fe380dd2884650919e559bd4b4663b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S0_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6229,
+      "sha256": "611eba28b3ba91a0558d23474e359a23712302b2ee36aa7c5af54322bdf04dcd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S2.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11935,
+      "sha256": "f58c1ea53264cc10934469fc895e15e305b099058252975b3f95f2217c85d539"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S2_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5626,
+      "sha256": "6de96f4fbaa512ba93f50b0d8a7c88e7b47987f5bbcf3ae576ea780a611a4f3c"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3A.md",
+      "category": "task_review_and_evidence",
+      "bytes": 11655,
+      "sha256": "9de947260fa1858146bafbc3bf70897a12b2a1e05fda029c1a5712727124074e"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3A_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5794,
+      "sha256": "f4015b8b156bbb830b75cc7055eea37b8fa11640abb046c9439f794bfa629149"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3A_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 4017,
+      "sha256": "bdf465194ea0d60339a1c299bbff7a7ab01470ca562f0f1d16ce9e544ba6f632"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3A_RESUME_20261026_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5762,
+      "sha256": "9bfee7f6ea4f73b45e5784e5c9a74c9cf809308ada3b439608138e07c0d1d5e7"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3A_WAITING.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2469,
+      "sha256": "ba678a772a185054a06e3ba400c5a0f1d1d79cec10c7ad575171b54264866cc3"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B.md",
+      "category": "task_review_and_evidence",
+      "bytes": 12942,
+      "sha256": "5b23d39926f823d8d2b62a3777bc214485c3c52a5292265f5b3b10b04a6b4ccc"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B1.md",
+      "category": "task_review_and_evidence",
+      "bytes": 9654,
+      "sha256": "11f38975b87e1ff92362c9a4ec51f9f73d8a0c7f983d24da091eb2e21269833b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B1_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5238,
+      "sha256": "b35a0020f4695128117457500a44a8bddf5d552a1c64e09bbc050d8176926cad"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B1_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2461,
+      "sha256": "56f1ada8c887ccf98097ca4a9156804737007570cbb79362f955a2a0a9a97cfd"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B1_RESUME_20261026_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5541,
+      "sha256": "52411bf8e6ab54ab1f4d70422f5fc916e0d9de51631f9c5c375475af2d973362"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B1_WAITING.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3408,
+      "sha256": "da01ce0091a7210d6133de075cd57616ed98fc12c76686c8772b537bcddbc3fc"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B2.md",
+      "category": "task_review_and_evidence",
+      "bytes": 7511,
+      "sha256": "2424e1c11e5bbbd1aa3c75fd939ee011fedd1863a5782deb8e2f671d39683ccb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B2_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4839,
+      "sha256": "1ffc09ea7b552255c782f0b71803804e2d6b4b3580a92c8536a975737eb8e09f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B2_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2379,
+      "sha256": "e21331777c9c83cd0d467c652bb44683790722487f763644b1eacd7bb7d6c7ab"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6168,
+      "sha256": "32e27a2b73e9b69ed41d8df5e0d64d0bc3e8dbae97e586806c2d7428ff6003f0"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2546,
+      "sha256": "ecdc2e364539760ff64955ba81bfffab56300b7493e43c7eeea402c2739cfdeb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B_RESUME_20261026_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6394,
+      "sha256": "9ca872d8065919e4d94530dc0aea932569f80b397204adddffadd0e14e3866e5"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_S3B_WAITING.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2687,
+      "sha256": "720fb3c38d1d6cbcf0b3d4c9a89e6823f81fc01c5fde03133e53a8ad7f9a30a2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_STAGE1_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 10845,
+      "sha256": "0f50fec649ac1f00c51ccc03a2a842b84e715aeb3844bc18e1d681441610b402"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4757,
+      "sha256": "508bae80d62140f59a2e8296c1b501643819681cd49beb701625e4aaa60c33eb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1057,
+      "sha256": "e116bcbb90961072a54bb461d18539b57f943e7af276a5f07a97d032923dabaa"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2397,
+      "sha256": "e3e311291e12325fdc1462b19e9353ac3316c93ab5c1fbe8e66754464182ac5e"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TRIAL.md",
+      "category": "task_review_and_evidence",
+      "bytes": 8255,
+      "sha256": "2556516aa5dd95bcaebe8364eda91efd2dadda00f38829ad9204c3974a830b3b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TRIAL_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3861,
+      "sha256": "e864c74a89fb3b2aa6695eeb26d190f45ed30dbb020b041391c8e79388109203"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TRIAL_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2768,
+      "sha256": "115e969e54c0eb29e5fa97c43debfb9957d54579b9b62249e57b9309caed4d3d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI.md",
+      "category": "task_review_and_evidence",
+      "bytes": 6652,
+      "sha256": "f08038aba34c1576a919277aab0aea3374f31c6a8c34d79afbe0d69c67a1cd95"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_DISPATCH_PROMPT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2213,
+      "sha256": "4a5acfa466f9dee386477b9edeccdad8d332b64bc6ca35e71513baff9e4a64b3"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_EVIDENCE_20261026.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2185,
+      "sha256": "2fde71afb8fa7354f3bb0f37c069315d3314e7664dfc8518326d94ad9e958d22"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_RANGE.md",
+      "category": "task_review_and_evidence",
+      "bytes": 7253,
+      "sha256": "d0e00156705ab6ce04a29a1beb5f07d0844b32461f151304927c0f63838a48a7"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_RANGE_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 3316,
+      "sha256": "1d12df44ea35376317173983e439cc49dbd6fc1efe8e733591180581cae5f1ad"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_RANGE_FIX.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4626,
+      "sha256": "eb9362bc743cb501220fb60809bdfd0fc63bd569d2da052eea24c760122ed9f3"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_RANGE_FIX_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 3038,
+      "sha256": "e3cad030cc1033400401845c718b0f91db82f4386da24e4a57dd3f52ca90e5fa"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_WOKWI_WIFI.md",
+      "category": "task_review_and_evidence",
+      "bytes": 4790,
+      "sha256": "9fcb87cce1697030fac786570518a5a0865e99098ec92479978194306e849042"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_WOKWI_WIFI_FIX.md",
+      "category": "task_review_and_evidence",
+      "bytes": 5507,
+      "sha256": "1c9a0fccd0ea40f34ac06d228a940b83d39e402a8a6458f5396516d067cd4479"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_WOKWI_WIFI_FIX_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2726,
+      "sha256": "8e02d7924b0233db950578f16fedd25fe73e89159371751d309773b4df4aacba"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/S2_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1216,
+      "sha256": "8ca358a07b366294b21d7ab846d67838f37dd4004958a419c8e6b74343680a8d"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/S3A_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1941,
+      "sha256": "e1449b4dc4db50c5742830fd161072e8cfe82bf4799cd8bb141d6af83fbbd5a2"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/S3B1_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2603,
+      "sha256": "95083dc43f5b2e8a0eb83c2fb6efa9fd11d42cbdc218580124142efcdb913c4b"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/S3B2_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2687,
+      "sha256": "a815c2629d6934161cc48d2086d8a9f7e316318931f9b25f21873657d7eb8735"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/S3B_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 1716,
+      "sha256": "16a67ecda0c7e91b89edbc751ab839858a9e4cddafc84a32ab9aa16c6dbe2e0f"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/SCHEDULED_S0_FOLLOWUP_LOG.md",
+      "category": "task_review_and_evidence",
+      "bytes": 1604,
+      "sha256": "48344fcbcca02262bdae7567dd668d4e735caa98d87bef700c00955f729c1cec"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/STAGE2_UI_REPORT.md",
+      "category": "task_review_and_evidence",
+      "bytes": 3449,
+      "sha256": "1cb1d33ebd3abc671dd5996d54851914a8221635095ad50ec05763695f56526a"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/TASK.md",
+      "category": "task_review_and_evidence",
+      "bytes": 2691,
+      "sha256": "d61f9ce872018c80fcd0c42cf53b65975d3dd9815028e0a907a25edc842dc0a1"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/TRIAL_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 2883,
+      "sha256": "70818a90b99bb7c4a51da6911624b0085bf05158031a72d417ad1e0c4d96dc40"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/UI_RANGE_FIX_READY.json",
+      "category": "task_review_and_evidence",
+      "bytes": 3737,
+      "sha256": "0f087710799706b62a469a6e46160e190157938c8405f8fb54de63ba329788ad"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/WOKWI_SMOKE_NO_ELF_EVIDENCE.json",
+      "category": "task_review_and_evidence",
+      "bytes": 214,
+      "sha256": "06a1e37b7bd91718b0f798e01a1a77302b490a7e57952982bfa6abb7f9a24666"
+    },
+    {
+      "path": "1. Tổng quan về IoT.pptx",
+      "category": "course_reference",
+      "bytes": 4785568,
+      "sha256": "f5650477eb73485de3f5ae4ac8aacbb9119d03d54ec7f7101f65e976eaf3c85c"
+    },
+    {
+      "path": "2. Hệ thống IoT và các công nghệ.pptx",
+      "category": "course_reference",
+      "bytes": 1371462,
+      "sha256": "34c90bc559c37a6bbcfa258000215d9552508661b90460cae950ee495440da15"
+    },
+    {
+      "path": "3. Lập trình IoT.pdf",
+      "category": "course_reference",
+      "bytes": 2324249,
+      "sha256": "3089eb58da8d24c48fd0725af691c4db85ca550520e97ad2a07ad614bf6b3998"
+    },
+    {
+      "path": "4. An toàn và Bảo mật IoT.pptx",
+      "category": "course_reference",
+      "bytes": 1428684,
+      "sha256": "24bc0f1b300960e1d78e8edd1b95bc8750ec314d9c4a27643e2abe0b0d247d92"
+    },
+    {
+      "path": "5. Xây dựng ứng dụng IoT.pptx",
+      "category": "course_reference",
+      "bytes": 1097538,
+      "sha256": "b9e3bb78dc4865a31e47273e6a6889c0daee3d2f2f3e0627b3598ea9a5d0e4c4"
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "root_instructions_or_history",
+      "bytes": 918,
+      "sha256": "e256e2e68f44cc70acb10d6171aa2f8621c39c24e2ed0d64d636c9442bd98734"
+    },
+    {
+      "path": "Build your own IoT platform _ develop a fully flexible and -- Anand Tamboli -- 2nd ed_ 2022, Berkeley, CA, Berkeley, CA, 2022 -- Apress _ Imprint_ -- 9781484280720 -- 5c572d2113d0f1949f106f3d2e73306c -- Anna's Archi.pdf",
+      "category": "course_reference",
+      "bytes": 3350485,
+      "sha256": "ea5252ed4bc53b9bf10d132261105fa17dfb96018b408e12d2f38b1d8b9e0616"
+    },
+    {
+      "path": "CLAUDE.md",
+      "category": "root_instructions_or_history",
+      "bytes": 2135,
+      "sha256": "8d34d0054d141584462cdb87cd17f824ad0ba57d7d5fb011271cc02d2128c9a0"
+    },
+    {
+      "path": "FINDING_CLOSURE.md",
+      "category": "root_instructions_or_history",
+      "bytes": 21268,
+      "sha256": "e19aaab0cb8a07bdb623b455400790c8a69389a4921897b5a014c4291032fbd7"
+    },
+    {
+      "path": "HANDOFF_REVIEWFIX_20261022.md",
+      "category": "root_instructions_or_history",
+      "bytes": 12111,
+      "sha256": "f65ce0aa20973064b9849db480b5bef4130982e8e3205e47e1e95d4f5151a671"
+    },
+    {
+      "path": "IMPLEMENT_REVIEW_FIX_20261022.md",
+      "category": "root_instructions_or_history",
+      "bytes": 17680,
+      "sha256": "a9f13250c8958cf61a79b69469f0b7117181216d0df825b184f1e81cdf973a2a"
+    },
+    {
+      "path": "OVERNIGHT_PROGRESS.md",
+      "category": "root_instructions_or_history",
+      "bytes": 8712,
+      "sha256": "0923c6fd2b7a3e4ef50804f97ed03f349c6367913d7126738ec387b6efa93fe4"
+    },
+    {
+      "path": "OVERNIGHT_RESULT.md",
+      "category": "root_instructions_or_history",
+      "bytes": 27724,
+      "sha256": "47f41a899f443f505450079d8c5b2d037d3b99b2190f479aa066f22ad0b50eb7"
+    },
+    {
+      "path": "PI_CODE_SESSION.md",
+      "category": "root_instructions_or_history",
+      "bytes": 3461,
+      "sha256": "8ba273616de117888b130307e6fe4e0a9cbdc2227d7638e735c172a9e67546b7"
+    },
+    {
+      "path": "README.md",
+      "category": "root_instructions_or_history",
+      "bytes": 2858,
+      "sha256": "5039659844e00ec34ed75fd10c0c48f1269aaf38eb476d76f3d486a4e7e6b8f1"
+    },
+    {
+      "path": "SESSION_PROMPTS.md",
+      "category": "root_instructions_or_history",
+      "bytes": 4721,
+      "sha256": "ccc7442f439ac06213a077d541c378316548a3045e1f1f5505fc18c3ccad1b1b"
+    },
+    {
+      "path": "SOURCE_OF_TRUTH.md",
+      "category": "root_instructions_or_history",
+      "bytes": 74256,
+      "sha256": "baa5d58bea4253628d8d7f6e06ccdd2e600816c48b3c44495deda9aa9a0a0a46"
+    },
+    {
+      "path": "START_HERE_CODE_SESSION.md",
+      "category": "root_instructions_or_history",
+      "bytes": 6120,
+      "sha256": "d04f413735ab488b5dcb6afc60fe7d0f18814c89fb3a996a2f81a623f50a3fd5"
+    },
+    {
+      "path": "TEAM_HANDOFF_2026-09-25.md",
+      "category": "root_instructions_or_history",
+      "bytes": 8405,
+      "sha256": "30d44855851eae8ec0e79ddc7023eeae2b2b0b318e5b3a8baecd15de316e48a2"
+    },
+    {
+      "path": "TEAM_SHARE_2026-09-25.md",
+      "category": "root_instructions_or_history",
+      "bytes": 4425,
+      "sha256": "1d60e4360e7feee35b2f7b66e36aa5828eeeb8fdf2f63e3ed09599c94413a60a"
+    },
+    {
+      "path": "build-your-own-iot-platform.pdf",
+      "category": "course_reference",
+      "bytes": 4562791,
+      "sha256": "7ec7753fd616ae541e97b00338b1e6e10435c42c1c2e6e504da5f774fbb06409"
+    },
+    {
+      "path": "docs/BOM_CHI_TIET.md",
+      "category": "project_documentation",
+      "bytes": 14568,
+      "sha256": "729df33b9dd16874d0e0e443d21eec6cc5eab9dc9743711363263f824c349da8"
+    },
+    {
+      "path": "docs/BOM_CHI_TIET_DRAFT.md",
+      "category": "project_documentation",
+      "bytes": 17636,
+      "sha256": "255367f2724fdbac101457c529aa2327e177e9294be2c61838ba19304d1b8e55"
+    },
+    {
+      "path": "docs/BOM_MOUNTING_CHECKLIST.md",
+      "category": "project_documentation",
+      "bytes": 3093,
+      "sha256": "aa57f7655b538e1fce6848ffd4a36f38d5c6a0fb96b5104a24e571dd49cf8c89"
+    },
+    {
+      "path": "docs/CODE_PROGRESS.md",
+      "category": "project_documentation",
+      "bytes": 1882,
+      "sha256": "3acc9ef195f81a8ad2f43eea0fdc291586e1a7f7311687638d81f36a8252d07a"
+    },
+    {
+      "path": "docs/DEMO_LOCAL_NHANH_20261024.md",
+      "category": "project_documentation",
+      "bytes": 5537,
+      "sha256": "69b3330606c92684ddb6ef7db6c5ea2baf72cf5f16633b07ec0319d9e2e4285f"
+    },
+    {
+      "path": "docs/DOI_CHIEU_YEU_CAU_GIANG_VIEN.md",
+      "category": "project_documentation",
+      "bytes": 4317,
+      "sha256": "ce009230c7d2cca0c55c19a41135e0d915473adbce0e2603f0296049a16ea1f5"
+    },
+    {
+      "path": "docs/GRILL_KET_HAT_2026-09-27.md",
+      "category": "project_documentation",
+      "bytes": 23626,
+      "sha256": "404444a05a2d976ae0e555fbd24ae0d0fdf8239d82f29cbed6f0e6f93aff1e77"
+    },
+    {
+      "path": "docs/PHAN_TICH_GOI_Y_SAU_BAO_CAO_2026-09-27.md",
+      "category": "project_documentation",
+      "bytes": 18425,
+      "sha256": "4136a475206627b526d2413dec26d6cc83b5b8c9f0f12cca6167ddf2ad5dc702"
+    },
+    {
+      "path": "docs/ROADMAP_VA_TIEN_DO_2026-10-06.md",
+      "category": "project_documentation",
+      "bytes": 4901,
+      "sha256": "b6eeba9316648b1ba7abca2e5f58d5ae266a8fa0eb7ed60592eda41ac1e86b58"
+    },
+    {
+      "path": "docs/RUNTIME_TZ_CONTRACT.md",
+      "category": "project_documentation",
+      "bytes": 7193,
+      "sha256": "8e4ff12bd0e01bdb749fcfd69b0909e9515e56b3ced7986cce9705f3534052eb"
+    },
+    {
+      "path": "docs/THIET_KE_3_PHAN.md",
+      "category": "project_documentation",
+      "bytes": 20037,
+      "sha256": "4f0195124598bf0249ebe9f09b262acbd1ef98bc2c09a97813fa71fde4af15ea"
+    },
+    {
+      "path": "docs/THIET_KE_3_PHAN_DRAFT.md",
+      "category": "project_documentation",
+      "bytes": 19710,
+      "sha256": "b9a800f737b3625979a0a8607bd4993a7de4ab7590b1a325019b6b97f9cd6893"
+    },
+    {
+      "path": "docs/TUAN_3_NGUOI_DUNG_VA_LUA_CHON_KY_THUAT.md",
+      "category": "project_documentation",
+      "bytes": 8413,
+      "sha256": "900f6a17a23d5d7ab5b0f2ffecad42e80b4fc86e5fcd6b97e18995695e62f09e"
+    },
+    {
+      "path": "docs/TUNNEL_FEASIBILITY.md",
+      "category": "project_documentation",
+      "bytes": 9944,
+      "sha256": "5ba25f99698c4491afae4e578b45df52ca718d53ecfd291d21c1c4c3142418b9"
+    },
+    {
+      "path": "docs/WEEK1_BASELINE.md",
+      "category": "project_documentation",
+      "bytes": 9993,
+      "sha256": "5014cffe31fc4f6f30dc4f204e1cd3d41ee139da14d4be844358d19048747968"
+    },
+    {
+      "path": "docs/acceptance-20261027/AC_RUBRIC_MAP.md",
+      "category": "project_documentation",
+      "bytes": 2288,
+      "sha256": "5230263164b438ebb5fbde7e542789d5abdc4492077c7df4d2ee46b16a6218eb"
+    },
+    {
+      "path": "docs/acceptance-20261027/BAO_CAO_DRAFT.md",
+      "category": "project_documentation",
+      "bytes": 9180,
+      "sha256": "340b055ea9664dc8ac562e63200fd7279d79c2c1516db8994005688dd1403b00"
+    },
+    {
+      "path": "docs/acceptance-20261027/CHECKLIST_10_DELIVERABLES.md",
+      "category": "project_documentation",
+      "bytes": 2762,
+      "sha256": "7a22ce946764e362254af0b936c7a260062084881947ed3df82ec384b6a0b0c5"
+    },
+    {
+      "path": "docs/acceptance-20261027/DEMO_3_RUNS.md",
+      "category": "project_documentation",
+      "bytes": 3323,
+      "sha256": "45753edbd98971a1a5ecc485f8ea0090d6b939f1612cde2cf8a3af3ed0bd8b01"
+    },
+    {
+      "path": "docs/acceptance-20261027/KIEN_TRUC_4_TANG.md",
+      "category": "project_documentation",
+      "bytes": 2582,
+      "sha256": "a27ad91b166f8b17e64b74a457d4f70519045958dda7e6d311fc82a8c5d118fa"
+    },
+    {
+      "path": "docs/acceptance-20261027/MQTT_TOPIC_MAP.md",
+      "category": "project_documentation",
+      "bytes": 3013,
+      "sha256": "f9972af90c6f27a9694bd684726567a76ca9fec956358ce8eae6b54b8e3a2924"
+    },
+    {
+      "path": "docs/acceptance-20261027/PRODUCTION_LIVE_ROW.md",
+      "category": "project_documentation",
+      "bytes": 2104,
+      "sha256": "3b9f77438607bc284b173e465d9266bd189d78c71d5a6237c212b2686e3fca6b"
+    },
+    {
+      "path": "docs/acceptance-20261027/QA_THANH_VIEN.md",
+      "category": "project_documentation",
+      "bytes": 2281,
+      "sha256": "e2e4ca20c3e35b654cb1652e85da730d342634e599e78e5711d1fcdd9ee864f8"
+    },
+    {
+      "path": "docs/acceptance-20261027/README.md",
+      "category": "project_documentation",
+      "bytes": 2225,
+      "sha256": "1d220321597b29ba2a0efe996f83480c1c3cb25b3278ed332ff7c0bd77183db2"
+    },
+    {
+      "path": "docs/acceptance-20261027/REPORT_SLIDE_POSTER_OUTLINE.md",
+      "category": "project_documentation",
+      "bytes": 2291,
+      "sha256": "5e61383ecb74c41bebc1abae1182235fe7506430dff942311a869772103325b3"
+    },
+    {
+      "path": "docs/acceptance-20261027/SLIDE_DRAFT.md",
+      "category": "project_documentation",
+      "bytes": 5792,
+      "sha256": "271d448cfbc11bfc66284109d67ca0d04f77d8b485b615d99ae080d74d74f118"
+    },
+    {
+      "path": "docs/acceptance-20261027/STEP3_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 2931,
+      "sha256": "68331ba4ddd23ff940e8e9b5e9acf209e50359486304ab1a854e76efbdc009d9"
+    },
+    {
+      "path": "docs/acceptance-20261027/WIRING.md",
+      "category": "project_documentation",
+      "bytes": 1641,
+      "sha256": "fbbd8a5621046cb169f67a5a85fc9218c54a608c8a3e7cea7e4d5dc207dd73d9"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/BOOTSTRAP_PROMPT.md",
+      "category": "current_migration_packet",
+      "bytes": 4333,
+      "sha256": "8280975b5cf6fe610413ecd79670b30752f3684b0bd9b0f44c5a3984358fbffc"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/CONTEXT.md",
+      "category": "current_migration_packet",
+      "bytes": 9072,
+      "sha256": "f9a3d1583ae9cef4f6227729c3d411703df8ba05b9a9de54a1dbe6ae2788d813"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/MODEL_PREFERENCES.md",
+      "category": "current_migration_packet",
+      "bytes": 1684,
+      "sha256": "3698829e82414318dc05368085f2e6f431adef587009df2694ecc61ffb436c4a"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/README.md",
+      "category": "current_migration_packet",
+      "bytes": 3351,
+      "sha256": "de6b942277f91f9d9bed43a5ef29e5eaa723d514ad3f3821fb251392addcbca2"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/REFERENCES.md",
+      "category": "current_migration_packet",
+      "bytes": 2445,
+      "sha256": "fc707f046e3bd376ad2c341ae510fc52243e9af16b193985e05fe1d06e2b45bd"
+    },
+    {
+      "path": "docs/migration-claude-code-20261115/build_packet.py",
+      "category": "current_migration_packet",
+      "bytes": 8495,
+      "sha256": "aa66d0f5bc3c371ec9232db4366077c4bcf882d7fe7a3a0b6785706c2a27f4e4"
+    },
+    {
+      "path": "docs/purchase-20261024/MEASUREMENT_AND_HISTORY_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 23027,
+      "sha256": "944ad26666bc2dc3c973ce2bae3c789fcbc8c245508b7d96c587e6d807d4bce3"
+    },
+    {
+      "path": "docs/purchase-20261024/PURCHASE_BRIEF.md",
+      "category": "project_documentation",
+      "bytes": 30166,
+      "sha256": "0d4fd7ec4d23d73ed487e1107044675e6a034d7aab121176766ded0d7553744d"
+    },
+    {
+      "path": "docs/purchase-20261024/TIN_NHAN_GUI_NGUOI_QUEN.md",
+      "category": "project_documentation",
+      "bytes": 6826,
+      "sha256": "6b91417870629d0e164d1f34058376f062015679b87949d0bd49efa527eff004"
+    },
+    {
+      "path": "docs/purchase-20261024/UI_STAGE1.md",
+      "category": "project_documentation",
+      "bytes": 32693,
+      "sha256": "2e801d0634cf2cf9e48e7d98ee63053dc837a372e4df4d91ac1624a2c54c6351"
+    },
+    {
+      "path": "docs/purchase-20261024/WOKWI_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 14625,
+      "sha256": "acea73d47b1a66b2e3b6bcdb2f0dd2793c8db537f41dbce00e2868a740dd676c"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/MEASUREMENT_AND_HISTORY_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 48303,
+      "sha256": "d19144fe809c105e6a59e37e6d15b46b0fa0bfc8756b5cc405256d3c5705665c"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/PURCHASE_BRIEF.md",
+      "category": "project_documentation",
+      "bytes": 34416,
+      "sha256": "186ed62604bc90787d42c83dd5efdbbbd47f16e75ee42ad7a9ec0621a91e77e1"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/README.md",
+      "category": "project_documentation",
+      "bytes": 4199,
+      "sha256": "881cc4e89dd0aec8c4c1a04a35791c912834e04636a432b233e853881a09c2bb"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/TIN_NHAN_GUI_NGUOI_QUEN.md",
+      "category": "project_documentation",
+      "bytes": 8493,
+      "sha256": "93dce2e565266e7b4ad2035e181bdd84c47c0766d567aba3639f6265b9546b14"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/UI_STAGE1.md",
+      "category": "project_documentation",
+      "bytes": 35575,
+      "sha256": "73a374877bc0034d6cfae960fd4f01982d16302e7ed8796d796f47187a675ab1"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0-1/WOKWI_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 17503,
+      "sha256": "ee744f6e9b8295ce088f901917f7c8ac58d4c28768364a7063b6cf0da855cac1"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/MEASUREMENT_AND_HISTORY_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 40661,
+      "sha256": "8e21ca5d21dcd9d0e8c2022a934596feef2eb07af6e78ec55015f30196e69e1a"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/PURCHASE_BRIEF.md",
+      "category": "project_documentation",
+      "bytes": 34218,
+      "sha256": "c7885327378f1d045636baf53fcb5d7b72a9e0d5a0fef0044275bc7ee0a408c7"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/README.md",
+      "category": "project_documentation",
+      "bytes": 5612,
+      "sha256": "20f948484b6aced7958f22ad93a9ebd4beca8f453c0b4d06ae4ad7fd6e24fd07"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/TIN_NHAN_GUI_NGUOI_QUEN.md",
+      "category": "project_documentation",
+      "bytes": 7695,
+      "sha256": "47d5123829a00b7d2d6a578f17ea6029f40fc139e2e6bff4224f9294e41c8426"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/UI_STAGE1.md",
+      "category": "project_documentation",
+      "bytes": 35038,
+      "sha256": "6ebd95e482dd89c53697c10403a89ee5ce08112b3c723cc9895824cb6f3d2690"
+    },
+    {
+      "path": "docs/purchase-20261024/revised-s0/WOKWI_PLAN.md",
+      "category": "project_documentation",
+      "bytes": 17338,
+      "sha256": "c0768cce0baf722af1e62383c414d71145d2814cce066ff9ff5696b9a5034399"
+    },
+    {
+      "path": "docs/purchase-20261027/DI_MUA_VA_HAN.md",
+      "category": "project_documentation",
+      "bytes": 7794,
+      "sha256": "87fe84b1e7354f7fa7a9bdd6b16e567eb3c3e4b42f7474ac512d1e39ca9d7b21"
+    },
+    {
+      "path": "evidence/ATTEMPT_MANUAL_ROW_20261027.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 1550,
+      "sha256": "e4b03f048a118544715c4f3cd2d454d8276a1049f794bc410c3cc8b20ee3dd7c"
+    },
+    {
+      "path": "evidence/CONTROL_P3_PROMOTION.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 2755,
+      "sha256": "29086e5ab38a3b3099caef85e01e19ed83023b2908fb95d1bfd8f93f770cd803"
+    },
+    {
+      "path": "evidence/CONTROL_P3_STAGE.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 8754,
+      "sha256": "7c53d6ada8213cdc8a58af7fadda0dc46a94767dcbabf4a4f53604c89c232d0a"
+    },
+    {
+      "path": "evidence/CONTROL_PORTA_PROMOTION.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 3513,
+      "sha256": "686db0df321ae2d5abefce4ab9621598d058fa267a6fb7ce41767a5fb2909614"
+    },
+    {
+      "path": "evidence/CONTROL_PORTB_PROMOTION.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 3618,
+      "sha256": "fd1103ab0fc6e90419f10f933bc2374e62b7da6f2e1b01230b156d3cd5c09f3a"
+    },
+    {
+      "path": "evidence/CONTROL_PORTB_STAGE.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 2826,
+      "sha256": "39d334c6a5939b68c1abfb535f777dea8d9ac509a3b0c62294bb75d0f7b82e26"
+    },
+    {
+      "path": "evidence/CONTROL_TELEGRAM_PROMOTION.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 2182,
+      "sha256": "7e4c421db75a5706744ffcf04aa6f2012d5a4c776c4d183ddedcd17374da3c5a"
+    },
+    {
+      "path": "evidence/MOCK_MANUAL_ROW_20261027.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 2171,
+      "sha256": "d408e34648bac29629943d07a53a7f3e728b88a6a5a10a225b2817fa07fe1790"
+    },
+    {
+      "path": "evidence/PORTA_STAGE_EVIDENCE.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 3592,
+      "sha256": "07ce8b3c344b1ab006795c85426a6e6f24522d1e94785d44558814f7c2aeef9e"
+    },
+    {
+      "path": "evidence/PRODUCTION_DEMO_ROW_20261027.json",
+      "category": "historical_runtime_evidence",
+      "bytes": 2675,
+      "sha256": "308c19c8f591a6cc9a1a1873474b36195b0c8b1a6233fb95f7bfd5f9b1bc158e"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/README.md",
+      "category": "firmware_source",
+      "bytes": 5171,
+      "sha256": "2aee6d01d28afa5bda3af09c05994db17114befc5de3487aab3f3af83506fa73"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/diagram.json",
+      "category": "firmware_source",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/platformio.ini",
+      "category": "firmware_source",
+      "bytes": 670,
+      "sha256": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/ca_cert.h.example",
+      "category": "firmware_source",
+      "bytes": 546,
+      "sha256": "a3a45bfcf6400ebc020b87dee23a5ae54a1b290b517b0de4109473c1f8153c85"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/cmd_parser.h",
+      "category": "firmware_source",
+      "bytes": 2376,
+      "sha256": "345d4c7fdcd7f07a3e9b3fff3746c90298125ea11b08f78c5386bd30860ad99d"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/feed_controller.h",
+      "category": "firmware_source",
+      "bytes": 12001,
+      "sha256": "92c29d692ac44601e905800e76ee95ad4ad71479d14a5f7892f3534eaa31a9aa"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/main.cpp",
+      "category": "firmware_source",
+      "bytes": 19428,
+      "sha256": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/mqtt_outbox.h",
+      "category": "firmware_source",
+      "bytes": 4678,
+      "sha256": "141a4a1f04f83676a6b834191ba5f31177652f12e1c2929e83e77fe8ebafd97f"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/net_retry.h",
+      "category": "firmware_source",
+      "bytes": 890,
+      "sha256": "4d405436692f5f7ea974dce623a6d6ddc6252e8e33deb9fb84a838cda983fc50"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/wokwi.toml",
+      "category": "firmware_source",
+      "bytes": 108,
+      "sha256": "f9d2c605015f9f02e2c87790483c5bf577e5fb506963f3ca42803331f715f4a3"
+    },
+    {
+      "path": "mosquitto/RUNBOOK.md",
+      "category": "public_broker_docs_config",
+      "bytes": 20778,
+      "sha256": "c22793be311e9bc9647972a4d7605df9e15fe4891ab2b27183fa57a1eb4f3775"
+    },
+    {
+      "path": "mosquitto/config/acl",
+      "category": "public_broker_config",
+      "bytes": 2525,
+      "sha256": "1459a96e54a320c15fd5fb18c18891ddc9b1228811068c07b1aad13bc4e7f555"
+    },
+    {
+      "path": "mosquitto/config/mosquitto.conf",
+      "category": "public_broker_config",
+      "bytes": 918,
+      "sha256": "fb819adee50f8b3da1333d60a9e2dfc3e1b5608026c9967154e12fc30fbd6450"
+    },
+    {
+      "path": "mosquitto/config/san.cnf",
+      "category": "public_broker_config",
+      "bytes": 569,
+      "sha256": "5fbf2c882f6c095c6d04203133d3cbbc007a5f6158e8ef7751feb5a2fe07652b"
+    },
+    {
+      "path": "mosquitto/dashboard/README.md",
+      "category": "public_broker_docs_config",
+      "bytes": 12998,
+      "sha256": "2aa27882cb295e6242968b22a01264a793ebaffad4aabcad900eedf4458e8c82"
+    },
+    {
+      "path": "mosquitto/dashboard/htpasswd.example",
+      "category": "public_broker_docs_config",
+      "bytes": 424,
+      "sha256": "77ab1c44eae4750746ac9e1d99356360cc1fbf1f8acd1f036a0165049c96c3c5"
+    },
+    {
+      "path": "mosquitto/dashboard/nginx.conf",
+      "category": "public_broker_docs_config",
+      "bytes": 5161,
+      "sha256": "951f38185c4e72e1d7774e897f52a5ed4931d3346e55704b04b614be7c0a304a"
+    },
+    {
+      "path": "mosquitto/docker-compose.dashboard.yml",
+      "category": "public_broker_docs_config",
+      "bytes": 2365,
+      "sha256": "5f604f1eb795622ea8b0ea94e81c476947a59cd8dcdd742fb8435b7ad065e2f0"
+    },
+    {
+      "path": "mosquitto/docker-compose.mqtt.yml",
+      "category": "public_broker_docs_config",
+      "bytes": 1449,
+      "sha256": "3ccac5a88d73ee88df94e57682e269688170af4836887cac654265060063109c"
+    },
+    {
+      "path": "mosquitto/scripts/backup.sh",
+      "category": "public_broker_scripts",
+      "bytes": 4679,
+      "sha256": "afa0c2c1738677905a9bb7402b1cac15547fbde3dc75ff4f87cf5d32429e9327"
+    },
+    {
+      "path": "mosquitto/scripts/broker.sh",
+      "category": "public_broker_scripts",
+      "bytes": 2356,
+      "sha256": "b4c342d37654128bfb0a584af1529561ccb244e21df04b5293b1c650a729c2d7"
+    },
+    {
+      "path": "mosquitto/scripts/dashboard-up.sh",
+      "category": "public_broker_scripts",
+      "bytes": 14139,
+      "sha256": "9eeab2ea177be13e8862cf122f848b4a518853aa87767175164ad406e8a4a055"
+    },
+    {
+      "path": "mosquitto/scripts/mqtt-lib.sh",
+      "category": "public_broker_scripts",
+      "bytes": 2471,
+      "sha256": "7a2bbf900cbe03325261ed2b373f37160e7245dc090e90380bf8bd5e203c24f1"
+    },
+    {
+      "path": "mosquitto/scripts/mqtt-test.sh",
+      "category": "public_broker_scripts",
+      "bytes": 26083,
+      "sha256": "c4e6ececc2dcdde0c239ea7ef7a3ba08d6dcca04809ce188ece0daed72a3a73f"
+    },
+    {
+      "path": "mosquitto/scripts/provision.sh",
+      "category": "public_broker_scripts",
+      "bytes": 13023,
+      "sha256": "4ff3427bb2c678b899a0d19b26cd97b991e651f88bd0a98df93511aa3eea0613"
+    },
+    {
+      "path": "mosquitto/scripts/tunnel.sh",
+      "category": "public_broker_scripts",
+      "bytes": 14872,
+      "sha256": "dbfa557f36e3c97d213320496240c933242e146ff92393d32eae185fd274911e"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/HUONG_DAN.md",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 3340,
+      "sha256": "c608f0165e6b13c72a909e4c155c9bf0c70171e1b561a1f8456d99a63aba5bb4"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/diagram.json",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/libraries.txt",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 11,
+      "sha256": "2a50435b3cc61ab8122f693a8f641793cd7c81a461e89191874db4569dea3e5e"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/sketch.ino",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 6884,
+      "sha256": "4042376d2a2029ce7d926245dd54c184419441bd2ad46b3f50b35b518d5daf93"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/so_dan_day.png",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 175110,
+      "sha256": "f7b6c8a261d47bc89581ee6c3bd3d1f314fc907b3adad99a58b21a6853c5465b"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/so_dan_day.svg",
+      "category": "mechanical_teammate_handoff",
+      "bytes": 10291,
+      "sha256": "6ebeae337cd38d4830c71cc061b5234877fa17a58d9bc1b1d018600171531721"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/DESIGN.md",
+      "category": "approved_ui_prototype",
+      "bytes": 10088,
+      "sha256": "b7abf445749f869427bde143134728a9b7536f261ad69658509b19a87629a30c"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/FONT_CHECK.md",
+      "category": "approved_ui_prototype",
+      "bytes": 2326,
+      "sha256": "99a0de200008cfeb05aaad59e71a145c25ad73aebadb625d77ba39425589dea9"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/PORT_PLAN.md",
+      "category": "approved_ui_prototype",
+      "bytes": 4720,
+      "sha256": "c5cf91ee77b8c3f8c03e7f487740f41c1addb671301c38d9c75f29e3038118cd"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/VISUAL_QA.md",
+      "category": "approved_ui_prototype",
+      "bytes": 5259,
+      "sha256": "dbd4fc5dd710fc16740bba3b469cfb43b1a73c5830e7f93611b323aaad5d80d1"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/index.html",
+      "category": "approved_ui_prototype",
+      "bytes": 42010,
+      "sha256": "96a4c914ea1a3f377fe7a9072a585860b1e36c2c02e9ad9a9cda146fe750c1ca"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/tests/check-result.json",
+      "category": "approved_ui_prototype",
+      "bytes": 84,
+      "sha256": "6952fc5e748dceabb3cd61dddab3562350793640334511613ac95eb32c507788"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/visual-qa/console.json",
+      "category": "approved_ui_prototype",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/visual-qa/font-check.json",
+      "category": "approved_ui_prototype",
+      "bytes": 2946,
+      "sha256": "b0a609fd87fa6747428fad27d575c212ee408de7d08cd21ccb7c39657279766d"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/visual-qa/metrics.json",
+      "category": "approved_ui_prototype",
+      "bytes": 434,
+      "sha256": "8e2e517936b8adf1bc4dcb225dbd3ec02889622a2dcf8542b9cbebf575c8a6db"
+    },
+    {
+      "path": "references/Danh_sach_58_de_tai_IoT_Ke_hoach_10_tuan_60h.xlsx",
+      "category": "course_reference",
+      "bytes": 116755,
+      "sha256": "b931a7a2a4e028543d1d8e9ced681a2d9fbe4a7258dec10f31fde44d70bb21a2"
+    },
+    {
+      "path": "scriptIoT.md",
+      "category": "root_instructions_or_history",
+      "bytes": 51649,
+      "sha256": "1fc3b848548ce5c2726b3baafb5e1f6e8f91994a414b80f16806c576f5532b54"
+    },
+    {
+      "path": "simulation/mock_esp32_local.py",
+      "category": "mock_source_not_hardware",
+      "bytes": 9135,
+      "sha256": "c13bb22eecc4c85a33efaeed927547442d33b23764dba0e6be3739f9f6cb79d7"
+    },
+    {
+      "path": "simulation/wokwi_v2/README.md",
+      "category": "simulation_source",
+      "bytes": 5155,
+      "sha256": "0a9937bd88968a6013070ba510a321249e4a53e7a2fbbd4d53b29fd186081d79"
+    },
+    {
+      "path": "simulation/wokwi_v2/cmd_parser.h",
+      "category": "simulation_source",
+      "bytes": 2376,
+      "sha256": "345d4c7fdcd7f07a3e9b3fff3746c90298125ea11b08f78c5386bd30860ad99d"
+    },
+    {
+      "path": "simulation/wokwi_v2/diagram.json",
+      "category": "simulation_source",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "simulation/wokwi_v2/feed_controller.h",
+      "category": "simulation_source",
+      "bytes": 12001,
+      "sha256": "92c29d692ac44601e905800e76ee95ad4ad71479d14a5f7892f3534eaa31a9aa"
+    },
+    {
+      "path": "simulation/wokwi_v2/libraries.txt",
+      "category": "simulation_source",
+      "bytes": 59,
+      "sha256": "815177d546525711574628917c09338b5249f332c7f3df07437e9d4fa334b7a8"
+    },
+    {
+      "path": "simulation/wokwi_v2/mqtt_outbox.h",
+      "category": "simulation_source",
+      "bytes": 4678,
+      "sha256": "141a4a1f04f83676a6b834191ba5f31177652f12e1c2929e83e77fe8ebafd97f"
+    },
+    {
+      "path": "simulation/wokwi_v2/net_retry.h",
+      "category": "simulation_source",
+      "bytes": 890,
+      "sha256": "4d405436692f5f7ea974dce623a6d6ddc6252e8e33deb9fb84a838cda983fc50"
+    },
+    {
+      "path": "simulation/wokwi_v2/sketch.ino",
+      "category": "simulation_source",
+      "bytes": 19428,
+      "sha256": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30"
+    },
+    {
+      "path": "simulation/wokwi_week2/README.md",
+      "category": "simulation_source",
+      "bytes": 3366,
+      "sha256": "7450138f8b190ad3ed74b811728ff21fa689a6af5d8809ef29848ea424c81da9"
+    },
+    {
+      "path": "simulation/wokwi_week2/diagram.json",
+      "category": "simulation_source",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "simulation/wokwi_week2/libraries.txt",
+      "category": "simulation_source",
+      "bytes": 11,
+      "sha256": "2a50435b3cc61ab8122f693a8f641793cd7c81a461e89191874db4569dea3e5e"
+    },
+    {
+      "path": "simulation/wokwi_week2/sketch.ino",
+      "category": "simulation_source",
+      "bytes": 6884,
+      "sha256": "4042376d2a2029ce7d926245dd54c184419441bd2ad46b3f50b35b518d5daf93"
+    },
+    {
+      "path": "simulation/wokwi_week2/test-cases.csv",
+      "category": "simulation_source",
+      "bytes": 1438,
+      "sha256": "8f90ab91ef3a980d4bf2fb2e1d832f88bcbaf71ab56ed98e19c6c2b0b5ee64c5"
+    },
+    {
+      "path": "work/portb-20261027-rebase/PORTB_REPORT.md",
+      "category": "portb_report",
+      "bytes": 3197,
+      "sha256": "5c345ddb7e296ec22b057d9d65c39d1a410f98975d4dbc149d6e8c6a5611498b"
+    },
+    {
+      "path": "work/portb-20261027-rebase/UI_MAPPING.md",
+      "category": "portb_report",
+      "bytes": 1932,
+      "sha256": "652584742f1c1c9fc9ab8dd0c7f3627566ddcab04ea6a5178742e50e754e0a3f"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/history-writer.cjs",
+      "category": "portb_writer_and_migration",
+      "bytes": 33259,
+      "sha256": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/migrate.mjs",
+      "category": "portb_writer_and_migration",
+      "bytes": 1110,
+      "sha256": "e9a928c062ae4c4a10173070db5117e3d924e9af1b84ec57850d8e4547a706b1"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/migration.sql",
+      "category": "portb_writer_and_migration",
+      "bytes": 345,
+      "sha256": "ac41199a45267406672eaca71c48fca1b21193c8808719c1c5e52130236a3abb"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/queries.sql",
+      "category": "portb_writer_and_migration",
+      "bytes": 838,
+      "sha256": "5e468e59f2bfa3f34c8881da1bea4f18fd0731a970f61ff7ee64fca17f4f1036"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/schema-after.sql",
+      "category": "portb_writer_and_migration",
+      "bytes": 746,
+      "sha256": "13d7c2984e4e8404db64d7d52d1a44cdc1d07ff85dd0295a7e6237271e44bae2"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/schema-before.sql",
+      "category": "portb_writer_and_migration",
+      "bytes": 583,
+      "sha256": "4953dccd33b050c332af00949d20d021c15bba863cfb7676d71bddfc49d4a87c"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/sql-router.cjs",
+      "category": "portb_writer_and_migration",
+      "bytes": 592,
+      "sha256": "ee7f18cc0462da836678b326f7603ee840e3223f0387b566a8ce788fb43220b7"
+    },
+    {
+      "path": "work/telegram-cmd-20261027/TELEGRAM_COMMANDS_REPORT.md",
+      "category": "latest_evidenced_flow",
+      "bytes": 2949,
+      "sha256": "c21ae6683572aab15a9c6b2126efd1345f39e52a293ef0d9f4b4419332cb0aa8"
+    },
+    {
+      "path": "work/telegram-cmd-20261027/build-telegram.mjs",
+      "category": "latest_evidenced_flow",
+      "bytes": 9945,
+      "sha256": "c56054ce44719f34535521ce99f46ef701d264d7db9f1eccedc9fc852d4d1d36"
+    },
+    {
+      "path": "work/telegram-cmd-20261027/flows-telegram.json",
+      "category": "latest_evidenced_flow",
+      "bytes": 127845,
+      "sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2"
+    },
+    {
+      "path": "ĐỀ CƯƠNG HỌC PHẦN THỨ 59.docx",
+      "category": "course_reference",
+      "bytes": 61695,
+      "sha256": "6115dfd3765ecdbb692adac09dbf5773391d3cd4f7af35d2eb5e3a1a07e5a223"
+    }
+  ]
+}

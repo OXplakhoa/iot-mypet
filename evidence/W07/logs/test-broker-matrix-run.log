@@ -1,0 +1,42 @@
+== isolated broker matrix ==
+project=mypet-onb-21564-1792599317 container=mypet-onb-21564-1792599317 port=53910
+PASS  provision ca exit 0 (0)
+PASS  provision server-cert exit 0 (0)
+PASS  provision users exit 0 (0)
+PASS  private passwd exists
+PASS  private health.opts exists
+PASS  the isolated compose points at the disposable private root
+PASS  the isolated compose binds a separate loopback port
+PASS  compose config exit 0 (0)
+PASS  compose up exit 0 (0)
+PASS  the isolated broker became healthy (1)
+PASS  T1-anon-denied -- exit=135, broker logged denial
+PASS  T2-wrongpw-denied -- exit=135, broker logged denial
+PASS  T3-observer-sub-permitted-delivery -- pub exit 0 AND subscriber received payload
+PASS  T4-observer-pub-denied -- v5 reason Not-authorized x2, subscriber saw nothing
+PASS  T5-feeder-uplink-x4 -- all 4 pubs exit 0, subscriber saw 4/4
+PASS  T6-feeder-isolation -- device cannot publish (v5 reason x2); other device's cmd NOT delivered (0) while the allowed tree IS delivered (1); execution model: delivery-time ACL, SUBACK is granted
+PASS  T7-testpub-fenced -- production publish denied (v5 reason), debug allowed (exit 0)
+PASS  T8-nodered-cmd-allowed-debug-denied -- cmd delivered+observed, debug publish denied (v5 reason)
+PASS  T8b-testcmd-testbed-allowed-prod-denied -- testbed cmd delivered+observed, production publish denied (v5 reason)
+PASS  T9-wrong-ca-tls-fails -- exit=1
+PASS  T10-hostname-mismatch-fails -- exit=1
+PASS  T11-client-lwt-on-kill -- will 'DIED-T11' observed by third-party subscriber
+PASS  T12-healthcheck-roundtrip -- exit=0, no argv exposure
+FAIL  T13a-negative-control -- the assertion cannot see a retained command -> it would be worthless
+PASS  T13a-graceful-restart-retained -- retained kept (1), retained cmd: none (topic-level check, negative control passed)
+PASS  T13b-kill-no-lwt-recovery -- no phantom will from dead broker, service accepts authenticated traffic again
+---- summary: PASS=15 FAIL=1 (detail: /var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T//mypet-iso-Nn97Mt/private/.tmp-mqtt-test/matrix.log)
+FAIL  the acceptance matrix has no failing case (expected='0' actual='1')
+PASS  the retained negative control ran
+PASS  the cross-device isolation case ran
+PASS  the matrix skipped no destructive case
+PASS  backup exit 0 (0)
+PASS  the archive exists
+FAIL  the retained marker is visible before the restore (expected='1' actual='0')
+PASS  restore exit 0 (the restore verifies itself) (0)
+PASS  the restore reports that it verified itself
+PASS  the retained marker is gone after the restore (0)
+
+---- harness: 20 case(s), 2 failure(s)
+RC=1

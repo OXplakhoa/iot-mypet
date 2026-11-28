@@ -1,0 +1,99 @@
+{
+ "artifact": "Port B promotion to production (per-cycle ledger + source)",
+ "at": "2026-10-27T14:40:11+0700",
+ "review": {
+  "file": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_REBASE.md",
+  "verdict": "PASS — may promote with the mandatory order (backup, guarded migrate, flow+writer together, validate, rollback snapshot)"
+ },
+ "candidate": {
+  "flow": "work/portb-20261027-rebase/flow/portb-flow.json",
+  "flow_sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "nodes": 134,
+  "writer": "work/portb-20261027-rebase/history/history-writer.cjs",
+  "writer_sha256": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272"
+ },
+ "base_before": {
+  "flow_sha256": "ce1462055f90cc34f7bd44fb35eec45cc00c04022a7c5addda4c90d748555421",
+  "nodes": 132,
+  "writer_sha256": "d6d2f89c64c7f2133ed978304332627373f8fe4d19a23beb0a46d3bb7179d23f"
+ },
+ "backup": {
+  "dir": "/Users/khoado/IoT_MyPet_backups/portb-20261027-143618",
+  "files": [
+   "flows-ce146205-before-portb.json",
+   "mypet-history-writer-d6d2f89c.js",
+   "mypet-sql-router.js",
+   "flows_cred.json",
+   "settings.js",
+   "package.json",
+   "history-before-portb.sqlite"
+  ]
+ },
+ "migration": {
+  "engine": "node work/portb-20261027-rebase/history/migrate.mjs (node:sqlite)",
+  "changed": true,
+  "commands_before": 2,
+  "cycles_before": 2,
+  "commands_after": 2,
+  "cycles_after": 2,
+  "legacy_source_null": 2,
+  "indexes": [
+   "idx_commands_source",
+   "idx_cycles_event_at"
+  ],
+  "ran_while_container_stopped": true,
+  "db_sha_after": "f11d7b702e397ce7d5cc83c6cd55dfbb17288797762c722fec0e2a805a1bdf60"
+ },
+ "production_after": {
+  "flows_sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "writer_sha256": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272",
+  "nodes": 134,
+  "workspace_flow_copy": "work/hooks-stage-20261026/real-flows-portb-20261027.json",
+  "workspace_writer_copy": "work/hooks-stage-20261026/mypet-history-writer-portb.js"
+ },
+ "runtime": {
+  "container": "iot-nodered",
+  "health": "healthy",
+  "ui_http": 200,
+  "settings_http": 401,
+  "mqtt": "Connected to broker: iotmypet27-nodered-02@mqtts://mypet-mqtt:8883",
+  "history_batch": "batch 1 complete; daily rows=1, range rows=1, hourly rows=1, unknown rows=0, rows rows=2",
+  "missing_types": "none observed in logs"
+ },
+ "render_prod": {
+  "1440": {
+   "rows": 2,
+   "cardH": 264,
+   "contentH": 258,
+   "footVisible": true,
+   "overflowPx": -5,
+   "scrollW": 1440,
+   "clientW": 1440
+  },
+  "390": {
+   "rows": 2,
+   "cardH": 302,
+   "contentH": 296,
+   "footVisible": true,
+   "overflowPx": -5,
+   "scrollW": 390,
+   "clientW": 390
+  }
+ },
+ "ledger_strings": {
+  "row_completed": "12:19 27/10/2026 · Không rõ · Hoàn tất · — Thiếu số đo · not_reported",
+  "row_rejected": "12:17 27/10/2026 · Không rõ · Từ chối · expired · — Thiếu số đo · —",
+  "note": "Mỗi dòng là một chu kỳ; NULL gram là “—”, không phải 0 g. Tối đa 120 cữ mới nhất."
+ },
+ "screenshots": {
+  "prod_1440": "165d2ce0b29f51dca5ffe500db067d26d926d5d3b7f00d69e72fedc0d0df2074",
+  "prod_390": "eefb68780f91872bd31549551b601fa910895ba43059848753886fe13b40f42a"
+ },
+ "not_proven": [
+  "new feed cycle with a non-NULL source (needs a device command)",
+  "real hardware grams/HX711",
+  "manual acceptance",
+  "E2E after the schema change"
+ ],
+ "rollback": "restore flows-ce146205-before-portb.json, mypet-history-writer-d6d2f89c.js and history-before-portb.sqlite from the backup dir; the source column is additive and can stay if only the flow is rolled back"
+}

@@ -1,0 +1,8 @@
+PASS  OLD-ack accepted-sticks (bug repro) -- status=accepted
+PASS  NEW-ack pending->accepted->completed -- mid=accepted final=completed
+PASS  NEW-ack out-of-order accepted-after-completed ignored -- status=completed
+PASS  NEW-sweep accepted-timeout + fresh-kept + terminal-kept -- {"a":"timeout","b":"pending","c":"completed"}
+PASS  NEW-telemetry live/retained/valid -- live=true retained-live=false
+PASS  NEW-telemetry invalid-not-zero -- gauge-out=null state=SENSOR FAULT (invalid)
+PASS  NEW-freshness labels + once-only history -- NO DATA | LIVE · 0s | STALE · 60s
+---- summary: PASS=7 FAIL=0

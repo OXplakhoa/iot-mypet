@@ -1,0 +1,15 @@
+PASS candidate flow router outputs 24
+PASS candidate flow router has 24 wires
+PASS range-rows is output index 23
+PASS actual writer/router modules registered
+PASS dispatch produced one final result
+PASS dispatch result ok
+PASS dispatch result is query
+PASS dispatch went through range-rows SQL key
+PASS dispatch returned three cycles
+PASS dispatch preserved manual source
+PASS dispatch preserved schedule source
+PASS dispatch fallback unknown source
+PASS dispatch never turns NULL gram into zero
+PASS dispatch order newest first
+{"status":"PASS","checks":14,"requestId":"dispatch-1","rows":3}

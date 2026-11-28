@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-10-27T05:07:53.186185+00:00",
+  "finishedAt": "2026-10-27T05:12:38.558626+00:00",
+  "exitCode": 143,
+  "wallSeconds": 285.4,
+  "project": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-prod-35974",
+  "serialLog": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/work/production-demo-20261027/control-wokwi-production-20261027.log",
+  "mode": "production topics/device feeder01"
+}

@@ -1,0 +1,19 @@
+=== OS ===
+Darwin Khoas-MacBook-Pro.local 25.4.0 Darwin Kernel Version 25.4.0: Thu Mar 19 19:32:36 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T8103 arm64
+=== python ===
+Python 3.14.7
+=== PlatformIO Core ===
+PlatformIO Core, version 6.2.0
+=== Wokwi CLI ===
+0.27.1 (ffde06bde1ae)
+=== PIO platforms ===
+
+WARNING: This command is deprecated and will be removed in the next releases. 
+Please use `pio pkg list` instead.
+
+Platforms
+└── espressif32 @ 7.1.3 (required: platformio/espressif32)
+
+=== firmware artifacts ===
+-rw-r--r--@ 1 khoado  staff   287568 Sep 25 14:05 firmware/pet_feeder_esp32/.pio/build/esp32dev/firmware.bin
+-rwxr-xr-x@ 1 khoado  staff  6556240 Sep 25 14:05 firmware/pet_feeder_esp32/.pio/build/esp32dev/firmware.elf

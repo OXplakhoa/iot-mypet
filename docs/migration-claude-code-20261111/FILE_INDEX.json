@@ -1,0 +1,192 @@
+{
+  "as_of": "2026-11-11",
+  "workspace": "/Users/khoado/Documents/ChatGPT/IoT_MyPet",
+  "scope": "Source pointers only; these source files are not included in the packet archive.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 918,
+      "sha256": "e256e2e68f44cc70acb10d6171aa2f8621c39c24e2ed0d64d636c9442bd98734"
+    },
+    {
+      "path": "SOURCE_OF_TRUTH.md",
+      "bytes": 73222,
+      "sha256": "8d0fe0c61d17e09a5986f0a23ee6fb630ee774183940a7eac9919140edf6a9d4"
+    },
+    {
+      "path": ".agent/tasks/iot-pet-feeder/STATUS.md",
+      "bytes": 64992,
+      "sha256": "7372b6f0287fe20734610e618bbc6bf2b7b0f0d4780ef5938716ce4bd12eafb2"
+    },
+    {
+      "path": "references/Danh_sach_58_de_tai_IoT_Ke_hoach_10_tuan_60h.xlsx",
+      "bytes": 116755,
+      "sha256": "b931a7a2a4e028543d1d8e9ced681a2d9fbe4a7258dec10f31fde44d70bb21a2"
+    },
+    {
+      "path": "docs/DOI_CHIEU_YEU_CAU_GIANG_VIEN.md",
+      "bytes": 4317,
+      "sha256": "ce009230c7d2cca0c55c19a41135e0d915473adbce0e2603f0296049a16ea1f5"
+    },
+    {
+      "path": "evidence/CONTROL_TELEGRAM_PROMOTION.json",
+      "bytes": 2182,
+      "sha256": "7e4c421db75a5706744ffcf04aa6f2012d5a4c776c4d183ddedcd17374da3c5a"
+    },
+    {
+      "path": "evidence/CONTROL_PORTB_PROMOTION.json",
+      "bytes": 3618,
+      "sha256": "fd1103ab0fc6e90419f10f933bc2374e62b7da6f2e1b01230b156d3cd5c09f3a"
+    },
+    {
+      "path": "evidence/CONTROL_P3_PROMOTION.json",
+      "bytes": 2755,
+      "sha256": "29086e5ab38a3b3099caef85e01e19ed83023b2908fb95d1bfd8f93f770cd803"
+    },
+    {
+      "path": "evidence/MOCK_MANUAL_ROW_20261027.json",
+      "bytes": 2171,
+      "sha256": "d408e34648bac29629943d07a53a7f3e728b88a6a5a10a225b2817fa07fe1790"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_TELEGRAM.md",
+      "bytes": 4757,
+      "sha256": "508bae80d62140f59a2e8296c1b501643819681cd49beb701625e4aaa60c33eb"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_PORTB_REBASE.md",
+      "bytes": 5233,
+      "sha256": "ec18e9b64a37991c50309b41e8491b66cdc67fb53bdec315d3e8fa3bdc33c7d6"
+    },
+    {
+      "path": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_P3.md",
+      "bytes": 5615,
+      "sha256": "5a334a1ff3073062b5cb88de7b4d7f787bf83366f5857f4ac2d502c35e689994"
+    },
+    {
+      "path": "work/telegram-cmd-20261027/flows-telegram.json",
+      "bytes": 127845,
+      "sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/history-writer.cjs",
+      "bytes": 33259,
+      "sha256": "68e752612aef25176dfba5b6439e0d946649a75a0580b6aa9a985585e2816272"
+    },
+    {
+      "path": "work/portb-20261027-rebase/history/migrate.mjs",
+      "bytes": 1110,
+      "sha256": "e9a928c062ae4c4a10173070db5117e3d924e9af1b84ec57850d8e4547a706b1"
+    },
+    {
+      "path": "work/hooks-stage-20261026/real-flows-range-ui-fixed.json",
+      "bytes": 110562,
+      "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/main.cpp",
+      "bytes": 19428,
+      "sha256": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/feed_controller.h",
+      "bytes": 12001,
+      "sha256": "92c29d692ac44601e905800e76ee95ad4ad71479d14a5f7892f3534eaa31a9aa"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/cmd_parser.h",
+      "bytes": 2376,
+      "sha256": "345d4c7fdcd7f07a3e9b3fff3746c90298125ea11b08f78c5386bd30860ad99d"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/mqtt_outbox.h",
+      "bytes": 4678,
+      "sha256": "141a4a1f04f83676a6b834191ba5f31177652f12e1c2929e83e77fe8ebafd97f"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/src/net_retry.h",
+      "bytes": 890,
+      "sha256": "4d405436692f5f7ea974dce623a6d6ddc6252e8e33deb9fb84a838cda983fc50"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/platformio.ini",
+      "bytes": 670,
+      "sha256": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8"
+    },
+    {
+      "path": "firmware/pet_feeder_esp32/diagram.json",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "simulation/wokwi_v2/sketch.ino",
+      "bytes": 19428,
+      "sha256": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30"
+    },
+    {
+      "path": "simulation/wokwi_v2/diagram.json",
+      "bytes": 1575,
+      "sha256": "f39c897159cac9617fe6d0944388ee508b1e45c9e907ecd3141b624268781ecd"
+    },
+    {
+      "path": "simulation/wokwi_week2/sketch.ino",
+      "bytes": 6884,
+      "sha256": "4042376d2a2029ce7d926245dd54c184419441bd2ad46b3f50b35b518d5daf93"
+    },
+    {
+      "path": "simulation/mock_esp32_local.py",
+      "bytes": 9135,
+      "sha256": "c13bb22eecc4c85a33efaeed927547442d33b23764dba0e6be3739f9f6cb79d7"
+    },
+    {
+      "path": "mosquitto/RUNBOOK.md",
+      "bytes": 20778,
+      "sha256": "c22793be311e9bc9647972a4d7605df9e15fe4891ab2b27183fa57a1eb4f3775"
+    },
+    {
+      "path": "mosquitto/scripts/broker.sh",
+      "bytes": 2356,
+      "sha256": "b4c342d37654128bfb0a584af1529561ccb244e21df04b5293b1c650a729c2d7"
+    },
+    {
+      "path": "mosquitto/docker-compose.mqtt.yml",
+      "bytes": 1449,
+      "sha256": "3ccac5a88d73ee88df94e57682e269688170af4836887cac654265060063109c"
+    },
+    {
+      "path": "mosquitto/docker-compose.dashboard.yml",
+      "bytes": 2365,
+      "sha256": "5f604f1eb795622ea8b0ea94e81c476947a59cd8dcdd742fb8435b7ad065e2f0"
+    },
+    {
+      "path": "mosquitto/dashboard/README.md",
+      "bytes": 12998,
+      "sha256": "2aa27882cb295e6242968b22a01264a793ebaffad4aabcad900eedf4458e8c82"
+    },
+    {
+      "path": "docs/purchase-20261027/DI_MUA_VA_HAN.md",
+      "bytes": 7794,
+      "sha256": "87fe84b1e7354f7fa7a9bdd6b16e567eb3c3e4b42f7474ac512d1e39ca9d7b21"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/IoT_MyPet_wokwi_20261028.zip",
+      "bytes": 173845,
+      "sha256": "94b39ca52e67c2cb9092f064766fef665c57d682a80de2afd07b210f01c6c2e9"
+    },
+    {
+      "path": "outputs/mypet-wokwi-handoff-20261028/HUONG_DAN.md",
+      "bytes": 3340,
+      "sha256": "c608f0165e6b13c72a909e4c155c9bf0c70171e1b561a1f8456d99a63aba5bb4"
+    },
+    {
+      "path": "prototypes/mypet-warm-tech-stage2/index.html",
+      "bytes": 42010,
+      "sha256": "96a4c914ea1a3f377fe7a9072a585860b1e36c2c02e9ad9a9cda146fe750c1ca"
+    },
+    {
+      "path": "docs/acceptance-20261027/README.md",
+      "bytes": 2225,
+      "sha256": "1d220321597b29ba2a0efe996f83480c1c3cb25b3278ed332ff7c0bd77183db2"
+    }
+  ]
+}

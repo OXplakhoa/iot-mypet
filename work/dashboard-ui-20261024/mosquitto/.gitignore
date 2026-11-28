@@ -1,0 +1,3 @@
+# Private local material. Created only by scripts/provision.sh on the operator's
+# machine (0700). NEVER committed, snapshotted, logged, screenshotted or pasted.
+private/

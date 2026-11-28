@@ -1,0 +1,18 @@
+<!-- MyPet history writer editor definition -->
+<script type="text/javascript">
+    RED.nodes.registerType('mypet-history-writer', {
+        category: 'function',
+        color: '#E2D96E',
+        defaults: {
+            name: { value: "" },
+            queueCapacity: { value: 2, validate: RED.validators.number() },
+            maxAttempts: { value: 3, validate: RED.validators.number() },
+            backoffMs: { value: 20, validate: RED.validators.number() },
+            allowTestHooks: { value: false }
+        },
+        inputs: 1,
+        outputs: 2,
+        icon: "font-awesome/fa-database",
+        label: function() { return this.name || "history writer"; }
+    });
+</script>

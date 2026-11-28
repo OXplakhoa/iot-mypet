@@ -1,0 +1,834 @@
+{
+  "suite": "S2 isolated SQLite history tests",
+  "node": "v26.7.0",
+  "sqlite": "3.53.4",
+  "command": "node tests/run.mjs",
+  "started_at_utc": "2026-10-25T05:31:53.405Z",
+  "completed_at_utc": "2026-10-25T05:31:53.486Z",
+  "groups": [
+    {
+      "name": "T1 durable accepted/completed",
+      "passed": true,
+      "assertions": 23,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "terminal applied",
+          "ok": true
+        },
+        {
+          "name": "dispensed 24.7",
+          "ok": true
+        },
+        {
+          "name": "one command",
+          "ok": true
+        },
+        {
+          "name": "one cycle",
+          "ok": true
+        },
+        {
+          "name": "one schema version",
+          "ok": true
+        },
+        {
+          "name": "command completed",
+          "ok": true
+        },
+        {
+          "name": "accepted receipt source",
+          "ok": true
+        },
+        {
+          "name": "command ended",
+          "ok": true
+        },
+        {
+          "name": "cycle completed",
+          "ok": true
+        },
+        {
+          "name": "accepted_time_source receipt",
+          "ok": true
+        },
+        {
+          "name": "accepted time durable",
+          "ok": true
+        },
+        {
+          "name": "terminal time durable",
+          "ok": true
+        },
+        {
+          "name": "event time durable",
+          "ok": true
+        },
+        {
+          "name": "event quality exact",
+          "ok": true
+        },
+        {
+          "name": "dispensed durable",
+          "ok": true
+        },
+        {
+          "name": "mass status ok",
+          "ok": true
+        },
+        {
+          "name": "before gross",
+          "ok": true
+        },
+        {
+          "name": "after gross",
+          "ok": true
+        },
+        {
+          "name": "late flag zero",
+          "ok": true
+        },
+        {
+          "name": "range completed 1",
+          "ok": true
+        },
+        {
+          "name": "range measured 1",
+          "ok": true
+        },
+        {
+          "name": "range missing 0",
+          "ok": true
+        },
+        {
+          "name": "range grams 24.7",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T2 lifecycle and duplicates",
+      "passed": true,
+      "assertions": 27,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "normal+duplicates one cycle",
+          "ok": true
+        },
+        {
+          "name": "normal+duplicates grams unchanged",
+          "ok": true
+        },
+        {
+          "name": "normal+duplicates one command",
+          "ok": true
+        },
+        {
+          "name": "duplicate accepted ignored",
+          "ok": true
+        },
+        {
+          "name": "duplicate accepted keeps time",
+          "ok": true
+        },
+        {
+          "name": "duplicate accepted one cycle",
+          "ok": true
+        },
+        {
+          "name": "duplicate accepted status",
+          "ok": true
+        },
+        {
+          "name": "conflicting rejected ignored",
+          "ok": true
+        },
+        {
+          "name": "conflicting rejected keeps completed",
+          "ok": true
+        },
+        {
+          "name": "conflicting rejected keeps grams",
+          "ok": true
+        },
+        {
+          "name": "firmware duplicate rejected ignored",
+          "ok": true
+        },
+        {
+          "name": "active command still accepted",
+          "ok": true
+        },
+        {
+          "name": "active cycle still accepted",
+          "ok": true
+        },
+        {
+          "name": "later completed applies",
+          "ok": true
+        },
+        {
+          "name": "resolved then late completed late",
+          "ok": true
+        },
+        {
+          "name": "resolved then late completed status",
+          "ok": true
+        },
+        {
+          "name": "resolved then late completed grams",
+          "ok": true
+        },
+        {
+          "name": "resolved then late completed one row",
+          "ok": true
+        },
+        {
+          "name": "resolved then late rejected status",
+          "ok": true
+        },
+        {
+          "name": "resolved then late rejected no grams",
+          "ok": true
+        },
+        {
+          "name": "resolved then late rejected late flag",
+          "ok": true
+        },
+        {
+          "name": "resolved then late rejected applied",
+          "ok": true
+        },
+        {
+          "name": "pending->terminal applied",
+          "ok": true
+        },
+        {
+          "name": "pending->terminal command",
+          "ok": true
+        },
+        {
+          "name": "pending->terminal fallback source",
+          "ok": true
+        },
+        {
+          "name": "pending->terminal accepted equals event",
+          "ok": true
+        },
+        {
+          "name": "pending->terminal grams",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T3 timeout, UNKNOWN, late ACK",
+      "passed": true,
+      "assertions": 23,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "timeout swept",
+          "ok": true
+        },
+        {
+          "name": "timeout status",
+          "ok": true
+        },
+        {
+          "name": "timeout event NULL",
+          "ok": true
+        },
+        {
+          "name": "timeout quality unknown",
+          "ok": true
+        },
+        {
+          "name": "timeout source sweep",
+          "ok": true
+        },
+        {
+          "name": "timeout no grams",
+          "ok": true
+        },
+        {
+          "name": "timeout command",
+          "ok": true
+        },
+        {
+          "name": "late completed applied",
+          "ok": true
+        },
+        {
+          "name": "late completed one row",
+          "ok": true
+        },
+        {
+          "name": "late completed status",
+          "ok": true
+        },
+        {
+          "name": "late completed event set",
+          "ok": true
+        },
+        {
+          "name": "late completed quality",
+          "ok": true
+        },
+        {
+          "name": "late completed late flag",
+          "ok": true
+        },
+        {
+          "name": "late completed grams",
+          "ok": true
+        },
+        {
+          "name": "pending timeout command only",
+          "ok": true
+        },
+        {
+          "name": "pending timeout no cycle",
+          "ok": true
+        },
+        {
+          "name": "pending timeout status",
+          "ok": true
+        },
+        {
+          "name": "pending resolve applied",
+          "ok": true
+        },
+        {
+          "name": "pending resolve status",
+          "ok": true
+        },
+        {
+          "name": "pending resolve no cycle",
+          "ok": true
+        },
+        {
+          "name": "pending resolve no grams",
+          "ok": true
+        },
+        {
+          "name": "pending resolve unknown counted",
+          "ok": true
+        },
+        {
+          "name": "no command resend",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T4 mass policy and NULL",
+      "passed": true,
+      "assertions": 25,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "interference NULL",
+          "ok": true
+        },
+        {
+          "name": "interference status",
+          "ok": true
+        },
+        {
+          "name": "interference raw retained",
+          "ok": true
+        },
+        {
+          "name": "M3 NULL",
+          "ok": true
+        },
+        {
+          "name": "M3 unverified",
+          "ok": true
+        },
+        {
+          "name": "M3 raw retained",
+          "ok": true
+        },
+        {
+          "name": "below floor NULL",
+          "ok": true
+        },
+        {
+          "name": "below floor status",
+          "ok": true
+        },
+        {
+          "name": "legacy NULL",
+          "ok": true
+        },
+        {
+          "name": "legacy not_reported",
+          "ok": true
+        },
+        {
+          "name": "nonfinite invalid status",
+          "ok": true
+        },
+        {
+          "name": "nonfinite NULL",
+          "ok": true
+        },
+        {
+          "name": "unknown access unverified",
+          "ok": true
+        },
+        {
+          "name": "over range NULL",
+          "ok": true
+        },
+        {
+          "name": "over range invalid",
+          "ok": true
+        },
+        {
+          "name": "all NULL sum is NULL",
+          "ok": true
+        },
+        {
+          "name": "completed 7",
+          "ok": true
+        },
+        {
+          "name": "measured 0",
+          "ok": true
+        },
+        {
+          "name": "missing 7",
+          "ok": true
+        },
+        {
+          "name": "unverified 2",
+          "ok": true
+        },
+        {
+          "name": "floor is experimental 2.0",
+          "ok": true
+        },
+        {
+          "name": "NaN policy NULL",
+          "ok": true
+        },
+        {
+          "name": "NaN policy invalid",
+          "ok": true
+        },
+        {
+          "name": "string net invalid",
+          "ok": true
+        },
+        {
+          "name": "missing access unverified",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T5 Vietnam half-open boundaries",
+      "passed": true,
+      "assertions": 23,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "day24 one bucket",
+          "ok": true
+        },
+        {
+          "name": "day24 label",
+          "ok": true
+        },
+        {
+          "name": "day24 completed 2",
+          "ok": true
+        },
+        {
+          "name": "day24 grams 50",
+          "ok": true
+        },
+        {
+          "name": "day23 includes .999 only",
+          "ok": true
+        },
+        {
+          "name": "day23 grams 10",
+          "ok": true
+        },
+        {
+          "name": "day23 end-exclusive",
+          "ok": true
+        },
+        {
+          "name": "day25 gets 17:00Z exactly",
+          "ok": true
+        },
+        {
+          "name": "day25 grams 40",
+          "ok": true
+        },
+        {
+          "name": "hour0 one row",
+          "ok": true
+        },
+        {
+          "name": "hour0 label",
+          "ok": true
+        },
+        {
+          "name": "hour0 terminal rows 1",
+          "ok": true
+        },
+        {
+          "name": "timeout excluded from hour",
+          "ok": true
+        },
+        {
+          "name": "late ACK excluded from hour",
+          "ok": true
+        },
+        {
+          "name": "day24 includes late completed",
+          "ok": true
+        },
+        {
+          "name": "day24 approx time 1",
+          "ok": true
+        },
+        {
+          "name": "day24 grams 55",
+          "ok": true
+        },
+        {
+          "name": "N3 unknown not on created day",
+          "ok": true
+        },
+        {
+          "name": "N3 timeout on ended day",
+          "ok": true
+        },
+        {
+          "name": "N3 resolved still day24",
+          "ok": true
+        },
+        {
+          "name": "N3 timeout still visible",
+          "ok": true
+        },
+        {
+          "name": "hour23 has c",
+          "ok": true
+        },
+        {
+          "name": "hour23 completed 1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T6 DB failure, rollback, no resend",
+      "passed": true,
+      "assertions": 22,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "readonly ack rejected",
+          "ok": true
+        },
+        {
+          "name": "ack observed once",
+          "ok": true
+        },
+        {
+          "name": "three bounded attempts",
+          "ok": true
+        },
+        {
+          "name": "readonly failure",
+          "ok": true
+        },
+        {
+          "name": "readonly command not advanced",
+          "ok": true
+        },
+        {
+          "name": "readonly cycle not advanced",
+          "ok": true
+        },
+        {
+          "name": "readonly no grams",
+          "ok": true
+        },
+        {
+          "name": "readonly no resend",
+          "ok": true
+        },
+        {
+          "name": "non-DB error rejected",
+          "ok": true
+        },
+        {
+          "name": "non-DB error not retried",
+          "ok": true
+        },
+        {
+          "name": "accept fault threw",
+          "ok": true
+        },
+        {
+          "name": "accept fault keeps command pending",
+          "ok": true
+        },
+        {
+          "name": "accept fault rolled back cycles",
+          "ok": true
+        },
+        {
+          "name": "accept fault keeps one command",
+          "ok": true
+        },
+        {
+          "name": "missing accepted fault threw",
+          "ok": true
+        },
+        {
+          "name": "missing accepted fault rolls back command",
+          "ok": true
+        },
+        {
+          "name": "missing accepted fault rolls back cycle",
+          "ok": true
+        },
+        {
+          "name": "accept retry succeeds",
+          "ok": true
+        },
+        {
+          "name": "terminal fault threw",
+          "ok": true
+        },
+        {
+          "name": "terminal fault keeps command accepted",
+          "ok": true
+        },
+        {
+          "name": "terminal fault keeps cycle accepted",
+          "ok": true
+        },
+        {
+          "name": "terminal fault no grams",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T7 retained telemetry presentation only",
+      "passed": true,
+      "assertions": 9,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "retained not fresh",
+          "ok": true
+        },
+        {
+          "name": "retained last known",
+          "ok": true
+        },
+        {
+          "name": "retained no device evidence",
+          "ok": true
+        },
+        {
+          "name": "retained source",
+          "ok": true
+        },
+        {
+          "name": "live fresh",
+          "ok": true
+        },
+        {
+          "name": "live source",
+          "ok": true
+        },
+        {
+          "name": "no commands written",
+          "ok": true
+        },
+        {
+          "name": "no cycles written",
+          "ok": true
+        },
+        {
+          "name": "no events written",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T8 schema initialization idempotent",
+      "passed": true,
+      "assertions": 5,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "one schema version row",
+          "ok": true
+        },
+        {
+          "name": "schema version is 1",
+          "ok": true
+        },
+        {
+          "name": "data retained after re-init",
+          "ok": true
+        },
+        {
+          "name": "reopen re-init one version",
+          "ok": true
+        },
+        {
+          "name": "reopen re-init retains data",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T9 event dedup and boot identity",
+      "passed": true,
+      "assertions": 9,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "same boot seq inserted once",
+          "ok": true
+        },
+        {
+          "name": "same boot seq duplicate ignored",
+          "ok": true
+        },
+        {
+          "name": "different boot same seq inserted",
+          "ok": true
+        },
+        {
+          "name": "two boot rows",
+          "ok": true
+        },
+        {
+          "name": "missing boot display only",
+          "ok": true
+        },
+        {
+          "name": "missing boot may repeat for display",
+          "ok": true
+        },
+        {
+          "name": "missing boot no cycles",
+          "ok": true
+        },
+        {
+          "name": "missing boot no commands",
+          "ok": true
+        },
+        {
+          "name": "missing boot no completed stats",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "T10 bowl presence and NULL food mass",
+      "passed": true,
+      "assertions": 16,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "light bowl present at 50",
+          "ok": true
+        },
+        {
+          "name": "absent 0 with 50 g bowl false",
+          "ok": true
+        },
+        {
+          "name": "legacy predicate wrongly true at 0",
+          "ok": true
+        },
+        {
+          "name": "present with food true",
+          "ok": true
+        },
+        {
+          "name": "over max false",
+          "ok": true
+        },
+        {
+          "name": "invalid empty false",
+          "ok": true
+        },
+        {
+          "name": "empty bowl display 0",
+          "ok": true
+        },
+        {
+          "name": "absent display null",
+          "ok": true
+        },
+        {
+          "name": "food display 25",
+          "ok": true
+        },
+        {
+          "name": "no_bowl mass NULL",
+          "ok": true
+        },
+        {
+          "name": "no_bowl status",
+          "ok": true
+        },
+        {
+          "name": "no_bowl presentation null",
+          "ok": true
+        },
+        {
+          "name": "no_bowl not zero",
+          "ok": true
+        },
+        {
+          "name": "no_bowl label",
+          "ok": true
+        },
+        {
+          "name": "no_bowl measured 0",
+          "ok": true
+        },
+        {
+          "name": "no_bowl missing 1",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "groups": 10,
+    "groups_passed": 10,
+    "assertions": 182,
+    "assertions_passed": 182,
+    "assertions_failed": 0
+  },
+  "cleanup": {
+    "temp_dirs_left": 0
+  },
+  "scope": {
+    "node_red_integration": "not_tested",
+    "firmware": "not_tested",
+    "mqtt_wokwi": "not_tested",
+    "physical_grams": "not_tested"
+  }
+}

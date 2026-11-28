@@ -1,0 +1,130 @@
+PASS no page errors or console errors
+PASS candidate 360px offline7: rendered, no raw {{
+PASS candidate 360px offline7: group and cell inside the screen
+PASS candidate 360px offline7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 360px offline7: every element inside its card and the screen
+PASS candidate 360px offline7: no inner scroll in the template cell
+PASS candidate 360px offline7: feeder drawing on screen, feed button label not cut
+PASS candidate 360px offline7: "Hôm nay" value on one line
+PASS candidate 360px online7: rendered, no raw {{
+PASS candidate 360px online7: group and cell inside the screen
+PASS candidate 360px online7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 360px online7: every element inside its card and the screen
+PASS candidate 360px online7: no inner scroll in the template cell
+PASS candidate 360px online7: feeder drawing on screen, feed button label not cut
+PASS candidate 360px online7: "Hôm nay" value on one line
+PASS candidate 360px today0: rendered, no raw {{
+PASS candidate 360px today0: group and cell inside the screen
+PASS candidate 360px today0: no horizontal scroll (document and dashboard scroller)
+PASS candidate 360px today0: every element inside its card and the screen
+PASS candidate 360px today0: no inner scroll in the template cell
+PASS candidate 360px today0: feeder drawing on screen, feed button label not cut
+PASS candidate 360px today0: "Hôm nay" value on one line
+PASS candidate 360px online30open: rendered, no raw {{
+PASS candidate 360px online30open: group and cell inside the screen
+PASS candidate 360px online30open: no horizontal scroll (document and dashboard scroller)
+PASS candidate 360px online30open: every element inside its card and the screen
+PASS candidate 360px online30open: no inner scroll in the template cell
+PASS candidate 360px online30open: feeder drawing on screen, feed button label not cut
+PASS candidate 360px online30open: "Hôm nay" value on one line
+PASS candidate 360px: empty day shows "0 bữa" under the bowl and "—" totals
+PASS candidate 360px: fixture day without records shows "—", unweighed completed meal shows "Chưa cân"
+PASS candidate 390px offline7: rendered, no raw {{
+PASS candidate 390px offline7: group and cell inside the screen
+PASS candidate 390px offline7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 390px offline7: every element inside its card and the screen
+PASS candidate 390px offline7: no inner scroll in the template cell
+PASS candidate 390px offline7: feeder drawing on screen, feed button label not cut
+PASS candidate 390px offline7: "Hôm nay" value on one line
+PASS candidate 390px online7: rendered, no raw {{
+PASS candidate 390px online7: group and cell inside the screen
+PASS candidate 390px online7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 390px online7: every element inside its card and the screen
+PASS candidate 390px online7: no inner scroll in the template cell
+PASS candidate 390px online7: feeder drawing on screen, feed button label not cut
+PASS candidate 390px online7: "Hôm nay" value on one line
+PASS candidate 390px today0: rendered, no raw {{
+PASS candidate 390px today0: group and cell inside the screen
+PASS candidate 390px today0: no horizontal scroll (document and dashboard scroller)
+PASS candidate 390px today0: every element inside its card and the screen
+PASS candidate 390px today0: no inner scroll in the template cell
+PASS candidate 390px today0: feeder drawing on screen, feed button label not cut
+PASS candidate 390px today0: "Hôm nay" value on one line
+PASS candidate 390px online30open: rendered, no raw {{
+PASS candidate 390px online30open: group and cell inside the screen
+PASS candidate 390px online30open: no horizontal scroll (document and dashboard scroller)
+PASS candidate 390px online30open: every element inside its card and the screen
+PASS candidate 390px online30open: no inner scroll in the template cell
+PASS candidate 390px online30open: feeder drawing on screen, feed button label not cut
+PASS candidate 390px online30open: "Hôm nay" value on one line
+PASS candidate 390px: empty day shows "0 bữa" under the bowl and "—" totals
+PASS candidate 390px: fixture day without records shows "—", unweighed completed meal shows "Chưa cân"
+PASS candidate 768px offline7: rendered, no raw {{
+PASS candidate 768px offline7: group and cell inside the screen
+PASS candidate 768px offline7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 768px offline7: every element inside its card and the screen
+PASS candidate 768px offline7: no inner scroll in the template cell
+PASS candidate 768px offline7: feeder drawing on screen, feed button label not cut
+PASS candidate 768px offline7: "Hôm nay" value on one line
+PASS candidate 768px online7: rendered, no raw {{
+PASS candidate 768px online7: group and cell inside the screen
+PASS candidate 768px online7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 768px online7: every element inside its card and the screen
+PASS candidate 768px online7: no inner scroll in the template cell
+PASS candidate 768px online7: feeder drawing on screen, feed button label not cut
+PASS candidate 768px online7: "Hôm nay" value on one line
+PASS candidate 768px today0: rendered, no raw {{
+PASS candidate 768px today0: group and cell inside the screen
+PASS candidate 768px today0: no horizontal scroll (document and dashboard scroller)
+PASS candidate 768px today0: every element inside its card and the screen
+PASS candidate 768px today0: no inner scroll in the template cell
+PASS candidate 768px today0: feeder drawing on screen, feed button label not cut
+PASS candidate 768px today0: "Hôm nay" value on one line
+PASS candidate 768px online30open: rendered, no raw {{
+PASS candidate 768px online30open: group and cell inside the screen
+PASS candidate 768px online30open: no horizontal scroll (document and dashboard scroller)
+PASS candidate 768px online30open: every element inside its card and the screen
+PASS candidate 768px online30open: no inner scroll in the template cell
+PASS candidate 768px online30open: feeder drawing on screen, feed button label not cut
+PASS candidate 768px online30open: "Hôm nay" value on one line
+PASS candidate 768px: empty day shows "0 bữa" under the bowl and "—" totals
+PASS candidate 768px: fixture day without records shows "—", unweighed completed meal shows "Chưa cân"
+PASS candidate 1440px offline7: rendered, no raw {{
+PASS candidate 1440px offline7: group and cell inside the screen
+PASS candidate 1440px offline7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 1440px offline7: every element inside its card and the screen
+PASS candidate 1440px offline7: no inner scroll in the template cell
+PASS candidate 1440px offline7: feeder drawing on screen, feed button label not cut
+PASS candidate 1440px offline7: "Hôm nay" value on one line
+PASS candidate 1440px online7: rendered, no raw {{
+PASS candidate 1440px online7: group and cell inside the screen
+PASS candidate 1440px online7: no horizontal scroll (document and dashboard scroller)
+PASS candidate 1440px online7: every element inside its card and the screen
+PASS candidate 1440px online7: no inner scroll in the template cell
+PASS candidate 1440px online7: feeder drawing on screen, feed button label not cut
+PASS candidate 1440px online7: "Hôm nay" value on one line
+PASS candidate 1440px today0: rendered, no raw {{
+PASS candidate 1440px today0: group and cell inside the screen
+PASS candidate 1440px today0: no horizontal scroll (document and dashboard scroller)
+PASS candidate 1440px today0: every element inside its card and the screen
+PASS candidate 1440px today0: no inner scroll in the template cell
+PASS candidate 1440px today0: feeder drawing on screen, feed button label not cut
+PASS candidate 1440px today0: "Hôm nay" value on one line
+PASS candidate 1440px online30open: rendered, no raw {{
+PASS candidate 1440px online30open: group and cell inside the screen
+PASS candidate 1440px online30open: no horizontal scroll (document and dashboard scroller)
+PASS candidate 1440px online30open: every element inside its card and the screen
+PASS candidate 1440px online30open: no inner scroll in the template cell
+PASS candidate 1440px online30open: feeder drawing on screen, feed button label not cut
+PASS candidate 1440px online30open: "Hôm nay" value on one line
+PASS candidate 1440px: empty day shows "0 bữa" under the bowl and "—" totals
+PASS candidate 1440px: fixture day without records shows "—", unweighed completed meal shows "Chưa cân"
+PASS desktop 1440px offline7: group and cell box identical to production
+PASS desktop 1440px online7: group and cell box identical to production
+PASS desktop 1440px today0: group and cell box identical to production
+PASS production reproduces the clip at 360px (control)
+PASS production reproduces the clip at 390px (control)
+PASS production reproduces the clip at 768px (control)
+PASS production reproduces S3R2-F2 inner scroll at 390px 30 days (control)
+PASS production reproduces "Hôm nay" on two lines at 1440px (control)
+LAYOUT: 129 PASS / 0 FAIL

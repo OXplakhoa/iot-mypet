@@ -1,0 +1,12 @@
+
+> mypet-s3a-probe@0.0.0 test
+> node probe/run.mjs --out evidence/final-run.json
+
+P1 provenance/load/open/close PASS (17/17)
+P2 prepared binding and conditional update PASS (21/21)
+P3 SQL interface limits PASS (10/10)
+P4 batch error/transaction PASS (9/9)
+P5 explicit safe transaction sequence PASS (6/6)
+P6 shared connection interleaving PASS (8/8)
+P7 failure paths PASS (13/13)
+P8 fixture compatibility bridge PASS (14/14)

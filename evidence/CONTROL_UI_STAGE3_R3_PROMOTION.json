@@ -1,0 +1,47 @@
+{
+  "event": "promote UI Stage 3 R3 (mobile layout + labels)",
+  "date_local": "2026-11-17 12:59 +07",
+  "approved_by": "user in chat 17/11: 'Khôi phục rồi promote'",
+  "pre_step": "restored 8 files in work/ui-stage3-20261116-r2/ overwritten by the R3 Review run, from its verified clean copy; manifest 34/34 OK after restore",
+  "previous_production_flow": "b9fad7c8346d164bb619c1589a2785d939e1fd1adfacaf6de6ce9f184fd99ddc",
+  "deployed_flow": "605ad4000a3bbccb2c22f3cdff08f3025cf3b729d960867ca74c49a34de815b3",
+  "match": true,
+  "source": "work/ui-stage3-20261117-r3/flows-stage3.json",
+  "review": ".agent/tasks/upgrade-mass-history-20261024/REVIEW_UI_STAGE3_R3.md (PASS WITH INFO)",
+  "delta_vs_previous": [
+    "s3-theme.format",
+    "s3-template.format",
+    "s3-history.func"
+  ],
+  "writer_module": "68e75261… unchanged",
+  "schema": "unchanged",
+  "backup": {
+    "dir": "/Users/khoado/IoT_MyPet_backups/ui-stage3-r3-20261117-125948",
+    "files": [
+      "flows-before-r3.json (b9fad7c8…)",
+      "flows_cred.json",
+      "settings.js",
+      "history-before-r3.sqlite (81cd4a80…)"
+    ]
+  },
+  "rollback": "stop iot-nodered; docker cp <backup>/flows-before-r3.json iot-nodered:/data/flows.json; start; chown 1000:1000 /data/flows.json",
+  "checks": {
+    "ui_http": 200,
+    "settings_http": 401,
+    "flow_hash_in_volume": "605ad400…",
+    "broker": "connected",
+    "sqlite": "opened ok",
+    "history_batch_1": "complete"
+  },
+  "observed_ui": {
+    "mobile_390": "real dashboard: .s3 spans 13–379 px, 0 elements past viewport, feeder canvas and feed button label visible",
+    "desktop_1440": "unchanged layout; bowl label '0 bữa'; empty days show '—'"
+  },
+  "not_proven": [
+    "real phone / Safari iOS",
+    "device online, real feed and ACK",
+    "Telegram",
+    "grams",
+    "user manual acceptance"
+  ]
+}

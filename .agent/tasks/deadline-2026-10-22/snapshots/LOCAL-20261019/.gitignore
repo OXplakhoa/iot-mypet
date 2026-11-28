@@ -1,0 +1,4 @@
+# Local-only material. Never committed, snapshotted, logged or screenshotted.
+mosquitto/private/
+mosquitto/.tmp-mqtt-test/
+firmware/pet_feeder_esp32/src/ca_cert.h

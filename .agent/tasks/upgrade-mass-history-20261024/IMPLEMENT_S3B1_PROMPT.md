@@ -1,0 +1,34 @@
+You are Implement for IoT MyPet. Control is continuing the human-authorized next delegation after S3B independent Review. Perform SMALL S3B.1 REPAIRS IN THE ISOLATED TEST SLICE, then stop for delta Review. Preserve opencode-go/deepseek-v4.1-flash and your reasoning setting. Do not contact/create sessions or change model/provider. Use written files as context if automatic compaction occurs; do not reset the agent or require the human to restate context.
+
+READ / PINS
+Workspace /Users/khoado/Documents/ChatGPT/IoT_MyPet. Read AGENTS.md, SOURCE_OF_TRUTH.md, task TASK.md, CONTROL_S3B1_DISPOSITION.md, REVIEW_S3B.md plus evidence JSON, IMPLEMENT_S3B.md and original S3B integration prompt. Read actual S3B schema/flow/writer/runner, not just report.
+SHA256:
+REVIEW_S3B=5b23d39926f823d8d2b62a3777bc214485c3c52a5292265f5b3b10b04a6b4ccc
+Review evidence=ecdc2e364539760ff64955ba81bfffab56300b7493e43c7eeea402c2739cfdeb
+IMPLEMENT_S3B=a06f08f1d1eda5ef19f520ba1460c940fb021a9ab8c076c6f06c8a58d07653f7
+S3B_MANIFEST=7381e6f2751900f64994f49cb9279c8022e11ef5350f3a33b247f87f4ae01c3e
+S3B_READY=16a67ecda0c7e91b89edbc751ab839858a9e4cddafc84a32ab9aa16c6dbe2e0f
+Flow=e99dea6991a177fc7eec6ebf3a48bf66d815a2be2fe55cbef1bb44b561c6fb23
+main.cpp=36c00fff99ce5d68d7b59ee0f848acc4d59f9fc881e6fa0eb0bf0883464a8d07
+Recheck manifests S0/S0.1/S2/S3A/S3B=9/9,9/9,7/7,11/11,16/16 before/after. No Git; exact file hashes. SOURCE/STATUS coordination updates are expected.
+
+WRITE ALLOWLIST
+- work/history-s3b1-20261026/: explicit copy of authored S3B source/flow/config/tests/README/lock, only minimal repairs below, new provenance/frozen evidence, local dependencies/cache and optional PROMOTION_TRIAL_PLAN.md.
+- Task IMPLEMENT_S3B1.md, S3B1_MANIFEST.sha256, S3B1_READY.json.
+Preserve all reviewed S3B and earlier artifacts. Do not copy old DB/cache/private/duplicate history. Keep exact test-only pins Node-RED5.0.8/helper0.3.6/sqlite-node2.0.1/sqlite3 6.0.1. Reuse existing deps read-only or one bounded local npm ci (300s) in new slice/cache. No install through a symlink into old candidate, global/system/container/userDir changes or version swap. Actual Node-RED runtime/sqlite nodes/Catch, own temp DB/userDir,127.0.0.1 port0 only; no1880/LAN/MQTT. Original S3B isolation/cleanup/error boundaries still apply.
+
+N1 — COMPLETE ACCEPTED TIME, INCLUDING SCHEMA
+Control verified cycles.accepted_at_utc is ABSENT from S3B fixture schema, not merely NULL. Add the column to the new fixture (choose a constraint consistent with all accepted/fallback paths), update insert-cycle/fallback-cycle SQL, exact bind allowlists/types, plan construction, and read-back/query projections with unambiguous names for command vs cycle accepted times. Do not alter original reviewed schema/plan. Normal accepted stores receipt time; fallback terminal without accepted uses terminal receipt plus fallback_terminal provenance, never invented earlier time. Repeated accepted/duplicate/retry must preserve canonical first accepted time; if existing command logic overwrites it, make only the necessary isolated fix and explain it. Assertions must read actual command/cycle columns after normal accepted/completed, duplicate accepted at a different time, late timeout/resolve paths, pending->terminal fallback and reopen; no checking only a command alias while claiming cycle coverage. Record any deliberate fixture-vs-full-plan difference.
+
+N2 — COMMITTED DATA ACROSS SHUTDOWN/RELOAD
+Extend actual runtime I8: one request is fully committed with known completed status, non-NULL grams and accepted/event provenance BEFORE shutdown; a distinct request is in-flight and rolled back/cancelled as before. Stop/unload/reload same DB, assert committed request retained exactly once with original values in both tables, cancelled request not falsely completed, and the next new request commits. Observe real DB close/owned port cleanup. Keep SHUTDOWN|STEP_TIMEOUT as legitimate failure alternatives where evidence supports it; do not normalize codes or hide the known dependency/runtime shutdown-order limitation. No forced process exit to mask handles.
+
+N3 — EXPLICIT BOUNDED RETRY PRIORITY
+Retain current retry-at-front policy unless source evidence forces a minimal correctness repair. Document that FIFO applies to first-attempt admission, not to retries; SQLITE_BUSY/LOCKED job may overtake queued jobs for at most the configured 3 attempts. Add a deterministic real-runtime test with job A retrying while B waits, proving bounded attempts, no mixed transaction ownership, settle-once, and B proceeds after A succeeds OR exhausts retries. Include the exhausted-retry path with no false commit, no starvation and no feed resend. Use barriers/actual DB lock and observable retry events rather than random sleeps; keep per-operation and suite deadlines. Document queue capacity/backoff semantics honestly. Do not redesign scheduler/fairness or expand beyond N1-N3.
+
+CHECKS / FINAL HANDOFF
+Preserve existing I1-I10 behavior, meaningful assertions and tested limitations. New counts may grow; report actual counts, never reuse174 without running. Run bounded full suite once after final code changes (cap210s), with nonmutating stdout/new --out path behavior; no gratuitous reruns after success. Final frozen evidence includes timestamps/versions/exit/group+assertion results, request traces for accepted-time/retry/shutdown, actual core Catch/error paths, cleanup of owned DB/userDir/runtime/ports. No in-place rerun of old slice.
+Optional short PROMOTION_TRIAL_PLAN.md is planning only: proposed separate trial userDir, dependencies, settings/auth/Catch checks, backup/rollback boundaries and user decisions. No real-user-runtime access, import, service manipulation or execution of that plan. Do not choose UI/framework/M1-M2-M3/parts/thresholds or production version pin.
+IMPLEMENT_S3B1.md: exact hashes and delta vs S3B; N1-N3 closure with file:line and actual tests; original limitation N4 maintained; source-review timestamp discrepancy documented from Control note; actual failed attempts/fixes and limits; distinction isolated-runtime PASS vs production/MQTT/firmware/grams/UI NOT TESTED. Manifest every authored source/flow/lock/provenance/README/plan/frozen evidence+report, exclude deps/cache/temp DB with recorded integrity/source hashes. Verify old manifests unchanged. LAST publish READY with candidate_complete, actual manifest/report hashes, truthful test status, run_finished_at and candidate_published_at. No edits after READY. Concise Vietnamese handoff and STOP for independent delta Review.
+
+No product/flow/firmware/W2/V2/reviewed docs edits, real user settings/context/credential access, Docker/tunnel/LAN/Telegram, unrelated process termination, prior guard-blocked scratch cleanup, purchases, commit/push, secrets/private keys/tokens/process environments. This is a bounded isolated repair, not production promotion.

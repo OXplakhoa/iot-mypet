@@ -1,0 +1,1 @@
+{"status":"PASS","before":{"commands":2,"cycles":2,"hasSource":false},"after":{"commands":2,"cycles":2,"hasSource":true,"nullSources":2},"migration":{"first":true,"second":false},"rows":2,"snapshot_sha256":"b2435dc31d7af90e8bb093c21173b9c8c450b85c97db6a52b7804b5761364927"}

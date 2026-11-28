@@ -1,0 +1,40 @@
+{
+  "artifact": "firmware WiFi/MQTT retry post-fix review",
+  "reviewer": "independent Review (Muse 1.3 Contributor)",
+  "date": "2026-10-27",
+  "scope": "exact source + pre-fix diff + independent bounded host rerun; no broker/network/secrets/Docker/firmware writes/commits",
+  "pins": {
+    "main_cpp": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+    "v2_sketch": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+    "main_matches_v2": true,
+    "net_retry_both": "4d405436692f5f7ea974dce623a6d6ddc6252e8e33deb9fb84a838cda983fc50",
+    "week2_unchanged": "4042376d2a2029ce7d926245dd54c184419441bd2ad46b3f50b35b518d5daf93",
+    "pre_fix": "36c00fff99ce5d68d7b59ee0f848acc4d59f9fc881e6fa0eb0bf0883464a8d07"
+  },
+  "independent_rerun": {
+    "binary": "/tmp/mypet-review-20261027/wifi-retry-test (own build, production header)",
+    "result": {"status": "PASS", "checks": 16, "failures": 0, "wifi_begins_60s": 13, "mqtt_connects": 3},
+    "wrapcheck": {"sizes": "unsigned=4 long=8 u32=4", "r0_first": 1, "r1_4096ticks": 0, "r2_5000ticks": 1, "verdict": "WRAPCHECK PASS"},
+    "static": {"lastNetRetryMs_absent": true, "gates_present": true, "w2_unchanged": true}
+  },
+  "safe_rejection_note": {
+    "event": "Wokwi b4c00740 run reached MQTT; early stage auto-trigger safely rejected no_time_sync",
+    "firmware_source": "feed_controller.h kNoTimeSync (line ~45), rejection path (~line 151), handleCommand passes timeSynced (main.cpp ~line 363); requestId NOT consumed per F-26",
+    "assessment": "rejection source-correct; early trigger is runner readiness gap (telemetry gate lacks timeSync===true), distinct from firmware; Implement assigned runner fix; no firmware bypass",
+    "regression": "R-FIX7 runner must require timeSync===true before triggering"
+  },
+  "runner_safety_flags_nonblocking": [
+    "S1 info: stage credential posted via loopback admin API into ephemeral flows_cred.json; trees deleted by default (keep=false)",
+    "S2 low: NODE_ENV=production set for stage child only; keep out of production-adjacent config; PROD_PREFIX rewrite enforced with count checks, no production publish path"
+  ],
+  "findings": [
+    {"id": "R-FIX-INFO", "severity": "INFO", "title": "first association window stays immediate + 5 s spacing (review Q2 judgment call)", "evidence": "gate code + 13-attempt host proof", "correction": "Control decision; Wokwi rerun confirms"}
+  ],
+  "verdict": {
+    "postfix_source": "PASS",
+    "independent_rerun": "16/16 PASS reproduced + wrap-check PASS",
+    "p1_p2": "none",
+    "not_tested": ["Wokwi actual rerun", "E2E scripts/evidence (separate gate)", "real feed/hardware", "grams", "UI auth", "MANUAL_PASS"],
+    "manual_pass": false
+  }
+}

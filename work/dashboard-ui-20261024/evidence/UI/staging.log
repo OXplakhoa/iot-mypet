@@ -1,0 +1,72 @@
+== isolated staging ==
+broker=mypet-stg-68193-1792809465-mqtt:63489 nodered=127.0.0.1:63488
+PASS  staging ca exit 0 (0)
+PASS  staging server-cert exit 0 (0)
+PASS  the server certificate lists the staging host
+PASS  staging users exit 0 (0)
+PASS  staging broker up exit 0 (0)
+PASS  staging broker healthy (1)
+PASS  the staging admin password hash was generated
+PASS  staging node-red container created (0)
+PASS  the dashboard module was read from the user's container (0)
+PASS  the dashboard module cache is not empty
+PASS  dashboard module copied (0)
+PASS  settings.js installed (0)
+PASS  staging node-red started (0)
+PASS  staging node-red answers on loopback (0)
+PASS  the editor API requires authentication (HTTP 401)
+OBSERVED  the dashboard /ui answers HTTP 200 without authentication (adminAuth does not protect /ui) - THIS IS WHY THE DASHBOARD MUST NOT BE EXPOSED DIRECTLY: keep it on loopback or put an authenticating proxy in front of it
+PASS  the staging editor token was obtained
+PASS  the import payload was written
+PASS  the CA file is visible in the staging runtime
+PASS  the deployment token was obtained
+PASS  the deployment token is non-empty (1)
+PASS  the flow was deployed through the authenticated admin API (0)
+PASS  the staging runtime was restarted (0)
+PASS  the broker log contains an authenticated Node-RED session (u'nodered')
+PASS  the broker logged a NEW authenticated Node-RED session (u'nodered')
+PASS  the options file that holds the staging password is 0600 (600)
+PASS  the device account may publish telemetry (QoS 1, not retained) (0)
+PASS  the flow runtime state contains the published telemetry sequence (4242)
+PASS  the flow runtime state contains the published telemetry level (62.5)
+PASS  the rendered dashboard shows the first telemetry fixture (62.5 / 4242)
+BOOTED after 1s
+FOUND "62.5 %" :: MyPet · Chăm bữa ăn Mức hạt Lượng hạt trong thùng Dữ liệu mới 62.5 % Hết hạt Đầy thùng Mức hạt đang ở ngưỡng bình thường. Cập nhật 4 giây trước. M
+FOUND "4242" :: BỊ Thông tin thiết bị Trạng thái vận hành IDLE Bản tin gần nhất LIVE · seq 4242 · uptime 4242s Sự kiện gần nhất (lvl ) Thiết bị (uptime s, seq ) Độ tươi d
+PASS  the device account may publish the second telemetry fixture (0)
+PASS  the flow runtime state shows the second telemetry sequence (4343)
+PASS  the flow runtime state shows the second telemetry level (17.25)
+PASS  the rendered dashboard shows the second telemetry fixture (17.25 / 4343)
+BOOTED after 1s
+FOUND "17.25 %" :: MyPet · Chăm bữa ăn Mức hạt Lượng hạt trong thùng Dữ liệu mới 17.25 % Hết hạt Đầy thùng Sắp hết hạt. Bạn nên chuẩn bị châm thêm. Cập nhật 3 giây tr
+FOUND "4343" :: Thông tin thiết bị Trạng thái vận hành FEEDING Bản tin gần nhất LIVE · seq 4343 · uptime 4343s Sự kiện gần nhất (lvl ) Thiết bị (uptime s, seq ) Độ tươi d
+PASS  the rendered dashboard no longer shows the old level as the current value
+PASS  the one-minute scheduler flow was written
+PASS  the scheduler-proof flow was deployed (0)
+PASS  the device account may publish its status (0)
+PASS  the runtime was restarted with the scheduler proof (0)
+PASS  the command subscriber ran normally (exit 27: it ran and hit its deadline)
+PASS  the CLOCK scheduler published a feed command that an independent subscriber captured (1 message(s))
+PASS  every captured schedule command has a distinct requestId (1)
+PASS  the cron-disabled flow was written
+PASS  the cron-disabled flow was deployed (0)
+PASS  the runtime was restarted with the cron disabled (0)
+PASS  the negative-control subscriber ran normally (exit 27)
+PASS  with the cron disabled NO schedule-sourced command was captured (0)
+PASS  the flow saw an online device status during the negative control
+PASS  the device status was fresh during the negative control
+PASS  no command was pending during the negative control (the gate was open)
+PASS  the shipped morning crontab is 0 0 * * * (0 0 * * *)
+PASS  the shipped evening crontab is 0 11 * * * (0 11 * * *)
+PASS  the effective runtime timezone is UTC (the shipped crontabs assume UTC) (UTC)
+PASS  the morning crontab maps to 07:00 in Asia/Ho_Chi_Minh (07:00)
+PASS  the evening crontab maps to 18:00 in Asia/Ho_Chi_Minh (18:00)
+PASS  the authenticated Node-RED session is established before the negative control
+PASS  with the broker stopped the authenticated-session predicate became false
+PASS  the staging broker is healthy again after the negative control (1)
+PASS  the runtime reconnected to the broker after the negative control (1)
+PASS  the user's node-red container was not touched (exited (137))
+
+---- harness: 59 case(s), 0 failure(s)
+SUMMARY staging: 59 assertion(s), 0 failure(s), 0 skipped, 218s elapsed
+KEEP=1 -> staging left running: nodered=127.0.0.1:63488 broker=mypet-stg-68193-1792809465-mqtt:63489 container=mypet-stg-68193-1792809465-nodered volume=mypet-stg-68193-1792809465-nodered_data

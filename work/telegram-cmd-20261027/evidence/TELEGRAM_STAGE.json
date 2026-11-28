@@ -1,0 +1,56 @@
+{
+  "artifact": "Telegram inbound commands \u2014 local stub test",
+  "at_utc": "2026-10-27T08:28:01Z",
+  "base_sha256": "fb381b5579395392fdf2ba14c8eb395e450b775f938923643df984df3892d08d",
+  "candidate_sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+  "nodes": {
+    "base": 134,
+    "candidate": 142
+  },
+  "added_ids": [
+    "tg-poll-tick",
+    "tg-poll",
+    "tg-getupdates",
+    "tg-dispatch",
+    "tg-menu-tick",
+    "tg-menu",
+    "tg-feed-reply",
+    "tg-blocked-reply"
+  ],
+  "changed_ids": [
+    "fn-build-cmd"
+  ],
+  "tests": {
+    "command": "node tests/dispatch.mjs",
+    "checks": 20,
+    "status": "PASS",
+    "stub_http_requests": 1
+  },
+  "run": [
+    "local Node function harness",
+    "local 127.0.0.1 HTTP stub for send path",
+    "no live Telegram/API token calls"
+  ],
+  "not_run": [
+    "real Telegram getUpdates/setMyCommands round trip",
+    "Node-RED stage runtime",
+    "production deploy",
+    "live /feed message from a human",
+    "E2E/hardware/grams"
+  ],
+  "security": {
+    "token_in_flow": false,
+    "allowlist_required": true,
+    "unknown_chat_silent": true,
+    "dedupe_update_id": true,
+    "feed_rate_limit_s": 15
+  },
+  "evidence": {
+    "tests_stdout": "dccb578e307fed82a21a72f4bb4c7a008e7c99577ca850036678332250117e38"
+  },
+  "fixes": [
+    "F1: tg-poll gated by tgBackoffUntil; expired window clears tgLastError",
+    "F2: tg-getupdates reqTimeout=5000",
+    "F3: future statusAge clamped to 0 in /status text"
+  ]
+}

@@ -1,0 +1,11 @@
+name: 'T2-03 low food at 22cm'
+version: 1
+author: 'Pi harness S1'
+steps:
+  - wait-serial: 'IoT Pet Feeder - Week 2 Device Prototype'
+  - set-control:
+      part-id: ultrasonic
+      control: distance
+      value: 22
+  - wait-serial: 'EVENT low_food_enter'
+  - delay: 1500ms

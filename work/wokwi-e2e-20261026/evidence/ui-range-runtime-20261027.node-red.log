@@ -1,0 +1,36 @@
+27 Oct 09:35:58 - [info] 
+
+Welcome to Node-RED
+===================
+
+27 Oct 09:35:58 - [info] Node-RED version: v5.0.8
+27 Oct 09:35:58 - [info] Node.js  version: v26.7.0
+27 Oct 09:35:58 - [info] Darwin 25.4.0 arm64 LE
+27 Oct 09:35:59 - [info] Loading palette nodes
+27 Oct 09:36:02 - [info] Dashboard version 3.6.6 started at /ui
+27 Oct 09:36:02 - [info] Settings file  : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvq2q0zi-c396a8/userDir/settings.js
+27 Oct 09:36:02 - [info] Context store  : 'default' [module=memory]
+27 Oct 09:36:02 - [info] User directory : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvq2q0zi-c396a8/userDir
+27 Oct 09:36:02 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+27 Oct 09:36:02 - [info] Flows file     : /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvq2q0zi-c396a8/userDir/flows.json
+27 Oct 09:36:02 - [warn] Encrypted credentials not found
+27 Oct 09:36:02 - [info] Server now running at http://127.0.0.1:50101/
+27 Oct 09:36:02 - [info] Starting flows
+27 Oct 09:36:02 - [info] Started flows
+27 Oct 09:36:03 - [info] Stopping flows
+27 Oct 09:36:03 - [info] Stopped flows
+27 Oct 09:36:03 - [info] Updated flows
+27 Oct 09:36:03 - [info] Starting flows
+27 Oct 09:36:03 - [info] Started flows
+27 Oct 09:36:03 - [info] [sqlitedb:history-db] opened /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-stage/mvq2q0zi-c396a8/history.sqlite ok
+27 Oct 09:36:03 - [info] [mqtt-broker:stage testbed broker] Connected to broker: mypet-stage-nr-mvq2q0zi-c396a8@mqtts://localhost:8883
+27 Oct 09:36:05 - [info] [function:history UI result] history UI batch 1 daily ok rows=0
+27 Oct 09:36:05 - [info] [function:history UI result] history UI batch 1 range ok rows=1
+27 Oct 09:36:06 - [info] [function:history UI result] history UI batch 1 hourly ok rows=0
+27 Oct 09:36:06 - [info] [function:history UI result] history UI batch 1 unknown ok rows=0
+27 Oct 09:36:06 - [info] [function:history UI result] history UI batch 1 mode=default complete
+27 Oct 09:40:03 - [info] Stopping flows
+27 Oct 09:40:04 - [info] [mqtt-broker:stage testbed broker] Disconnected from broker: mypet-stage-nr-mvq2q0zi-c396a8@mqtts://localhost:8883
+27 Oct 09:40:04 - [info] Stopped flows
+
+[child exit code=0 signal=null]

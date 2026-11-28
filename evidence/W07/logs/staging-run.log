@@ -1,0 +1,52 @@
+== isolated staging ==
+broker=mypet-stg-42313-1792603930-mqtt:55023 nodered=127.0.0.1:55022
+PASS  staging ca exit 0 (0)
+PASS  staging server-cert exit 0 (0)
+PASS  the server certificate lists the staging host
+PASS  staging users exit 0 (0)
+PASS  staging broker up exit 0 (0)
+PASS  staging broker healthy (1)
+PASS  the staging admin password hash was generated
+PASS  staging node-red container created (0)
+PASS  the dashboard module was read from the user's container (0)
+PASS  the dashboard module cache is not empty
+PASS  dashboard module copied (0)
+PASS  settings.js installed (0)
+PASS  staging node-red started (0)
+PASS  staging node-red answers on loopback (0)
+PASS  the editor API requires authentication (HTTP 401)
+OBSERVED  the dashboard /ui answers HTTP 200 without authentication (adminAuth does not protect /ui) - keep it on loopback or put an authenticating proxy in front
+PASS  the staging editor token was obtained
+PASS  the import payload was written
+PASS  the CA file is visible in the staging runtime
+PASS  the flow file was deployed (0)
+PASS  the staging runtime was restarted (0)
+FAIL  the broker saw the Node-RED account connect over TLS (expected='1' actual='0')
+FAIL  node-red shows the broker connection (missing 'connected' in: 21 Oct 17:32:25 - [info] 
+
+Welcome to Node-RED
+===================
+
+21 Oct 17:32:25 - [info] Node-RED version: v5.0.8
+21 Oct 17:32:25 - [info] Node.js  version: v24.21.0
+21 Oct 17:32:25 - [info] Linux 6.12.54-linuxkit arm64 LE
+21 Oct 17:32:25 - [info] Loading palette nodes
+21 Oct 17:32:25 - [info] Dashboard version 3.6.6 started at /ui
+21 Oct 17:32:25 - [info] Settings file  : /data/settings.js
+21)
+--- node-red mqtt/tls lines ---
+21 Oct 17:32:29 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+21 Oct 17:32:34 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+21 Oct 17:32:39 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+21 Oct 17:32:44 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+21 Oct 17:32:49 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+21 Oct 17:32:54 - [info] [mqtt-broker:MyPet private broker (local)] Connection failed to broker: iotmypet27-nodered-02@mqtts://mypet-stg-42313-1792603930-mqtt:8883
+PASS  the imported flow is loaded in node-red
+PASS  the scheduler-proof flow was deployed (0)
+PASS  the runtime was restarted with the scheduler proof (0)
+FAIL  the CLOCK scheduler produced a feed command on the broker (expected='1' actual='0')
+PASS  the user's node-red container was not touched (exited (137))
+
+---- harness: 27 case(s), 3 failure(s)
+KEEP=1 -> staging left running: nodered=127.0.0.1:55022 broker=mypet-stg-42313-1792603930-mqtt:55023 container=mypet-stg-42313-1792603930-nodered volume=mypet-stg-42313-1792603930-nodered_data
+RC=1

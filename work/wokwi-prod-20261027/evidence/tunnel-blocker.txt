@@ -1,0 +1,23 @@
+HISTORICAL — superseded by evidence/PRODUCTION_DEMO_ROW_20261027.json (live row at 12:21).
+This file records only the 12:08–12:12 blocker period; it is not the current DB state.
+
+Tunnel blocker checked 2026-10-27 12:08-12:09 +07
+Control production Wokwi observation: work/production-demo-20261027/control-wokwi-production-20261027.log
+  connected to serveousercontent.com, serial shows NET mqtt connected and production telemetry;
+  Wokwi stopped 143 after 285.4 s; no feed click; production DB 0/0.
+
+Command: ngrok tcp --log=stdout --log-format=json 8883
+Result: ERR_NGROK_8013 — "You must add a credit or debit card before you can use TCP
+endpoints on a free account"; no endpoint assigned. No purchase/plan change.
+
+Serveo SSH attempts:
+  ssh -R 0:127.0.0.1:8883 serveo.net       -> "remote port forwarding failed for listen port 0"
+  ssh -R 1884:127.0.0.1:8883 serveo.net    -> "remote port forwarding failed for listen port 1884"
+  ssh -R 28883:127.0.0.1:8883 serveo.net   -> "remote port forwarding failed for listen port 28883"
+  ssh -R 443:127.0.0.1:8883 serveo.net     -> "remote port forwarding failed for listen port 443"
+  ssh -R 35974:127.0.0.1:8883 serveo.net   -> "remote port forwarding failed for listen port 35974"
+  ssh -R 80:127.0.0.1:8883 serveo.net      -> HTTP URL only, not an MQTT TCP endpoint.
+No tunnel endpoint was obtained; production broker remains loopback 127.0.0.1:8883.
+Production DB was read-only checked and remained 0 commands / 0 cycles.
+An unrelated/Control-owned ssh Serveo process (PID 19668, started 12:06) was observed and was
+NOT killed or modified. No production flow, broker, DB or user runtime was changed.

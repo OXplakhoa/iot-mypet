@@ -1,0 +1,61 @@
+{
+  "artifact": "Production demo row — Wokwi simulated device on feeder01 production topics",
+  "at": "2026-10-27T12:21:48+07:00",
+  "status": "PRODUCTION_ROW_COMPLETED",
+  "note": "One real MQTT command/ACK cycle through the production broker/Node-RED, with a temporary production-flow clock-align shim for the Wokwi RTC; shim removed and final flow restored. No hardware/grams; simulated device.",
+  "final_production_flow": {
+    "sha256": "3012a90f6875d0fafb9f402335308a8d990c89e772f8a867e0fb9b43cf24de7b",
+    "nodes": 132,
+    "clock_align_present": false
+  },
+  "temporary_flow": {
+    "path": "work/production-demo-20261027/prod-clock-align-flow.json",
+    "sha256": "b36d0c106d808bd9114ee708ecec0ebb0388d3b2f64222601fceeff390527cdb",
+    "nodes": 133,
+    "node": "prod-clock-align",
+    "restored": true
+  },
+  "device_build": {
+    "path": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-prod-56329",
+    "mode": "simulated Wokwi ESP32",
+    "production_topics": true,
+    "temporary_main_sha256": "bfc080a01eff61a8d65a9ee85e2f2ea09da306b6766f14d9a6edb2203b63c105",
+    "source_main_sha256": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+    "production_source_unchanged": true,
+    "deleted_after_run": true,
+    "tunnel_closed": true
+  },
+  "command": {
+    "request_id": "mvq8kebbsuvpi6",
+    "status": "accepted_then_completed",
+    "source": "manual",
+    "serial_log": "work/production-demo-20261027/control-wokwi-production-56329-clock-align.out.log",
+    "cmd_line": "CMD ... issuedAt 1793078324281",
+    "ack": "accepted reason=ok; ACTION accepted servo=open; ACTION completed servo=closed; completed reason=ok"
+  },
+  "db": {
+    "path": "/data/mypet/history.sqlite",
+    "commands": 2,
+    "cycles": 2,
+    "completed_request_id": "mvq8kebbsuvpi6",
+    "rejected_expired_request_id": "mvq8hfzp9nc8rt",
+    "completed_cycle_dispensed_g": null,
+    "mass_status": "not_reported"
+  },
+  "dashboard": {
+    "today": "1 cữ · — · thiếu 1",
+    "seven_days": "1 cữ · — · thiếu 1 · trễ 0",
+    "screenshot": {
+      "path": "evidence/portA-production-live-20261027.jpg",
+      "sha256": "cd7cf107e03db285c1647815812cf24c89171a3cecc495e3bb4d4ca9aeb5434f"
+    }
+  },
+  "limits": [
+    "Wokwi simulated device; not hardware.",
+    "No HX711/grams; gram is em dash.",
+    "Temporary clock-align shim was used because Wokwi RTC is not wall-synced; final flow restored to 3012a90f.",
+    "The rejected expired command is retained as guard evidence."
+  ],
+  "review": "REVIEW_PRODUCTION_DEMO.md PASS; P3 serial path corrected",
+  "p3_closed": "serial log suffix .log -> .out.log corrected; content verified"
+}

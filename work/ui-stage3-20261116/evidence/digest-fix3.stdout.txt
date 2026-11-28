@@ -1,0 +1,7 @@
+PASS digest scale
+PASS digest no-scale
+PASS digest offline
+PASS digest progress
+PASS digest timeout
+PASS no computed functions in watched bindings
+DIGEST: 6 PASS / 0 FAIL

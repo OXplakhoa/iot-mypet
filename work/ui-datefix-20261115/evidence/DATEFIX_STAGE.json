@@ -1,0 +1,11 @@
+{
+  "stage": "candidate_only",
+  "base_sha256": "9602245e05e8ad1a7753975fc2d038647968a49386959b1ca90b03d8c6ff29a2",
+  "candidate_sha256": "599cb27827723ffe5e2dc8dedf209691adad14fece0577e195ff5ef21cad9211",
+  "base_nodes": 142,
+  "candidate_nodes": 144,
+  "ran": ["node build-datefix.mjs twice; matching candidate SHA-256", "node tests/datefix.mjs: 15/15 PASS with fake clock", "static node dependency inspection"],
+  "not_run": ["independent Review", "Node-RED runtime", "container commands", "network", "real browser and midnight render", "manual date typing", "Telegram", "MQTT", "SQL", "hardware", "production deploy"],
+  "container_timezone": "Control reports TZ unset and UTC; not independently checked under container-command prohibition",
+  "known_limit": "Existing 30-second refresh resets histRangeActive; unsubmitted picker edits are not protected."
+}

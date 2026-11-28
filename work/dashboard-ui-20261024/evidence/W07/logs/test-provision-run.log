@@ -1,0 +1,60 @@
+== L-1 provisioning closure tests ==
+root=/var/folders/jm/zmf9vlw57z123hqmlg683xq40000gn/T//mypet-prov-T58d5t/private
+PASS  P01 ca exit 0 (0)
+PASS  P01 CA created
+PASS  P01 CA key created
+PASS  P01 certs/ca.crt copy exists (F-01)
+PASS  P01 certs/ca.crt mode 0600 (600)
+PASS  P01 ca.key mode 0600 (600)
+PASS  P01 log/ created (F-13)
+PASS  P01 backups/ created
+PASS  P01 root mode 0700 (700)
+PASS  P01 log mode 0700 (700)
+PASS  P02 fw-header exit 0 (0)
+PASS  P02 header written
+PASS  P02 header has exactly one PEM block (1)
+PASS  P02 header has no private key
+PASS  P02b server-cert exit 0 (0)
+PASS  P02b server.crt created
+PASS  P02b server.key mode 0600 (600)
+PASS  P02b SAN contains the broker name
+PASS  P03 second ca exit 0 (0)
+PASS  P03 CA not regenerated (8bcec3637b276a0a5bb16a1c636d503ef650a03a2b2029dce2c8ee0c1f9f7ff7)
+PASS  P03 reports KEEP
+PASS  P04 EOF exit is non-zero (yes)
+PASS  P04 EOF did not time out
+PASS  P04 EOF message is explicit
+PASS  P04 no passwd file was created
+PASS  P05 partial exit is non-zero (yes)
+PASS  P05 partial message is explicit
+PASS  P05 no passwd file was created
+PASS  P06 mismatch exit is non-zero (yes)
+PASS  P06 mismatch message is explicit
+PASS  P06 no passwd file was created
+PASS  P07 short password exit is non-zero (yes)
+PASS  P07 short password message is explicit
+PASS  P08 users exit 0 (0)
+PASS  P08 passwd created
+PASS  P08 passwd mode 0600 (600)
+PASS  P08 acl mode 0600 (600)
+PASS  P08 health.opts created
+PASS  P08 health.opts mode 0600 (600)
+PASS  P08 seven accounts created (7)
+PASS  P08 health.opts uses the healthcheck account (healthcheck)
+PASS  P08 health.opts embeds the account password
+PASS  P08 health.opts has no stray extra -P
+PASS  P09 second users exit 0 without input (0)
+PASS  P09 second users keeps everything
+PASS  P10 health.opts password authenticates (F-03) (0)
+PASS  P11 wrong password rejected (yes)
+PASS  P12 healthcheck publish to telemetry is denied by ACL
+PASS  P12 nothing was delivered to the subscriber (0)
+PASS  P13 injected failure exit is non-zero (yes)
+PASS  P13 injected failure message mentions the copy
+PASS  P14 status exit 0 (0)
+PASS  P14 default root is <mosquitto>/private
+PASS  P15 mkpriv is used (not dead code)
+PASS  P15 denied_pub() dead helper removed (F-23)
+
+---- harness: 55 case(s), 0 failure(s)
+EXIT=0

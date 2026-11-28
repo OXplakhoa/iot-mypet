@@ -1,0 +1,30 @@
+PASS pre-migration commands has no source
+PASS first migration applied
+PASS second migration is idempotent
+PASS migration adds source column
+PASS migration preserves legacy row
+PASS range-rows returns 6 rows inside half-open range
+PASS range-rows includes start boundary
+PASS range-rows excludes end boundary
+PASS range-rows excludes before start
+PASS range-rows excludes NULL event
+PASS range-rows includes legacy before migration
+PASS range-rows is one row per cycle, not aggregate
+PASS source manual preserved
+PASS source schedule preserved
+PASS empty source falls back unknown
+PASS invalid source falls back unknown
+PASS legacy NULL source falls back unknown
+PASS NULL grams stays NULL, not zero
+PASS rejected cycle returned with status
+PASS range-rows order newest first
+PASS candidate flow copied 132 nodes and adds one
+PASS candidate flow source hash is 3012a90f
+PASS router carries range-rows
+PASS router outputs matches 24 wires
+PASS range-rows SQL has source fallback
+PASS insert-command SQL binds source
+PASS build-cmd emits source in pending history
+PASS writer accepts pending source
+PASS writer requires source bind
+{"status":"PASS","assertions":29,"checks":29}

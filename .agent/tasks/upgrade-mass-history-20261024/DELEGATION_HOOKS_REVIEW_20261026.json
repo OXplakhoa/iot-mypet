@@ -1,0 +1,10 @@
+{
+  "authorization": "Human asked Control to wire four lifecycle hooks and test with fake MQTT before real feed; stage PASS; Review requested for hook patch/evidence.",
+  "time_utc": "2026-10-26T09:46:52.348947+00:00",
+  "review_target": "iot|rev|%1|/Users/khoado/Documents/ChatGPT/IoT_MyPet|node",
+  "model": "opencode-go/muse-spark-1.3-contributor",
+  "prompt": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/.agent/tasks/upgrade-mass-history-20261024/REVIEW_HOOKS_DISPATCH_PROMPT.md",
+  "prompt_sha256": "b4c3a9cddf333704a26cb1551b9bd4e2a97feb547da5e993e94649bb1bf106f2",
+  "submissions": 1,
+  "status": "submitted_once"
+}

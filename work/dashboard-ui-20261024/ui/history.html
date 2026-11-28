@@ -1,0 +1,4 @@
+<div class="mp-root mp-history">
+ <div class="mp-empty" ng-if="!msg.payload.length">Chưa có hoạt động nào. Các lệnh và cảnh báo sẽ xuất hiện tại đây.</div>
+ <table ng-if="msg.payload.length"><thead><tr><th>Giờ VN</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead><tbody><tr ng-repeat="h in msg.payload track by $index"><td>{{h.t | date:'HH:mm:ss':'+0700'}}</td><td><span class="mp-kind" ng-class="h.kind">{{h.kind === 'ack' && h.summary.indexOf('timeout') !== -1 ? 'Hết thời gian chờ' : (({'cmd':'Gửi lệnh','ack':'Phản hồi','event':'Cảnh báo','blocked':'Đã chặn','stale':'Dữ liệu cũ','resolve':'Đã kiểm tra'})[h.kind] || h.kind)}}</span></td><td>{{h.summary}}</td></tr></tbody></table>
+</div>

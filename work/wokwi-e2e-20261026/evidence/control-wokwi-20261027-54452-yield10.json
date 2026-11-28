@@ -1,0 +1,59 @@
+{
+  "startedAt": "2026-10-27T09:30:37.642808",
+  "finishedAt": "2026-10-27T09:33:04.398838",
+  "exitCode": 143,
+  "stopReason": null,
+  "wallSeconds": 146.8,
+  "cliVersion": "0.29.1",
+  "projectManifest": {
+    "status": "READY",
+    "created_at_utc": "2026-10-27T02:29:56.859Z",
+    "project_dir": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-22847-yield10",
+    "wokwi_toml": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-22847-yield10/wokwi.toml",
+    "firmware_bin": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-22847-yield10/.pio/build/esp32dev/firmware.bin",
+    "firmware_bin_bytes": 936960,
+    "firmware_bin_sha256": "2d7f40e8752a87c17f390f5f619d903b8a3ea19524ef824f9d6d130412fab425",
+    "firmware_elf_sha256": "beabf98d7724ef265ff55325f05ba5731c550c803952c58828a05a328dbd2130",
+    "wokwi_toml_has_elf": false,
+    "host": "serveousercontent.com",
+    "port": 54452,
+    "account": "feedertest",
+    "client_id": "iotmypet27-feederT1-mvq2i6xx-30e044",
+    "topics": {
+      "telemetry": "iotmypet27/testbed/feederT1/telemetry",
+      "cmd": "iotmypet27/testbed/feederT1/cmd"
+    },
+    "firmware_has_testbed_telemetry": true,
+    "firmware_has_testbed_cmd": true,
+    "firmware_has_production_topic": false,
+    "firmware_has_embedded_password": true,
+    "firmware_has_ca": true,
+    "outbox_topic_len": 48,
+    "longest_testbed_topic": "iotmypet27/testbed/feederT1/telemetry",
+    "longest_testbed_topic_len": 37,
+    "source_main_sha256_before": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+    "source_main_sha256_after": "b4c007403abd667784bebc4ea6c74d189feba508541b2203fe088d09a19f3f30",
+    "source_platformio_sha256_before": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8",
+    "source_platformio_sha256_after": "cdedc3bb51a38efcc6b9affd77812fed7499d98c3fc10ea51e05fe42191c3ae8",
+    "source_unchanged": true,
+    "simulation_yield_ms": 10,
+    "loop_end_yield_applied": true,
+    "stage_only_delta_detail": {
+      "loop_end_yield_ms": 10,
+      "insertion_point": "end of loop() after updateIndicators()",
+      "production_has_this_delay": false,
+      "max_loop_overhead_ms": 10,
+      "servo_close_path_changed": false
+    },
+    "stage_only_deltas": [
+      "testbed host/port/user/password via stage_secrets.h",
+      "testbed DEVICE_ID/topic prefix/client id macros",
+      "delay(10) at the end of loop() for Wokwi simulated-clock yield; private temp copy only, production unchanged, up to 10 ms loop overhead after tick()"
+    ],
+    "stage_main_sha256": "6169698267e5b363b3d03bc931ffdd1e52b8dca8eb236eb5c26b9382a412f8a2",
+    "secret_header": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-22847-yield10/src/stage_secrets.h",
+    "secret_header_mode": "600",
+    "note": "firmware.bin embeds the testbed password by design; project_dir is mode 0700 outside the repo and must be deleted after the run."
+  },
+  "serialLog": "control-wokwi-20261027-54452-yield10.log"
+}
