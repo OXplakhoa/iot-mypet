@@ -281,7 +281,7 @@ await test('toast: event toast (low food) stays until dismissed; same kind at mo
 await test('answer sentence follows today: before 07:00, both meals, refused 18:00',async()=>{
   const early=at(3,6,10),t0=await boot(browser,{time:early,tpl:'s3-template'});
   const sc=scenario({now:early,telAge:2}),h=historyMessage({now:early,rows:[ledger(2,18,0)]});await t0.push(sc.a2,sc.ui,h,lvl);
-  assert.equal(await q(t0,'#a2-answer'),'Mun chưa tới bữa nào hôm nay');assert.match(await q(t0,'#a2-nextIn'),/Bữa sáng · còn 50 phút/);await t0.close();
+  assert.equal(await q(t0,'#a2-answer'),'Hôm nay Mun chưa ăn bữa nào');assert.match(await q(t0,'#a2-nextIn'),/Bữa sáng · còn 50 phút/);await t0.close();
   const late=at(3,19,30),t1=await boot(browser,{time:late,tpl:'s3-template'});
   const s1=scenario({now:late,telAge:2}),h1=historyMessage({now:late,rows:[ledger(3,7,0),ledger(3,18,2)]});await t1.push(s1.a2,s1.ui,h1,lvl);
   assert.equal(await q(t1,'#a2-answer'),'Mun đã ăn đủ 2 bữa hôm nay');assert.match(await q(t1,'#a2-nextIn'),/Bữa sáng ngày mai · còn 11 giờ 30 phút/);await t1.close();
@@ -389,6 +389,55 @@ await test('a2-cache: hello gets the cached history and level to that socket onl
   assert.equal(runFn(fn,{flow,msg:{payload:'connect',socketid:'sock-B'}}).result,null,'connect no longer sends frames the template would drop');
   assert.equal(Object.keys(flow.get('a2Sockets')).join(),'sock-B');runFn(fn,{flow,msg:{payload:'lost',socketid:'sock-B'}});assert.equal(Object.keys(flow.get('a2Sockets')).length,0);
 });
+// P2-R2-1: the owner template output is client controlled; only a gated hello may reach a2-cache
+await test('a2-gate: forged history/level/connect frames from a template client never reach or change the cache',async()=>{
+  const gate=node('a2-gate').func,cache=node('a2-cache').func,flow=store();
+  runFn(cache,{flow,msg:{payload:'connect',socketid:'sockReal1'}});
+  const real={s3history:{days:[{real:1}]}},rl={s3levelHistory:{points:[1]}};runFn(cache,{flow,msg:real});runFn(cache,{flow,msg:rl});
+  const forged=[{s3history:{days:[{fake:1}]}},{s3levelHistory:{points:[9]}},{payload:'connect',socketid:'attacker01'},{payload:'lost',socketid:'sockReal1'},
+    {a2hello:true,s3history:{days:[{fake:1}]},socketid:'sockReal1'},{a2hello:'true',socketid:'sockReal1'},{a2hello:true},{a2hello:true,socketid:'notconnected1'},
+    {a2hello:true,socketid:{$ne:1}},{a2hello:true,socketid:'x'.repeat(200)},{a2hello:true,socketid:'sockReal1',payload:'connect'},null,[],'a2hello'];
+  for(const m of forged){assert.equal(runFn(gate,{flow,now:1e12,msg:m}).result,null,'dropped '+JSON.stringify(m));}
+  assert.equal(JSON.stringify(flow.get('a2Cache')),JSON.stringify({hist:real.s3history,lh:rl.s3levelHistory}),'cache untouched');
+  assert.deepEqual(Object.keys(flow.get('a2Sockets')),['sockReal1'],'socket set untouched');
+  const ok=runFn(gate,{flow,msg:{a2hello:true,socketid:'sockReal1',_msgid:'abc'}}).result;
+  assert.equal(JSON.stringify(ok),JSON.stringify({a2hello:true,socketid:'sockReal1'}),'a clean hello from a real socket passes as a fresh object');
+  const r=runFn(cache,{flow,msg:ok}).result;assert.equal(JSON.stringify(r),JSON.stringify([[{s3history:real.s3history,socketid:'sockReal1'},{s3levelHistory:rl.s3levelHistory,socketid:'sockReal1'}]]));
+});
+await test('a2-gate: hello flood is limited (>= 2 s apart, 3 per minute per socket); another socket and a new connect are independent',async()=>{
+  const gate=node('a2-gate').func,cache=node('a2-cache').func,flow=store();let T=1e12;
+  const conn=id=>runFn(cache,{flow,now:T,msg:{payload:'connect',socketid:id}});
+  const hello=id=>runFn(gate,{flow,now:T,msg:{a2hello:true,socketid:id}}).result;
+  conn('sockA0001');conn('sockB0001');
+  const res=[];for(let i=0;i<50;i++){res.push(hello('sockA0001')?1:0);T+=30;}
+  assert.equal(res.reduce((a,b)=>a+b,0),1,'50 hellos in 1.5 s -> 1 forwarded');
+  T+=1900;assert.ok(hello('sockA0001'),'second hello after >= 2 s passes');T+=2100;assert.ok(hello('sockA0001'),'third passes');
+  T+=2100;assert.equal(hello('sockA0001'),null,'fourth inside 60 s is dropped');
+  T+=60000;assert.ok(hello('sockA0001'),'allowed again after the window');
+  assert.ok(hello('sockB0001'),'other socket has its own budget');
+  conn('sockA0001');T+=2100;assert.ok(hello('sockA0001'),'a fresh connect resets the budget');
+});
+await test('a2-cache: the socket set is capped at 50, evicts the oldest, expires after the TTL and drops on lost',async()=>{
+  const cache=node('a2-cache').func,flow=store();let T=1e12;
+  const run=m=>runFn(cache,{flow,now:T,msg:m});
+  for(let i=0;i<5000;i++){run({payload:'connect',socketid:'fake'+String(i).padStart(5,'0')});T+=10;}
+  const k=Object.keys(flow.get('a2Sockets'));assert.equal(k.length,50,'capped at 50');assert.ok(k.includes('fake04999'));assert.ok(!k.includes('fake00000'),'oldest evicted');
+  T+=49*3600000;run({payload:'connect',socketid:'fresh0001'});
+  assert.deepEqual(Object.keys(flow.get('a2Sockets')),['fresh0001'],'entries older than 48 h expire');
+  run({payload:'lost',socketid:'fresh0001'});assert.equal(Object.keys(flow.get('a2Sockets')).length,0);
+});
+// navigating between the owner and the Kỹ thuật tab: the freshly shown page starts at the top
+for(const [name,mk,rootId] of [['owner',()=>owner({},{width:390}),'a2-root'],['Kỹ thuật',()=>dev({},{width:390}),'a2d-root']]){
+  await test('scroll: the '+name+' tab opens scrolled to the top after the previous tab was scrolled down',async()=>{
+    const t=await mk();
+    await t.page.evaluate(()=>{const s=document.createElement('div');s.style.height='4000px';document.body.appendChild(s);window.scrollTo(0,600);});
+    assert.ok(await t.page.evaluate(()=>window.scrollY)>300,'precondition: page is scrolled');
+    await t.page.evaluate(id=>{const r=document.getElementById(id);r.replaceWith(r.cloneNode(true));},rootId);   // the dashboard re-creates the view on a tab switch
+    await t.run(1300);
+    assert.equal(await t.page.evaluate(()=>window.scrollY),0,'scrolled back to the top');
+    await t.close();
+  });
+}
 // P1-2: one model for schedule slots
 await test('no-record slot: the table, strip, Tuần này, bar tooltip, schedule card and answer all say Không ghi nhận (same counts)',async()=>{
   const t=await owner({});
@@ -506,7 +555,7 @@ await test('activity: a run of the same kind within 30 minutes is one line with 
 // P2-4 base nodes really unchanged
 import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 await test('flow: every base node outside the delta is deep-equal to the base; changed nodes differ only in the listed fields',async()=>{
-  const bp=join(root,'..','emqx-mongo-20261203-r3','flows-emqx-mongo.json'),bt=readFileSync(bp,'utf8');
+  const bp=join(root,'tests','fixtures','base-flow.json'),bt=readFileSync(bp,'utf8');
   assert.equal(createHash('sha256').update(bt).digest('hex'),'6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1');
   const base=JSON.parse(bt),delta=JSON.parse(readFileSync(join(root,'evidence','delta.json'),'utf8')),cur=new Map(flows.map(n=>[n.id,n]));
   let same=0;
@@ -518,7 +567,7 @@ await test('flow: every base node outside the delta is deep-equal to the base; c
   }
   assert.equal(same,base.length-delta.changed.length-delta.removed.length);assert.equal(flows.length,base.length+delta.added.length-delta.removed.length);
   assert.ok(same>=60,'most nodes untouched: '+same);
-  assert.deepEqual(node('s3-template').wires,[['s3-dispatch','a2-cache']],'s3-template -> a2-cache wire added, s3-dispatch kept');
+  assert.deepEqual(node('s3-template').wires,[['s3-dispatch','a2-gate']],'s3-template -> a2-gate wire added (never straight to a2-cache), s3-dispatch kept');
   assert.ok(delta.fields['s3-template'].includes('wires'));
 });
 // P3
@@ -558,12 +607,12 @@ await test('forecast card is not empty space without a forecast: sparkline from 
 // ======== static checks of the flow ========
 import {flows} from './lib.mjs';
 await test('flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code',async()=>{
-  const new_=['a2-tap','a2-owner-feed','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model'].map(id=>node(id).func).join('\n')+node('s3-template').format+node('a2-dev-template').format;
+  const new_=['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model'].map(id=>node(id).func).join('\n')+node('s3-template').format+node('a2-dev-template').format;
   assert.doesNotMatch(new_,/PASSWORD|MONGO_URI|TELEGRAM_BOT_TOKEN|MYPET_EMQX_USER/);
-  assert.equal(flows.length,104);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
+  assert.equal(flows.length,105);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
   for(const id of ['emqx-mongo-broker','emqx-mongo-tls','emqx-mongo-store','emqx-feed-gate','a1b2c3d4.ef567894','b10k27test.mq0'])assert.ok(node(id));
   assert.ok(!flows.some(n=>n.id==='toast-alert'||n.id==='toast-recover'));
-  assert.deepEqual(node('mp-ui-model').wires,[['s3-template','a2-dev-template'],[],[]]);assert.ok(node('s3-template').wires[0].includes('a2-cache'));
+  assert.deepEqual(node('mp-ui-model').wires,[['s3-template','a2-dev-template'],[],[]]);assert.ok(node('s3-template').wires[0].includes('a2-gate')&&!node('s3-template').wires[0].includes('a2-cache'));assert.deepEqual(node('a2-gate').wires,[['a2-cache']]);
   const ids=new Set(flows.map(n=>n.id));for(const n of flows)for(const w of n.wires||[])for(const x of w)assert.ok(ids.has(x),'dangling '+n.id+'->'+x);
 });
 

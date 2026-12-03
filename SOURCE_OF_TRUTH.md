@@ -153,6 +153,22 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   `status: timeout`, dashboard "Chưa rõ kết quả". **Chưa test lại** lớp chặn phía server khi lách giao diện (Angular
   debug tắt); lịch 07:00/18:00 chưa chạy thật trên stage. Stage đã dừng sau test. Flow `flow_01` cũ subscribe
   `test.mosquitto.org` (chỉ nghe topic thời tiết, có từ trước, cả production).
+  **Bench thật 03/12 (người dùng có mặt):** ESP32 chạy firmware r2 qua EMQX, stage ở device mode (journal
+  `/data/journal-device`). Người dùng **tận mắt thấy** servo quay 0→90→0 khi bấm cho ăn; ACK completed, Atlas ghi
+  không có nhãn MOCK (requestId `mx7o5rof0wlkd9`, `mx7oeh51ik43dn`). Rút hết nguồn → LWT "Mất kết nối". Mức ≤ 5 % chặn
+  nút. **Chỉ cắm USB là đủ chạy cả servo** (người dùng quan sát); chỉ cắm adapter thì ESP32 vẫn online nhưng cảm biến báo
+  không hợp lệ ("Hạt chưa rõ"), nguyên nhân chưa rõ (chờ ảnh đi dây). Flow r3 sửa toast `[object Object]` (đã lên stage).
+  Chưa đo gram (chưa có cân). Hero 100 % vs thẻ 89.1 % là lỗi giao diện cũ, đã thay bằng A2.
+  **Redesign A2 + chạy qua đêm (03→04/12, người dùng cho phép delegate, push, treo máy):** người dùng chọn mẫu A2 "Sân
+  khấu máy" và thêm yêu cầu (DESIGN.md §7). ESP32 rút, stage chuyển **MOCK** (mock Python) cả đêm. Implement Sonnet →
+  Review Opus (PASS WITH FIXES) → FIX1 → Review (PASS WITH INFO) → FIX2 (chặn tin "chào" giả, giới hạn socket) → Review R3.
+  Kết quả trên stage 1881: harness 69/69, E2E live 6/6 (MOCK, mỗi lần chạy 1 lệnh cho ăn tới mock). Thêm tab "Kỹ thuật".
+  Firmware r3 (rssi, heapFree, chipTempC, fw) **chưa flash**: 133/133 test host, Opus PASS WITH INFO, được flash có giám
+  sát. Đã push `ca85ab8`, `c26b892` lên GitHub. **Chưa production.** Stage hiện chạy MOCK; trước khi nối ESP32 thật phải
+  chuyển lại device mode. Báo cáo: `evidence/dashboard-a2-20261204/BAO_CAO_SANG_04-12.md`.
+- **D-35, người dùng xác nhận 03/12 tối:** chọn layout **A2 "Sân khấu máy"**; máy chỉ mô phỏng, không ghi tên linh kiện;
+  bảng lịch sử rõ; biểu đồ có tooltip; thêm tính năng cho chủ; trang dev thành route riêng, chỉ hiện thông số phần cứng
+  hiện có (không mua cảm biến mới). Cho phép push GitHub và treo máy làm qua đêm, để máy chạy khi xong.
 - **D-34, người dùng xác nhận 02/12:** Codex và Gemini hết quota; thêm **DeepSeek V4.1 Flash Free** (OpenCode Zen qua
   `pi -p --model opencode-zen/deepseek-v4.1-flash-free`). Phân vai: model yếu/free làm **Implement việc gọn, ít rủi ro**;
   Sonnet làm Implement chạm an toàn (servo, đường lệnh); **Opus review**. Không dùng agent `ocx-*` (proxy opencodex,

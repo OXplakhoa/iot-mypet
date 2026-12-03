@@ -44,6 +44,11 @@ PASS 390px history not loaded: button blocked with the sentence, a2hello asked o
 PASS 390px history not loaded (screenshot state): loading table, blocked button
 PASS 390px history error: button blocked with the error sentence, never enabled by an error frame
 PASS a2-cache: hello gets the cached history and level to that socket only; connect/lost only count sockets
+PASS a2-gate: forged history/level/connect frames from a template client never reach or change the cache
+PASS a2-gate: hello flood is limited (>= 2 s apart, 3 per minute per socket); another socket and a new connect are independent
+PASS a2-cache: the socket set is capped at 50, evicts the oldest, expires after the TTL and drops on lost
+PASS scroll: the owner tab opens scrolled to the top after the previous tab was scrolled down
+PASS scroll: the Kỹ thuật tab opens scrolled to the top after the previous tab was scrolled down
 PASS no-record slot: the table, strip, Tuần này, bar tooltip, schedule card and answer all say Không ghi nhận (same counts)
 PASS no-record slot today: answer sentence, schedule card, table and strip agree (live case: only extra meals)
 PASS 1440px level chart with 3 stored samples (live case): hourly domain, always visible dots, dashed gap, caption with count and MOCK
@@ -63,4 +68,4 @@ PASS hero reads as one unit at 1440; steps line up with the button; Cho Mun come
 PASS forecast card is not empty space without a forecast: sparkline from stored samples; Sức khỏe máy shows uptime
 PASS flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code
 
-HARNESS: 64 passed, 0 failed
+HARNESS: 69 passed, 0 failed

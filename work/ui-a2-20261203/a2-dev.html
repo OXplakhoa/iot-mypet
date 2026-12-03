@@ -139,8 +139,10 @@
     put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));
     head();renderResolve();
   }
+  // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.
+  function toTop(el){try{for(var n=el;n&&n!==document;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;}var se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}catch(e){}}
   function bind(){
-    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;S.sig={};
+    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;toTop(r);S.sig={};
     $('a2d-select').addEventListener('change',function(){S.selected=this.value;if(S.selected)scope.send({stage3:'select',value:S.selected});renderResolve();});
     $('a2d-resolvebtn').addEventListener('click',function(){if(S.selected)scope.send({stage3:'resolve'});});
     $('a2d-testbtn').addEventListener('click',function(){

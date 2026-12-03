@@ -1,13 +1,14 @@
 {
   "base": "6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1",
   "baseNodes": 93,
-  "resultNodes": 104,
+  "resultNodes": 105,
   "added": [
     "a2-tab-dev",
     "a2-group-dev",
     "a2-dev-template",
     "a2-tap",
     "a2-owner-feed",
+    "a2-gate",
     "a2-cache",
     "a2-uictl",
     "a2-toast",

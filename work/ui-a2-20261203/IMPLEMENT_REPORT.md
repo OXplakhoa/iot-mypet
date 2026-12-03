@@ -61,3 +61,16 @@ Counts (verbatim): `HARNESS: 64 passed, 0 failed` · `E2E: 5 passed, 0 failed` (
 
 Test fixture changes (not assertion weakening): the activity fixture's disconnect event moved from 24 h ago to 5 h ago so it stays inside the 6 grouped lines; dev no-data and unknown-sentence assertions updated to the new copy; client id assertion now expects the suffix.
 Unverified: real Node-RED dashboard `socketid` on `scope.send` (relied on by s3-dispatch already; e2e shows the hello round trip works on stage).
+
+## FIX2 (04/12/2026, after REVIEW_A2_R2)
+
+Pre-fix rollback copy: `evidence/flows-a2-pre-fix2.json` (sha 5d5ec8b6…). New `flows-a2.json` sha `b700516a32fe92706483fde1335137ab1298e08458060b0bcf7726893b66b53a`, 105 nodes (14 added, 13 changed, 2 removed), deployed on stage only (docker cp + restart, healthy, `/data/flows.json` sha matches).
+
+| Item | Status | Test |
+|---|---|---|
+| P2-R2-1 new function node `a2-gate` on `s3-template -> a2-gate -> a2-cache` (the direct wire is gone). Forwards only `{a2hello:true, socketid}` with no other keys and with a `socketid` that `ui_ui_control` itself saw connect (this dashboard version has no `_client`; the client-sent `socketid` is only trusted when it is in the server-built socket set). Emits a fresh object. Rate limit per socket: >= 2 s apart, at most 3 per rolling 60 s (rolling window instead of "3 per connect", because the dashboard re-creates the owner template on every tab switch and a per-connect cap would stop history loading after three visits). Socket set capped at 50 (oldest evicted), 48 h TTL, `lost` removes, connect resets hello budget. | done | `a2-gate: forged history/level/connect frames ... never reach or change the cache`, `a2-gate: hello flood is limited ...`, `a2-cache: the socket set is capped at 50 ...`; wire assertions updated |
+| P3-R2-1 base copied to `tests/fixtures/base-flow.json` (sha 6971f51e…), used by `build-a2.mjs` and the base-equality test; no sibling directory needed | done | `flow: every base node outside the delta is deep-equal ...` |
+| Kỹ thuật tab (and owner tab) opens scrolled to the top: on bind of a new view root both templates reset scrollTop of the root's ancestors and the window | done | harness `scroll: the owner / Kỹ thuật tab opens scrolled to the top ...` (fail when the call is removed), e2e `tabs open scrolled to the top ...` |
+| Owner answer with no meal yet: "Hôm nay Mun chưa ăn bữa nào" (before 07:00 and for the no-record fallback; "(dữ liệu thử)" rule unchanged) | done | updated assertion in the next-meal test |
+
+Test changes: one sentence assertion updated to the new copy; wire assertions point to `a2-gate`; node count 104 -> 105; nothing weakened. Not covered: real Node-RED forged-client attempt against stage (the gate is exercised through `runFn` on the shipped function and live hello still passes via the gate in e2e).

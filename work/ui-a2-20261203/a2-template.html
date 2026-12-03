@@ -286,9 +286,9 @@
     if(b==='done')return {h:'Mun đã ăn bữa chiều',s:'Lúc '+e.meal.time+'.'+noneS+' '+tail+mk(e.meal)};
     if(a==='done')return {h:'Mun đã ăn bữa sáng',s:'Lúc '+m.meal.time+'.'+noneS+' '+tail+mk(m.meal)};
     if(extraDone.length){var last=extraDone.slice().sort(function(p,q){return q.min-p.min;})[0];return {h:'Mun vừa được cho ăn thêm',s:'Lúc '+last.m.time+'.'+noneS+' '+tail+mk(last.m)};}
-    if(a==='due')return {h:'Mun chưa tới bữa nào hôm nay',s:tail};
+    if(a==='due')return {h:'Hôm nay Mun chưa ăn bữa nào',s:tail};
     if(a==='none'&&b==='due')return {h:'Chưa có ghi nhận bữa sáng',s:'Chưa thấy lần cho ăn lúc 07:00. '+tail};
-    return {h:'Chưa có ghi nhận bữa nào hôm nay',s:'Chưa thấy lần cho ăn nào hôm nay.'};
+    return {h:'Hôm nay Mun chưa ăn bữa nào',s:'Chưa thấy lần cho ăn nào hôm nay.'};
   }
   // history is part of the feed decision: without it the owner cannot see whether Mun already ate
   function histState(){var h=S.hist;if(!h)return 'loading';if(h.days&&h.days.length)return 'ok';return h.state==='error'?'error':'loading';}
@@ -692,7 +692,7 @@
     var r=document.getElementById('a2-root');
     if(!r)return false;
     if(r===root)return true;
-    root=r;S.histSig='';S.chartSig='';S.barSig='';S.firstLvl=true;S.firstBar=true;
+    root=r;toTop(r);S.histSig='';S.chartSig='';S.barSig='';S.firstLvl=true;S.firstBar=true;
     $('a2-feed').addEventListener('click',onFeed);
     $('a2-r7').addEventListener('click',function(){setRange(7);});
     $('a2-r30').addEventListener('click',function(){setRange(30);});
@@ -702,6 +702,8 @@
     return true;
   }
   // The cache answers only a bound template: ask once the page exists, and again (max 2 more times) while history is still missing.
+  // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.
+  function toTop(el){try{for(var n=el;n&&n!==document;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;}var se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}catch(e){}}
   function hello(){S.helloN=(S.helloN||0)+1;S.helloAt=Date.now();scope.send({a2hello:true});}
   function setRange(n){S.range=n;scope.send({stage3:'range',value:n});renderHistory();}
   function takeHistory(h){

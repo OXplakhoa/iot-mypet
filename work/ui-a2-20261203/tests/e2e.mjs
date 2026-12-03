@@ -44,6 +44,17 @@ await test('dev tab (via header link): MQTT connected, DB ready, sockets >= 1, M
   await page.screenshot({path:join(SH,'e2e-dev-1440.png'),fullPage:true});
   await page.click('#a2d-back');await page.waitForSelector('#a2-root');
 });
+await test('tabs open scrolled to the top: owner -> Kỹ thuật and back, after scrolling down',async()=>{
+  const topOf=sel=>page.evaluate(sel=>{let m=window.scrollY||0;for(let n=document.querySelector(sel);n;n=n.parentElement)m=Math.max(m,n.scrollTop||0);return m},sel);
+  await page.mouse.move(700,500);await page.mouse.wheel(0,900);await page.waitForTimeout(400);
+  assert.ok(await topOf('#a2-root')>200,'precondition: owner page scrolled down, got '+await topOf('#a2-root'));
+  await page.click('#a2-devlink');await page.waitForSelector('#a2d-root');await page.waitForTimeout(800);
+  assert.equal(await topOf('#a2d-root'),0,'Kỹ thuật tab at top');
+  await page.mouse.move(700,500);await page.mouse.wheel(0,900);await page.waitForTimeout(400);
+  assert.ok(await topOf('#a2d-root')>200,'precondition: dev page scrolled down');
+  await page.click('#a2d-back');await page.waitForSelector('#a2-root');await page.waitForTimeout(800);
+  assert.equal(await topOf('#a2-root'),0,'owner tab at top');
+});
 await test('no console errors (stock dashboard loading.html 404 excluded)',async()=>{assert.deepEqual(errors,[]);});
 await browser.close();
 const s=`E2E: ${pass} passed, ${fail} failed`;console.log(s);writeFileSync(join(root,'evidence','e2e-result.txt'),out.join('\n')+'\n\n'+s+'\n');process.exit(fail?1:0);

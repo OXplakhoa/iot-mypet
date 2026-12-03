@@ -3,7 +3,7 @@
 // Writes evidence/delta.json (added / removed / changed ids and the fields touched).
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {dirname,join} from 'node:path';
 const dir=dirname(fileURLToPath(import.meta.url)),read=n=>readFileSync(join(dir,n),'utf8'),sha=t=>createHash('sha256').update(t).digest('hex');
-const BASE_PATH=join(dir,'..','emqx-mongo-20261203-r3','flows-emqx-mongo.json');
+const BASE_PATH=join(dir,'tests','fixtures','base-flow.json'); // copy of work/emqx-mongo-20261203-r3/flows-emqx-mongo.json, sha-checked below
 const BASE='6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1';
 const source=readFileSync(BASE_PATH,'utf8');if(sha(source)!==BASE)throw Error('base sha mismatch');
 function slices(s){let a=[],depth=0,start=-1,quoted=false,esc=false;for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')quoted=false;continue}if(c==='"'){quoted=true;continue}if(c==='{'){if(depth++===0)start=i}else if(c==='}'&&--depth===0){a.push([start,i+1])}}return a}
@@ -20,7 +20,7 @@ const sub=(t)=>t.replaceAll('__DEV_TAB__',DEV).replaceAll('__OWNER_TAB__',OWNER)
 const theme=read('a2-theme.html'),tpl=sub(read('a2-template.html')),dev=sub(read('a2-dev.html'));
 for(const [n,t] of [['theme',theme],['template',tpl],['dev',dev]])if(t.includes('{{'))throw Error(n+' contains an Angular interpolation');
 const fn=n=>read('fn/'+n+'.js');
-for(const n of ['a2-tap','a2-owner-feed','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model','emqx-level-result']){try{new Function('msg','flow','global','env','context','node','os','proc','fs','Date',fn(n))}catch(e){throw Error('syntax '+n+': '+e.message)}}
+for(const n of ['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model','emqx-level-result']){try{new Function('msg','flow','global','env','context','node','os','proc','fs','Date',fn(n))}catch(e){throw Error('syntax '+n+': '+e.message)}}
 
 // ---- edits to existing nodes ----
 const change={};const touch=(id,k,v)=>{if(!by[id])throw Error('no node '+id);(change[id]??={})[k]=v};
@@ -36,7 +36,7 @@ addWire('mp-ui-model',0,'a2-dev-template');
 addWire('mp-ui-tick',0,'a2-owner-feed');
 for(const id of ['in-telemetry','in-status','in-event','in-ack'])addWire(id,0,'a2-tap');
 addWire('s3-history-in',0,'a2-cache');
-addWire('s3-template',0,'a2-cache');
+addWire('s3-template',0,'a2-gate');
 addWire('hist-writer',1,'a2-db-tap');
 const REMOVED=['toast-alert','toast-recover'];
 
@@ -48,6 +48,7 @@ const added=[
   {id:'a2-dev-template',type:'ui_template',z:MAIN,group:'a2-group-dev',name:'A2 Kỹ thuật',order:1,width:24,height:12,format:dev,storeOutMessages:false,fwdInMessages:false,resendOnRefresh:true,templateScope:'local',x:1500,y:1500,wires:[['s3-dispatch']]},
   F('a2-tap','A2 tap: topic stats + activity',MAIN,fn('a2-tap'),380,1700,[]),
   F('a2-owner-feed','A2 owner extras (2s)',MAIN,fn('a2-owner-feed'),380,1760,['s3-template']),
+  F('a2-gate','A2 hello gate',MAIN,fn('a2-gate'),500,1820,['a2-cache']),
   F('a2-cache','A2 cache + sockets',MAIN,fn('a2-cache'),640,1820,['s3-template']),
   {id:'a2-uictl',type:'ui_ui_control',z:MAIN,name:'A2 dashboard sockets',events:'all',x:380,y:1820,wires:[['a2-cache']]},
   F('a2-toast','A2 toast for owner page',MAIN,fn('a2-toast'),640,1880,['s3-template']),
