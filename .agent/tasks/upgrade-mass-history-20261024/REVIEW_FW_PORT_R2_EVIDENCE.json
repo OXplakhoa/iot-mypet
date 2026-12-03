@@ -1,0 +1,66 @@
+{
+  "review": "REVIEW_FW_PORT_R2",
+  "date": "2026-12-02",
+  "reviewer": "Claude subagent (Opus 5.5), independent of r1 review",
+  "candidate": "work/fw-port-20261202-r2/",
+  "manifest": {"file": "FW_PORT_MANIFEST.sha256", "files": 19, "verified": 19, "mismatches": 0},
+  "scratch": "/private/tmp/claude-501/review-fwport-r2-1796228524 (real copies, no symlinks into work/)",
+  "constraints_respected": {"flash": false, "serial": false, "network": false, "mosquitto_private_read": false, "real_secrets_read": false, "commit": false},
+  "verdict": "PASS WITH INFO",
+  "diff_vs_r1": {
+    "files_changed": ["pet_feeder_esp32/src/feed_controller.h", "pet_feeder_esp32/src/main.cpp", "pet_feeder_esp32/src/pca9685_servo.h", "tests/firmware-arduino-stub.h", "tests/pca9685.test.cpp", "tests/run-fw-port-tests.py", "tests/w07-controller.test.cpp"],
+    "limited_to_fix1": true
+  },
+  "r1_findings_closed": ["P2-01", "P2-02", "P2-03", "P2-04", "P3-01", "P3-02"],
+  "tests": {
+    "command": "python3 tests/run-fw-port-tests.py",
+    "total_pass": 118, "total_fail": 0,
+    "breakdown": {"w07": 43, "loop": 32, "pca": 43}
+  },
+  "mutations": [
+    {"id": "m1", "change": "remove serviceGate() call", "fails": 8, "caught": true},
+    {"id": "m2", "change": "hold() always re-inits (skip register read fast path)", "fails": 0, "caught": false},
+    {"id": "m3", "change": "close write failure ignored (completed emitted)", "fails": 2, "caught": true},
+    {"id": "m4", "change": "open write failure ignored", "fails": 5, "caught": true},
+    {"id": "m5", "change": "valid ignores needClose", "fails": 0, "caught": false, "note": "equivalent mutant: needClose implies !pcaOk"},
+    {"id": "m6", "change": "no periodic re-hold", "fails": 4, "caught": true},
+    {"id": "m7", "change": "begin writes full-off before closed pulse", "fails": 2, "caught": true},
+    {"id": "m8", "change": "re-hold also during FEEDING", "fails": 0, "caught": false},
+    {"id": "m9", "change": "needClose not set on write failure", "fails": 2, "caught": true}
+  ],
+  "build": {
+    "command": "pio run (offline, placeholder secrets.h/ca_cert.h, cached ArduinoJson 7.4.3 + ArduinoMqttClient 0.1.8, ESP32Servo dropped)",
+    "result": "SUCCESS",
+    "core": "arduino-esp32 2.0.17",
+    "ram_bytes": 50296, "ram_pct": 15.3,
+    "flash_bytes": 933721, "flash_pct": 71.2,
+    "report_flash_bytes": 933673
+  },
+  "gate_safety": {
+    "wire_timeout_ms_default": 50,
+    "needClose_retry_worst_case_per_loop_ms": "~100 (bus hung, addr probe) up to ~350 (addr ACK, writes hang)",
+    "mqtt_keepalive_ms": 30000,
+    "poll_runs_while_fault": true,
+    "starvation_or_keepalive_drop": false
+  },
+  "nodered_ack_compat": {
+    "flow": "work/emqx-mongo-20261123-r2/flows-emqx-mongo.json fn-ack",
+    "accepted_then_rejected_supported": true,
+    "reason_free_string_max": 200
+  },
+  "secrets_hygiene": "clean (secrets.h.example empty, ca_cert.h.example public CA identical to r1)",
+  "findings": [
+    {"id": "P3-R2-01", "severity": "P3", "location": "pet_feeder_esp32/src/main.cpp:568", "summary": "boot I2C failure does not set needClose; close retried every 500 ms instead of every loop"},
+    {"id": "P3-R2-02", "severity": "P3", "location": "pet_feeder_esp32/src/pca9685_servo.h:58-65; tests/pca9685.test.cpp:138-140", "summary": "hold() register-read fast path untested (test checks Wire.begin count); if reads fail on silicon the chip sleeps/wakes every 5 s; stub models read NACK at endTransmission(false) unlike core 2.0.17"},
+    {"id": "P3-R2-03", "severity": "P3", "location": "pet_feeder_esp32/src/main.cpp:222", "summary": "no-re-hold-during-FEEDING guard is correct but untested"},
+    {"id": "P3-R2-04", "severity": "P3", "location": "pet_feeder_esp32/src/feed_controller.h:222-231", "summary": "close not ACKed after successful open is reported rejected/servo_write_failed though food may have dropped; raw reason shown in dashboard/Telegram"},
+    {"id": "P3-R2-05", "severity": "P3", "location": "pet_feeder_esp32/src/pca9685_servo.h:49-53", "summary": "chip reset inside open window: close ACKed on sleeping chip -> completed; corrected by re-hold within 5 s; completed is I2C ACK, not verified position"},
+    {"id": "P3-R2-06", "severity": "P3", "location": "bench", "summary": "HC-SR04 5 V ECHO on GPIO5 level shifting still to confirm on wiring"}
+  ],
+  "flash_recommendation": {
+    "supervised_bench_test": "YES - this exact manifest, user watching, ready to cut power; observe single boot close, one feed, no 5 s twitch, optional SDA pull while IDLE",
+    "demo_2026_12_05": "CONDITIONAL YES - same manifest only after the supervised bench test passes on the real board and the user approves"
+  },
+  "unproven": ["real I2C NACK/bus hang/chip reset behaviour and timing", "Wi-Fi", "EMQX Cloud TLS/CA/ACL", "NTP", "real servo/gate motion", "grams dispensed", "sonar on real bin"],
+  "manual_pass": false
+}

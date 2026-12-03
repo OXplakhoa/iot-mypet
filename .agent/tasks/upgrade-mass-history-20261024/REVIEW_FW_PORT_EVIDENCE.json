@@ -1,0 +1,28 @@
+{
+  "task": "REVIEW_FW_PORT",
+  "date": "2026-12-02",
+  "candidate": "work/fw-port-20261202/",
+  "verdict": "PASS WITH INFO (conditional)",
+  "flash_recommendation": "supervised bench test only with this exact manifest; not unsupervised and not for the 05/12 demo until P2-01 is fixed and re-reviewed",
+  "manifest_verified": {"files": 19, "result": "all OK via shasum -a 256 -c"},
+  "patch_apply": {"order": ["f1-feeding-loop.patch", "emqx-serverless.patch"], "mode": "patch -F0 -p1", "rejects": 0, "result": "clean"},
+  "candidate_vs_patched_base_changes": ["platformio.ini: ESP32Servo removed", "main.cpp: pins, Pca9685Servo, FAULT on missing chip, Wire.begin"],
+  "pins": {"TRIG": 27, "ECHO": 5, "SDA": 21, "SCL": 22, "BUTTON": 25, "FAULT_BUTTON": 26, "FAULT_LED": 2, "duplicates": false},
+  "build": {"tool": "pio run -e esp32dev", "placeholders": "secrets.h and ca_cert.h in scratch only", "result": "SUCCESS", "ram_pct": 15.3, "flash_pct": 71.0, "flash_bytes": 930949},
+  "host_tests": {"command": "python3 tests/run-fw-port-tests.py (CXX=clang++ default)", "rc": 0, "pass": 94, "fail": 0, "groups": {"w07": 43, "loop": 32, "pca": 19}},
+  "findings": [
+    {"id": "P2-01", "severity": "P2", "file_line": "src/main.cpp:190-195; src/pca9685_servo.h:47-51; src/main.cpp:297-298", "summary": "Close write failure mid-cycle leaves gate open until the 500 ms updateSensor recovery; no immediate retry; unbounded if I2C stays faulty with chip powered"},
+    {"id": "P2-02", "severity": "P2", "file_line": "src/feed_controller.h:196, 209; src/main.cpp:192", "summary": "Open/close write failures are swallowed; tick() still emits completed ACK and feed_completed"},
+    {"id": "P2-03", "severity": "P2", "file_line": "src/main.cpp:297", "summary": "No periodic hold of closed angle; chip reset or brown-out that still ACKs is not re-asserted"},
+    {"id": "P2-04", "severity": "P2", "file_line": "tests/firmware-arduino-stub.h:45,56; tests/pca9685.test.cpp", "summary": "No test for single I2C transfer NACK during open/close; new tests would not catch P2-01/P2-02"},
+    {"id": "P3-01", "severity": "P3", "file_line": "src/pca9685_servo.h:41; src/main.cpp:297-298", "summary": "Recovery releases (full-off) before driving closed; delay(5) inside updateSensor"},
+    {"id": "P3-02", "severity": "P3", "file_line": "IMPLEMENT_REPORT.md", "summary": "Report test total 83 PASS vs measured 94; boot describes one write where two transfers occur"},
+    {"id": "P3-03", "severity": "P3", "file_line": "IMPLEMENT_REPORT.md", "summary": "Flash bytes 930805 in report vs 930949 measured in scratch build"},
+    {"id": "P3-04", "severity": "P3", "file_line": "src/main.cpp:159, 61", "summary": "pulseIn up to 30 ms in loop can delay close tick by up to 30 ms (inherited W2 behaviour)"},
+    {"id": "P3-05", "severity": "P3", "file_line": "bench check", "summary": "HC-SR04 ECHO 5 V into GPIO5 with no divider in repo files; GPIO5 and GPIO2 are strapping pins (no boot impact found)"}
+  ],
+  "secrets_scan": "no real Wi-Fi, host, password, or private key found; secrets.h.example empty; ca_cert.h.example is a public certificate",
+  "not_proven": ["real Wi-Fi", "real EMQX TLS/ACL", "NTP", "real servo/gate motion", "dispensed grams", "I2C fault or chip brown-out behaviour on hardware", "sonar on real container"],
+  "manual_pass_awarded": false,
+  "scratch_dir": "/private/tmp/claude-501/-Users-khoado-Documents-ChatGPT-IoT-MyPet/c90d7a1c-ba3e-4067-99f2-ebde38235f7e/scratchpad/fwreview"
+}

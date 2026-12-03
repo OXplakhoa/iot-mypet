@@ -22,7 +22,13 @@
   simulation, mock data, physical hardware, and user manual acceptance.
 - Historical runtime results are dated evidence, not proof that services are running now.
   `STATUS.md` currently ends earlier than the Port B / Telegram entries in `SOURCE_OF_TRUTH.md`.
-- No commit/push without a user request. This workspace root was not a Git repository on migration day.
+- No commit/push without a user request. Since 28/11/2026 the workspace is a Git repo pushed to the
+  **public** repo https://github.com/OXplakhoa/iot-mypet (branch `main`, author OXplakhoa with the GitHub
+  noreply email set repo-locally). Before any push, scan staged content for secrets and personal data;
+  `.gitignore` keeps out `mosquitto/private/`, env files, databases, course material, `outputs/`, `.work/`.
+  Commit granularity (user, 28/11/2026): one commit per meaningful feature or slice (e.g. a reviewed and
+  promoted slice, a new subsystem); do not make separate commits for minor edits — fold them into the next
+  feature commit. Still commit and push only when the user asks.
 - Do not print/package secrets or private credentials. Do not regenerate credentials during onboarding.
 - Preserve `simulation/wokwi_week2/`. The standalone Wokwi handoff uses that old sketch deliberately;
   it is not the latest networked firmware.

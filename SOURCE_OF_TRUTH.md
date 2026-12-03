@@ -102,6 +102,61 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   nhận là rủi ro người dùng chấp nhận. Control ghi `mosquitto/private/atlas.env` (quyền 600). Kiểm kết nối từ laptop:
   ping ok, replica set `atlas-7ldv4z-shard-0`, transaction ok trên collection tạm đã xoá. User đang có role
   **`atlasAdmin@admin`** (rộng hơn thiết kế `readWrite@mypet_stage`); người dùng chưa thu hẹp.
+  **EMQX Cloud đã tạo (28/11):** bản quốc tế `cloud-intl.emqx.com` (bản `emqx.com/zh` đòi số điện thoại Trung Quốc),
+  project `iot-mypet`, deployment Serverless `mypet-broker` region asia-southeast1, user `feeder01` và `nodered` mỗi
+  user 5 quyền theo bảng thiết kế; console báo đang ở chế độ blacklist. Control lưu `mosquitto/private/emqx.env` và CA
+  DigiCert Global Root G2 (`emqxsl-ca.crt`), quyền 600. Kiểm từ laptop với payload probe vô hại: cả hai user kết nối
+  TLS ok; feeder01 → telemetry → nodered đi qua; feeder01 publish `cmd` không tới; subscribe ngoài bảng (`#`,
+  `other/*`, nodered subscribe `cmd`) bị từ chối. Chưa kiểm được publish lên topic ngoài bảng. **Mật khẩu cả hai user
+  là chuỗi rất yếu** — Control khuyên đổi trước khi chạy máy thật vì `nodered` publish được `cmd`.
+  **Phần cứng đã mua (28/11, người dùng thuật lại):** một người quen mua, lắp và test; gửi hai sketch Arduino
+  (`Downloads/Code.zip`, `TestMQTT.zip`, Control chỉ đọc trong scratchpad, không chạy). `Code.ino`: servo qua driver
+  **PCA9685** (I2C SDA21/SCL22, kênh 0, 0x40), HC-SR04 TRIG27/ECHO5, Wi-Fi, lệnh `feed` qua Serial; **lỗi: `loop()`
+  gọi `servo_feed()` mỗi vòng nên xả liên tục**. `TestMQTT.ino`: EMQX tự host trong LAN (`192.168.1.x:1883`, không
+  TLS), topic `esp32/ultrasonic`, `esp32/led`, HC-SR04 **TRIG5/ECHO27** (ngược với `Code.ino`). Firmware dự án dùng
+  servo trực tiếp GPIO23, TRIG18/ECHO19, nút 27 → phải chuyển sang PCA9685 và đổi chân theo dây thật. Người quen chia
+  5 giai đoạn (ESP32 → MQTT/EMQX → Node-RED → MongoDB → hoàn thiện lỗi). Chưa có evidence phần cứng trong repo;
+  chờ ảnh phần cứng.
+  **Ảnh phần cứng (28/11, Control nhận diện từ ảnh, chưa đo):** ESP32 DevKit 38 chân cổng USB-C; driver PCA9685 16
+  kênh (cầu đấu xanh cho nguồn servo, tụ lọc); servo **MG90S** (servo nhỏ, không phải MG996R như đoán 15/11); HC-SR04;
+  module nguồn **HW-131** (loại MB102, ổn áp tuyến tính 5 V/3,3 V); adapter **9 V 3 A** đầu DC 5,5×2,5 mm; hai điện trở
+  trên board đục lỗ (có thể là cầu chia ECHO, chưa xác nhận); dây dupont. Chưa thấy HX711/loadcell, chưa thấy cơ khí
+  thùng/cửa xả. Chưa xác nhận chân thật và cách cấp nguồn cho PCA9685 V+.
+  **Dò chân trên phần cứng thật (29/11, Control, người dùng cắm USB và adapter):** Mac nhận chip CP2102 ở
+  `/dev/cu.usbserial-0001`; PlatformIO 6.2.0 cài qua Homebrew. Nạp `firmware/tools/pin_check` (chỉ đọc, không gửi
+  lệnh servo) thay cho `Code.ino`. Kết quả: **PCA9685 trả lời ở 0x40 trên SDA21/SCL22** ✅. **HC-SR04 không có xung
+  ECHO** ở cả 3 cặp nghi ngờ và ở mọi cặp trong 14 chân TRIG × 18 chân ECHO an toàn, kể cả khi HW-131 có điện (đèn
+  xanh sáng). Ảnh cho thấy hai điện trở nằm rời trên board → giả thuyết: cầu chia ECHO chưa được hàn, HC-SR04 chưa
+  nối vào ESP32. Chưa xác nhận.
+  **Đã tìm ra (29/11):** nguyên nhân là dây Trig (trắng) bung khỏi chân cảm biến; người dùng quấn lại tạm (chưa hàn).
+  Quét lại: **HC-SR04 TRIG = GPIO27, ECHO = GPIO5** (khớp `Code.ino`). `firmware/tools/sonar_live` đo liên tục 20 giây:
+  75/75 mẫu hợp lệ, 9,1–245,5 cm, thay đổi theo tay người dùng. HC-SR04 bản "v1.0" có nhãn Rx/Tx/SCL/SDA; ECHO đang
+  vào thẳng GPIO5 (chưa có cầu chia, chưa đo được mức điện áp ECHO vì không có đồng hồ). Chưa thử servo qua PCA9685.
+  **Servo đã quay thật (29/11, người dùng duyệt "Sẵn sàng, quay đi"):** `firmware/tools/servo_once` (ghi thẳng thanh ghi
+  PCA9685, 50 Hz, kênh 0, 500–2500 µs; không phát xung khi khởi động, chỉ chạy khi nhận lệnh Serial). Một lệnh: 0° →
+  90° (1 s) → 0° → thả. Log ESP32 đủ các bước; **người dùng quan sát servo mở 90° rồi đóng 90°**, không báo bất thường.
+  Chưa có cơ khí cửa xả/thùng hạt, chưa có hạt → không phải bằng chứng hạt rơi hay gram.
+  **Port firmware + chạy thật qua đêm (02–03/12, người dùng cho phép "tạo file rồi làm luôn", rút adapter servo):**
+  Implement Sonnet → `work/fw-port-20261202/` (2 bản vá EMQX/F1 + PCA9685 + chân 27/5, nút 25/26). Review
+  `ocx-kimi-k3` qua proxy opencodex: PASS WITH INFO, P2-01 cổng có thể kẹt mở khi I2C lỗi — **danh tính model của
+  lượt này không xác minh được** (người dùng không có gói Kimi; agent `ocx-*` do opencodex tự sinh 21/11), chỉ coi là
+  gợi ý. FIX1 Sonnet → `work/fw-port-20261202-r2/` (manifest sha `b7524c3d…`, 118/118 test host). Review Opus
+  (`REVIEW_FW_PORT_R2.md`): **PASS WITH INFO, 0 P1/P2**, 6 P3; được nạp cho bench có người xem; demo 05/12 có điều
+  kiện sau bench. Lượt DeepSeek V4.1 Flash Free qua `pi` không cho ra kết quả. Trên board thật (chỉ USB, **servo
+  không có điện**): r1 rồi r2 đều **vào Wi-Fi, kết nối EMQX Cloud TLS, NTP synced**, telemetry IDLE, PCA9685 trả lời.
+  `secrets.h`/`ca_cert.h` chỉ nằm local, gitignored. **Board hiện chạy r2 và online trên EMQX.**
+  **Stage test EMQX + Atlas với MOCK (02/12 23:20–23:30):** container `mypet-stage-nodered` (cổng 1881, volume
+  `mypet_stage_data` chép từ production, **bỏ** `flows_cred.json`/SQLite/Telegram env), flow R2 `acb49284…`, driver
+  `mongodb` cài từ package nội bộ, DB `mypet_stage`. ESP32 thật được nạp sonar_live (rời EMQX) trong lúc test. Kết
+  quả: bấm "Cho Mun ăn ngay" → MOCK → ACK completed, Atlas ghi `commands` status completed, `provenance: MOCK`;
+  bấm đúp → đúng 1 lệnh; kill MOCK → LWT → dashboard "Máy đang mất kết nối", nút khóa; kill MOCK giữa chu kỳ → Atlas
+  `status: timeout`, dashboard "Chưa rõ kết quả". **Chưa test lại** lớp chặn phía server khi lách giao diện (Angular
+  debug tắt); lịch 07:00/18:00 chưa chạy thật trên stage. Stage đã dừng sau test. Flow `flow_01` cũ subscribe
+  `test.mosquitto.org` (chỉ nghe topic thời tiết, có từ trước, cả production).
+- **D-34, người dùng xác nhận 02/12:** Codex và Gemini hết quota; thêm **DeepSeek V4.1 Flash Free** (OpenCode Zen qua
+  `pi -p --model opencode-zen/deepseek-v4.1-flash-free`). Phân vai: model yếu/free làm **Implement việc gọn, ít rủi ro**;
+  Sonnet làm Implement chạm an toàn (servo, đường lệnh); **Opus review**. Không dùng agent `ocx-*` (proxy opencodex,
+  nguồn gốc model không xác minh). Model free chỉ nhận bản sao đã lọc, không secrets. Chưa mua gói Mistral.
 - **D-31, người dùng xác nhận 17/11:** từ nay Control chỉ delegate cho **model Claude** (subagent), chọn theo độ
   phức tạp: Opus cho việc phức tạp hoặc chạm đường an toàn (sửa flow, đường lệnh cho ăn, Review các việc đó),
   Sonnet cho việc gọn hoặc cơ học (sửa chữ, khảo sát, chụp ảnh, cập nhật tài liệu). Không dùng GPT 6.1 Sol/Terra
