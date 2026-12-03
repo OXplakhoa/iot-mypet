@@ -1,0 +1,72 @@
+{
+ "answer": "Mun vừa được cho ăn thêm",
+ "sub": "Lúc 23:04. Bữa tới lúc 07:00 ngày mai.",
+ "strip": [
+  "T6: a2-dot",
+  "T7: a2-dot",
+  "CN: a2-dot",
+  "T2: a2-dot",
+  "T3: a2-dot",
+  "T4: done extra,done extra,unk,unk",
+  "Nay: done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,done extra,unk,unk"
+ ],
+ "rows": [
+  "Hôm nay · 03/12",
+  "23:04 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "23:03 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "23:02 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "23:01 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "23:00 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "22:59 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "22:58 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "21:54 Đã cho ăn Chưa cân",
+  "21:52 Đã cho ăn Chưa cân",
+  "21:49 Đã cho ăn Chưa cân",
+  "21:49 Đã cho ăn Chưa cân",
+  "21:49 Đã cho ăn Chưa cân",
+  "21:47 Đã cho ăn Chưa cân",
+  "18:00 Chưa rõ Không có ghi nhận",
+  "07:00 Chưa rõ Không có ghi nhận",
+  "Hôm qua · 02/12",
+  "23:25 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "23:25 Đã cho ăn Chưa cân · Dữ liệu thử (MOCK)",
+  "18:00 Chưa rõ Không có ghi nhận",
+  "07:00 Chưa rõ Không có ghi nhận"
+ ],
+ "week": "Tuần này 0 Theo lịch 15 Cho thêm 0 Lỡ bữa 0 Chưa rõ 7 ngày gần nhất. Lượng hạt: Chưa cân.",
+ "sched": "Lịch cho ăn hôm nay 07:00 Bữa sáng Chưa rõ Không có ghi nhận 18:00 Bữa chiều Chưa rõ Không có ghi nhận",
+ "acts": "Hoạt động gần đây Đã cho ăn thêm 23:04 Đã cho ăn thêm 23:03 Đã cho ăn thêm 23:02 Đã cho ăn thêm 23:01 Đã cho ăn thêm 23:00 Đã cho ăn thêm 22:59 Đã cho ăn thêm 22:58 Đã cho ăn thêm 21:54",
+ "days": [
+  "2026-12-03 n=13",
+  "2026-12-02 n=2",
+  "2026-12-01 n=0",
+  "2026-11-30 n=0",
+  "2026-11-29 n=0",
+  "2026-11-28 n=0",
+  "2026-11-27 n=0"
+ ],
+ "todayKey": "2026-12-03",
+ "nowMin": 1392,
+ "lvlPts": [
+  [
+   "2026-12-02T16:25:01.929Z",
+   85,
+   false
+  ],
+  [
+   "2026-12-03T15:55:02.832Z",
+   75,
+   false
+  ],
+  [
+   "2026-12-03T16:10:01.811Z",
+   40,
+   false
+  ],
+  [
+   "2026-12-03T16:12:53.230Z",
+   40,
+   true
+  ]
+ ]
+}

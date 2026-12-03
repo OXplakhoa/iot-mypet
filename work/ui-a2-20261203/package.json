@@ -1,0 +1,1 @@
+{"name":"mypet-a2-tests","private":true,"type":"module","scripts":{"build":"node build-a2.mjs","test":"node tests/harness.mjs","e2e":"node tests/e2e.mjs"},"devDependencies":{"playwright":"1.63.0"}}

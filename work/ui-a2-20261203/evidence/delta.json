@@ -1,0 +1,85 @@
+{
+  "base": "6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1",
+  "baseNodes": 93,
+  "resultNodes": 104,
+  "added": [
+    "a2-tab-dev",
+    "a2-group-dev",
+    "a2-dev-template",
+    "a2-tap",
+    "a2-owner-feed",
+    "a2-cache",
+    "a2-uictl",
+    "a2-toast",
+    "a2-st-node",
+    "a2-st-fn",
+    "a2-dev-tick",
+    "a2-dev-model",
+    "a2-db-tap"
+  ],
+  "removed": [
+    "toast-alert",
+    "toast-recover"
+  ],
+  "changed": [
+    "emqx-level-result",
+    "fn-event",
+    "fn-resolve-options",
+    "hist-writer",
+    "in-ack",
+    "in-event",
+    "in-status",
+    "in-telemetry",
+    "mp-ui-model",
+    "mp-ui-tick",
+    "s3-history-in",
+    "s3-template",
+    "s3-theme"
+  ],
+  "fields": {
+    "s3-theme": [
+      "format"
+    ],
+    "s3-template": [
+      "format",
+      "wires"
+    ],
+    "emqx-level-result": [
+      "func"
+    ],
+    "fn-event": [
+      "wires"
+    ],
+    "fn-resolve-options": [
+      "wires"
+    ],
+    "mp-ui-model": [
+      "wires"
+    ],
+    "mp-ui-tick": [
+      "wires"
+    ],
+    "in-telemetry": [
+      "wires"
+    ],
+    "in-status": [
+      "wires"
+    ],
+    "in-event": [
+      "wires"
+    ],
+    "in-ack": [
+      "wires"
+    ],
+    "s3-history-in": [
+      "wires"
+    ],
+    "hist-writer": [
+      "wires"
+    ]
+  },
+  "dashboardRoutes": {
+    "owner": "#!/1",
+    "dev": "#!/2"
+  }
+}

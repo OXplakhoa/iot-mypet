@@ -1,0 +1,165 @@
+<div class="a2d" id="a2d-root">
+<header class="a2-head"><div class="a2-wrap">
+  <span class="a2-wordmark">MyPet</span>
+  <span class="a2d-title">Kỹ thuật</span>
+  <span class="a2-hstatus" id="a2d-hstatus" role="status">Đang chờ dữ liệu…</span>
+  <a class="a2d-hlink" id="a2d-back" href="#!/__OWNER_TAB__">← Trang chủ</a>
+</div></header>
+<main class="a2-wrap a2d-main">
+  <p class="a2d-lead">Mọi giá trị ở đây đọc từ máy chủ Node-RED. Giá trị hệ thống chưa báo cáo hiện là "Chưa có dữ liệu" kèm lý do, không có số giả.</p>
+  <div class="a2d-grid">
+    <section class="a2d-panel" id="a2d-device" aria-label="Thiết bị"></section>
+    <section class="a2d-panel" id="a2d-mqtt" aria-label="MQTT"></section>
+    <section class="a2d-panel" id="a2d-db" aria-label="Cơ sở dữ liệu"></section>
+    <section class="a2d-panel" id="a2d-node" aria-label="Node-RED"></section>
+    <section class="a2d-panel" id="a2d-sockets" aria-label="Dashboard"></section>
+    <section class="a2d-panel" id="a2d-guard" aria-label="Điều kiện cho ăn"></section>
+    <section class="a2d-panel wide" id="a2d-raw" aria-label="Gói tin gần nhất"></section>
+    <section class="a2d-panel wide" id="a2d-cmdlog" aria-label="Nhật ký lệnh"></section>
+    <section class="a2d-panel wide" id="a2d-resolve" aria-label="Lệnh chưa rõ kết quả">
+      <h2>Lệnh chưa rõ kết quả: <span id="a2d-unkn">0</span></h2>
+      <p class="a2d-note">Chỉ xác nhận sau khi kiểm tra thiết bị. Không gửi lại lệnh.</p>
+      <div class="a2d-row">
+        <label for="a2d-select">Chọn requestId</label>
+        <select id="a2d-select"><option value="">Chọn lệnh</option></select>
+        <button type="button" id="a2d-resolvebtn" disabled>Tôi đã kiểm tra thiết bị</button>
+      </div>
+      <p class="a2d-note" id="a2d-resolvetext"></p>
+      <div class="a2d-row">
+        <button type="button" id="a2d-testbtn" disabled>Thử một cữ theo lịch</button>
+        <span class="a2d-note" id="a2d-testnote">Gửi một lệnh cho ăn thật theo kiểu "theo lịch". Bấm hai lần để xác nhận.</span>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+(function(scope){
+  var OWNER_TAB='__OWNER_TAB__';
+  var root=null;
+  function $(id){return root&&root.querySelector('#'+id);}
+  var S={ui:null,dev:null,options:[],selected:'',resolveText:'',offset:0,testArm:0,sig:{}};
+  var NODATA_FW='Chưa có dữ liệu (firmware chưa gửi)';
+  function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function now(){return Date.now()+S.offset;}
+  function p2(n){return (n<10?'0':'')+n;}
+  function clock(ms){var d=new Date(ms+7*3600000);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds());}
+  function age(ms){if(ms===null||ms===undefined)return null;var s=Math.max(0,Math.round((now()-ms)/1000));if(s<60)return s+' giây trước';if(s<3600)return Math.floor(s/60)+' phút '+(s%60)+' giây trước';return Math.floor(s/3600)+' giờ '+Math.floor(s%3600/60)+' phút trước';}
+  function dur(s){s=Math.round(s);var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' ngày ':'')+(h?h+' giờ ':'')+m+' phút '+(s%60)+' giây';}
+  function mb(b){return (b/1048576).toFixed(1)+' MB';}
+  function no(reason){return '<span class="nd">Chưa có dữ liệu ('+esc(reason)+')</span>';}
+  function chip(c,t){return '<span class="a2d-chip '+c+'">'+esc(t)+'</span>';}
+  function kv(rows){return '<dl class="a2d-kv">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';}
+  function selecting(el){var q=window.getSelection&&window.getSelection();return !!(q&&!q.isCollapsed&&q.anchorNode&&el.contains(q.anchorNode));}
+  // a panel is rewritten only when its text changed, and never while the developer has text selected inside it (copying raw JSON)
+  function put(id,html){var el=$(id);if(!el)return;if(S.sig[id]!==html&&!selecting(el)){S.sig[id]=html;el.innerHTML=html;}}
+  function fwWhy(){return S.dev&&String(S.dev.mode||'').toLowerCase()==='mock'?'thiết bị giả lập chưa gửi':'firmware chưa gửi';}
+
+  function device(d){
+    var h='<h2>Thiết bị</h2>';
+    if(!d){return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';}
+    var f=d.device.fields,have=d.device.telAt!==null;
+    function val(k,fmt,reason){var v=f[k];if(v===null||v===undefined)return have?no(reason||fwWhy()):no('chưa nhận telemetry');return fmt?fmt(v):esc(v);}
+    var rows=[
+      ['Chế độ máy',d.mode?(String(d.mode).toLowerCase()==='mock'?chip('amb','MOCK')+' máy giả lập, không phải ESP32 thật':chip('ok',String(d.mode))):no('chưa đặt MYPET_DEVICE_MODE')],
+      ['Trạng thái (state)',val('state')],
+      ['Telemetry gần nhất',have?esc(age(d.device.telAt))+' · '+clock(d.device.telAt)+' · '+(d.device.telLive?'trực tiếp':'bản lưu (retained)'):no('chưa nhận telemetry')],
+      ['Status gần nhất',d.device.statusAt?esc(d.device.statusState)+' · '+esc(age(d.device.statusAt)):no('chưa nhận status')],
+      ['msgSeq',val('msgSeq')],
+      ['Uptime',val('uptimeS',function(v){return esc(dur(v))+' ('+esc(v)+' s)';})],
+      ['Mức hạt (levelPct)',val('levelPct',function(v){return esc(v)+' %';})],
+      ['Khoảng cách (distanceCm)',val('distanceCm',function(v){return esc(v)+' cm';})],
+      ['sensorValid',val('sensorValid')],
+      ['lowFood',val('lowFood')],
+      ['timeSync',val('timeSync')],
+      ['Firmware (fw)',val('fw')],
+      ['RSSI',val('rssi',function(v){return esc(v)+' dBm';})],
+      ['Heap trống (heapFree)',val('heapFree',function(v){return esc(v)+' B';})],
+      ['Nhiệt độ chip (chipTempC)',val('chipTempC',function(v){return esc(v)+' °C';})]
+    ];
+    if(d.device.extraKeys&&d.device.extraKeys.length)rows.push(['Khóa khác',esc(d.device.extraKeys.join(', '))]);
+    return h+kv(rows);
+  }
+  function mqtt(d){
+    var h='<h2>MQTT</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
+    var b=d.mqtt.broker,state=b?(b.state==='connected'?chip('ok','Đã kết nối'):b.state==='connecting'?chip('amb','Đang kết nối'):chip('bad','Mất kết nối')):no('node MQTT chưa báo trạng thái');
+    var rows=[['Broker',state],['Máy chủ',d.mqtt.host?esc(d.mqtt.host):no('chưa đặt MYPET_EMQX_HOST')],['Client id',d.mqtt.clientId?esc(d.mqtt.clientId):no('chưa đặt MYPET_EMQX_CLIENT_ID')]];
+    var t='<table class="a2d-table"><thead><tr><th>Topic</th><th>Hướng</th><th>Tin</th><th>Tin/phút</th><th>Lần cuối</th></tr></thead><tbody>'+d.mqtt.topics.map(function(x){
+      return '<tr data-topic="'+esc(x.name)+'"><td>'+esc(x.topic)+'</td><td>'+esc(x.dir)+'</td><td>'+(x.count===null?'—':esc(x.count))+'</td><td>'+(x.rate===null?'—':esc(x.rate))+'</td><td class="age" data-at="'+esc(x.lastAt===null?'':x.lastAt)+'">'+(x.lastAt===null?'<span class="nd">chưa có</span>':esc(age(x.lastAt)))+(x.retained?' · retained':'')+'</td></tr>';}).join('')+'</tbody></table>';
+    return h+kv(rows)+t;
+  }
+  function db(d){
+    var h='<h2>Cơ sở dữ liệu</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var x=d.db;
+    var j=x.journal?(x.journal.error?no('không đọc được thư mục: '+x.journal.error):esc(x.journal.files)+' tệp · '+esc(x.journal.bytes)+' B'):no('chưa đặt MYPET_MONGO_JOURNAL_DIR');
+    function ev(o,okTxt){return o?(esc(age(o.at))+' · '+(o.ok?okTxt||'ok':chip('bad',o.code||'lỗi'))+(o.action?' · '+esc(o.action):'')):no('chưa có lần nào từ lúc khởi động');}
+    return h+kv([['Kho lịch sử',x.ready?chip('ok','Sẵn sàng'):chip('bad','Chưa sẵn sàng')],['Tên DB',x.name?esc(x.name):no('chưa đặt MYPET_MONGO_DB')],['Journal',j],['Ghi gần nhất',ev(x.lastWrite)],['Đọc gần nhất',ev(x.lastQuery)],['Lỗi gần nhất',x.lastError?esc(age(x.lastError.at))+' · '+chip('bad',x.lastError.code)+' · '+esc(x.lastError.action):'<span class="nd">Không có lỗi từ lúc khởi động</span>'],['Số lần ghi',esc(x.writes)]]);
+  }
+  function nodeRed(d){
+    var h='<h2>Node-RED</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var n=d.node;
+    return h+kv([['Phiên bản',n.red?esc(n.red):no('biến NODE_RED_VERSION không có')],['Node.js',esc(n.node)],['Thời gian chạy',esc(dur(n.uptimeS))],['Bộ nhớ (rss)',esc(mb(n.rss))],['Heap đang dùng',esc(mb(n.heapUsed))+' / '+esc(mb(n.heapTotal))],['Tải (1 phút)',esc(n.load.toFixed(2))]]);
+  }
+  function sockets(d){
+    var h='<h2>Dashboard</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var s=d.sockets;
+    return h+kv([['Máy đang mở trang',chip(s.count>0?'ok':'amb',String(s.count))],['Kết nối (đuôi id)',s.list.length?esc(s.list.map(function(x){return '…'+x.id;}).join(', ')):no('chưa có kết nối nào được ghi')]]);
+  }
+  function guard(){
+    var u=S.ui,h='<h2>Điều kiện cho ăn</h2>';if(!u)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
+    return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không')],['Lý do (guard)',esc(u.gateText)],['Lệnh bị chặn gần nhất',esc(u.blocked)],['Đang bận',esc(u.busy)],['Chưa rõ kết quả',esc(u.unknown)],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình']]);
+  }
+  function raw(d){
+    var h='<h2>Gói tin gần nhất</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
+    return h+'<div class="a2d-rawgrid">'+['telemetry','status','ack','event'].map(function(k){var v=d.raw[k];var pretty=v;try{pretty=JSON.stringify(JSON.parse(v),null,1);}catch(e){}
+      return '<div><h3>'+k+'</h3>'+(v?'<pre data-raw="'+k+'">'+esc(pretty)+'</pre>':'<p class="nd">Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)</p>')+'</div>';}).join('')+'</div>';
+  }
+  function cmdlog(d){
+    var h='<h2>Nhật ký lệnh</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
+    if(!d.log.length)return h+'<p class="a2d-note">Chưa có lệnh nào từ lúc khởi động.</p>';
+    function dl(a,b){return (a&&b)?((b-a)/1000).toFixed(1)+' s':'—';}
+    return h+'<table class="a2d-table" id="a2d-logtable"><thead><tr><th>requestId</th><th>Nguồn</th><th>Trạng thái</th><th>Gửi lúc</th><th>Máy nhận sau</th><th>Xong sau</th><th>Lý do</th></tr></thead><tbody>'+d.log.map(function(x){
+      return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.source||'—')+'</td><td>'+esc(x.status||'—')+'</td><td>'+(x.sentAt?clock(x.sentAt):'—')+'</td><td>'+dl(x.sentAt,x.acceptedAt)+'</td><td>'+dl(x.sentAt,x.endAt)+'</td><td>'+esc(x.reason||'—')+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  function head(){
+    var d=S.dev,t=$('a2d-hstatus');if(!t)return;
+    if(!d){t.textContent='Đang chờ dữ liệu…';return;}
+    var b=d.mqtt.broker;
+    t.textContent='MQTT '+(b?(b.state==='connected'?'đã kết nối':b.state):'chưa rõ')+' · telemetry '+(d.device.telAt?age(d.device.telAt):'chưa có')+' · '+d.sockets.count+' trang đang mở';
+  }
+  function renderResolve(){
+    var sel=$('a2d-select'),opts=S.options||[],html='<option value="">Chọn lệnh</option>'+opts.map(function(o){return '<option value="'+esc(o.value)+'"'+(o.value===S.selected?' selected':'')+'>'+esc(o.label)+'</option>';}).join('');
+    if(S.sig.opts!==html){S.sig.opts=html;sel.innerHTML=html;sel.value=S.selected;}
+    $('a2d-resolvebtn').disabled=!S.selected;
+    $('a2d-resolvetext').textContent=S.resolveText||'';
+    $('a2d-unkn').textContent=opts.length;
+    $('a2d-testbtn').disabled=!(S.ui&&S.ui.canFeed);
+    $('a2d-testbtn').textContent=S.testArm?'Bấm lại để gửi thật':'Thử một cữ theo lịch';
+  }
+  function render(){
+    if(!root)return;
+    var d=S.dev;
+    put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));
+    head();renderResolve();
+  }
+  function bind(){
+    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;S.sig={};
+    $('a2d-select').addEventListener('change',function(){S.selected=this.value;if(S.selected)scope.send({stage3:'select',value:S.selected});renderResolve();});
+    $('a2d-resolvebtn').addEventListener('click',function(){if(S.selected)scope.send({stage3:'resolve'});});
+    $('a2d-testbtn').addEventListener('click',function(){
+      if(!(S.ui&&S.ui.canFeed))return;
+      if(!S.testArm){S.testArm=Date.now();setTimeout(function(){S.testArm=0;renderResolve();},5000);renderResolve();return;}
+      S.testArm=0;scope.send({stage3:'test'});renderResolve();
+    });
+    var b=$('a2d-back');if(b)b.setAttribute('href','#!/'+OWNER_TAB);
+    return true;
+  }
+  scope.$watch('msg',function(m){
+    if(!m)return;
+    if(m.a2dev){S.dev=m.a2dev;if(typeof m.a2dev.serverNow==='number')S.offset=m.a2dev.serverNow-Date.now();}
+    else if(m.ui)S.ui=m.ui;
+    else if(m.options){S.options=m.options;if(S.selected&&!S.options.some(function(o){return o.value===S.selected;}))S.selected='';S.resolveText=m.payload||'';}
+    else return;
+    if(bind())render();
+  });
+  var tick=setInterval(function(){if(!document.getElementById('a2d-root')){clearInterval(tick);return;}if(bind())render();},1000);
+  if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);});
+})(scope);
+</script>

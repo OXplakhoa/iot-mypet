@@ -1,0 +1,66 @@
+PASS 1440px online: header, level, button, gate closed, next meal, table rows, no bad text
+PASS 1440px feeding: click sends one command, accepted opens gate only then, steps and reason
+PASS 1440px completed: all steps done, gate closes, pile, toast hides after 4 s
+PASS 1440px unknown (timeout): static chip, blocked with sentence, sticky toast
+PASS 1440px low food (18%): amber banner, feeding still allowed
+PASS 1440px blocked (4%): button disabled with reason
+PASS 1440px stale (40 s old): half-lidded eyes, Dữ liệu cũ, Cũ chip, blocked
+PASS 1440px offline (LWT): closed eyes, last value kept in grey with time, blocked
+PASS 1440px fault / sensor invalid: banner, Lỗi chip, no level number, blocked
+PASS 1440px empty history: one sentence, upcoming and no-record slot rows only, nothing invented
+PASS 1440px 30-day history: switch sends range, table + strip render, rows match input
+PASS 390px online: header, level, button, gate closed, next meal, table rows, no bad text
+PASS 390px feeding: click sends one command, accepted opens gate only then, steps and reason
+PASS 390px completed: all steps done, gate closes, pile, toast hides after 4 s
+PASS 390px unknown (timeout): static chip, blocked with sentence, sticky toast
+PASS 390px low food (18%): amber banner, feeding still allowed
+PASS 390px blocked (4%): button disabled with reason
+PASS 390px stale (40 s old): half-lidded eyes, Dữ liệu cũ, Cũ chip, blocked
+PASS 390px offline (LWT): closed eyes, last value kept in grey with time, blocked
+PASS 390px fault / sensor invalid: banner, Lỗi chip, no level number, blocked
+PASS 390px empty history: one sentence, upcoming and no-record slot rows only, nothing invented
+PASS 390px 30-day history: switch sends range, table + strip render, rows match input
+PASS table rows match the history input (time, type, result, note) newest first
+PASS level chart: hover shows crosshair + tooltip with the exact value, time, Mới/Cũ and source
+PASS level chart: keyboard focus shows the tooltip, arrows move to the neighbouring sample
+PASS level chart: tap (touch pointer) shows the tooltip at 390 px; MOCK source is labelled
+PASS meals-per-day bars: focus and hover show per-day counts; axes labelled
+PASS motion: number rolls only on a real change; gate 500 ms ease; first chart draw-in runs once
+PASS motion: prefers-reduced-motion removes roll, draw-in, blink and transitions
+PASS motion: eyes blink once per telemetry, at most once per 4 s
+PASS owner copy: owner words, no builder phrasing, grams stay Chưa cân
+PASS owner features: forecast with data, schedule states, activity from events, Wi-Fi bars when rssi is sent
+PASS toast: event toast (low food) stays until dismissed; same kind at most once per 60 s
+PASS answer sentence follows today: before 07:00, both meals, refused 18:00
+PASS 1440px dev route: MQTT connected, DB ready, sockets, topics, MOCK provenance, command log, no bad text
+PASS 390px dev route: MQTT connected, DB ready, sockets, topics, MOCK provenance, command log, no bad text
+PASS dev route: firmware fields shown when present (rssi, heapFree, chipTempC, fw), extra keys listed
+PASS dev route: nothing received yet -> honest reasons, no placeholder numbers
+PASS dev route: unresolved request -> select + confirm use the existing server path (stage3 select / resolve); test feed needs two clicks
+PASS 1440px history not loaded: button blocked with the sentence, a2hello asked once, retried, enables when history arrives
+PASS 1440px history not loaded (screenshot state): loading table, blocked button
+PASS 1440px history error: button blocked with the error sentence, never enabled by an error frame
+PASS 390px history not loaded: button blocked with the sentence, a2hello asked once, retried, enables when history arrives
+PASS 390px history not loaded (screenshot state): loading table, blocked button
+PASS 390px history error: button blocked with the error sentence, never enabled by an error frame
+PASS a2-cache: hello gets the cached history and level to that socket only; connect/lost only count sockets
+PASS no-record slot: the table, strip, Tuần này, bar tooltip, schedule card and answer all say Không ghi nhận (same counts)
+PASS no-record slot today: answer sentence, schedule card, table and strip agree (live case: only extra meals)
+PASS 1440px level chart with 3 stored samples (live case): hourly domain, always visible dots, dashed gap, caption with count and MOCK
+PASS 390px level chart with 3 stored samples (live case): hourly domain, always visible dots, dashed gap, caption with count and MOCK
+PASS level chart: 7-day domain returns when samples span 48 h or more; one stored sample is a dot, not a stub
+PASS MOCK: header chip "Máy giả lập", answer sub "(dữ liệu thử)", activity lines "· thử"; none of it on a real device
+PASS 1440px MOCK header chip does not break the header
+PASS 390px MOCK header chip does not break the header
+PASS 1440px strip: at most 2 slot dots per day, extras as "+N", no diamonds, nothing overflows its column
+PASS 390px strip: at most 2 slot dots per day, extras as "+N", no diamonds, nothing overflows its column
+PASS machine drawing: plain cap, collar at the mouth and a stand; no circles/boxes that read as eyes, labels or parts
+PASS activity: a run of the same kind within 30 minutes is one line with a time range; at most 6 lines
+PASS flow: every base node outside the delta is deep-equal to the base; changed nodes differ only in the listed fields
+PASS P3: nice bar ticks (13 meals -> 0 5 10, top 15), mobile keeps Loại under the time, reason copy, dev client id suffix
+PASS P3 dev: no-data reason follows the mode; raw JSON keeps the developer's text selection; panels are not rewritten when nothing changed
+PASS hero reads as one unit at 1440; steps line up with the button; Cho Mun comes before history and charts
+PASS forecast card is not empty space without a forecast: sparkline from stored samples; Sức khỏe máy shows uptime
+PASS flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code
+
+HARNESS: 64 passed, 0 failed

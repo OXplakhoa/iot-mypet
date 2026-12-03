@@ -1,0 +1,162 @@
+{
+ "early": [
+  {
+   "at": 502,
+   "hstatus": "Đang chờ dữ liệu từ máy",
+   "answer": "",
+   "sub": "",
+   "btnDisabled": true,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": null
+  },
+  {
+   "at": 1502,
+   "hstatus": "Đã kết nối · vừa cập nhật",
+   "answer": "Đang tải lịch bữa ăn…",
+   "sub": "",
+   "btnDisabled": false,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "40%",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": "Sẵn sàng cho ăn"
+  },
+  {
+   "at": 3002,
+   "hstatus": "Đã kết nối · vừa cập nhật",
+   "answer": "Đang tải lịch bữa ăn…",
+   "sub": "",
+   "btnDisabled": false,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "40%",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": "Sẵn sàng cho ăn"
+  },
+  {
+   "at": 5003,
+   "hstatus": "Đã kết nối · vừa cập nhật",
+   "answer": "Đang tải lịch bữa ăn…",
+   "sub": "",
+   "btnDisabled": false,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "40%",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": "Sẵn sàng cho ăn"
+  },
+  {
+   "at": 8003,
+   "hstatus": "Đã kết nối · vừa cập nhật",
+   "answer": "Đang tải lịch bữa ăn…",
+   "sub": "",
+   "btnDisabled": false,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "40%",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": "Sẵn sàng cho ăn"
+  },
+  {
+   "at": 12003,
+   "hstatus": "Đã kết nối · vừa cập nhật",
+   "answer": "Đang tải lịch bữa ăn…",
+   "sub": "",
+   "btnDisabled": false,
+   "btn": "Cho Mun ăn ngay",
+   "reason": "",
+   "reasonHidden": true,
+   "num": "40%",
+   "tbody": "Đang tải lịch sử bữa ăn…",
+   "hist": null,
+   "uiGate": "Sẵn sàng cho ăn"
+  }
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "owner": {
+  "strip": [],
+  "rows": [
+   "Đang tải lịch sử bữa ăn…"
+  ],
+  "week": "Tuần này Đang tải…",
+  "sched": "Lịch cho ăn hôm nay Đang tải…",
+  "fore": "Dự báo hết hạt Đang dùng dữ liệu thử (MOCK) nên chưa dự báo. Cần mức hạt thật của vài ngày liên tiếp.",
+  "acts": "Hoạt động gần đây Chưa có hoạt động nào được ghi lại.",
+  "health": "Sức khỏe máy Kết nối Đã kết nối Lần cuối thấy máy vừa xong · 23:09 Sóng Wi-Fi Chưa có dữ liệu",
+  "lvlcap": "0% 50% 100% T6 27/11 T7 28/11 CN 29/11 T2 30/11 T3 01/12 T4 02/12 T5 03/12 nay",
+  "lvlPts": 4,
+  "lhPoints": 3,
+  "lhMode": "mock",
+  "lhSummary": "Mức hạt 7 ngày, 10 mẫu. Gần nhất: 40%.",
+  "lhFirst": [
+   [
+    1796228701929,
+    85
+   ],
+   [
+    1796313302832,
+    75
+   ],
+   [
+    1796313901216,
+    40
+   ]
+  ],
+  "lhLast": [
+   [
+    1796228701929,
+    85
+   ],
+   [
+    1796313302832,
+    75
+   ],
+   [
+    1796313901216,
+    40
+   ]
+  ],
+  "histDays": null,
+  "bodyHasMOCK": true,
+  "toolbar": "none",
+  "scrollW": 1440,
+  "clientW": 1440,
+  "fold": {
+   "ans": 246.65625,
+   "btn": 402.65625,
+   "vh": 900
+  }
+ },
+ "dev": {
+  "head": "MQTT đã kết nối · telemetry 2 giây trước · 2 trang đang mở",
+  "device": "Thiết bị Chế độ máy MOCK máy giả lập, không phải ESP32 thật Trạng thái (state) IDLE Telemetry gần nhất 2 giây trước · 23:09:49 · trực tiếp Status gần nhất online · 2 giây trước msgSeq 1617 Uptime 39 phút 40 giây (2380 s) Mức hạt (levelPct) 40 % Khoảng cách (distanceCm) 14.8 cm sensorValid true lowFood false timeSync Chưa có dữ liệu (firmware chưa gửi) Firmware (fw) Chưa có dữ liệu (firmware chưa gửi) RSSI Chưa có dữ liệu (firmware chưa gửi) Heap trống (heapFree) Chưa có dữ liệu (firmware chưa gửi) Nhiệt độ chip (chipTempC) Chưa có dữ liệu (firmware chưa gửi) Khóa khác simulation",
+  "mqtt": "MQTT Broker Đã kết nối Máy chủ [redacted] Client id [redacted] Topic Hướng Tin Tin/phút Lần cuối iotmypet27/feeder01/telemetry nhận 256 20 2 giây trước iotmypet27/feeder01/status nhận 242 20 2 giây trước iotmypet27/feeder01/event nhận 0 0 chưa có iotmypet27/feeder01/ack nhận 14 0 5 phút 31 giây trước iotmypet27/feeder01/cmd gửi — — 5 phút 32 giây trước",
+  "db": "Cơ sở dữ liệu Kho lịch sử Sẵn sàng Tên DB mypet_stage Journal 1 tệp · 111 B Ghi gần nhất 5 phút 31 giây trước · ok · completed Đọc gần nhất 2 giây trước · ok Lỗi gần nhất Không có lỗi từ lúc khởi động Số lần ghi 14",
+  "node": "Node-RED Phiên bản v5.0.8 Node.js v24.21.0 Thời gian chạy 12 phút 4 giây Bộ nhớ (rss) 160.8 MB Heap đang dùng 60.5 MB / 68.4 MB Tải (1 phút) 0.07",
+  "sockets": "Dashboard Máy đang mở trang 2 Kết nối (đuôi id) …hWAAAH, …QzAAAI",
+  "guard": "Điều kiện cho ăn Cho ăn được Có Lý do (guard) Sẵn sàng cho ăn Lệnh bị chặn gần nhất — Đang bận false Chưa rõ kết quả 0 Telegram chưa cấu hình",
+  "raw": "Gói tin gần nhất telemetry { \"distanceCm\": 14.8, \"levelPct\": 40, \"sensorValid\": true, \"lowFood\": false, \"state\": \"IDLE\", \"msgSeq\": 1617, \"uptimeS\": 2380, \"simulation\": \"mock\" } status { \"state\": \"online\", \"msgSeq\": 1616, \"uptimeS\": 2380, \"simulation\": \"mock\" } ack { \"requestId\": \"mx7qw4p9txaynk\", \"status\": \"completed\", \"portion\": \"medium\", \"msgSeq\": 1397, \"uptimeS\": 2052, \"simulation\": \"mock\" } event Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)",
+  "log": "Nhật ký lệnh requestId Nguồn Trạng thái Gửi lúc Máy nhận sau Xong sau Lý do mx7qw4p9txaynk manual completed 23:04:19 0.3 s 1.5 s — mx7quuf0uu6f4g manual completed 23:03:19 0.3 s 1.5 s — mx7qtk43o6z55z manual completed 23:02:19 0.3 s 1.5 s — mx7qs9tkt6qysu manual completed 23:01:19 0.3 s 1.5 s — mx7qqzijb0swpl manual completed 23:00:19 0.3 s 1.5 s — mx7qpp7wyf7zsw manual completed 22:59:19 0.3 s 1.5 s — mx7qp22gspd1wu manual completed 22:58:49 0.3 s 1.5 s —",
+  "toolbar": "none"
+ },
+ "m390": {
+  "sw": 390,
+  "cw": 390
+ },
+ "sentFrames": []
+}

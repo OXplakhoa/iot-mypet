@@ -1,0 +1,47 @@
+{
+  "review": "A2 dashboard + Kỹ thuật route, independent Review",
+  "date": "2026-12-03T23:15+07:00",
+  "verdict": "PASS WITH FIXES",
+  "inputs": {
+    "candidateFlowSha256": "dee21d5d8f4376d8a051a7a9ff41dbd0d883db79caa4d7aacb6bd7cada77ab45",
+    "baseFlowSha256": "6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1",
+    "stageFlowSha256": "dee21d5d8f4376d8a051a7a9ff41dbd0d883db79caa4d7aacb6bd7cada77ab45",
+    "rebuildSha256": "dee21d5d8f4376d8a051a7a9ff41dbd0d883db79caa4d7aacb6bd7cada77ab45"
+  },
+  "commands": [
+    "shasum -a 256 a2/flows-a2.json base-flow.json",
+    "node diff.mjs base-flow.json a2/flows-a2.json   (per-node, per-field diff + dangling wire scan; scratchpad script)",
+    "shasum -a 256 -c A2_MANIFEST.sha256   (14 screenshot hashes FAILED: rewritten by later test runs)",
+    "docker exec mypet-stage-nodered sha256sum /data/flows.json",
+    "cp -R a2review/a2 a2run && cd a2run && npm ci && npm test",
+    "node build-a2.mjs (copy, base placed at ../emqx-mongo-20261203-r3/) -> identical sha",
+    "node live-review.mjs (read-only Playwright on http://localhost:1881/ui/#!/1 and #!/2, no clicks on feed/test)",
+    "node live-hist.mjs x7 page loads (history arrival timing, button state while loading)",
+    "node sections.mjs 1440 / 390 (section screenshots after history loaded)",
+    "node zoom.mjs (eyes + stage at 3x)"
+  ],
+  "counts": {
+    "harness": "HARNESS: 40 passed, 0 failed",
+    "e2e": "not re-run by Review (each run performs a real feed; prompt forbids live feed clicks). Implement evidence: E2E: 5 passed, 0 failed",
+    "delta": {"added": 13, "removed": 2, "changed": 13, "danglingWires": 0},
+    "reviewStage3FramesSent": 0
+  },
+  "liveObservations": {
+    "historyOnOpen": "cached s3history frame arrives ~200 ms after connect but is dropped (template not bound); history filled at 1.7-2.2 s (4 loads, next 30 s tick), 16.8 s (1), >25 s (1), and >16 s in the first review load",
+    "feedButtonWhileHistoryLoading": "enabled, no reason line, answer 'Đang tải lịch bữa ăn…' (observed 12-25 s)",
+    "scheduleNoRecord": "table + schedule card: 'Chưa rõ · Không có ghi nhận'; strip: unk dots; Tuần này: 0 Chưa rõ; answer: 'Mun vừa được cho ăn thêm'",
+    "levelChart": "4 points (85% 02/12 23:25, 75% and 40% 03/12 22:55/23:10, live 40%) squeezed into last ~3% of a 7-day axis; points opacity 0 until hover",
+    "strip": "today 15 dots in one row, overflows container edge (~x=1418 > 1400)",
+    "fold1440": {"answerBottom": 247, "buttonBottom": 403, "viewport": 900},
+    "overflow390": {"scrollWidth": 390, "clientWidth": 390},
+    "consoleErrors": ["404 Not Found (stock /ui/loading.html, pre-existing)"]
+  },
+  "screenshots": "/Users/khoado/Documents/ChatGPT/IoT_MyPet/.agent/tasks/dashboard-a2-20261203/review-a2-shots/",
+  "screenshotFiles": [
+    "live-owner-1440-t1500.png", "live-owner-1440-t5000.png", "live-owner-1440-fold.png",
+    "live-1440-hero.png", "live-1440-sec0.png (history + strip)", "live-1440-sec1.png (charts)", "live-1440-sec2.png (owner features)",
+    "live-390-hero.png", "live-390-sec0.png", "live-390-sec1.png", "live-390-sec2.png", "live-owner-390-full.png",
+    "live-owner-charts-hover.png", "live-owner-history.png", "live-dev-1440.png", "zoom-eyes.png", "zoom-stage.png",
+    "live.json / live-1440-model.json / live-390-model.json (extracted page model; broker host and client id redacted)"
+  ]
+}

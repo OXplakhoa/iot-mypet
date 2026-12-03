@@ -1,7 +1,7 @@
 ---
 name: MyPet
 direction: "Mắt Mun" (Mun's eyes)
-status: draft for approval (03/12/2026), no code changed yet
+status: approved 03/12/2026 — layout A2 "Sân khấu máy" (see §7); §7 overrides earlier sections where they differ
 mode: operate
 seed: seed:30fef230c2eed036
 ---
@@ -166,3 +166,39 @@ seq, uptime, guard text, unresolved requests and the "Tôi đã kiểm tra thi�
 5. State map applied everywhere (offline greys, unknown chip, reasons under the button).
 6. Calendar legend ≤ 4 items, caveats into a popover; chart empty state.
 7. Motion pass: number roll, gate rotation, chart draw-in, toast enter, reduced-motion.
+
+## 7. Approved layout: A2 "Sân khấu máy" + owner requests (03/12/2026, evening)
+
+Prototype of record: `prototypes/mypet-redesign-20261203/variants/A2.html` (layout, header, motion tokens).
+The user's requests on top of A2 override §5 where they differ:
+
+1. **Machine is a simulation, not a parts diagram.** Keep the upside-down bottle, gate at the mouth, bowl, and kibble at
+   the real level, drawn as a calm product illustration. Remove part labels and leader lines ("Cảm biến", "Cổng",
+   "Chén", servo box callouts). The only text on the stage is the level number on the kibble surface and its
+   freshness chip. Gate motion and the bowl pile still follow ACK state exactly (§4).
+2. **Meal history is a clear table first.** "Lịch sử bữa ăn": one row per meal, columns Ngày · Giờ · Loại
+   (Theo lịch / Cho thêm) · Kết quả (chip: Đã cho ăn / Lỡ bữa / Chưa rõ / Sắp tới) · Ghi chú. Day groups with a sticky
+   day header, 7 / 30 day switch, newest first, zebra-free hairline rows, tabular numerals. A compact 7-day summary
+   strip (dots per day) may sit above it, never instead of it.
+3. **Charts are readable and inspectable.** Level chart (7 days) and meals-per-day bars: labelled axes, 3 y-ticks,
+   hover/focus crosshair with a tooltip (time, value, Mới/Cũ, source), keyboard focusable points, touch = tap.
+   Tooltip enters 120 ms opacity + 4 px, never animates on data refresh. Empty state per §5.
+4. **Owner features (only from data the system already has; never invent numbers):**
+   - Dự báo hết hạt: "Đủ cho Mun khoảng N ngày" from the level trend when there are enough samples, else one sentence
+     why not.
+   - Tuần này: counts of on-schedule, extra, missed and unknown meals.
+   - Lịch cho ăn: today's schedule (07:00, 18:00) with done / next / countdown.
+   - Hoạt động gần đây: timeline of events (cho ăn, mất/có kết nối, sắp hết hạt, đã đổ thêm hạt, lỗi cảm biến).
+   - Sức khỏe máy (owner words): connection, last seen, Wi-Fi signal bars if the device reports RSSI.
+5. **Developer route.** The collapsed dev `<details>` moves to its own dashboard tab "Kỹ thuật" (separate route),
+   linked from a small header link. It shows every parameter the current hardware and stack can actually report:
+   device (state, seq, uptime, firmware, RSSI, free heap, chip temperature when the firmware sends it, raw last
+   telemetry/status/ack payloads, level raw cm if present), MQTT (broker connected, client id, topics, message rate,
+   last message age per topic), Node-RED (version, process uptime, memory), database (store ready, journal size, last
+   write, last error), dashboard sockets (connected clients), command log (requestId, stages, timings) and the
+   unresolved-request resolve control. A value the system does not report shows "Chưa có dữ liệu" with the reason, never
+   a placeholder number. Mono, dense, still on the same tokens (ink-800 ground allowed for panels).
+6. **Motion polish (impeccable animate + emil-design-eng):** press scale .97/120 ms; number roll on real level
+   changes only; gate 500 ms ease-io; tooltip 120 ms; section reveal none (no scroll-triggered entrances on an
+   operate surface); toast enter 300 ms from y+8; view switch 7/30 crossfade 200 ms. Interruptible (CSS transitions,
+   not keyframes, for state). `prefers-reduced-motion` honoured.

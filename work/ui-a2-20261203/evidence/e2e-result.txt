@@ -1,0 +1,7 @@
+PASS history table is filled within 3 s of opening the page (cache answers a2hello, not the 30 s refresh)
+PASS owner tab loads: eyes open, online, level shown, toolbar hidden
+PASS one feed end to end; double click sends one command; table gains a row
+PASS dev tab (via header link): MQTT connected, DB ready, sockets >= 1, MOCK, telemetry age updates, command log
+PASS no console errors (stock dashboard loading.html 404 excluded)
+
+E2E: 5 passed, 0 failed
