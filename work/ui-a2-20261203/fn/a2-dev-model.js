@@ -37,6 +37,11 @@ const acks=flow.get('a2Acks')||{};
 const log=Object.keys(pending).map(id=>{const p=pending[id]||{},a=acks[id]||{};
   return {id,source:p.source||null,status:p.status||null,sentAt:p.ts||null,acceptedAt:a.accepted||null,endAt:a.completed||a.rejected||p.timeoutAt||p.resolvedAt||null,reason:p.reason||null};})
   .sort((x,y)=>(y.sentAt||0)-(x.sentAt||0)).slice(0,12);
+// schedule (read-only: the state is loaded by the schedule tick; null until then)
+const SS=flow.get('a2SchedState');
+const sched=SS?{meals:currentMeals(SS),def:!SS.versions.length,path:SS.meta.path,fileFound:SS.meta.fileFound===true,loadError:SS.meta.loadError||null,writeError:SS.meta.writeError||null,
+  lastFired:SS.lastFired||null,lastFiredAt:SS.lastFiredAt||null,next:nextFire(currentMeals(SS),now,SS.lastFired),rev:SS.rev,
+  changes:SS.versions.slice(-5).reverse().map(v=>({from:v.from,meals:v.meals,old:v.old,source:v.source}))}:null;
 const mem=proc.memoryUsage();
 let host=String(env.get('MYPET_EMQX_HOST')||'');host=host?'…'+host.split('.').slice(1).join('.'):null;
 return {a2dev:{
@@ -47,6 +52,7 @@ return {a2dev:{
   mqtt:{broker:mqtt,host,clientId:(function(){const c=String(env.get('MYPET_EMQX_CLIENT_ID')||'');if(!c)return null;const i=c.lastIndexOf('-');return '…'+(i>0&&i<c.length-1?c.slice(i):c.slice(-6));})(),topics:topicRows},
   node:{red:proc.env.NODE_RED_VERSION||null,node:proc.version,uptimeS:Math.round(proc.uptime()),rss:mem.rss,heapUsed:mem.heapUsed,heapTotal:mem.heapTotal,load:os.loadavg()[0]},
   db:{ready:flow.get('mypetHistoryReady')===true,name:env.get('MYPET_MONGO_DB')||null,journal,lastWrite:db.lastWrite||null,lastQuery:db.lastQuery||null,lastError:db.lastError||null,writes:db.writes||0},
+  sched,
   sockets:{count:Object.keys(sockets).length,list:Object.keys(sockets).slice(-8).map(k=>({id:k.slice(-6),at:sockets[k].at}))},
   log
 }};

@@ -8,7 +8,7 @@ const MAIN = '7f3a1b2c9d4e5f61', HIST = 'hist-tab';
 const LANES = {
   [MAIN]: [
     ['1. Nhận dữ liệu từ máy (MQTT vào)', /^(in-|fn-telemetry|fn-event|fn-ack$|fn-status$|fn-status-age|fn-freshness|fresh-tick|dbg-(telemetry|event|ack|status)|emqx-level-input|mp-chart-value|link-ack)/],
-    ['2. Lệnh cho ăn (lịch, nút bấm, guard, MQTT ra)', /^(sched-|s3-dispatch|s3-range-out|s3-correlate|fn-build-cmd|emqx-|dbg-cmd|fn-resolve|dbg-resolve|link-resolve|inject-resolve-refresh|fn-sweep|sweep-tick|link-timeout)/],
+    ['2. Lệnh cho ăn (lịch, nút bấm, guard, MQTT ra)', /^(sched-|a2-sched-|s3-dispatch|s3-range-out|s3-correlate|fn-build-cmd|emqx-|dbg-cmd|fn-resolve|dbg-resolve|link-resolve|inject-resolve-refresh|fn-sweep|sweep-tick|link-timeout)/],
     ['3. Dashboard (trang chủ + Kỹ thuật)', /^(s3-|a2-|mp-ui)/],
     ['4. Telegram', /^(tg-|http-telegram|fn-telegram)/],
   ],

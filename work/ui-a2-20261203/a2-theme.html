@@ -228,6 +228,30 @@
 .a2-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .a2-fcard{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:24px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .a2-fcard h3{font-size:20px;line-height:28px;font-weight:600}
+.a2-fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.a2-btn{height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:var(--card);color:var(--ink-900);font-weight:500;font-size:14px;line-height:20px;cursor:pointer;white-space:nowrap;transition:background var(--d-base),border-color var(--d-base),transform var(--d-fast)}
+.a2-btn:active:not(:disabled){transform:scale(.97)}
+.a2-btn:disabled{color:var(--ink-400);cursor:not-allowed}
+.a2-btn.pri{background:var(--ink-900);border-color:var(--ink-900);color:var(--paper)}
+.a2-btn.pri:disabled{background:var(--line);border-color:var(--line);color:var(--ink-400)}
+.a2-modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.a2-mback{position:absolute;inset:0;background:rgba(23,20,15,.45)}
+.a2-mpanel{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-pop);padding:24px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.a2-mpanel h2{font-size:20px;line-height:28px;font-weight:600}
+.a2-mpanel>.a2-btn{align-self:flex-start}
+.a2-sed-rows{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.a2-sed-rows li{display:flex;align-items:center;gap:12px;min-height:48px}
+.a2-sed-rows input{height:44px;width:140px;flex:none;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--ink-900);font:600 18px/24px 'Be Vietnam Pro',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.a2-sed-rows input[aria-invalid=true]{border-color:var(--danger-600)}
+.a2-sed-n{flex:1;min-width:0;color:var(--ink-600);font-size:14px;line-height:20px}
+.a2-sed-x{flex:none;width:36px;height:36px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink-600);font-size:20px;line-height:1;cursor:pointer}
+.a2-sed-x:disabled{color:var(--line-strong);cursor:not-allowed}
+.a2-sed-err{--fg:var(--danger-600);color:var(--danger-600);font-size:14px;line-height:22px}
+.a2-sed-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.a2-strip .dots.dense{flex-wrap:wrap;width:30px;gap:2px;height:14px;align-content:center}
+.a2-strip .dots.dense .a2-dot{width:6px;height:6px}
+.a2-strip .dots.dense .a2-dot.due,.a2-strip .dots.dense .a2-dot.miss{box-shadow:inset 0 0 0 1.5px var(--ink-400)}
+.a2-strip .dots.dense .a2-dot.miss{box-shadow:inset 0 0 0 1.5px var(--danger-600)}
 .a2-fcard.wide{grid-column:span 2}
 .a2-big{font-size:32px;line-height:38px;font-weight:700;letter-spacing:-.015em}
 .a2-muted{color:var(--ink-600);--fg:var(--ink-600);font-size:14px;line-height:22px}

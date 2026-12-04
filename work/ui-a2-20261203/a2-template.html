@@ -137,6 +137,17 @@
 </section>
 </main>
 
+<div class="a2-modal" id="a2-sed" hidden>
+  <div class="a2-mback"></div>
+  <div class="a2-mpanel" role="dialog" aria-modal="true" aria-labelledby="a2-sed-title">
+    <h2 id="a2-sed-title">Lịch cho ăn</h2>
+    <p class="a2-muted">Giờ Việt Nam. Từ 1 đến 8 bữa, cách nhau ít nhất 30 phút.</p>
+    <ul class="a2-sed-rows" id="a2-sed-rows"></ul>
+    <button type="button" class="a2-btn" id="a2-sed-add">+ Thêm bữa</button>
+    <p class="a2-sed-err" id="a2-sed-err" role="alert" hidden></p>
+    <div class="a2-sed-foot"><button type="button" class="a2-btn" id="a2-sed-cancel">Hủy</button><button type="button" class="a2-btn pri" id="a2-sed-save">Lưu</button></div>
+  </div>
+</div>
 <div class="a2-toasts" id="a2-toasts" aria-live="polite"></div>
 </div>
 <script>
@@ -146,8 +157,8 @@
   function $(id){return root&&root.querySelector('#'+id);}
   var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var S={ui:null,hist:null,lh:null,a2:null,range:7,offset:0,token:'',request:'',step:0,message:'',doneAt:0,
-         shown:null,numRaf:0,lastTel:0,lastBlink:0,toastAt:{},firstLvl:true,firstBar:true,sel:{},histSig:'',wasRange:7,lastCompleted:0,pileUntil:0,chartSig:'',barSig:''};
-  var VN=7*3600000,SLOTS=[{m:420,t:'07:00',n:'Bữa sáng'},{m:1080,t:'18:00',n:'Bữa chiều'}];
+         shown:null,numRaf:0,lastTel:0,lastBlink:0,toastAt:{},firstLvl:true,firstBar:true,sel:{},histSig:'',wasRange:7,lastCompleted:0,pileUntil:0,chartSig:'',barSig:'',sched:null,ed:null};
+  var VN=7*3600000,DEF_MEALS=['07:00','18:00'],MIN_GAP=30,MAX_MEALS=8;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function now(){return Date.now()+S.offset;}
   function p2(n){return (n<10?'0':'')+n;}
@@ -214,6 +225,40 @@
   function firstDataKey(days){var k=null;days.forEach(function(d){if(d.meals&&d.meals.length&&(k===null||d.key<k))k=d.key;});return k;}
   // First day a "no record" slot can be claimed: the first day with any meal, else today (so an empty history still says so for today).
   function fkOf(h){var k=firstDataKey(h.days);return k!==null?k:(h.days[0]?h.days[0].key:null);}
+  // ---------- schedule model: the owner decides the meals; a past day is judged by the schedule that was in force then ----------
+  // Same rules as the server (a2-sched-lib): 1-8 meals "HH:MM", sorted, unique, >= 30 min apart (also across midnight).
+  function normTime(s){var m=typeof s==='string'?/^\s*(\d{1,2})(?::(\d{2})|h(\d{2})?)\s*$/i.exec(s):null;if(!m)return null;var h=+m[1],mi=m[2]!==undefined?+m[2]:(m[3]!==undefined?+m[3]:0);return h>23||mi>59?null:p2(h)+':'+p2(mi);}
+  function toMin(t){return (+t.slice(0,2))*60+(+t.slice(3,5));}
+  function mealName(t){var m=toMin(t);return m<660?'Bữa sáng':m<900?'Bữa trưa':m<1140?'Bữa chiều':'Bữa tối';}
+  function mealList(times){var seen={};return times.map(function(t){var b=mealName(t);seen[b]=(seen[b]||0)+1;return {t:t,m:toMin(t),n:seen[b]>1?b+' '+seen[b]:b};});}
+  function validateMeals(list){
+    if(!list||!list.length)return {ok:false,reason:'Cần ít nhất 1 bữa.'};
+    if(list.length>MAX_MEALS)return {ok:false,reason:'Tối đa '+MAX_MEALS+' bữa mỗi ngày.'};
+    var out=[],i;
+    for(i=0;i<list.length;i++){var t=normTime(list[i]);if(!t)return {ok:false,reason:(list[i]===''||list[i]===null||list[i]===undefined)?'Có bữa chưa nhập giờ.':'Giờ "'+String(list[i]).slice(0,10)+'" không hợp lệ. Dùng dạng 07:00.'};out.push(t);}
+    out.sort();
+    for(i=1;i<out.length;i++){
+      if(out[i]===out[i-1])return {ok:false,reason:'Hai bữa trùng giờ '+out[i]+'.'};
+      if(toMin(out[i])-toMin(out[i-1])<MIN_GAP)return {ok:false,reason:'Hai bữa '+out[i-1]+' và '+out[i]+' cách nhau chưa tới '+MIN_GAP+' phút.'};
+    }
+    if(out.length>1&&toMin(out[0])+1440-toMin(out[out.length-1])<MIN_GAP)return {ok:false,reason:'Hai bữa '+out[out.length-1]+' và '+out[0]+' cách nhau chưa tới '+MIN_GAP+' phút.'};
+    return {ok:true,meals:out};
+  }
+  function schedList(){return S.sched&&S.sched.meals&&S.sched.meals.length?S.sched.meals:DEF_MEALS;}
+  // meals in force at a moment: the last saved version that started before it, else the base (older than the kept versions), else 07:00/18:00
+  function mealsAt(ms){var m=(S.sched&&S.sched.base)||DEF_MEALS,v=(S.sched&&S.sched.versions)||[],i;for(i=0;i<v.length;i++){if(v[i].from<=ms)m=v[i].meals;else break;}return m;}
+  // the slots a given day (key YYYY-MM-DD) was expected to have: a time counts only if the schedule in force at that moment had it
+  function daySlots(key){
+    var ds=Date.UTC(+key.slice(0,4),+key.slice(5,7)-1,+key.slice(8,10))-VN,cand={},out=[],v=(S.sched&&S.sched.versions)||[];
+    mealsAt(ds).forEach(function(t){cand[t]=1;});
+    v.forEach(function(x){if(x.from>ds&&x.from<ds+86400000)x.meals.forEach(function(t){cand[t]=1;});});
+    Object.keys(cand).sort().forEach(function(t){if(mealsAt(ds+toMin(t)*60000).indexOf(t)>=0)out.push(t);});
+    return mealList(out);
+  }
+  function takeSched(c){
+    if(!c||!c.meals||!c.meals.length||typeof c.rev!=='number')return;
+    if(!S.sched||c.rev>=S.sched.rev){S.sched={rev:c.rev,meals:c.meals,def:!!c.def,base:c.base||null,versions:c.versions||[]};S.histSig='';}
+  }
   // ONE model for schedule slots, used by the table, the 7-day strip, "Tuần này", "Lịch cho ăn hôm nay", the answer sentence and the bar tooltip.
   // state: done = Đã cho ăn | miss = Lỡ bữa (a recorded refusal of a scheduled command) | unk = Chưa rõ (a command was sent, no final result)
   //        due = Sắp tới | none = Không có ghi nhận (a past slot with no record at all) | na = before the first day with data.
@@ -221,7 +266,7 @@
     var meals=(day.meals||[]).map(function(m,i){return {m:m,i:i,min:minuteOf(m)};}),used={};
     var today=!!(h.days&&h.days[0]&&h.days[0].key===day.key),v=vn(now());
     var nowMin=typeof h.nowMinutes==='number'?h.nowMinutes:v.h*60+v.mi;
-    var slots=SLOTS.map(function(slot){
+    var slots=daySlots(day.key).map(function(slot){
       var best=-1,diff=31;
       meals.forEach(function(x){var d=Math.abs(x.min-slot.m);if(!used[x.i]&&x.m.source==='Theo lịch'&&d<diff){best=x.i;diff=d;}});
       var o={slot:slot,meal:null,state:'na'};
@@ -262,9 +307,9 @@
     return slotModel(h.days[0],h,fkOf(h));
   }
   function nextMeal(){
-    var v=vn(now()),min=v.h*60+v.mi,st=slotStates(),t,d;
-    for(var i=0;i<SLOTS.length;i++){if(SLOTS[i].m>min){t=SLOTS[i];d=SLOTS[i].m-min;return {t:t.t,label:t.n,inText:until(d),tomorrow:false};}}
-    d=1440-min+SLOTS[0].m;return {t:SLOTS[0].t,label:'Bữa sáng ngày mai',inText:until(d),tomorrow:true};
+    var v=vn(now()),min=v.h*60+v.mi,list=mealList(schedList()),d,i;
+    for(i=0;i<list.length;i++){if(list[i].m>min){d=list[i].m-min;return {t:list[i].t,label:list[i].n,inText:until(d),tomorrow:false};}}
+    d=1440-min+list[0].m;return {t:list[0].t,label:list[0].n+' ngày mai',inText:until(d),tomorrow:true};
   }
   function answer(){
     var l=link(),u=S.ui;
@@ -272,22 +317,26 @@
     if(l==='offline')return {h:'Máy đang mất kết nối',s:'Kiểm tra nguồn điện và Wi-Fi của máy. Số liệu bên dưới là lần cuối nhận được.'};
     var st=slotStates();
     if(!st)return {h:'Đang tải lịch bữa ăn…',s:''};
-    var m=st.slots[0],e=st.slots[1],a=m.state,b=e.state;
+    var sl=st.slots,N=sl.length,i;
     var extraDone=st.extras.filter(function(x){return kindOf(x.m)==='done';});
     var nm=nextMeal(),tail='Bữa tới lúc '+nm.t+(nm.tomorrow?' ngày mai.':'.');
-    var nones=st.slots.filter(function(s){return s.state==='none';}).map(function(s){return s.slot.t;});
-    var noneS=nones.length?' Bữa '+nones.join(' và ')+' không có ghi nhận.':'';
+    var nones=sl.filter(function(s){return s.state==='none';}).map(function(s){return s.slot.t;});
+    var noneS=nones.length?' Bữa '+(nones.length>1?nones.slice(0,-1).join(', ')+' và '+nones[nones.length-1]:nones[0])+' không có ghi nhận.':'';
     function at(s){return s.meal?' lúc '+s.meal.time:'';}
     function mk(meal){return meal&&meal.mock?' (dữ liệu thử)':'';}
-    if(a==='done'&&b==='done')return {h:'Mun đã ăn đủ 2 bữa hôm nay',s:'Bữa chiều'+at(e)+'. '+tail+mk(e.meal)};
-    if(b==='miss')return {h:'Mun lỡ bữa chiều',s:'Máy không cho ăn lúc 18:00. '+tail};
-    if(a==='miss'&&b!=='done')return {h:'Mun lỡ bữa sáng',s:'Máy không cho ăn lúc 07:00. '+tail};
-    if(a==='unk'||b==='unk')return {h:'Chưa rõ Mun đã ăn chưa',s:'Có một lần cho ăn chưa rõ kết quả. Kiểm tra máy.'};
-    if(b==='done')return {h:'Mun đã ăn bữa chiều',s:'Lúc '+e.meal.time+'.'+noneS+' '+tail+mk(e.meal)};
-    if(a==='done')return {h:'Mun đã ăn bữa sáng',s:'Lúc '+m.meal.time+'.'+noneS+' '+tail+mk(m.meal)};
+    function lc(s){return s.toLowerCase();}
+    var doneN=sl.filter(function(s){return s.state==='done';}).length,lastDone=-1,missI=-1;
+    for(i=N-1;i>=0;i--)if(sl[i].state==='done'){lastDone=i;break;}
+    for(i=N-1;i>=0;i--){if(sl[i].state==='done')break;if(sl[i].state==='miss'){missI=i;break;}}
+    if(N&&doneN===N){var e=sl[N-1];return {h:'Mun đã ăn đủ '+N+' bữa hôm nay',s:e.slot.n+at(e)+'. '+tail+mk(e.meal)};}
+    if(missI>=0)return {h:'Mun lỡ '+lc(sl[missI].slot.n),s:'Máy không cho ăn lúc '+sl[missI].slot.t+'. '+tail};
+    if(sl.some(function(s){return s.state==='unk';}))return {h:'Chưa rõ Mun đã ăn chưa',s:'Có một lần cho ăn chưa rõ kết quả. Kiểm tra máy.'};
+    if(lastDone>=0){var d=sl[lastDone];return {h:'Mun đã ăn '+lc(d.slot.n),s:'Lúc '+d.meal.time+'.'+noneS+' '+tail+mk(d.meal)};}
     if(extraDone.length){var last=extraDone.slice().sort(function(p,q){return q.min-p.min;})[0];return {h:'Mun vừa được cho ăn thêm',s:'Lúc '+last.m.time+'.'+noneS+' '+tail+mk(last.m)};}
-    if(a==='due')return {h:'Hôm nay Mun chưa ăn bữa nào',s:tail};
-    if(a==='none'&&b==='due')return {h:'Chưa có ghi nhận bữa sáng',s:'Chưa thấy lần cho ăn lúc 07:00. '+tail};
+    if(N&&sl[0].state==='due')return {h:'Hôm nay Mun chưa ăn bữa nào',s:tail};
+    var fn=null;for(i=0;i<N;i++)if(sl[i].state==='none'){fn=sl[i];break;}
+    if(fn&&sl.some(function(s){return s.state==='due';}))return {h:'Chưa có ghi nhận '+lc(fn.slot.n),s:'Chưa thấy lần cho ăn lúc '+fn.slot.t+'. '+tail};
+    if(!N)return {h:'Hôm nay không có bữa theo lịch',s:tail};
     return {h:'Hôm nay Mun chưa ăn bữa nào',s:'Chưa thấy lần cho ăn nào hôm nay.'};
   }
   // history is part of the feed decision: without it the owner cannot see whether Mun already ate
@@ -396,10 +445,10 @@
     if(!dots)dots='<i class="a2-dot na"></i>';
     sm.extras.forEach(function(x){if(kindOf(x.m)==='done')xd++;else xo++;});
     var isToday=d.label==='Hôm nay',lab=isToday?'Nay':WD[new Date(Date.UTC(+d.key.slice(0,4),+d.key.slice(5,7)-1,+d.key.slice(8,10))).getUTCDay()];
-    var aria=(isToday?'Hôm nay':lab)+' '+d.key.slice(8,10)+'/'+d.key.slice(5,7)+': '+done+'/2 theo lịch, '+xd+' cho thêm'
+    var aria=(isToday?'Hôm nay':lab)+' '+d.key.slice(8,10)+'/'+d.key.slice(5,7)+': '+done+'/'+sm.slots.length+' theo lịch, '+xd+' cho thêm'
       +(none?', '+none+' không ghi nhận':'')+(miss?', '+miss+' lỡ bữa':'')+(unk?', '+unk+' chưa rõ':'')+(xo?', '+xo+' lần cho thêm chưa thành công':'');
     var n=sm.extras.length;
-    return '<div class="'+(isToday?'today':'')+'" role="img" aria-label="'+esc(aria)+'"><span class="dots">'+dots+'</span><span class="xb">'+(n?'+'+n:'')+'</span><span>'+esc(lab)+'</span></div>';
+    return '<div class="'+(isToday?'today':'')+'" role="img" aria-label="'+esc(aria)+'"><span class="dots'+(sm.slots.length>4?' dense':'')+'">'+dots+'</span><span class="xb">'+(n?'+'+n:'')+'</span><span>'+esc(lab)+'</span></div>';
   }
   function renderHistory(){
     var h=S.hist,body=$('a2-tbody'),strip=$('a2-strip'),note=$('a2-loadnote');
@@ -410,8 +459,8 @@
     }
     note.textContent=h.note||'';
     var fk=fkOf(h),total=0;h.days.forEach(function(d){total+=(d.meals||[]).length;});
-    var sig=JSON.stringify([h.range,h.batchId,h.state,h.days.map(function(d){return (d.meals||[]).length;}),h.nowMinutes,Math.floor(now()/60000)]);
-    // 7-day strip: at most two slot dots per day (07:00, 18:00) from the slot model, extra meals as "+N"
+    var sig=JSON.stringify([h.range,h.batchId,h.state,h.days.map(function(d){return (d.meals||[]).length;}),h.nowMinutes,Math.floor(now()/60000),S.sched&&S.sched.rev]);
+    // 7-day strip: one dot per scheduled meal of that day (at most 8) from the slot model, extra meals as "+N"
     strip.innerHTML=h.days.slice(0,7).slice().reverse().map(function(d){return stripCell(d,h,fk);}).join('');
     if(S.histSig===sig)return;
     var rangeChanged=S.wasRange!==h.range&&S.histSig!=='';
@@ -472,7 +521,7 @@
     else wh+='<div class="a2-counts"><div><b>'+c.sched+'</b><span>Theo lịch</span></div><div><b>'+c.extra+'</b><span>Cho thêm</span></div><div><b>'+c.miss+'</b><span>Lỡ bữa</span></div><div><b>'+c.unk+'</b><span>Chưa rõ</span></div><div><b>'+c.none+'</b><span>Không ghi nhận</span></div></div><p class="a2-muted">7 ngày gần nhất. Lượng hạt: Chưa cân.</p>';
     if(w.getAttribute('data-h')!==wh){w.setAttribute('data-h',wh);w.innerHTML=wh;}
     // schedule
-    var sc=$('a2-fc-sched'),st=slotStates(),sh='<h3>Lịch cho ăn hôm nay</h3>';
+    var sc=$('a2-fc-sched'),st=slotStates(),sh='<div class="a2-fhead"><h3>Lịch cho ăn hôm nay</h3><button type="button" class="a2-btn" data-act="sched-edit"'+(S.sched?'':' disabled')+'>Sửa lịch</button></div>';
     if(!st)sh+='<p class="a2-muted">Đang tải…</p>';
     else{
       var nowMin=st.nowMin,nextDone=false;
@@ -666,6 +715,97 @@
     box.addEventListener('focusout',function(ev){if(!box.contains(ev.relatedTarget))hideBar(box);});
   }
 
+  // ---------- schedule editor (dialog opened from the schedule card) ----------
+  // The page checks the list with the same rules as the server and shows the reason inline; the server checks again and answers with the
+  // new schedule and the result for this token. Nothing changes until the server says ok.
+  function edEl(){return $('a2-sed');}
+  function edBind(){
+    var m=edEl(),card=$('a2-fc-sched');if(!m||!card)return;
+    card.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-act="sched-edit"]');if(b&&!b.disabled)edOpen();});
+    m.addEventListener('click',function(ev){
+      var t=ev.target;if(!t||!t.closest)return;
+      var rm=t.closest('[data-rm]');
+      if(rm){edRemove(+rm.getAttribute('data-rm'));return;}
+      if(t.closest('#a2-sed-add')){edAdd();return;}
+      if(t.closest('#a2-sed-save')){edSave();return;}
+      if(t.closest('#a2-sed-cancel')||t.closest('.a2-mback'))edClose();
+    });
+    m.addEventListener('input',function(ev){
+      var t=ev.target,E=S.ed;if(!E||!t||t.getAttribute('data-i')===null)return;
+      var i=+t.getAttribute('data-i');E.rows[i]=t.value;E.err='';var nm=m.querySelector('[data-n="'+i+'"]'),n=normTime(t.value);if(nm)nm.textContent=n?mealName(n):'';
+      var v=validateMeals(E.rows);E.err=v.ok?'':v.reason;edState();
+    });
+    // Escape works even when focus was lost (a button that turns disabled while saving drops focus to the page)
+    if(!S.escBound){S.escBound=true;document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&S.ed&&!S.ed.saving&&!ev.defaultPrevented)edClose();});}
+    m.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'){ev.stopPropagation();if(!(S.ed&&S.ed.saving))edClose();return;}
+      if(ev.key==='Enter'&&ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-i')!==null){ev.preventDefault();edSave();return;}
+      if(ev.key==='Tab'){var f=m.querySelectorAll('input,button:not([disabled])');if(!f.length)return;var a=f[0],z=f[f.length-1];
+        if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus();}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus();}}
+    });
+  }
+  function edOpen(){
+    var m=edEl();if(!m||S.ed||!S.sched)return;
+    S.ed={rows:schedList().slice(),err:'',saving:false,token:'',timer:0};
+    edRows();m.hidden=false;edState();
+    var f=m.querySelector('input');if(f)f.focus();
+  }
+  function edClose(){
+    var m=edEl(),E=S.ed;if(!m||!E)return;
+    clearTimeout(E.timer);S.ed=null;m.hidden=true;
+    S.refocusAt=Date.now();edRefocus();
+  }
+  // the schedule card is rebuilt when a new schedule arrives: put focus back on the (new) edit button once it exists
+  function edRefocus(){var b=root&&root.querySelector('[data-act="sched-edit"]');if(b&&!b.disabled)try{b.focus();}catch(e){}}
+  function edRows(){
+    var E=S.ed,ul=$('a2-sed-rows');if(!E||!ul)return;
+    ul.innerHTML=E.rows.map(function(t,i){var n=normTime(t);
+      return '<li><input type="time" step="60" value="'+esc(t)+'" data-i="'+i+'" aria-label="Giờ bữa '+(i+1)+'"><span class="a2-sed-n" data-n="'+i+'">'+(n?esc(mealName(n)):'')+'</span>'
+        +'<button type="button" class="a2-sed-x" data-rm="'+i+'" aria-label="Xóa bữa '+(i+1)+'">×</button></li>';}).join('');
+  }
+  function edState(){
+    var E=S.ed;if(!E)return;
+    var err=$('a2-sed-err');err.hidden=!E.err;err.textContent=E.err||'';
+    $('a2-sed-add').disabled=E.saving||E.rows.length>=MAX_MEALS;
+    var rm=edEl().querySelectorAll('.a2-sed-x'),i;for(i=0;i<rm.length;i++)rm[i].disabled=E.saving||E.rows.length<2;
+    var ins=edEl().querySelectorAll('input[data-i]');for(i=0;i<ins.length;i++){ins[i].disabled=E.saving;ins[i].setAttribute('aria-invalid',E.err?'true':'false');}
+    var sv=$('a2-sed-save');sv.disabled=E.saving;sv.textContent=E.saving?'Đang lưu…':'Lưu';
+    $('a2-sed-cancel').disabled=E.saving;
+    if(!E.saving&&!edEl().contains(document.activeElement)){var f=edEl().querySelector('input');if(f)f.focus();}
+  }
+  // first free time that keeps 30 minutes from every other meal (tries 12:00, then every 30 minutes); '' when none fits
+  function edFreeTime(rows){
+    var mins=rows.map(function(t){var n=normTime(t);return n?toMin(n):null;}).filter(function(x){return x!==null;}),c,ok,i;
+    for(c=720;c<720+1440;c+=30){var m=c%1440;ok=true;for(i=0;i<mins.length;i++){var d=Math.abs(mins[i]-m);d=Math.min(d,1440-d);if(d<MIN_GAP){ok=false;break;}}if(ok)return hm2(m);}
+    return '';
+  }
+  function edAdd(){
+    var E=S.ed;if(!E||E.saving||E.rows.length>=MAX_MEALS)return;
+    E.rows.push(edFreeTime(E.rows));E.err='';edRows();edState();
+    var ins=edEl().querySelectorAll('input[data-i]');if(ins.length)ins[ins.length-1].focus();
+  }
+  function edRemove(i){
+    var E=S.ed;if(!E||E.saving||E.rows.length<2)return;
+    E.rows.splice(i,1);var v=validateMeals(E.rows);E.err=v.ok?'':v.reason;edRows();edState();
+    var ins=edEl().querySelectorAll('input[data-i]');if(ins.length)ins[Math.min(i,ins.length-1)].focus();
+  }
+  function edSave(){
+    var E=S.ed;if(!E||E.saving)return;
+    var v=validateMeals(E.rows);
+    if(!v.ok){E.err=v.reason;edState();return;}
+    if(JSON.stringify(v.meals)===JSON.stringify(schedList())){edClose();toast({kind:'done',title:'Lịch không đổi',text:v.meals.join(' · ')},true);return;}
+    var tok=newToken();E.saving=true;E.token=tok;E.err='';edState();
+    scope.send({a2sched:{op:'save',meals:v.meals,token:tok}});
+    E.timer=setTimeout(function(){scope.$evalAsync(function(){if(S.ed&&S.ed.token===tok&&S.ed.saving){S.ed.saving=false;S.ed.err='Chưa lưu được. Kiểm tra kết nối rồi thử lại.';edState();}});},10000);
+  }
+  function edResult(r){
+    var E=S.ed;if(!E||!E.saving||!r||r.token!==E.token||!r.result)return;
+    clearTimeout(E.timer);
+    if(r.result.ok&&r.result.warning){edClose();toast({kind:'low',title:'Đã đổi lịch, chưa ghi được',text:(r.result.meals||r.meals||[]).join(' · ')+'. '+r.result.warning,sticky:true},true);}
+    else if(r.result.ok){edClose();toast({kind:'done',title:r.result.unchanged?'Lịch không đổi':'Đã lưu lịch cho ăn',text:(r.result.meals||r.meals||[]).join(' · ')},true);}
+    else{E.saving=false;E.err=r.result.reason||'Chưa lưu được.';edState();}
+  }
+
   // ---------- toasts ----------
   function toast(t,local){
     var box=$('a2-toasts');if(!box)return;
@@ -687,6 +827,7 @@
   function render(){
     if(!root)return;
     renderHead();renderStage();renderAct();renderHistory();renderFeatures();renderLevelChart();renderBarChart();
+    if(S.refocusAt&&Date.now()-S.refocusAt<1500){edRefocus();}
   }
   function bind(){
     var r=document.getElementById('a2-root');
@@ -696,6 +837,7 @@
     $('a2-feed').addEventListener('click',onFeed);
     $('a2-r7').addEventListener('click',function(){setRange(7);});
     $('a2-r30').addEventListener('click',function(){setRange(30);});
+    S.ed=null;edBind();
     var dl=$('a2-devlink');if(dl)dl.setAttribute('href','#!/'+DEV_TAB);
     hello();
     if(window.ResizeObserver)new ResizeObserver(function(){S.chartSig='';S.barSig='';renderLevelChart();renderBarChart();}).observe(root);
@@ -714,7 +856,8 @@
   }
   function onMsg(m){
     if(!m)return;
-    if(m.ui){S.ui=m.ui;S.ui.levelValid=m.levelValid;S.ui.level=m.level;follow();}
+    if(m.ui){S.ui=m.ui;S.ui.levelValid=m.levelValid;S.ui.level=m.level;if(m.ui.sched)takeSched(m.ui.sched);follow();}
+    else if(m.a2sched){takeSched(m.a2sched);edResult(m.a2sched);}
     else if(m.s3feed){
       if(S.token&&m.s3feed.token===S.token){S.token='';
         if(typeof m.s3feed.requestId==='string'&&m.s3feed.requestId){S.request=m.s3feed.requestId;S.step=1;S.message='Đang gửi lệnh…';follow();}
@@ -733,6 +876,6 @@
   setTimeout(bind,0);
   var tick=setInterval(function(){if(!document.getElementById('a2-root')){clearInterval(tick);return;}if(bind()){if(!S.hist&&S.helloN<3&&Date.now()-S.helloAt>4000)hello();if(S.ui){renderHead();renderAct();renderFeatures();}}},1000);
   if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);});
-  window.__a2={S:S,render:render};
+  window.__a2={S:S,render:render,validateMeals:validateMeals};
 })(scope);
 </script>

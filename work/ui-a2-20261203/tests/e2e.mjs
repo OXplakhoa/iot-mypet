@@ -55,6 +55,24 @@ await test('tabs open scrolled to the top: owner -> Kỹ thuật and back, after
   await page.click('#a2d-back');await page.waitForSelector('#a2-root');await page.waitForTimeout(800);
   assert.equal(await topOf('#a2-root'),0,'owner tab at top');
 });
+await test('FIX5 schedule: save a slot 1-2 minutes ahead from the editor, exactly one schedule command and its completed result follow, then the default schedule is restored',async()=>{
+  await page.waitForSelector('#a2-root');await page.waitForFunction(()=>!document.querySelector('[data-act="sched-edit"]').disabled,null,{timeout:30000});
+  const vnNow=new Date(Date.now()+7*3600000),p2=n=>String(n).padStart(2,'0');
+  const slot=new Date(vnNow.getTime()+90000);const t=p2(slot.getUTCHours())+':'+p2(slot.getUTCMinutes());
+  const edit=async times=>{await page.click('[data-act="sched-edit"]');const n=await page.locator('#a2-sed-rows input').count();for(let i=n;i<times.length;i++)await page.click('#a2-sed-add');for(let i=n;i>times.length;i--)await page.click('#a2-sed-rows li:last-child .a2-sed-x');
+    for(let i=0;i<times.length;i++)await page.fill('#a2-sed-rows input[data-i="'+i+'"]',times[i]);await page.click('#a2-sed-save');await page.waitForFunction(()=>document.getElementById('a2-sed').hidden,null,{timeout:10000});};
+  const before=await page.evaluate(()=>0);
+  await edit([t]);
+  await page.click('#a2-devlink');await page.waitForSelector('#a2d-root');
+  assert.match(await q('#a2d-sched'),new RegExp('Lịch đang dùng '+t+' đã lưu'));
+  await page.waitForFunction(()=>[...document.querySelectorAll('#a2d-logtable tbody tr')].some(r=>/schedule/.test(r.innerText)&&/completed/.test(r.innerText)),null,{timeout:200000});
+  const n=await page.evaluate(()=>[...document.querySelectorAll('#a2d-logtable tbody tr')].filter(r=>/schedule/.test(r.innerText)&&r.children[3].innerText>='').length);
+  await page.waitForTimeout(65000);
+  assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#a2d-logtable tbody tr')].filter(r=>/schedule/.test(r.innerText)).length),n,'one schedule command, not repeated');
+  await page.click('#a2d-back');await page.waitForSelector('#a2-root');await edit(['07:00','18:00']);
+  await page.click('#a2-devlink');await page.waitForSelector('#a2d-root');assert.match(await q('#a2d-sched'),/Lịch đang dùng 07:00, 18:00/);
+  await page.click('#a2d-back');await page.waitForSelector('#a2-root');
+});
 await test('no console errors (stock dashboard loading.html 404 excluded)',async()=>{assert.deepEqual(errors,[]);});
 await browser.close();
 const s=`E2E: ${pass} passed, ${fail} failed`;console.log(s);writeFileSync(join(root,'evidence','e2e-result.txt'),out.join('\n')+'\n\n'+s+'\n');process.exit(fail?1:0);

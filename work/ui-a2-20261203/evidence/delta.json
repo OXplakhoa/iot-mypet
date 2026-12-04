@@ -1,7 +1,7 @@
 {
   "base": "6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1",
   "baseNodes": 93,
-  "resultNodes": 105,
+  "resultNodes": 107,
   "added": [
     "a2-tab-dev",
     "a2-group-dev",
@@ -16,11 +16,17 @@
     "a2-st-fn",
     "a2-dev-tick",
     "a2-dev-model",
-    "a2-db-tap"
+    "a2-db-tap",
+    "a2-sched-inject",
+    "a2-sched-tick",
+    "a2-sched-svc",
+    "tg-sched-reply"
   ],
   "removed": [
     "toast-alert",
-    "toast-recover"
+    "toast-recover",
+    "sched-morning",
+    "sched-evening"
   ],
   "changed": [
     "emqx-level-result",
@@ -35,7 +41,9 @@
     "mp-ui-tick",
     "s3-history-in",
     "s3-template",
-    "s3-theme"
+    "s3-theme",
+    "tg-dispatch",
+    "tg-menu"
   ],
   "fields": {
     "s3-theme": [
@@ -55,7 +63,8 @@
       "wires"
     ],
     "mp-ui-model": [
-      "wires"
+      "wires",
+      "func"
     ],
     "mp-ui-tick": [
       "wires"
@@ -77,6 +86,14 @@
     ],
     "hist-writer": [
       "wires"
+    ],
+    "tg-dispatch": [
+      "func",
+      "outputs",
+      "wires"
+    ],
+    "tg-menu": [
+      "func"
     ]
   },
   "dashboardRoutes": {

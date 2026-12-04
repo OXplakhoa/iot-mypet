@@ -20,7 +20,12 @@ const sub=(t)=>t.replaceAll('__DEV_TAB__',DEV).replaceAll('__OWNER_TAB__',OWNER)
 const theme=read('a2-theme.html'),tpl=sub(read('a2-template.html')),dev=sub(read('a2-dev.html'));
 for(const [n,t] of [['theme',theme],['template',tpl],['dev',dev]])if(t.includes('{{'))throw Error(n+' contains an Angular interpolation');
 const fn=n=>read('fn/'+n+'.js');
-for(const n of ['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model','emqx-level-result']){try{new Function('msg','flow','global','env','context','node','os','proc','fs','Date',fn(n))}catch(e){throw Error('syntax '+n+': '+e.message)}}
+// FIX5: the schedule logic lives in one file and is pasted into the three nodes that need it (pure part only into the developer model)
+const LIB=fn('a2-sched-lib'),IO_MARK='// ---- IO (needs fs, flow, env) ----';if(LIB.split(IO_MARK).length!==2)throw Error('a2-sched-lib: IO marker');
+const LIB_PURE=LIB.split(IO_MARK)[0];
+const SRC={'a2-sched-tick':LIB+'\n'+fn('a2-sched-tick'),'a2-sched-svc':LIB+'\n'+fn('a2-sched-svc'),'a2-dev-model':LIB_PURE+'\n'+fn('a2-dev-model'),'tg-sched-reply':fn('tg-sched-reply')};
+for(const n of ['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','emqx-level-result']){try{new Function('msg','flow','global','env','context','node','os','proc','fs','Date',fn(n))}catch(e){throw Error('syntax '+n+': '+e.message)}}
+for(const n of Object.keys(SRC)){try{new Function('msg','flow','global','env','context','node','os','proc','fs','Date',SRC[n])}catch(e){throw Error('syntax '+n+': '+e.message)}}
 
 // ---- edits to existing nodes ----
 const change={};const touch=(id,k,v)=>{if(!by[id])throw Error('no node '+id);(change[id]??={})[k]=v};
@@ -36,9 +41,24 @@ addWire('mp-ui-model',0,'a2-dev-template');
 addWire('mp-ui-tick',0,'a2-owner-feed');
 for(const id of ['in-telemetry','in-status','in-event','in-ack'])addWire(id,0,'a2-tap');
 addWire('s3-history-in',0,'a2-cache');
+addWire('s3-template',0,'a2-sched-svc');   // FIX5: owner page saves the schedule (client data is validated inside the node)
 addWire('s3-template',0,'a2-gate');
 addWire('hist-writer',1,'a2-db-tap');
-const REMOVED=['toast-alert','toast-recover'];
+// FIX5: owner-editable schedule. The two fixed cron injects are replaced by one 15 s tick; /lich in Telegram; the owner page edits the list.
+const sub1=(id,from,to)=>{const f=by[id].func;if(f.split(from).length!==2)throw Error('expected exactly one match in '+id+': '+from.slice(0,50));return f.replace(from,()=>to);};
+{
+  let f=by['tg-dispatch'].func;const rep=(a,b)=>{if(f.split(a).length!==2)throw Error('tg-dispatch: expected one match: '+a.slice(0,40));f=f.replace(a,()=>b);};
+  rep("const replies = [];","const replies = [];\nconst sched = [];");
+  rep("  } else if (first === '/help') {\n    text = '/status — trạng thái · /feed — cho ăn · /help — trợ giúp · /id — chat id';",
+      "  } else if (first === '/lich') {\n    sched.push({ a2sched: { op: 'tg', chatId: chatId, args: raw.split(/\\s+/).slice(1) } });\n  } else if (first === '/help') {\n    text = '/status — trạng thái · /feed — cho ăn · /lich — xem hoặc đổi lịch cho ăn · /help — trợ giúp · /id — chat id';");
+  rep("if (!feeds.length && !replies.length) return null;\nreturn [feeds, replies];","if (!feeds.length && !replies.length && !sched.length) return null;\nreturn [feeds, replies, sched];");
+  touch('tg-dispatch','func',f);touch('tg-dispatch','outputs',3);
+  const w=wires('tg-dispatch');w[2]=['a2-sched-svc'];touch('tg-dispatch','wires',w);
+}
+touch('tg-menu','func',sub1('tg-menu',"{ command: 'feed', description: 'Cho ăn' }","{ command: 'feed', description: 'Cho ăn' }, { command: 'lich', description: 'Xem hoặc đổi lịch cho ăn' }"));
+touch('mp-ui-model','func',sub1('mp-ui-model',"ui.nextMeal=mins<420?'Bữa tiếp theo lúc 07:00.':mins<1080?'Bữa tiếp theo lúc 18:00.':'Bữa tiếp theo lúc 07:00 ngày mai.';",
+  "const sch=flow.get('a2Sched'),meals=(sch&&Array.isArray(sch.meals)&&sch.meals.length)?sch.meals:['07:00','18:00'];\nconst nxt=meals.find(t=>(+t.slice(0,2))*60+(+t.slice(3,5))>mins);\nui.nextMeal=nxt?'Bữa tiếp theo lúc '+nxt+'.':'Bữa tiếp theo lúc '+meals[0]+' ngày mai.';ui.sched=sch||undefined;"));
+const REMOVED=['toast-alert','toast-recover','sched-morning','sched-evening'];
 
 // ---- added nodes ----
 const F=(id,name,z,func,x,y,w,extra={})=>({id,type:'function',z,name,func,outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x,y,wires:[w],...extra});
@@ -55,8 +75,12 @@ const added=[
   {id:'a2-st-node',type:'status',z:MAIN,name:'A2 node status',scope:['in-telemetry','in-status','hist-writer'],x:380,y:1940,wires:[['a2-st-fn']]},
   F('a2-st-fn','A2 status collector',MAIN,fn('a2-st-fn'),640,1940,[]),
   {id:'a2-dev-tick',type:'inject',z:MAIN,name:'A2 dev refresh 2s',props:[{p:'payload'}],repeat:'2',crontab:'',once:true,onceDelay:'1',topic:'',payload:'',payloadType:'date',x:130,y:2000,wires:[['a2-dev-model']]},
-  F('a2-dev-model','A2 developer model',MAIN,fn('a2-dev-model'),380,2000,['a2-dev-template'],{libs:[{var:'os',module:'os'},{var:'proc',module:'process'},{var:'fs',module:'fs'}]}),
+  F('a2-dev-model','A2 developer model',MAIN,SRC['a2-dev-model'],380,2000,['a2-dev-template'],{libs:[{var:'os',module:'os'},{var:'proc',module:'process'},{var:'fs',module:'fs'}]}),
   F('a2-db-tap','A2 database tap',HIST,fn('a2-db-tap'),380,700,[]),
+  {id:'a2-sched-inject',type:'inject',z:MAIN,name:'Lịch cho ăn: kiểm tra mỗi 15 giây',props:[{p:'payload'}],repeat:'15',crontab:'',once:true,onceDelay:'2',topic:'',payload:'',payloadType:'date',x:130,y:2060,wires:[['a2-sched-tick']]},
+  F('a2-sched-tick','schedule tick',MAIN,SRC['a2-sched-tick'],380,2060,['fn-build-cmd'],{libs:[{var:'fs',module:'fs'}]}),
+  F('a2-sched-svc','schedule editor',MAIN,SRC['a2-sched-svc'],380,2120,['s3-template'],{libs:[{var:'fs',module:'fs'}],outputs:2,wires:[['s3-template'],['tg-sched-reply']]}),
+  F('tg-sched-reply','reply /lich',MAIN,SRC['tg-sched-reply'],640,2120,['http-telegram']),
 ];
 for(const a of added)if(by[a.id])throw Error('id clash '+a.id);
 const ids=new Set([...nodes.map(n=>n.id),...added.map(n=>n.id)]);
@@ -82,6 +106,7 @@ writeFileSync(join(dir,'evidence/delta.json'),JSON.stringify(delta,null,2)+'\n')
 
 // ---- editor layout (FIX4): groups + link nodes, cosmetic only. Unchanged nodes keep their raw text.
 const {layoutFlow}=createRequire(import.meta.url)('./layout-a2.cjs');
+writeFileSync(join(dir,'evidence/flows-a2-pre-layout.json'),out);
 const pre=JSON.parse(out),laid=layoutFlow(pre);
 const rawById=new Map(slices(out).map(([a,b])=>{const t=out.slice(a,b);return [JSON.parse(t).id,t]}));
 const preById=new Map(pre.map(n=>[n.id,n]));

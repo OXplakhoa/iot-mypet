@@ -100,3 +100,38 @@ Pre-layout copy: `evidence/flows-a2-pre-layout.json` (sha 3ef455eb..., the FIX3 
 - Tests added (harness 79 -> 84): graph equivalence (every pre-layout edge exactly once, direct or one hop), reachability per output port, only-x/y/g/wires delta, group membership + no wire crosses a group + link node naming/positions, layout deterministic + throws on an unassigned node. Older tests that read the flow now use `logical` (link hops collapsed back, x/y/g from the pre-layout file) so their assertions are unchanged.
 - Editor evidence: throwaway Node-RED 5.0.8 in safe mode (flows not started) on a scratch userDir, `evidence/editor-mypet.png`, `editor-history.png`, `editor-flow01.png` (zoom-to-fit, palette and sidebar hidden, dialogs closed). Container and scratch dir removed.
 Unverified: delivery through link nodes in a running Node-RED (the harness runs function code in a vm, not the Node-RED runtime; delivery is proven at graph level only; a link hop adds one async tick, no ordering-sensitive guard/persist edge is cross-group). The editor shows a "Recovered Nodes" tab in the scratch instance (nodes without flow id, same base flow); not investigated.
+
+## FIX5 schedule editor (04/12/2026 night)
+
+Rollback copy: `evidence/flows-a2-pre-fix5.json` (sha 858147db..., FIX4, live on production). New `flows-a2.json` sha `25f07faa25cfdff58a7d0df6fc65c18c7ff04a1174b18beadfa9bc3e0a45e803`, 156 nodes (107 logical + 6 groups + 25 link out + 18 link in). `evidence/delta.json`: 18 added, 15 changed, 4 removed (`sched-morning`, `sched-evening`, plus the two old toasts). The builder now also writes `evidence/flows-a2-pre-layout.json` (the FIX4 one is kept as `flows-a2-pre-layout-fix4.json`). Not deployed anywhere.
+
+What changed
+- Schedule = 1-8 meals "HH:MM" (VN), sorted, unique, >= 30 min apart (also across midnight). Default 07:00/18:00. Default names by time (sáng < 11:00, trưa < 15:00, chiều < 19:00, tối), repeated names numbered.
+- `fn/a2-sched-lib.js` (shared logic, pasted by the builder into `schedule tick`, `schedule editor`, and its pure part into the dev model). File `/data/mypet-schedule.json` (env `MYPET_SCHEDULE_FILE` overrides), atomic tmp+rename, holds versions `{from, meals, old, source}` (<= 20, oldest folded into `base`), `lastFired`, `rev`.
+- `a2-sched-inject` (15 s, once at start) -> `schedule tick` -> `fn-build-cmd` with `{payload:'schedule',topic:'source'}`. Key `YYYY-MM-DD HH:MM` is saved before the message leaves. No catch-up. fn-build-cmd guard/ACK/persist untouched.
+- `schedule editor` (from `s3-template`, `tg-dispatch` output 3): checks socket id, shape, size, rate (1 s apart, 10/min), validates, saves, broadcasts `a2sched` to the owner page, records the change in the activity list. Mongo is not involved (history-writer record skipped, the file keeps old/new/source).
+- Owner page: "Sửa lịch" button on the schedule card opens a dialog (time inputs, + Thêm bữa, ×, Lưu/Hủy, inline reasons, existing toast on success, Escape, focus trap, fits 390 px). Next meal, countdown, header, answer sentence ("đã ăn đủ N bữa"), today list, strip (dense dots above 4 meals), Tuần này, bar tooltip all use the live schedule. `mp-ui-model` `ui.nextMeal` and `ui.sched` follow it.
+- Telegram: `/lich` shows it, `/lich 07:00 12:00 18:30` replaces it (also `7h30`, commas), reply through new `tg-sched-reply`; `/help` and the bot menu list `/lich`. Only chats already allowed by tg-dispatch.
+- Kỹ thuật: new card "Lịch cho ăn" (schedule, file path, last fired key, next fire, last change, file errors) with tooltips.
+
+Decisions
+- 0 meals: NOT allowed (min 1; the last row cannot be removed, server refuses an empty list).
+- History: full version approach. A slot time T on day D is expected only if the version in force at that moment (D + T) contained T; before the first saved version the 07:00/18:00 default applies. A version takes effect from the start of the saving minute (so a slot added in its own minute still fires and is judged). Past days are never re-judged with a later schedule.
+- Unsorted input is sorted, not rejected.
+
+Tests: `npm test` -> `HARNESS: 110 passed, 0 failed` (84 earlier + 26 new: validation, names, tick x6 incl. VN midnight / 23:59 / restart same minute / added or removed just before / persistence / file states, editor x5, Telegram x2, mp-ui-model, dev model, shared lib, flow delta, client-vs-server validation, live schedule with 1 and 4 meals, history change mid-week, editor at 1440 and 390, sched sync, Kỹ thuật card). Three existing assertions were updated only for the new node count (105 -> 107) and the extra `s3-template` wire. Screenshots: `evidence/shots/schedule-editor-1440.png`, `schedule-editor-390.png`.
+`npm run e2e`: NOT RUN. A schedule step was added to `tests/e2e.mjs` (syntax checked only).
+
+Stage: not deployed, e2e not run. Reason: container `mypet-stage-nodered` now has `MYPET_DEVICE_MODE=device` on the real EMQX broker (client id ...-stage), not MOCK as in earlier A2 runs, so a schedule command from it could reach the real ESP32 (forbidden by the prompt). I started it only to read its env and stopped it again (state restored: Exited). Control must provide a MOCK stage, or run the e2e step by hand.
+
+Known gaps
+- Stage e2e (save a slot 1-2 min ahead, one command + completed, restore) unverified; real dashboard `socketid` on `scope.send` for the save message (the editor refuses messages without a known socket) unverified in a real Node-RED. If missing, saving shows "Tải lại trang".
+- Not recorded in the Mongo history writer. Telegram blocked-schedule notification out of scope.
+- 15 s tick: a stalled event loop spanning a whole minute skips that slot. Corrupt file = default schedule with a load error on Kỹ thuật (the next save overwrites it).
+- Time input shows 12 h or 24 h by browser locale (value is always 24 h).
+
+### FIX5b (after REVIEW_SCHEDULE, P2-1 and P3-3)
+New `flows-a2.json` sha `c804399b4d101337159527106bb75a3d3b1fe883884f151398bbf2f41b4dd054` (rollback `evidence/flows-a2-pre-fix5.json` kept). Not deployed, e2e not run.
+- P2-1: the schedule editor uses the result of `persist`. A failed file write keeps the change in memory (tick keeps firing until restart) and returns `ok:true` plus a warning ("Đã đổi lịch, nhưng chưa ghi được vào máy chủ — lịch sẽ quay về như cũ nếu Node-RED khởi động lại."). The owner page closes the dialog with a sticky amber toast (not green); the Telegram reply starts "Đã đổi lịch cho ăn: ..." and adds the warning. Tests: `FIX5b failed write ...`, `FIX5b owner page ...`.
+- P3-3: separate rate buckets for the dashboard and Telegram (tested both ways).
+- `npm test`: `HARNESS: 112 passed, 0 failed`.

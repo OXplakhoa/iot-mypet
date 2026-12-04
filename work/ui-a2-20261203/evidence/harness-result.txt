@@ -82,5 +82,33 @@ PASS layout: delivery - for every source the set of nodes a message can reach (t
 PASS layout: only x, y, g, wires-to-link-nodes and the new grp-/lo-/li- nodes differ from the pre-layout flow (evidence/delta-layout.json agrees)
 PASS layout: every node on the MyPet and MyPet History tabs belongs to a group, no wire crosses a group boundary, link nodes are named after their target
 PASS layout: build throws when a node on a laid-out tab is not assigned to a group (new nodes cannot land outside)
+PASS schedule validation: format, 1-8 meals, unique, >= 30 min apart (also across midnight); unsorted input is sorted
+PASS schedule names by time: sáng < 11:00, trưa < 15:00, chiều < 19:00, tối otherwise; repeated names are numbered
+PASS tick: default 07:00 / 18:00 VN fire once each with the exact message the old cron injects sent; 15 s ticks inside the minute do not repeat
+PASS tick: VN midnight, 23:59 -> 00:00, and the key is the VN date (not the UTC date)
+PASS tick: restart inside the same minute does not fire twice; a restart later does not catch up the missed slot
+PASS tick: a slot added just before it is due fires at that minute; a slot removed just before never fires
+PASS tick: persistence - the key is written (tmp + rename) before the command leaves; a failing write never blocks the feed and is shown on the Kỹ thuật state
+PASS tick: file states - missing file = default; valid file is loaded; corrupt or wrong-shaped file = default plus a visible load error; bad versions are dropped
+PASS editor: save persists a version {from, meals, old, source}, answers the page with the new schedule and the result for its token, and records the change in the activity list
+PASS editor: invalid input is refused with a Vietnamese reason and changes nothing (format, count, duplicates, gap)
+PASS editor: client-controlled message - unknown socket, wrong shape, oversize lists and flooding are refused; other ops are ignored
+PASS editor: more than 20 versions - the oldest is folded into `base`, so older days are still judged by what was in force
+PASS editor: Mongo is not involved - a write error keeps the change in memory and is reported on the Kỹ thuật state
+PASS FIX5b failed write: the change stays in memory (tick keeps working) but dashboard and Telegram are told honestly; separate rate buckets
+PASS FIX5b owner page: a save the server could not write closes the dialog with an amber warning toast, not the green one
+PASS telegram: /lich and /lich <times> go to the schedule editor only from authorised chats; /help lists /lich; the bot menu has it
+PASS telegram: /lich shows the schedule and the next meal; /lich 07:00 12:00 18:30 replaces it with the same validation and replies with the result
+PASS mp-ui-model: next meal and ui.sched follow the live schedule (default 07:00/18:00 reproduces the old sentences)
+PASS dev model: stored schedule, file path, last fired key, next fire time, last change and file errors; null before the first load
+PASS shared logic: tick, editor and developer model carry the same a2-sched-lib text (the dev model only the pure part, no IO)
+PASS schedule flow: both cron injects are gone, one 15 s tick feeds fn-build-cmd, the guard / ACK / persist code and every config node are untouched
+PASS owner page: the client validation gives the same answer as the server for every case (same rules, same words)
+PASS owner page: next meal, countdown, answer and "Lịch cho ăn hôm nay" use the live schedule - 1 meal and 4 meals
+PASS owner page: history is judged by the schedule in force that day - a change mid-week does not re-judge earlier days
+PASS 1440px schedule editor: open, add, remove, invalid, save round trip with the real editor code, cancel, keyboard
+PASS 390px schedule editor: open, add, remove, invalid, save round trip with the real editor code, cancel, keyboard
+PASS owner page: the edit button is disabled until the server has sent the schedule; a newer schedule from the server (Telegram change) replaces the shown one, an older one never does
+PASS Kỹ thuật page: shows the stored schedule, file path, last fired key, next fire time, last change and file errors, each label with a tooltip entry
 
-HARNESS: 84 passed, 0 failed
+HARNESS: 112 passed, 0 failed

@@ -189,6 +189,42 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   Stage chạy device mode song song bị bộ phân loại an toàn chặn (production đang điều khiển máy) → chỉ kiểm tooltip trên
   Node-RED tạm không có cloud. Chưa có lệnh cho ăn nào chạy qua flow mới tại thời điểm ghi.
   P3 mới: ô `timeSync` trang Kỹ thuật đọc từ telemetry nhưng firmware chỉ gửi trong status/ack → luôn "Chưa có dữ liệu".
+  **04/12 16:00–16:45 — Đối chiếu đề tài 27 + bổ sung theo yêu cầu người dùng** (bỏ qua video và báo cáo/slide theo lời
+  người dùng). Telegram hôm nay im vì chưa có cữ nào qua production mới (cữ bench sáng chạy trên stage không có env
+  Telegram; production cũ trước 12:09 trỏ broker nội bộ đã tắt). Mới: `docs/KIEN_TRUC_4_TANG_HIEN_TAI.md` (4 tầng,
+  topic MQTT + payload mẫu, luật, đấu dây thật, ghi chú trung thực), ảnh `08-kien-truc-4-tang.png`, ảnh Wokwi 07 chụp
+  lại theo chân mới. Wokwi `simulation/wokwi_v3_emqx/` (người dùng chọn: dùng chung user EMQX của ESP32, đóng vai
+  feeder01, rút máy thật khi demo): Implement Sonnet, Review Opus `REVIEW_WOKWI_EMQX.md` **PASS** (0 P0–P2, 6 P3; Control
+  sửa 3 P3 ở README/comment). Control thử trên wokwi.com với host giả: build OK, Wi-Fi + NTP OK, MQTT lỗi sạch rồi thử
+  lại; host không phân giải được thì assert + reboot. **Chưa chạy với EMQX thật** (cần người dùng dán tài khoản).
+  **17:20–17:30 — WOKWI E2E VỚI EMQX THẬT PASS (người dùng có mặt, ESP32 thật đã rút USB):** người dùng dán tài khoản
+  vào editor Wokwi; `mqtt connected`, `ntp synced`; production thấy `fw r3-20261203-wokwi`, online, guard sẵn sàng.
+  4 lệnh đầu bị `rejected expired`: Wokwi chạy ~55 % tốc độ thật, đồng hồ máy ảo trễ so với giờ thật → lệnh như "đến từ
+  tương lai" > 5 s. Control vá **chỉ bản SIM** (`dispatchMqttCommand`, lệnh đi trước đồng hồ ảo ≤ 2 h coi là vừa gửi),
+  build pio OK; chạy lại: "SIM clock behind wall clock by 96 s", ACK accepted → servo ảo mở/đóng → ACK completed
+  (`mx8ucoxqm6v2bb`), người dùng thấy servo trên web. Review Opus `REVIEW_WOKWI_CLOCK.md` **PASS WITH FIXES** (0 P0/P1; P2: trong SIM, TTL không loại lệnh trẻ hơn độ trễ đồng hồ — đã ghi rõ ở comment + README; P3 đề xuất `sntp_set_sync_interval` chưa thử trên Wokwi). Đường mạch thật không đổi (so sánh disassembly). Người dùng bảo "cứ sửa": Control thêm `esp_sntp_set_sync_interval(15000)` (chỉ SIM, gọi 1 lần trước `configTime`) và hạ cửa sổ nới xuống 10 phút; build pio 2 đường OK; thử wokwi.com (host giả): không assert, đồng hồ ảo trễ ≤ ~4 s. Bản này chưa Review riêng, chưa chạy lại với EMQX thật.
+  **18:00 — CỮ THEO LỊCH ĐẦU TIÊN QUA FLOW MỚI TRÊN MÁY THẬT:** `mx8vgm8h9gei7a` schedule → máy nhận 1,2 s → `completed`
+  1,3 s, Atlas ghi ok (thêm `mx8v6dx6zwjpt8` manual 17:52 completed). Người dùng đi vắng, **không ai quan sát servo**;
+  ACK chỉ chứng minh chu kỳ firmware + PCA9685 nhận lệnh. Ngay trong chu kỳ đó HC-SR04 mất tín hiệu (ACK đã mang state
+  FAULT, distance null), vẫn FAULT sau 6 phút; guard khoá cho ăn đúng thiết kế. Giả thuyết chính: dây TRIG (trắng, chỉ
+  quấn tạm từ 29/11) bung do rung servo; khác: vật chắn đổ/sát < 2 cm, sụt áp. Người dùng sẽ kiểm tra dây tối 04/12. Người dùng cho biết (04/12): báo cáo Word và slide PPT do bạn cùng nhóm làm, không phải việc của Control. Lưu ý demo: tab Wokwi phải
+  luôn hiển thị (bị ẩn là mô phỏng dừng → dashboard "Mất kết nối"). Sau chạy Control xoá tài khoản khỏi editor và dừng mô phỏng.
+  **~21:58 04/12 — hết FAULT, thử lại có người xem:** người dùng kiểm dây TRIG trắng thấy bình thường; nguyên nhân theo
+  người dùng: servo bị đặt nằm xuống nên kẹt không xoay (giả thuyết dây lỏng chưa được xác nhận). Dashboard: Đã kết nối,
+  92 %, guard mở. Control bấm "Cho Mun ăn ngay" một lần: `mx93zb9g2cthim` manual → accepted 1,3 s → `completed` ok,
+  Atlas ghi; **người dùng tận mắt thấy servo quay** (quan sát thủ công, không phải gam). Không có FAULT sau lệnh.
+  **23:00 04/12 — FIX5 LỊCH TỰ ĐẶT ĐÃ PROMOTE** (người dùng: "Đồng ý promote"). Người dùng yêu cầu chủ tự quyết số cữ
+  và giờ từng cữ. Sonnet implement (`.agent/tasks/schedule-editor-20261204/IMPLEMENT_SCHEDULE.md`), Opus review
+  `REVIEW_SCHEDULE.md` **PASS WITH FIXES**, 0 P0/P1; P2-1 (ghi file lỗi vẫn báo đã lưu) + P3-3 sửa ở FIX5b; HARNESS 112/112.
+  Stage e2e không chạy vì stage nối ESP32 thật (device mode). Thay 2 cron 07:00/18:00 bằng tick 15 s đọc
+  `/data/mypet-schedule.json` (1–8 cữ, cách ≥ 30 phút, mặc định 07:00/18:00, khoá chống trùng `ngày giờ`, không chạy
+  bù); dashboard "Sửa lịch", Telegram `/lich`, thẻ lịch trên Kỹ thuật; lịch sử chấm theo phiên bản lịch có hiệu lực.
+  Guard/persist/ACK `fn-build-cmd` không đổi. Production flow `858147db…` → `c804399b…`; backup
+  `/Users/khoado/IoT_MyPet_backups/fix5-prod-20261204-230016/`, rollback `work/ui-a2-20261203/evidence/flows-a2-pre-fix5.json`.
+  Kiểm sau promote: `/ui` 200, `/settings` 401, EMQX connected, máy online 92 %. Thử thật có người xem: thêm cữ 23:03 →
+  `mx96aeaif6iz2k` schedule completed, **đúng 1 lệnh** trong phút đó; dời thành 23:13 → `mx96n9cweh8wu1` schedule
+  completed, **người dùng thấy servo quay**; rồi trả lịch về 07:00/18:00. Lỗi Telegram "no response" chỉ 1 lần lúc
+  khởi động lại. Lưu ý demo (review P3-2): dời cữ vừa chạy sang phút sau sẽ cho ăn thêm một lần.
 - **D-35, người dùng xác nhận 03/12 tối:** chọn layout **A2 "Sân khấu máy"**; máy chỉ mô phỏng, không ghi tên linh kiện;
   bảng lịch sử rõ; biểu đồ có tooltip; thêm tính năng cho chủ; trang dev thành route riêng, chỉ hiện thông số phần cứng
   hiện có (không mua cảm biến mới). Cho phép push GitHub và treo máy làm qua đêm, để máy chạy khi xong.

@@ -77,8 +77,21 @@ export function scenario(s){
     lastTelemetry:s.tel===null?undefined:{at:now-(s.telAge??3)*1000,live:s.live!==false,data:Object.assign({state:'IDLE',levelPct:72,sensorValid:true,msgSeq:41,uptimeS:900,distanceCm:6.4,lowFood:false,timeSync:true},s.telData||{})},
     lastStatus:s.status===null?undefined:{at:now-(s.statusAge??5)*1000,state:s.status||'online',uptimeS:900,msgSeq:3},
     statusStale:!!s.statusStale,deviceOnline:s.deviceOnline!==false,pending:s.pending||{},history:s.history||[],mypetHistoryReady:s.historyReady!==false,
-    a2Activity:s.activity||[],a2Topics:s.topics,a2Sockets:s.sockets,a2Acks:s.acks,a2Cache:undefined,lastCmd:s.lastCmd});
+    a2Activity:s.activity||[],a2Sched:s.sched,a2Topics:s.topics,a2Sockets:s.sockets,a2Acks:s.acks,a2Cache:undefined,lastCmd:s.lastCmd});
   const ui=runFn(body('mp-ui-model'),{now,flow,env:{}}).result[0];
   const a2=ownerExtras({now,flow,env:s.env});
   return {flow,ui,a2};
 }
+
+// ---- FIX5 schedule helpers ----
+// in-memory file system with the three calls the schedule code uses; `log` records the order of calls, `failWrite` makes writes throw
+export function fakeFs(files={}){
+  const m=new Map(Object.entries(files)),log=[],o={files:m,log,failWrite:false,failRead:null,
+    readFileSync(p){log.push('read '+p);if(o.failRead)throw Object.assign(new Error('x'),{code:o.failRead});if(!m.has(p))throw Object.assign(new Error('no file'),{code:'ENOENT'});return m.get(p);},
+    writeFileSync(p,d){log.push('write '+p);if(o.failWrite)throw Object.assign(new Error('x'),{code:'EACCES'});m.set(p,String(d));},
+    renameSync(a,b){log.push('rename '+a+' '+b);if(!m.has(a))throw Object.assign(new Error('no tmp'),{code:'ENOENT'});m.set(b,m.get(a));m.delete(a);}};
+  return o;
+}
+export const SCHED_FILE='/data/mypet-schedule.json';
+// compact schedule as the pages receive it (flow context a2Sched / ui.sched)
+export const schedFx=(meals,{versions=[],base=null,rev=1}={})=>({rev,meals,def:!versions.length,base,versions});

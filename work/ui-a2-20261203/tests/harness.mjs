@@ -6,7 +6,7 @@ import {boot} from './page.mjs';
 const SHOTS=join(root,'evidence','shots');mkdirSync(SHOTS,{recursive:true});
 const T0=at(3,11,5);                       // Thursday 03/12/2026 11:05 VN
 const results=[];let pass=0,fail=0;
-async function test(name,fn){try{await fn();pass++;results.push('PASS '+name);console.log('PASS '+name)}catch(e){fail++;results.push('FAIL '+name+': '+(e.message||e).split('\n')[0]);console.log('FAIL '+name+'\n     '+String(e.stack||e).split('\n').slice(0,4).join('\n     '))}}
+async function test(name,fn){try{await fn();pass++;results.push('PASS '+name);console.log('PASS '+name)}catch(e){fail++;results.push('FAIL '+name+': '+(e.message||e).split('\n')[0]);console.log('FAIL '+name+'\n     '+String(e.stack||e).split('\n').slice(0,Number(process.env.STACK||4)).join('\n     '))}}
 const browser=await chromium.launch();
 
 // ---- fixtures ----
@@ -567,7 +567,7 @@ await test('flow: every base node outside the delta is deep-equal to the base; c
   }
   assert.equal(same,base.length-delta.changed.length-delta.removed.length);assert.equal(logical.length,base.length+delta.added.length-delta.removed.length);
   assert.ok(same>=60,'most nodes untouched: '+same);
-  assert.deepEqual(cur.get('s3-template').wires,[['s3-dispatch','a2-gate']],'s3-template -> a2-gate wire added (never straight to a2-cache), s3-dispatch kept');
+  assert.deepEqual(cur.get('s3-template').wires,[['s3-dispatch','a2-sched-svc','a2-gate']],'s3-template -> a2-gate wire added (never straight to a2-cache), s3-dispatch kept, FIX5 a2-sched-svc added');
   assert.ok(delta.fields['s3-template'].includes('wires'));
 });
 // P3
@@ -708,7 +708,7 @@ const lnode=id=>logical.find(n=>n.id===id);
 await test('flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code',async()=>{
   const new_=['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model'].map(id=>node(id).func).join('\n')+node('s3-template').format+node('a2-dev-template').format;
   assert.doesNotMatch(new_,/PASSWORD|MONGO_URI|TELEGRAM_BOT_TOKEN|MYPET_EMQX_USER/);
-  assert.equal(logical.length,105);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
+  assert.equal(logical.length,107);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
   for(const id of ['emqx-mongo-broker','emqx-mongo-tls','emqx-mongo-store','emqx-feed-gate','a1b2c3d4.ef567894','b10k27test.mq0'])assert.ok(node(id));
   assert.ok(!flows.some(n=>n.id==='toast-alert'||n.id==='toast-recover'));
   assert.deepEqual(lnode('mp-ui-model').wires,[['s3-template','a2-dev-template'],[],[]]);assert.ok(lnode('s3-template').wires[0].includes('a2-gate')&&!lnode('s3-template').wires[0].includes('a2-cache'));assert.deepEqual(lnode('a2-gate').wires,[['a2-cache']]);
@@ -805,6 +805,10 @@ await test('layout: build throws when a node on a laid-out tab is not assigned t
   assert.throws(()=>layoutFlow(strayMain),/not assigned to a group: zz-stray/);
   assert.throws(()=>layoutFlow(flows),/already contains/);
 });
+
+// ======== FIX5: owner-editable schedule ========
+import sched from './sched-tests.mjs';
+await sched({test,browser,owner,q,attr,noBad,noScroll,shot,T0,lvl,WIDTHS});
 
 await browser.close();
 const summary=`HARNESS: ${pass} passed, ${fail} failed`;

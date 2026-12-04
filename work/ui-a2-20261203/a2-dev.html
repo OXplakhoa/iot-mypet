@@ -26,6 +26,7 @@
     <section class="a2d-panel" id="a2d-node" aria-label="Node-RED"></section>
     <section class="a2d-panel" id="a2d-sockets" aria-label="Dashboard"></section>
     <section class="a2d-panel" id="a2d-guard" aria-label="Điều kiện cho ăn"></section>
+    <section class="a2d-panel" id="a2d-sched" aria-label="Lịch cho ăn"></section>
     <section class="a2d-panel wide" id="a2d-raw" aria-label="Gói tin gần nhất"></section>
     <section class="a2d-panel wide" id="a2d-cmdlog" aria-label="Nhật ký lệnh"></section>
     <section class="a2d-panel wide" id="a2d-resolve" aria-label="Lệnh chưa rõ kết quả">
@@ -110,7 +111,7 @@
   "raw.ack":"JSON thô của ack cuối cùng: requestId, status, reason, state, levelPct, timeSync, msgSeq.\nreason là lý do máy chấp nhận hoặc từ chối lệnh.",
   "raw.event":"JSON thô của event cuối cùng: tên sự việc, levelPct, requestId nếu có, msgSeq.",
   "log.id":"Mã định danh một lệnh cho ăn do Node-RED sinh. ack của ESP32 mang cùng mã này để ghép lệnh với phản hồi.\nBảng giữ tối đa 12 lệnh gần nhất.",
-  "log.source":"manual: bấm tay trên trang. schedule: lịch tự động lúc 07:00 và 18:00.",
+  "log.source":"manual: bấm tay trên trang hoặc /feed trên Telegram. schedule: lịch tự động theo giờ chủ nhà đã đặt (xem khung Lịch cho ăn).",
   "log.status":"Kết quả hiện tại: pending (chờ), accepted (máy đã nhận, đang chạy), completed (xong), rejected (máy từ chối), timeout (quá hạn, chưa rõ kết quả).\nHậu tố _after_timeout: ack tới trễ sau khi đã quá hạn. resolved_unknown: bạn đã xác nhận tay.",
   "log.sent":"Giờ Việt Nam lúc Node-RED gửi lệnh đi.",
   "log.accepted":"Thời gian từ lúc gửi đến lúc ESP32 báo accepted.\nThường vài giây; lệnh có hạn 30 giây, quá hạn máy sẽ từ chối với lý do expired.",
@@ -119,6 +120,12 @@
   "unknownHead":"Số lệnh cho ăn quá hạn mà chưa biết máy đã chạy hay chưa.\nChỉ xác nhận sau khi nhìn thiết bị thật; app không tự gửi lại để tránh cho ăn hai lần.",
   "resolvePick":"Chọn lệnh quá hạn cần xác nhận. Danh sách chỉ gồm các lệnh đang chưa rõ kết quả.",
   "resolveBtn":"Ghi nhận là bạn đã kiểm tra thiết bị cho lệnh đã chọn, để gỡ chặn.\nKhông gửi lại lệnh và không đổi kết quả thật của máy.",
+  "schedMeals":"Các bữa đang được lịch tự động dùng, giờ Việt Nam.\nMặc định là 07:00 và 18:00 cho tới khi chủ nhà lưu lịch mới ở trang chủ hoặc bằng /lich trên Telegram.",
+  "schedFile":"Tệp JSON trong thư mục dữ liệu của Node-RED giữ lịch, các phiên bản lịch và lần chạy gần nhất, nên không mất khi khởi động lại.\nChưa có tệp nghĩa là chưa ai lưu lịch: đang dùng lịch mặc định.",
+  "schedFired":"Lần lịch tự động đã gửi lệnh gần nhất, dạng ngày giờ phút. Khóa này được ghi vào tệp trước khi gửi lệnh, nhờ vậy khởi động lại trong cùng phút không gửi lần hai.\nLịch chỉ gửi lệnh; việc máy có cho ăn hay không vẫn do điều kiện cho ăn quyết định.",
+  "schedNext":"Giờ lịch sẽ gửi lệnh tiếp theo. Node-RED kiểm tra mỗi 15 giây nên lệnh đi trong vòng khoảng 15 giây sau giờ này.\nBữa nào lỡ lúc Node-RED đang tắt thì không bù lại.",
+  "schedChange":"Lần đổi lịch gần nhất: lúc nào, từ đâu (trang chủ hay Telegram) và đổi từ gì sang gì.\nCác lần đổi cũ hơn nằm trong tệp; trang chủ dùng chúng để chấm các ngày đã qua theo đúng lịch của ngày đó.",
+  "schedErr":"Lỗi đọc hoặc ghi tệp lịch (mã lỗi hệ điều hành), nếu có.\nLỗi ghi không chặn việc đổi lịch trong bộ nhớ nhưng lịch có thể mất khi khởi động lại; lỗi đọc nghĩa là đang dùng lịch mặc định.",
   "testFeed":"Gửi một lệnh cho ăn thật theo kiểu theo lịch, để thử cả đường lệnh. Bấm hai lần để xác nhận.\nNút sáng chỉ khi điều kiện cho ăn đều đạt; máy sẽ mở cửa thật khoảng 0,8 giây."
   };
   scope.a2dHelp=DEV_HELP;
@@ -203,6 +210,22 @@
   function guard(){
     var u=S.ui,h='<h2>Điều kiện cho ăn</h2>';if(!u)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
     return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không'),'canFeed'],['Lý do (guard)',esc(u.gateText),'gateReason'],['Lệnh bị chặn gần nhất',esc(u.blocked),'blocked'],['Đang bận',esc(u.busy),'busy'],['Chưa rõ kết quả',esc(u.unknown),'unknown'],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình','telegram']]);
+  }
+  function vnStamp(ms){var v=new Date(ms+7*3600000);return p2(v.getUTCDate())+'/'+p2(v.getUTCMonth()+1)+' '+p2(v.getUTCHours())+':'+p2(v.getUTCMinutes());}
+  function schedP(d){
+    var h='<h2>Lịch cho ăn</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var x=d.sched;
+    if(!x)return h+'<p class="a2d-note">Chưa nạp lịch (Node-RED vừa khởi động). Bộ kiểm tra lịch chạy mỗi 15 giây.</p>';
+    var left=Math.max(0,Math.round((x.next.at-now())/1000)),err=[];
+    if(x.loadError)err.push('đọc: '+x.loadError);if(x.writeError)err.push('ghi: '+x.writeError);
+    var ch=x.changes&&x.changes[0];
+    return h+kv([
+      ['Lịch đang dùng',esc(x.meals.join(', '))+' '+(x.def?chip('amb','mặc định'):chip('ok','đã lưu')),'schedMeals'],
+      ['Tệp lưu',esc(x.path)+' · '+(x.fileFound?'đã có tệp':'chưa có tệp'),'schedFile'],
+      ['Lần chạy gần nhất',x.lastFired?esc(x.lastFired)+(x.lastFiredAt?' · '+esc(age(x.lastFiredAt)):''):no('chưa có lần nào từ khi có tệp'),'schedFired'],
+      ['Lần chạy tiếp theo',esc(x.next.t)+(x.next.tomorrow?' (ngày mai)':' (hôm nay)')+' · còn '+esc(dur(left)),'schedNext'],
+      ['Lần đổi gần nhất',ch?esc(vnStamp(ch.from))+' · '+esc(ch.source||'?')+' · '+esc(ch.old?ch.old.join(', '):'mặc định')+' → '+esc(ch.meals.join(', ')):no('chưa ai đổi lịch'),'schedChange'],
+      ['Lỗi tệp',err.length?chip('bad',err.join(' · ')):'không có','schedErr']
+    ]);
   }
   function raw(d){
     var h='<h2>Gói tin gần nhất</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
@@ -299,7 +322,7 @@
   function render(){
     if(!root)return;
     var d=S.dev;
-    put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));
+    put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-sched',schedP(d));put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));
     head();renderResolve();
   }
   // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.

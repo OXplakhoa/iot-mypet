@@ -1,7 +1,7 @@
 {
-  "pre": "3ef455ebebcc7a252cd9c281255c7aaad0c7574f669f9d3936c9d5a172c3b72d",
-  "nodesBefore": 105,
-  "nodesAfter": 149,
+  "pre": "92541b3c4dcccda6679ecec5055e16292e7bc863f36f0263064056152c568651",
+  "nodesBefore": 107,
+  "nodesAfter": 156,
   "addedGroups": [
     "grp-7f3a1b-1",
     "grp-7f3a1b-2",
@@ -26,13 +26,16 @@
     "lo-fn-hist-query-0",
     "lo-fn-hist-range-query-0",
     "lo-tg-dispatch-0",
+    "lo-tg-dispatch-2",
     "lo-s3-template-0",
     "lo-s3-correlate-0",
     "lo-emqx-feed-gate-0",
     "lo-emqx-feed-gate-2",
     "lo-emqx-level-input-0",
     "lo-emqx-level-query-0",
-    "lo-a2-dev-template-0"
+    "lo-a2-dev-template-0",
+    "lo-a2-sched-svc-0",
+    "lo-a2-sched-svc-1"
   ],
   "addedLinkIn": [
     "li-a2-tap",
@@ -47,18 +50,20 @@
     "li-a2-db-tap",
     "li-hist-writer",
     "li-fn-build-cmd",
+    "li-a2-sched-svc",
     "li-s3-dispatch",
     "li-s3-template",
     "li-tg-feed-reply",
-    "li-emqx-feed-gate"
+    "li-emqx-feed-gate",
+    "li-tg-sched-reply"
   ],
   "changedFields": {
-    "x": 79,
-    "y": 78,
-    "wires": 20,
-    "g": 79
+    "x": 81,
+    "y": 80,
+    "wires": 21,
+    "g": 81
   },
-  "changedNodes": 79,
-  "linkPairs": 22,
-  "crossGroupEdgesReplaced": 25
+  "changedNodes": 81,
+  "linkPairs": 25,
+  "crossGroupEdgesReplaced": 29
 }
