@@ -15,6 +15,11 @@ const KNOWN=['state','msgSeq','uptimeS','distanceCm','levelPct','lowFood','senso
 const d=(last&&last.data&&typeof last.data==='object')?last.data:{};
 const fields={};KNOWN.forEach(k=>{fields[k]=Object.prototype.hasOwnProperty.call(d,k)?d[k]:null;});
 const extraKeys=Object.keys(d).filter(k=>!KNOWN.includes(k)).slice(0,12);
+// timeSync is not a telemetry field in firmware r3 (it is sent in ack payloads). Take the newest boolean seen on any topic.
+let timeSync=null;
+function seenTs(value,source,at){if(typeof value==='boolean'&&typeof at==='number'&&(!timeSync||at>=timeSync.at))timeSync={value,source,at};}
+seenTs(d.timeSync,'telemetry',last?last.at:null);
+['status','ack','event'].forEach(n=>{const e=topics[n];if(!e||typeof e.raw!=='string')return;try{const p=JSON.parse(e.raw);if(p&&typeof p==='object')seenTs(p.timeSync,n,e.lastAt);}catch(x){}});
 const st=global.get('a2St')||{};
 function stat(id){const s=st[id];if(!s)return null;const t=String(s.text);
   const conn=/disconnected/i.test(t)?'disconnected':/connecting/i.test(t)?'connecting':/connected/i.test(t)?'connected':t;
@@ -37,7 +42,7 @@ let host=String(env.get('MYPET_EMQX_HOST')||'');host=host?'…'+host.split('.').
 return {a2dev:{
   serverNow:now,
   mode:env.get('MYPET_DEVICE_MODE')||null,
-  device:{fields,extraKeys,telAt:last?last.at:null,telLive:last?last.live===true:null,statusAt:lst?lst.at:null,statusState:lst?lst.state:null},
+  device:{fields,extraKeys,timeSync,telAt:last?last.at:null,telLive:last?last.live===true:null,statusAt:lst?lst.at:null,statusState:lst?lst.state:null},
   raw:{telemetry:topics.telemetry?topics.telemetry.raw:null,status:topics.status?topics.status.raw:null,ack:topics.ack?topics.ack.raw:null,event:topics.event?topics.event.raw:null},
   mqtt:{broker:mqtt,host,clientId:(function(){const c=String(env.get('MYPET_EMQX_CLIENT_ID')||'');if(!c)return null;const i=c.lastIndexOf('-');return '…'+(i>0&&i<c.length-1?c.slice(i):c.slice(-6));})(),topics:topicRows},
   node:{red:proc.env.NODE_RED_VERSION||null,node:proc.version,uptimeS:Math.round(proc.uptime()),rss:mem.rss,heapUsed:mem.heapUsed,heapTotal:mem.heapTotal,load:os.loadavg()[0]},

@@ -400,14 +400,15 @@
         "rap": true,
         "rh": "0",
         "inputs": 0,
-        "x": 120,
-        "y": 100,
+        "x": 170,
+        "y": 120,
         "wires": [
             [
                 "fn-telemetry",
-                "a2-tap"
+                "lo-in-telemetry-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-telemetry",
@@ -418,11 +419,11 @@
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 100,
+        "x": 470,
+        "y": 120,
         "wires": [
             [
-                "mp-ui-model"
+                "lo-fn-telemetry-0"
             ],
             [
                 "mp-chart-value",
@@ -431,7 +432,8 @@
             [
                 "dbg-telemetry"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "dbg-telemetry",
@@ -446,9 +448,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 360,
-        "wires": []
+        "x": 770,
+        "y": 120,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "in-event",
@@ -463,14 +466,15 @@
         "rap": true,
         "rh": "0",
         "inputs": 0,
-        "x": 120,
-        "y": 230,
+        "x": 170,
+        "y": 240,
         "wires": [
             [
                 "fn-event",
-                "a2-tap"
+                "lo-in-event-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-event",
@@ -481,21 +485,21 @@
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 230,
+        "x": 470,
+        "y": 300,
         "wires": [
             [
                 "dbg-event"
             ],
             [
-                "a2-toast",
-                "fn-telegram"
+                "lo-fn-event-1"
             ],
             [
-                "a2-toast"
+                "lo-fn-event-2"
             ],
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "dbg-event",
@@ -510,9 +514,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 620,
-        "wires": []
+        "x": 770,
+        "y": 300,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "in-ack",
@@ -527,14 +532,15 @@
         "rap": true,
         "rh": "0",
         "inputs": 0,
-        "x": 120,
-        "y": 360,
+        "x": 170,
+        "y": 300,
         "wires": [
             [
                 "fn-ack",
-                "a2-tap"
+                "lo-in-ack-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-ack",
@@ -545,11 +551,11 @@
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
+        "x": 470,
         "y": 360,
         "wires": [
             [
-                "fn-telegram"
+                "lo-fn-ack-0"
             ],
             [],
             [
@@ -558,7 +564,8 @@
             [
                 "link-ack"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "dbg-ack",
@@ -573,9 +580,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 1140,
-        "wires": []
+        "x": 770,
+        "y": 360,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "in-status",
@@ -590,14 +598,15 @@
         "rap": true,
         "rh": "0",
         "inputs": 0,
-        "x": 120,
-        "y": 490,
+        "x": 170,
+        "y": 360,
         "wires": [
             [
                 "fn-status",
-                "a2-tap"
+                "lo-in-status-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "dbg-status",
@@ -612,9 +621,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 1400,
-        "wires": []
+        "x": 770,
+        "y": 480,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "sched-morning",
@@ -640,13 +650,14 @@
         "topic": "source",
         "payload": "schedule",
         "payloadType": "str",
-        "x": 120,
-        "y": 620,
+        "x": 170,
+        "y": 1120,
         "wires": [
             [
                 "fn-build-cmd"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "sched-evening",
@@ -672,13 +683,14 @@
         "topic": "source",
         "payload": "schedule",
         "payloadType": "str",
-        "x": 120,
-        "y": 750,
+        "x": 170,
+        "y": 1060,
         "wires": [
             [
                 "fn-build-cmd"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fn-build-cmd",
@@ -689,8 +701,8 @@
         "outputs": 5,
         "timeout": 0,
         "noerr": 0,
-        "x": 1160,
-        "y": 100,
+        "x": 770,
+        "y": 940,
         "wires": [
             [
                 "emqx-feed-gate"
@@ -701,10 +713,11 @@
                 "emqx-base-blocked"
             ],
             [
-                "tg-blocked-reply"
+                "lo-fn-build-cmd-3"
             ],
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "dbg-cmd",
@@ -719,9 +732,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1420,
-        "y": 230,
-        "wires": []
+        "x": 1070,
+        "y": 940,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "sweep-tick",
@@ -740,13 +754,14 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 120,
-        "y": 880,
+        "x": 170,
+        "y": 760,
         "wires": [
             [
                 "fn-sweep"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fn-sweep",
@@ -757,15 +772,16 @@
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 490,
+        "x": 470,
+        "y": 760,
         "wires": [
             [],
             [],
             [
                 "link-timeout"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fresh-tick",
@@ -784,14 +800,15 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 120,
-        "y": 1010,
+        "x": 170,
+        "y": 180,
         "wires": [
             [
                 "fn-freshness",
                 "fn-status-age"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-freshness",
@@ -802,12 +819,13 @@
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 620,
+        "x": 470,
+        "y": 180,
         "wires": [
             [],
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-status",
@@ -821,13 +839,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 750,
+        "x": 470,
+        "y": 420,
         "wires": [
             [
                 "dbg-status"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "fn-status-age",
@@ -841,11 +860,12 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 880,
+        "x": 470,
+        "y": 240,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "inject-resolve-refresh",
@@ -864,13 +884,14 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 120,
-        "y": 1140,
+        "x": 170,
+        "y": 820,
         "wires": [
             [
                 "fn-resolve-options"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fn-resolve-options",
@@ -881,13 +902,14 @@
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 1010,
+        "x": 470,
+        "y": 820,
         "wires": [
             [
-                "a2-dev-template"
+                "lo-fn-resolve-options-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fn-resolve",
@@ -898,8 +920,8 @@
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
-        "x": 1160,
-        "y": 230,
+        "x": 770,
+        "y": 820,
         "wires": [
             [],
             [],
@@ -909,7 +931,8 @@
             [
                 "link-resolve"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "dbg-resolve",
@@ -924,9 +947,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1420,
-        "y": 620,
-        "wires": []
+        "x": 1070,
+        "y": 760,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "fn-telegram",
@@ -935,13 +959,14 @@
         "name": "format Telegram msg",
         "func": "const FINAL_KEY = 'telegramFinalAcks';\nconst EVENT_KEY = 'telegramEventSeqs';\nconst FINAL_RETENTION_MS = 86400000;\nconst EVENT_RETENTION_MS = 300000;\nconst payload = msg && msg.payload;\nconst now = Date.now();\n\nfunction prune(store, retentionMs) {\n  for (const key of Object.keys(store)) {\n    if (typeof store[key].at !== 'number' || now - store[key].at > retentionMs) delete store[key];\n  }\n  return store;\n}\n\nif (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;\n\nlet text = '';\nlet finalKey = '';\nlet eventKey = '';\n\nif (payload.event === 'low_food_enter' || payload.event === 'low_food') {\n  const level = (typeof payload.levelPct === 'number' && isFinite(payload.levelPct))\n    ? payload.levelPct : '?';\n  const seq = (typeof payload.msgSeq === 'number' && isFinite(payload.msgSeq)) ? payload.msgSeq : null;\n  const events = prune(flow.get(EVENT_KEY) || {}, EVENT_RETENTION_MS);\n  if (seq !== null) {\n    eventKey = 'seq:' + payload.event + ':' + seq;\n    if (Object.prototype.hasOwnProperty.call(events, eventKey)) return null;\n  }\n  text = '⚠️ [IoT MyPet CẢNH BÁO] Thức ăn thú cưng sắp hết (dưới 20%)! Mức hiện tại: ' + level + '%. Vui lòng châm thêm hạt.';\n} else if (payload.status === 'completed' || payload.status === 'rejected') {\n  if (typeof payload.requestId !== 'string' || !payload.requestId) return null;\n  const finals = prune(flow.get(FINAL_KEY) || {}, FINAL_RETENTION_MS);\n  finalKey = 'rid:' + payload.requestId;\n  if (Object.prototype.hasOwnProperty.call(finals, finalKey)) return null;\n  if (payload.status === 'completed') {\n    text = '🐾 [IoT MyPet] Firmware đã báo hoàn tất một chu kỳ cấp hạt. Chưa có bằng chứng về khối lượng hạt thực tế đã rơi.';\n  } else {\n    const reason = (typeof payload.reason === 'string' && payload.reason.trim())\n      ? payload.reason.trim().slice(0, 200) : 'không có lý do';\n    text = '⛔ [IoT MyPet TỪ CHỐI] Lệnh cho ăn bị từ chối. Lý do: ' + reason;\n  }\n}\n\nif (!text) return null;\nconst tokenValue = (typeof env !== 'undefined' && env && typeof env.get === 'function')\n  ? env.get('MYPET_TELEGRAM_BOT_TOKEN') : '';\nconst chatValue = (typeof env !== 'undefined' && env && typeof env.get === 'function')\n  ? env.get('MYPET_TELEGRAM_CHAT_ID') : '';\nconst token = (typeof tokenValue === 'string') ? tokenValue.trim() : '';\nconst chatId = (typeof chatValue === 'string') ? chatValue.trim() : '';\nif (!token || !chatId) {\n  if (typeof node !== 'undefined' && node && typeof node.status === 'function') {\n    node.status({ fill: 'grey', shape: 'ring', text: 'Telegram env missing; notification suppressed' });\n  }\n  return null;\n}\n\n// Record only immediately before handing off to the HTTP node. A failed send is\n// deliberately not retried; retrying could duplicate a real notification.\nif (eventKey) {\n  const events = prune(flow.get(EVENT_KEY) || {}, EVENT_RETENTION_MS);\n  events[eventKey] = { at: now };\n  flow.set(EVENT_KEY, events);\n}\nif (finalKey) {\n  const finals = prune(flow.get(FINAL_KEY) || {}, FINAL_RETENTION_MS);\n  finals[finalKey] = { status: payload.status, at: now };\n  flow.set(FINAL_KEY, finals);\n}\n\nmsg.url = 'https://api.telegram.org/bot' + token + '/sendMessage';\nmsg.method = 'POST';\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = { chat_id: chatId, text: text };\nreturn msg;",
         "outputs": 1,
-        "x": 640,
-        "y": 2050,
+        "x": 470,
+        "y": 2100,
         "wires": [
             [
                 "http-telegram"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "http-telegram",
@@ -958,11 +983,12 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 900,
-        "y": 750,
+        "x": 1370,
+        "y": 2100,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "mp-chart-value",
@@ -971,11 +997,12 @@
         "name": "Valid telemetry to numeric chart",
         "func": "const p=msg.payload;\nif(!p||p.sensorValid!==true||typeof p.levelPct!=='number'||!Number.isFinite(p.levelPct)||p.levelPct<0||p.levelPct>100)return null;\nreturn {...msg,topic:'Mức hạt (%)',payload:p.levelPct,timestamp:Date.now()};\n",
         "outputs": 1,
-        "x": 640,
-        "y": 2180,
+        "x": 770,
+        "y": 240,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "mp-ui-tick",
@@ -993,15 +1020,16 @@
         "onceDelay": 0.5,
         "payload": "",
         "payloadType": "date",
-        "x": 120,
-        "y": 1530,
+        "x": 170,
+        "y": 1640,
         "wires": [
             [
                 "mp-ui-model",
-                "emqx-refresh-gate",
+                "lo-mp-ui-tick-0",
                 "a2-owner-feed"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "mp-ui-model",
@@ -1010,8 +1038,8 @@
         "name": "Read-only dashboard presentation state",
         "func": "const now=Date.now(), last=flow.get('lastTelemetry'), st=flow.get('lastStatus');\nconst d=last&&last.data||{}, age=last?Math.max(0,Math.floor((now-last.at)/1000)):null;\nconst online=flow.get('statusStale')!==true&&flow.get('deviceOnline')!==false&&!!st&&st.state==='online'&&now-st.at>=0&&now-st.at<=45000;\nconst fresh=!!last&&last.live===true&&now-last.at>=0&&now-last.at<=15000;\nconst valid=d.sensorValid===true&&typeof d.levelPct==='number'&&Number.isFinite(d.levelPct)&&d.levelPct>=0&&d.levelPct<=100;\nconst pending=flow.get('pending')||{};\nconst prs=Object.values(pending).filter(Boolean), unknown=prs.filter(p=>p.status==='timeout').length;\nconst busy=prs.some(p=>p.status==='pending'||p.status==='accepted')||d.state==='FEEDING';\nlet gateText='Sẵn sàng cho ăn', canFeed=true;\nif(!online){gateText='Thiết bị chưa trực tuyến. Kiểm tra nguồn và mạng.';canFeed=false;}\nelse if(unknown){gateText='Chưa rõ kết quả lệnh trước. Kiểm tra thực tế trước khi tiếp tục.';canFeed=false;}\nelse if(busy){gateText='Đang xử lý một lệnh. Vui lòng chờ phản hồi.';canFeed=false;}\nelse if(!fresh){gateText='Dữ liệu mức hạt chưa cập nhật. Chờ thiết bị gửi lại.';canFeed=false;}\nelse if(!valid||d.state==='FAULT'){gateText='Cảm biến báo lỗi. Kiểm tra thiết bị trước khi cho ăn.';canFeed=false;}\nelse if(d.levelPct<=5){gateText='Mức hạt quá thấp. Châm thêm hạt để tiếp tục.';canFeed=false;}\nconst ui={online,fresh,hasTelemetry:!!last,canFeed,gateText,unknown,busy,\n ageText:age===null?'Chưa nhận dữ liệu':(!last.live?'Bản lưu từ broker, chưa rõ thời điểm đo':(age===0?'Vừa cập nhật':'Cập nhật '+age+' giây trước')),\n clock:new Date(now).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit'}),\n telegramConfigured:!!(env.get('MYPET_TELEGRAM_BOT_TOKEN')&&env.get('MYPET_TELEGRAM_CHAT_ID'))};\nconst vn=new Date(now+7*3600000), mins=vn.getUTCHours()*60+vn.getUTCMinutes();\nui.nextMeal=mins<420?'Bữa tiếp theo lúc 07:00.':mins<1080?'Bữa tiếp theo lúc 18:00.':'Bữa tiếp theo lúc 07:00 ngày mai.';\nui.state=d.state||'—'; ui.seq=d.msgSeq===undefined?'—':d.msgSeq; ui.uptime=d.uptimeS===undefined?'—':d.uptimeS;\nui.pending=pending; const h=flow.get('history')||[];const blocked=h.slice().reverse().find(x=>x.kind==='blocked');ui.blocked=blocked?blocked.summary:'—';\nif (ui.canFeed && flow.get('mypetHistoryReady') !== true) {\n  ui.canFeed=false;\n  ui.gateText='Lịch sử cho ăn hoặc kết nối chưa sẵn sàng.';\n}\nreturn [{ui,levelValid:valid,level:valid?d.levelPct:undefined},{enabled:canFeed},{enabled:prs.some(p=>p.status==='timeout')}];\n",
         "outputs": 3,
-        "x": 640,
-        "y": 2310,
+        "x": 470,
+        "y": 1460,
         "wires": [
             [
                 "s3-template",
@@ -1019,7 +1047,8 @@
             ],
             [],
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a1b2c3d4.ef567894",
@@ -1061,19 +1090,18 @@
         "type": "mypet-history-writer-mongo",
         "z": "hist-tab",
         "name": "Mongo history writer",
-        "x": 180,
-        "y": 100,
+        "x": 470,
+        "y": 120,
         "outputs": 2,
         "wires": [
             [],
             [
                 "hist-debug",
-                "fn-hist-ui-result",
-                "emqx-level-result",
-                "a2-db-tap"
+                "lo-hist-writer-1"
             ]
         ],
-        "store": "emqx-mongo-store"
+        "store": "emqx-mongo-store",
+        "g": "grp-hist-t-1"
     },
     {
         "id": "hist-debug",
@@ -1088,9 +1116,10 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 420,
-        "y": 100,
-        "wires": []
+        "x": 770,
+        "y": 120,
+        "wires": [],
+        "g": "grp-hist-t-1"
     },
     {
         "id": "link-ack",
@@ -1100,9 +1129,10 @@
         "links": [
             "hist-link-in"
         ],
-        "x": 200,
-        "y": 500,
-        "wires": []
+        "x": 770,
+        "y": 420,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "link-timeout",
@@ -1112,9 +1142,10 @@
         "links": [
             "hist-link-in"
         ],
-        "x": 200,
-        "y": 500,
-        "wires": []
+        "x": 770,
+        "y": 760,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "link-resolve",
@@ -1124,9 +1155,10 @@
         "links": [
             "hist-link-in"
         ],
-        "x": 200,
-        "y": 500,
-        "wires": []
+        "x": 1070,
+        "y": 880,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "hist-link-in",
@@ -1138,13 +1170,14 @@
             "link-timeout",
             "link-resolve"
         ],
-        "x": 80,
-        "y": 100,
+        "x": 170,
+        "y": 120,
         "wires": [
             [
                 "hist-writer"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-1"
     },
     {
         "id": "fn-hist-query",
@@ -1158,16 +1191,17 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 200,
-        "y": 600,
+        "x": 470,
+        "y": 460,
         "wires": [
             [
-                "hist-writer"
+                "lo-fn-hist-query-0"
             ],
             [
                 "fn-hist-ui-result"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "fn-hist-ui-result",
@@ -1181,8 +1215,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 600,
-        "y": 600,
+        "x": 770,
+        "y": 340,
         "wires": [
             [],
             [],
@@ -1193,7 +1227,8 @@
             [
                 "s3-history"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "hist-ui-tick",
@@ -1212,14 +1247,15 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 80,
-        "y": 600,
+        "x": 170,
+        "y": 460,
         "wires": [
             [
                 "fn-hist-query",
                 "emqx-level-query"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "fn-hist-setrange",
@@ -1233,9 +1269,10 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 600,
-        "y": 800,
-        "wires": []
+        "x": 170,
+        "y": 760,
+        "wires": [],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "fn-hist-range-query",
@@ -1249,16 +1286,17 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 600,
-        "y": 900,
+        "x": 170,
+        "y": 400,
         "wires": [
             [
-                "hist-writer"
+                "lo-fn-hist-range-query-0"
             ],
             [
                 "fn-hist-ui-result"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "tg-poll-tick",
@@ -1277,13 +1315,14 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 80,
-        "y": 2700,
+        "x": 170,
+        "y": 2340,
         "wires": [
             [
                 "tg-poll"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-poll",
@@ -1297,13 +1336,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 280,
-        "y": 2700,
+        "x": 470,
+        "y": 2340,
         "wires": [
             [
                 "tg-getupdates"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-getupdates",
@@ -1321,13 +1361,14 @@
         "senderr": true,
         "reqTimeout": 5000,
         "headers": [],
-        "x": 480,
-        "y": 2700,
+        "x": 770,
+        "y": 2100,
         "wires": [
             [
                 "tg-dispatch"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-dispatch",
@@ -1341,16 +1382,17 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 700,
-        "y": 2700,
+        "x": 1070,
+        "y": 2100,
         "wires": [
             [
-                "fn-build-cmd"
+                "lo-tg-dispatch-0"
             ],
             [
                 "http-telegram"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-menu-tick",
@@ -1369,13 +1411,14 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 80,
-        "y": 2780,
+        "x": 170,
+        "y": 2280,
         "wires": [
             [
                 "tg-menu"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-menu",
@@ -1389,13 +1432,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 280,
-        "y": 2780,
+        "x": 470,
+        "y": 2280,
         "wires": [
             [
                 "http-telegram"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-feed-reply",
@@ -1409,13 +1453,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1160,
-        "y": 100,
+        "x": 470,
+        "y": 2220,
         "wires": [
             [
                 "http-telegram"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "tg-blocked-reply",
@@ -1429,13 +1474,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1160,
-        "y": 180,
+        "x": 470,
+        "y": 2160,
         "wires": [
             [
                 "http-telegram"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-4"
     },
     {
         "id": "inject-hist-vn-today",
@@ -1454,13 +1500,14 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 190,
-        "y": 1020,
+        "x": 170,
+        "y": 700,
         "wires": [
             [
                 "fn-hist-vn-today"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "fn-hist-vn-today",
@@ -1474,12 +1521,13 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 440,
-        "y": 1020,
+        "x": 470,
+        "y": 580,
         "wires": [
             [],
             []
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "s3-group",
@@ -1505,11 +1553,12 @@
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "global",
-        "x": 130,
-        "y": 1250,
+        "x": 170,
+        "y": 1940,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "s3-template",
@@ -1525,14 +1574,15 @@
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "local",
-        "x": 900,
-        "y": 1300,
+        "x": 770,
+        "y": 1340,
         "wires": [
             [
-                "s3-dispatch",
+                "lo-s3-template-0",
                 "a2-gate"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "s3-dispatch",
@@ -1543,8 +1593,8 @@
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
-        "x": 1110,
-        "y": 1300,
+        "x": 470,
+        "y": 880,
         "wires": [
             [
                 "fn-build-cmd"
@@ -1556,7 +1606,8 @@
                 "s3-range-out"
             ],
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "s3-correlate",
@@ -1567,13 +1618,14 @@
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
-        "x": 1110,
-        "y": 1360,
+        "x": 1370,
+        "y": 760,
         "wires": [
             [
-                "s3-template"
+                "lo-s3-correlate-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "s3-range-out",
@@ -1584,9 +1636,10 @@
         "links": [
             "s3-range-in"
         ],
-        "x": 1280,
-        "y": 1380,
-        "wires": []
+        "x": 770,
+        "y": 880,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "s3-range-in",
@@ -1596,13 +1649,14 @@
         "links": [
             "s3-range-out"
         ],
-        "x": 90,
-        "y": 640,
+        "x": 170,
+        "y": 580,
         "wires": [
             [
                 "fn-hist-query"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "s3-history",
@@ -1613,13 +1667,14 @@
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
-        "x": 860,
-        "y": 650,
+        "x": 1070,
+        "y": 340,
         "wires": [
             [
                 "s3-history-out"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "s3-history-out",
@@ -1630,9 +1685,10 @@
         "links": [
             "s3-history-in"
         ],
-        "x": 1030,
-        "y": 650,
-        "wires": []
+        "x": 1370,
+        "y": 340,
+        "wires": [],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "s3-history-in",
@@ -1642,14 +1698,15 @@
         "links": [
             "s3-history-out"
         ],
-        "x": 720,
-        "y": 1320,
+        "x": 170,
+        "y": 1460,
         "wires": [
             [
                 "s3-template",
                 "a2-cache"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "emqx-mongo-broker",
@@ -1705,23 +1762,24 @@
         "store": "emqx-mongo-store",
         "broker": "emqx-mongo-broker",
         "cloud": true,
-        "x": 1370,
-        "y": 100,
+        "x": 1070,
+        "y": 1000,
         "outputs": 4,
         "wires": [
             [
-                "tg-feed-reply"
+                "lo-emqx-feed-gate-0"
             ],
             [
                 "s3-correlate"
             ],
             [
-                "tg-blocked-reply"
+                "lo-emqx-feed-gate-2"
             ],
             [
                 "emqx-gate-state"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "emqx-base-blocked",
@@ -1735,13 +1793,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1370,
-        "y": 160,
+        "x": 1070,
+        "y": 820,
         "wires": [
             [
                 "s3-correlate"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "emqx-refresh-gate",
@@ -1755,13 +1814,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 340,
-        "y": 1580,
+        "x": 470,
+        "y": 940,
         "wires": [
             [
                 "emqx-feed-gate"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "emqx-gate-state",
@@ -1775,9 +1835,10 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1610,
-        "y": 160,
-        "wires": []
+        "x": 1370,
+        "y": 820,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
     },
     {
         "id": "emqx-level-input",
@@ -1791,13 +1852,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 620,
-        "y": 120,
+        "x": 770,
+        "y": 180,
         "wires": [
             [
-                "emqx-feed-gate"
+                "lo-emqx-level-input-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-1"
     },
     {
         "id": "emqx-level-query",
@@ -1811,13 +1873,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 360,
-        "y": 680,
+        "x": 470,
+        "y": 340,
         "wires": [
             [
-                "hist-writer"
+                "lo-emqx-level-query-0"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "emqx-level-result",
@@ -1831,13 +1894,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 680,
+        "x": 470,
+        "y": 400,
         "wires": [
             [
                 "s3-history-out"
             ]
-        ]
+        ],
+        "g": "grp-hist-t-2"
     },
     {
         "id": "a2-tab-dev",
@@ -1867,18 +1931,19 @@
         "order": 1,
         "width": 24,
         "height": 12,
-        "format": "<div class=\"a2d\" id=\"a2d-root\">\n<header class=\"a2-head\"><div class=\"a2-wrap\">\n  <span class=\"a2-wordmark\">MyPet</span>\n  <span class=\"a2d-title\">Kỹ thuật</span>\n  <span class=\"a2-hstatus\" id=\"a2d-hstatus\" role=\"status\">Đang chờ dữ liệu…</span>\n  <a class=\"a2d-hlink\" id=\"a2d-back\" href=\"#!/1\">← Trang chủ</a>\n</div></header>\n<main class=\"a2-wrap a2d-main\">\n  <p class=\"a2d-lead\">Mọi giá trị ở đây đọc từ máy chủ Node-RED. Giá trị hệ thống chưa báo cáo hiện là \"Chưa có dữ liệu\" kèm lý do, không có số giả.</p>\n  <div class=\"a2d-grid\">\n    <section class=\"a2d-panel\" id=\"a2d-device\" aria-label=\"Thiết bị\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-mqtt\" aria-label=\"MQTT\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-db\" aria-label=\"Cơ sở dữ liệu\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-node\" aria-label=\"Node-RED\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-sockets\" aria-label=\"Dashboard\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-guard\" aria-label=\"Điều kiện cho ăn\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-raw\" aria-label=\"Gói tin gần nhất\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-cmdlog\" aria-label=\"Nhật ký lệnh\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-resolve\" aria-label=\"Lệnh chưa rõ kết quả\">\n      <h2>Lệnh chưa rõ kết quả: <span id=\"a2d-unkn\">0</span></h2>\n      <p class=\"a2d-note\">Chỉ xác nhận sau khi kiểm tra thiết bị. Không gửi lại lệnh.</p>\n      <div class=\"a2d-row\">\n        <label for=\"a2d-select\">Chọn requestId</label>\n        <select id=\"a2d-select\"><option value=\"\">Chọn lệnh</option></select>\n        <button type=\"button\" id=\"a2d-resolvebtn\" disabled>Tôi đã kiểm tra thiết bị</button>\n      </div>\n      <p class=\"a2d-note\" id=\"a2d-resolvetext\"></p>\n      <div class=\"a2d-row\">\n        <button type=\"button\" id=\"a2d-testbtn\" disabled>Thử một cữ theo lịch</button>\n        <span class=\"a2d-note\" id=\"a2d-testnote\">Gửi một lệnh cho ăn thật theo kiểu \"theo lịch\". Bấm hai lần để xác nhận.</span>\n      </div>\n    </section>\n  </div>\n</main>\n</div>\n<script>\n(function(scope){\n  var OWNER_TAB='1';\n  var root=null;\n  function $(id){return root&&root.querySelector('#'+id);}\n  var S={ui:null,dev:null,options:[],selected:'',resolveText:'',offset:0,testArm:0,sig:{}};\n  var NODATA_FW='Chưa có dữ liệu (firmware chưa gửi)';\n  function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function now(){return Date.now()+S.offset;}\n  function p2(n){return (n<10?'0':'')+n;}\n  function clock(ms){var d=new Date(ms+7*3600000);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds());}\n  function age(ms){if(ms===null||ms===undefined)return null;var s=Math.max(0,Math.round((now()-ms)/1000));if(s<60)return s+' giây trước';if(s<3600)return Math.floor(s/60)+' phút '+(s%60)+' giây trước';return Math.floor(s/3600)+' giờ '+Math.floor(s%3600/60)+' phút trước';}\n  function dur(s){s=Math.round(s);var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' ngày ':'')+(h?h+' giờ ':'')+m+' phút '+(s%60)+' giây';}\n  function mb(b){return (b/1048576).toFixed(1)+' MB';}\n  function no(reason){return '<span class=\"nd\">Chưa có dữ liệu ('+esc(reason)+')</span>';}\n  function chip(c,t){return '<span class=\"a2d-chip '+c+'\">'+esc(t)+'</span>';}\n  function kv(rows){return '<dl class=\"a2d-kv\">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';}\n  function selecting(el){var q=window.getSelection&&window.getSelection();return !!(q&&!q.isCollapsed&&q.anchorNode&&el.contains(q.anchorNode));}\n  // a panel is rewritten only when its text changed, and never while the developer has text selected inside it (copying raw JSON)\n  function put(id,html){var el=$(id);if(!el)return;if(S.sig[id]!==html&&!selecting(el)){S.sig[id]=html;el.innerHTML=html;}}\n  function fwWhy(){return S.dev&&String(S.dev.mode||'').toLowerCase()==='mock'?'thiết bị giả lập chưa gửi':'firmware chưa gửi';}\n\n  function device(d){\n    var h='<h2>Thiết bị</h2>';\n    if(!d){return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';}\n    var f=d.device.fields,have=d.device.telAt!==null;\n    function val(k,fmt,reason){var v=f[k];if(v===null||v===undefined)return have?no(reason||fwWhy()):no('chưa nhận telemetry');return fmt?fmt(v):esc(v);}\n    var rows=[\n      ['Chế độ máy',d.mode?(String(d.mode).toLowerCase()==='mock'?chip('amb','MOCK')+' máy giả lập, không phải ESP32 thật':chip('ok',String(d.mode))):no('chưa đặt MYPET_DEVICE_MODE')],\n      ['Trạng thái (state)',val('state')],\n      ['Telemetry gần nhất',have?esc(age(d.device.telAt))+' · '+clock(d.device.telAt)+' · '+(d.device.telLive?'trực tiếp':'bản lưu (retained)'):no('chưa nhận telemetry')],\n      ['Status gần nhất',d.device.statusAt?esc(d.device.statusState)+' · '+esc(age(d.device.statusAt)):no('chưa nhận status')],\n      ['msgSeq',val('msgSeq')],\n      ['Uptime',val('uptimeS',function(v){return esc(dur(v))+' ('+esc(v)+' s)';})],\n      ['Mức hạt (levelPct)',val('levelPct',function(v){return esc(v)+' %';})],\n      ['Khoảng cách (distanceCm)',val('distanceCm',function(v){return esc(v)+' cm';})],\n      ['sensorValid',val('sensorValid')],\n      ['lowFood',val('lowFood')],\n      ['timeSync',val('timeSync')],\n      ['Firmware (fw)',val('fw')],\n      ['RSSI',val('rssi',function(v){return esc(v)+' dBm';})],\n      ['Heap trống (heapFree)',val('heapFree',function(v){return esc(v)+' B';})],\n      ['Nhiệt độ chip (chipTempC)',val('chipTempC',function(v){return esc(v)+' °C';})]\n    ];\n    if(d.device.extraKeys&&d.device.extraKeys.length)rows.push(['Khóa khác',esc(d.device.extraKeys.join(', '))]);\n    return h+kv(rows);\n  }\n  function mqtt(d){\n    var h='<h2>MQTT</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    var b=d.mqtt.broker,state=b?(b.state==='connected'?chip('ok','Đã kết nối'):b.state==='connecting'?chip('amb','Đang kết nối'):chip('bad','Mất kết nối')):no('node MQTT chưa báo trạng thái');\n    var rows=[['Broker',state],['Máy chủ',d.mqtt.host?esc(d.mqtt.host):no('chưa đặt MYPET_EMQX_HOST')],['Client id',d.mqtt.clientId?esc(d.mqtt.clientId):no('chưa đặt MYPET_EMQX_CLIENT_ID')]];\n    var t='<table class=\"a2d-table\"><thead><tr><th>Topic</th><th>Hướng</th><th>Tin</th><th>Tin/phút</th><th>Lần cuối</th></tr></thead><tbody>'+d.mqtt.topics.map(function(x){\n      return '<tr data-topic=\"'+esc(x.name)+'\"><td>'+esc(x.topic)+'</td><td>'+esc(x.dir)+'</td><td>'+(x.count===null?'—':esc(x.count))+'</td><td>'+(x.rate===null?'—':esc(x.rate))+'</td><td class=\"age\" data-at=\"'+esc(x.lastAt===null?'':x.lastAt)+'\">'+(x.lastAt===null?'<span class=\"nd\">chưa có</span>':esc(age(x.lastAt)))+(x.retained?' · retained':'')+'</td></tr>';}).join('')+'</tbody></table>';\n    return h+kv(rows)+t;\n  }\n  function db(d){\n    var h='<h2>Cơ sở dữ liệu</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var x=d.db;\n    var j=x.journal?(x.journal.error?no('không đọc được thư mục: '+x.journal.error):esc(x.journal.files)+' tệp · '+esc(x.journal.bytes)+' B'):no('chưa đặt MYPET_MONGO_JOURNAL_DIR');\n    function ev(o,okTxt){return o?(esc(age(o.at))+' · '+(o.ok?okTxt||'ok':chip('bad',o.code||'lỗi'))+(o.action?' · '+esc(o.action):'')):no('chưa có lần nào từ lúc khởi động');}\n    return h+kv([['Kho lịch sử',x.ready?chip('ok','Sẵn sàng'):chip('bad','Chưa sẵn sàng')],['Tên DB',x.name?esc(x.name):no('chưa đặt MYPET_MONGO_DB')],['Journal',j],['Ghi gần nhất',ev(x.lastWrite)],['Đọc gần nhất',ev(x.lastQuery)],['Lỗi gần nhất',x.lastError?esc(age(x.lastError.at))+' · '+chip('bad',x.lastError.code)+' · '+esc(x.lastError.action):'<span class=\"nd\">Không có lỗi từ lúc khởi động</span>'],['Số lần ghi',esc(x.writes)]]);\n  }\n  function nodeRed(d){\n    var h='<h2>Node-RED</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var n=d.node;\n    return h+kv([['Phiên bản',n.red?esc(n.red):no('biến NODE_RED_VERSION không có')],['Node.js',esc(n.node)],['Thời gian chạy',esc(dur(n.uptimeS))],['Bộ nhớ (rss)',esc(mb(n.rss))],['Heap đang dùng',esc(mb(n.heapUsed))+' / '+esc(mb(n.heapTotal))],['Tải (1 phút)',esc(n.load.toFixed(2))]]);\n  }\n  function sockets(d){\n    var h='<h2>Dashboard</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var s=d.sockets;\n    return h+kv([['Máy đang mở trang',chip(s.count>0?'ok':'amb',String(s.count))],['Kết nối (đuôi id)',s.list.length?esc(s.list.map(function(x){return '…'+x.id;}).join(', ')):no('chưa có kết nối nào được ghi')]]);\n  }\n  function guard(){\n    var u=S.ui,h='<h2>Điều kiện cho ăn</h2>';if(!u)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không')],['Lý do (guard)',esc(u.gateText)],['Lệnh bị chặn gần nhất',esc(u.blocked)],['Đang bận',esc(u.busy)],['Chưa rõ kết quả',esc(u.unknown)],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình']]);\n  }\n  function raw(d){\n    var h='<h2>Gói tin gần nhất</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    return h+'<div class=\"a2d-rawgrid\">'+['telemetry','status','ack','event'].map(function(k){var v=d.raw[k];var pretty=v;try{pretty=JSON.stringify(JSON.parse(v),null,1);}catch(e){}\n      return '<div><h3>'+k+'</h3>'+(v?'<pre data-raw=\"'+k+'\">'+esc(pretty)+'</pre>':'<p class=\"nd\">Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)</p>')+'</div>';}).join('')+'</div>';\n  }\n  function cmdlog(d){\n    var h='<h2>Nhật ký lệnh</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    if(!d.log.length)return h+'<p class=\"a2d-note\">Chưa có lệnh nào từ lúc khởi động.</p>';\n    function dl(a,b){return (a&&b)?((b-a)/1000).toFixed(1)+' s':'—';}\n    return h+'<table class=\"a2d-table\" id=\"a2d-logtable\"><thead><tr><th>requestId</th><th>Nguồn</th><th>Trạng thái</th><th>Gửi lúc</th><th>Máy nhận sau</th><th>Xong sau</th><th>Lý do</th></tr></thead><tbody>'+d.log.map(function(x){\n      return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.source||'—')+'</td><td>'+esc(x.status||'—')+'</td><td>'+(x.sentAt?clock(x.sentAt):'—')+'</td><td>'+dl(x.sentAt,x.acceptedAt)+'</td><td>'+dl(x.sentAt,x.endAt)+'</td><td>'+esc(x.reason||'—')+'</td></tr>';}).join('')+'</tbody></table>';\n  }\n  function head(){\n    var d=S.dev,t=$('a2d-hstatus');if(!t)return;\n    if(!d){t.textContent='Đang chờ dữ liệu…';return;}\n    var b=d.mqtt.broker;\n    t.textContent='MQTT '+(b?(b.state==='connected'?'đã kết nối':b.state):'chưa rõ')+' · telemetry '+(d.device.telAt?age(d.device.telAt):'chưa có')+' · '+d.sockets.count+' trang đang mở';\n  }\n  function renderResolve(){\n    var sel=$('a2d-select'),opts=S.options||[],html='<option value=\"\">Chọn lệnh</option>'+opts.map(function(o){return '<option value=\"'+esc(o.value)+'\"'+(o.value===S.selected?' selected':'')+'>'+esc(o.label)+'</option>';}).join('');\n    if(S.sig.opts!==html){S.sig.opts=html;sel.innerHTML=html;sel.value=S.selected;}\n    $('a2d-resolvebtn').disabled=!S.selected;\n    $('a2d-resolvetext').textContent=S.resolveText||'';\n    $('a2d-unkn').textContent=opts.length;\n    $('a2d-testbtn').disabled=!(S.ui&&S.ui.canFeed);\n    $('a2d-testbtn').textContent=S.testArm?'Bấm lại để gửi thật':'Thử một cữ theo lịch';\n  }\n  function render(){\n    if(!root)return;\n    var d=S.dev;\n    put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));\n    head();renderResolve();\n  }\n  // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.\n  function toTop(el){try{for(var n=el;n&&n!==document;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;}var se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}catch(e){}}\n  function bind(){\n    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;toTop(r);S.sig={};\n    $('a2d-select').addEventListener('change',function(){S.selected=this.value;if(S.selected)scope.send({stage3:'select',value:S.selected});renderResolve();});\n    $('a2d-resolvebtn').addEventListener('click',function(){if(S.selected)scope.send({stage3:'resolve'});});\n    $('a2d-testbtn').addEventListener('click',function(){\n      if(!(S.ui&&S.ui.canFeed))return;\n      if(!S.testArm){S.testArm=Date.now();setTimeout(function(){S.testArm=0;renderResolve();},5000);renderResolve();return;}\n      S.testArm=0;scope.send({stage3:'test'});renderResolve();\n    });\n    var b=$('a2d-back');if(b)b.setAttribute('href','#!/'+OWNER_TAB);\n    return true;\n  }\n  scope.$watch('msg',function(m){\n    if(!m)return;\n    if(m.a2dev){S.dev=m.a2dev;if(typeof m.a2dev.serverNow==='number')S.offset=m.a2dev.serverNow-Date.now();}\n    else if(m.ui)S.ui=m.ui;\n    else if(m.options){S.options=m.options;if(S.selected&&!S.options.some(function(o){return o.value===S.selected;}))S.selected='';S.resolveText=m.payload||'';}\n    else return;\n    if(bind())render();\n  });\n  var tick=setInterval(function(){if(!document.getElementById('a2d-root')){clearInterval(tick);return;}if(bind())render();},1000);\n  if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);});\n})(scope);\n</script>\n",
+        "format": "<style>\n.a2d-h{cursor:help;border-bottom:1px dotted currentColor}\n.a2d-h:hover,.a2d-h:focus-visible{border-bottom-style:solid}\n.a2d-hw{display:inline-block;cursor:help}\n.a2d-hw button:disabled{pointer-events:none}\n.a2d-tip{box-sizing:border-box;position:fixed;left:0;top:0;z-index:2147483000;width:max-content;max-width:320px;padding:10px 12px;border-radius:8px;background:#17140F;color:#F6F1E7;border:1px solid #4A4338;box-shadow:0 16px 40px -12px rgba(23,20,15,.45);font:400 12.5px/19px 'Be Vietnam Pro',system-ui,-apple-system,\"Segoe UI\",sans-serif;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-4px);transform-origin:top left;transition:opacity 80ms ease-out,transform 80ms ease-out,visibility 0s linear 80ms}\n.a2d-tip.up{transform:translateY(4px);transform-origin:bottom left}\n.a2d-tip.on{opacity:1;visibility:visible;transform:none;transition:opacity 120ms cubic-bezier(.2,.8,.2,1),transform 120ms cubic-bezier(.2,.8,.2,1),visibility 0s}\n.a2d-tip div+div{margin-top:4px;color:#CFC7B6}\n.a2d-tip.instant,.a2d-tip.instant.on{transition:none}\n@media (prefers-reduced-motion:reduce){.a2d-tip,.a2d-tip.on{transition:none;transform:none}}\n</style>\n<div class=\"a2d\" id=\"a2d-root\">\n<header class=\"a2-head\"><div class=\"a2-wrap\">\n  <span class=\"a2-wordmark\">MyPet</span>\n  <span class=\"a2d-title\">Kỹ thuật</span>\n  <span class=\"a2-hstatus\" id=\"a2d-hstatus\" role=\"status\">Đang chờ dữ liệu…</span>\n  <a class=\"a2d-hlink\" id=\"a2d-back\" href=\"#!/1\">← Trang chủ</a>\n</div></header>\n<main class=\"a2-wrap a2d-main\">\n  <p class=\"a2d-lead\">Mọi giá trị ở đây đọc từ máy chủ Node-RED. Giá trị hệ thống chưa báo cáo hiện là \"Chưa có dữ liệu\" kèm lý do, không có số giả.</p>\n  <div class=\"a2d-grid\">\n    <section class=\"a2d-panel\" id=\"a2d-device\" aria-label=\"Thiết bị\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-mqtt\" aria-label=\"MQTT\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-db\" aria-label=\"Cơ sở dữ liệu\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-node\" aria-label=\"Node-RED\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-sockets\" aria-label=\"Dashboard\"></section>\n    <section class=\"a2d-panel\" id=\"a2d-guard\" aria-label=\"Điều kiện cho ăn\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-raw\" aria-label=\"Gói tin gần nhất\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-cmdlog\" aria-label=\"Nhật ký lệnh\"></section>\n    <section class=\"a2d-panel wide\" id=\"a2d-resolve\" aria-label=\"Lệnh chưa rõ kết quả\">\n      <h2><span class=\"a2d-h\" tabindex=\"0\" data-h=\"unknownHead\">Lệnh chưa rõ kết quả</span>: <span id=\"a2d-unkn\">0</span></h2>\n      <p class=\"a2d-note\">Chỉ xác nhận sau khi kiểm tra thiết bị. Không gửi lại lệnh.</p>\n      <div class=\"a2d-row\">\n        <label for=\"a2d-select\" class=\"a2d-h\" tabindex=\"0\" data-h=\"resolvePick\">Chọn requestId</label>\n        <select id=\"a2d-select\"><option value=\"\">Chọn lệnh</option></select>\n        <span class=\"a2d-hw\" data-h=\"resolveBtn\" tabindex=\"0\"><button type=\"button\" id=\"a2d-resolvebtn\" disabled>Tôi đã kiểm tra thiết bị</button></span>\n      </div>\n      <p class=\"a2d-note\" id=\"a2d-resolvetext\"></p>\n      <div class=\"a2d-row\">\n        <span class=\"a2d-hw\" data-h=\"testFeed\" tabindex=\"0\"><button type=\"button\" id=\"a2d-testbtn\" disabled>Thử một cữ theo lịch</button></span>\n        <span class=\"a2d-note\" id=\"a2d-testnote\">Gửi một lệnh cho ăn thật theo kiểu \"theo lịch\". Bấm hai lần để xác nhận.</span>\n      </div>\n    </section>\n  </div>\n</main>\n</div>\n<script>\n(function(scope){\n  var OWNER_TAB='1';\n  var root=null;\n  function $(id){return root&&root.querySelector('#'+id);}\n  var S={ui:null,dev:null,options:[],selected:'',resolveText:'',offset:0,testArm:0,sig:{}};\n  var NODATA_FW='Chưa có dữ liệu (firmware chưa gửi)';\n  // Tooltip copy for the Kỹ thuật page, keyed by metric id (data-h on the label). Line 1 = what it is, line 2 = how to judge it.\n  // A key that is missing here simply renders a plain label with no tooltip.\n  var DEV_HELP={\n  \"mode\":\"Node-RED đang nối với ESP32 thật (device) hay với máy giả lập (MOCK).\\nMOCK: số liệu và lệnh cho ăn không đến thiết bị thật, chỉ để thử giao diện.\",\n  \"state\":\"Trạng thái điều khiển do ESP32 báo trong telemetry.\\nIDLE là rảnh; FEEDING là cửa đang mở (khoảng 0,8 giây mỗi lần cho ăn); FAULT là cảm biến hoặc bộ điều khiển cửa lỗi, khi đó app chặn cho ăn.\",\n  \"telAt\":\"Lúc Node-RED nhận gói telemetry gần nhất (giờ Việt Nam).\\nESP32 gửi mỗi 5 giây; quá 15 giây app coi mức hạt là cũ và chặn cho ăn. Bản lưu (retained) là bản broker giữ lại, chưa chắc là số đo mới.\",\n  \"statusAt\":\"Gói status ESP32 gửi mỗi 30 giây để báo còn sống (online); khi mất kết nối, broker tự phát offline.\\nQuá 45 giây không thấy gói mới thì app coi máy offline.\",\n  \"msgSeq\":\"Số thứ tự gói tin do ESP32 tự đếm, tăng 1 cho mỗi gói telemetry, status, ack hoặc event.\\nTăng đều là bình thường. Nhảy cóc: có gói chưa tới đây (mạng chập chờn). Về số nhỏ: máy vừa khởi động lại.\",\n  \"uptime\":\"Thời gian ESP32 đã chạy từ lần bật hoặc khởi động lại gần nhất.\\nTự về 0 khi mất điện hoặc reset; nếu giá trị này cứ nhỏ lại liên tục thì máy đang tự khởi động lại.\",\n  \"levelPct\":\"Mức hạt ước lượng theo %, suy ra từ khoảng cách đo.\\n100 % khi mặt hạt cách cảm biến 5 cm, 0 % khi cách 25 cm. Dưới 20 % là sắp hết hạt; từ 5 % trở xuống app chặn cho ăn. Đây là ước lượng, không phải số gram.\",\n  \"distanceCm\":\"Khoảng cách từ cảm biến siêu âm HC-SR04 đến mặt hạt, đơn vị cm.\\nCàng xa càng ít hạt: 5 cm là đầy, 25 cm là cạn. Là null khi lần đo lỗi (sensorValid = false).\",\n  \"sensorValid\":\"true khi lần đo mới nhất dùng được.\\nfalse khi cảm biến không phản hồi hoặc ngoài tầm đo, hoặc bộ điều khiển cửa (PCA9685) không trả lời. Khi false app không hiện mức hạt và chặn cho ăn.\",\n  \"lowFood\":\"Cờ sắp hết hạt do ESP32 tính.\\nBật khi mức dưới 20 % và chỉ tắt khi lên lại từ 25 % trở lên (để không nhấp nháy quanh ngưỡng). lowFood bật chưa chặn cho ăn; chỉ chặn khi mức từ 5 % trở xuống.\",\n  \"timeSync\":\"ESP32 đã lấy được giờ thật qua NTP hay chưa.\\nFirmware r3 chỉ gửi trường này trong gói ack, nên giá trị là của gói gần nhất có trường này (kèm nguồn và tuổi). Chưa true thì máy từ chối lệnh cho ăn với lý do no_time_sync vì không kiểm tra được hạn lệnh.\",\n  \"fw\":\"Mã phiên bản firmware do ESP32 tự báo (bản bench hiện tại là r3-20261203).\\nDùng để chắc máy đang chạy đúng bản vừa nạp. Chỉ firmware r3 trở lên mới gửi trường này.\",\n  \"rssi\":\"Sóng Wi-Fi tại ESP32, đơn vị dBm, càng gần 0 càng mạnh.\\nTrên −60 là tốt, −60 đến −75 là được, dưới −80 dễ rớt mạng. Chỉ gửi khi Wi-Fi đang nối.\",\n  \"heapFree\":\"RAM còn trống của ESP32, đơn vị byte.\\nDao động nhẹ là bình thường; nếu giảm dần theo thời gian là dấu hiệu rò bộ nhớ.\",\n  \"chipTempC\":\"Nhiệt độ bên trong chip ESP32, °C.\\nCảm biến chưa hiệu chuẩn, chỉ để xem xu hướng, không phải nhiệt độ phòng.\",\n  \"extra\":\"Các khóa lạ trong telemetry mà trang này chưa biết tên.\\nThường là trường mới của firmware; xem giá trị thật trong khung Gói tin gần nhất.\",\n  \"broker\":\"Kết nối từ Node-RED tới broker MQTT, nơi ESP32 và Node-RED trao đổi tin.\\nĐã kết nối là bình thường. Mất kết nối thì không nhận được telemetry, và lệnh cho ăn bị bỏ chứ không xếp hàng chờ.\",\n  \"host\":\"Máy chủ broker, đã che bớt phần đầu.\\nChỉ để nhận ra đang nối đúng broker.\",\n  \"clientId\":\"Tên định danh của Node-RED trên broker, chỉ hiện phần đuôi.\\nHai chương trình dùng chung một client id sẽ đá nhau liên tục; nếu thấy kết nối chập chờn không rõ lý do thì kiểm tra điều này.\",\n  \"th-topic\":\"Tên kênh MQTT. ESP32 dùng chung một tiền tố cho cả năm kênh.\",\n  \"th-dir\":\"nhận: Node-RED nhận từ ESP32.\\ngửi: Node-RED gửi xuống ESP32 (chỉ kênh cmd).\",\n  \"th-count\":\"Số tin Node-RED đã nhận trên kênh này từ lần khởi động gần nhất; về 0 khi Node-RED khởi động lại.\\nKênh cmd là kênh gửi nên không đếm (—).\",\n  \"th-rate\":\"Số tin nhận được trong 60 giây gần nhất.\\nTelemetry gửi mỗi 5 giây nên khoảng 12 tin/phút; status mỗi 30 giây nên khoảng 2 tin/phút. ack và event chỉ có khi có sự việc nên thường là 0. Telemetry thấp hơn hẳn 12 nghĩa là mạng hoặc ESP32 có vấn đề.\",\n  \"th-last\":\"Lúc nhận tin gần nhất trên kênh, tính từ bây giờ.\\nCó chữ retained là bản broker giữ lại, chưa chắc là tin mới. Telemetry quá 15 giây hoặc status quá 45 giây là cũ.\",\n  \"topic.telemetry\":\"Số đo định kỳ 5 giây từ ESP32: mức hạt, khoảng cách, trạng thái, RSSI, heap, nhiệt độ chip. Broker giữ lại bản cuối (retained).\",\n  \"topic.status\":\"Nhịp sống mỗi 30 giây (online). Khi ESP32 mất kết nối, broker tự phát offline. Broker giữ lại bản cuối (retained).\",\n  \"topic.event\":\"Sự việc ESP32 báo khi xảy ra, không định kỳ: sắp hết hạt (low_food_enter), đã đổ thêm (low_food_recovered), lỗi cảm biến (sensor_fault), cho ăn xong (feed_completed).\",\n  \"topic.ack\":\"Phản hồi của ESP32 cho từng lệnh cho ăn, không định kỳ: accepted (đã nhận), completed (chạy xong) hoặc rejected (từ chối, kèm lý do).\",\n  \"topic.cmd\":\"Kênh Node-RED gửi lệnh cho ăn xuống ESP32.\\nCột Lần cuối là lúc lệnh gần nhất được gửi đi, không phải lúc máy nhận.\",\n  \"dbReady\":\"Kho lịch sử (MongoDB Atlas) đã sẵn sàng ghi và đọc lịch sử bữa ăn chưa.\\nChưa sẵn sàng thì app chặn nút cho ăn vì không ghi lại được kết quả.\",\n  \"dbName\":\"Tên cơ sở dữ liệu đang dùng, để chắc là đang ghi đúng môi trường (stage hay production).\",\n  \"journal\":\"Sổ ghi cục bộ trên máy chủ Node-RED: các bản ghi chờ đẩy lên Atlas khi mất mạng.\\nTheo dõi xu hướng: số tệp và dung lượng cứ tăng liên tục nghĩa là Atlas đang không nhận ghi.\",\n  \"lastWrite\":\"Lần ghi gần nhất vào kho lịch sử và kết quả (ok hoặc mã lỗi), tính từ lúc Node-RED khởi động.\",\n  \"lastQuery\":\"Lần đọc gần nhất từ kho lịch sử (ví dụ khi trang chủ tải lịch bữa ăn) và kết quả, tính từ lúc Node-RED khởi động.\",\n  \"lastError\":\"Lỗi gần nhất khi ghi hoặc đọc kho lịch sử, kèm mã lỗi và thao tác.\\nKhông có lỗi nghĩa là chưa có lỗi nào từ lúc khởi động. Lỗi cũ mà các lần ghi sau đều ok thì thường là sự cố thoáng qua.\",\n  \"writes\":\"Số lần ghi vào kho lịch sử từ lúc Node-RED khởi động, cả thành công lẫn lỗi.\\nMỗi lệnh cho ăn tạo vài lần ghi (gửi, nhận, xong).\",\n  \"nrVersion\":\"Phiên bản Node-RED đang chạy máy chủ này.\",\n  \"nodeVer\":\"Phiên bản Node.js mà Node-RED đang chạy trên đó.\",\n  \"nrUptime\":\"Node-RED đã chạy bao lâu từ lần khởi động gần nhất.\\nMọi bộ đếm trên trang này (số tin, tin/phút, nhật ký lệnh, lỗi DB) tính từ lúc đó.\",\n  \"rss\":\"Tổng RAM tiến trình Node-RED chiếm trên máy chủ.\\nTăng đều nhiều giờ mà không bao giờ giảm là dấu hiệu rò bộ nhớ.\",\n  \"nrHeap\":\"Bộ nhớ JavaScript đang dùng / đã cấp cho Node-RED.\\nDao động theo chu kỳ dọn rác là bình thường; đang dùng sát số đã cấp trong thời gian dài thì sắp thiếu bộ nhớ.\",\n  \"load\":\"Tải CPU trung bình 1 phút của máy chủ (load average).\\nThấp hơn số lõi CPU là thoải mái; cao hơn số lõi kéo dài là máy đang quá tải.\",\n  \"socketCount\":\"Số trang dashboard đang mở kết nối tới Node-RED, kể cả trang này.\\n0 nghĩa là không ai đang xem; số lớn bất thường có thể là tab bị bỏ quên.\",\n  \"socketList\":\"Đuôi mã kết nối của từng trang đang mở, để phân biệt các tab. Không phải địa chỉ mạng.\",\n  \"canFeed\":\"Nút Cho ăn trên trang chủ có bấm được không.\\nChỉ là Có khi mọi điều kiện bên dưới đều đạt. Server vẫn kiểm tra lại khi nhận lệnh.\",\n  \"gateReason\":\"Điều kiện đầu tiên không đạt, xét theo thứ tự: máy online, không có lệnh chưa rõ kết quả, không có lệnh đang chạy, telemetry mới (trong 15 giây), cảm biến tốt và không FAULT, mức hạt trên 5 %, kho lịch sử sẵn sàng.\\nSẵn sàng cho ăn nghĩa là đạt hết.\",\n  \"blocked\":\"Lệnh cho ăn bị server từ chối gần nhất và lý do, tính từ lúc Node-RED khởi động.\\nDấu — nghĩa là chưa có lệnh nào bị chặn.\",\n  \"busy\":\"true khi có lệnh đang chờ phản hồi (pending hoặc accepted) hoặc máy báo FEEDING.\\nTrong lúc này không gửi lệnh mới. Lệnh quá hạn không còn tính là bận mà chuyển thành chưa rõ kết quả.\",\n  \"unknown\":\"Số lệnh cho ăn đã quá hạn (30 giây hạn lệnh cộng 15 giây dung sai) mà không nhận được ack cuối.\\nKhông biết máy đã cho ăn hay chưa, nên khi lớn hơn 0 mọi lệnh mới bị chặn; xem mục Lệnh chưa rõ kết quả bên dưới.\",\n  \"telegram\":\"Thông báo Telegram đã được cấu hình trên máy chủ hay chưa.\\nChỉ cho biết đã cài đặt, không chứng minh tin nhắn gửi được.\",\n  \"raw.telemetry\":\"JSON thô của gói telemetry cuối cùng Node-RED nhận (cắt ở 1500 ký tự).\\nĐối chiếu với các dòng ở card Thiết bị.\",\n  \"raw.status\":\"JSON thô của gói status cuối cùng (state online hoặc offline, uptimeS, msgSeq).\",\n  \"raw.ack\":\"JSON thô của ack cuối cùng: requestId, status, reason, state, levelPct, timeSync, msgSeq.\\nreason là lý do máy chấp nhận hoặc từ chối lệnh.\",\n  \"raw.event\":\"JSON thô của event cuối cùng: tên sự việc, levelPct, requestId nếu có, msgSeq.\",\n  \"log.id\":\"Mã định danh một lệnh cho ăn do Node-RED sinh. ack của ESP32 mang cùng mã này để ghép lệnh với phản hồi.\\nBảng giữ tối đa 12 lệnh gần nhất.\",\n  \"log.source\":\"manual: bấm tay trên trang. schedule: lịch tự động lúc 07:00 và 18:00.\",\n  \"log.status\":\"Kết quả hiện tại: pending (chờ), accepted (máy đã nhận, đang chạy), completed (xong), rejected (máy từ chối), timeout (quá hạn, chưa rõ kết quả).\\nHậu tố _after_timeout: ack tới trễ sau khi đã quá hạn. resolved_unknown: bạn đã xác nhận tay.\",\n  \"log.sent\":\"Giờ Việt Nam lúc Node-RED gửi lệnh đi.\",\n  \"log.accepted\":\"Thời gian từ lúc gửi đến lúc ESP32 báo accepted.\\nThường vài giây; lệnh có hạn 30 giây, quá hạn máy sẽ từ chối với lý do expired.\",\n  \"log.done\":\"Thời gian từ lúc gửi đến lúc có kết quả cuối (completed, rejected hoặc timeout).\\nLệnh cho ăn thành công cần thêm khoảng 0,8 giây cửa mở.\",\n  \"log.reason\":\"ok là thành công. Lý do từ chối: no_time_sync (chưa có giờ), expired (lệnh quá hạn), duplicate (trùng mã), device_not_idle (máy đang bận hoặc lỗi), sensor_invalid, food_level_at_or_below_5_percent (hết hạt), malformed (lệnh sai định dạng), servo_write_failed (cửa không nhận lệnh).\",\n  \"unknownHead\":\"Số lệnh cho ăn quá hạn mà chưa biết máy đã chạy hay chưa.\\nChỉ xác nhận sau khi nhìn thiết bị thật; app không tự gửi lại để tránh cho ăn hai lần.\",\n  \"resolvePick\":\"Chọn lệnh quá hạn cần xác nhận. Danh sách chỉ gồm các lệnh đang chưa rõ kết quả.\",\n  \"resolveBtn\":\"Ghi nhận là bạn đã kiểm tra thiết bị cho lệnh đã chọn, để gỡ chặn.\\nKhông gửi lại lệnh và không đổi kết quả thật của máy.\",\n  \"testFeed\":\"Gửi một lệnh cho ăn thật theo kiểu theo lịch, để thử cả đường lệnh. Bấm hai lần để xác nhận.\\nNút sáng chỉ khi điều kiện cho ăn đều đạt; máy sẽ mở cửa thật khoảng 0,8 giây.\"\n  };\n  scope.a2dHelp=DEV_HELP;\n  function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function now(){return Date.now()+S.offset;}\n  function p2(n){return (n<10?'0':'')+n;}\n  function clock(ms){var d=new Date(ms+7*3600000);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds());}\n  function age(ms){if(ms===null||ms===undefined)return null;var s=Math.max(0,Math.round((now()-ms)/1000));if(s<60)return s+' giây trước';if(s<3600)return Math.floor(s/60)+' phút '+(s%60)+' giây trước';return Math.floor(s/3600)+' giờ '+Math.floor(s%3600/60)+' phút trước';}\n  function dur(s){s=Math.round(s);var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' ngày ':'')+(h?h+' giờ ':'')+m+' phút '+(s%60)+' giây';}\n  function mb(b){return (b/1048576).toFixed(1)+' MB';}\n  function no(reason){return '<span class=\"nd\">Chưa có dữ liệu ('+esc(reason)+')</span>';}\n  function chip(c,t){return '<span class=\"a2d-chip '+c+'\">'+esc(t)+'</span>';}\n  function L(k,t){return k&&DEV_HELP[k]?'<span class=\"a2d-h\" tabindex=\"0\" data-h=\"'+k+'\">'+esc(t)+'</span>':esc(t);}\n  function kv(rows){return '<dl class=\"a2d-kv\">'+rows.map(function(r){return '<dt>'+L(r[2],r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';}\n  function selecting(el){var q=window.getSelection&&window.getSelection();return !!(q&&!q.isCollapsed&&q.anchorNode&&el.contains(q.anchorNode));}\n  // a panel is rewritten only when its text changed, and never while the developer has text selected inside it (copying raw JSON)\n  function put(id,html){var el=$(id);if(!el)return;if(S.sig[id]!==html&&!selecting(el)){S.sig[id]=html;rewrite(el,html);}}\n  // Panels are rebuilt when their text changes (ages tick every second). Keyboard focus, the hover target and an open tooltip are\n  // carried over to the new node with the same data-h so the tooltip does not vanish or lose focus under the reader.\n  function keyIn(el,n){return n&&n.getAttribute&&el.contains(n)?n.getAttribute('data-h'):null;}\n  function rewrite(el,html){\n    var ae=document.activeElement,fk=keyIn(el,ae&&ae.closest?ae.closest('[data-h]'):null),hk=keyIn(el,tip.hoverEl),tk=keyIn(el,tip.el),pk=keyIn(el,tip.pending);\n    tip.rewriting=true;el.innerHTML=html;\n    function f(k){return k?el.querySelector('[data-h=\"'+k+'\"]'):null;}\n    if(fk){var nf=f(fk);if(nf){try{(nf.matches('button,select,[tabindex]')?nf:nf.querySelector('button,select')||nf).focus({preventScroll:true});}catch(e){}tip.focusEl=nf;}else tip.focusEl=null;}\n    if(hk)tip.hoverEl=f(hk);\n    if(pk)tip.pending=f(pk);\n    tip.rewriting=false;\n    if(tk){var nt=f(tk);if(nt){tip.el=nt;target(nt).setAttribute('aria-describedby','a2d-tip');if(tip.visible)place(nt);}else hideTip();}\n  }\n  function fwWhy(){return S.dev&&String(S.dev.mode||'').toLowerCase()==='mock'?'thiết bị giả lập chưa gửi':'firmware chưa gửi';}\n\n  // timeSync is not in telemetry: firmware r3 sends it in ack payloads. Show the newest value seen on any topic with its source.\n  function tsCell(d,have,val){var ts=d.device.timeSync;if(ts&&typeof ts.value==='boolean')return esc(ts.value)+' · từ '+esc(ts.source)+(ts.at?', '+esc(age(ts.at)):'');return val('timeSync');}\n  function device(d){\n    var h='<h2>Thiết bị</h2>';\n    if(!d){return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';}\n    var f=d.device.fields,have=d.device.telAt!==null;\n    function val(k,fmt,reason){var v=f[k];if(v===null||v===undefined)return have?no(reason||fwWhy()):no('chưa nhận telemetry');return fmt?fmt(v):esc(v);}\n    var rows=[\n      ['Chế độ máy',d.mode?(String(d.mode).toLowerCase()==='mock'?chip('amb','MOCK')+' máy giả lập, không phải ESP32 thật':chip('ok',String(d.mode))):no('chưa đặt MYPET_DEVICE_MODE'),'mode'],\n      ['Trạng thái (state)',val('state'),'state'],\n      ['Telemetry gần nhất',have?esc(age(d.device.telAt))+' · '+clock(d.device.telAt)+' · '+(d.device.telLive?'trực tiếp':'bản lưu (retained)'):no('chưa nhận telemetry'),'telAt'],\n      ['Status gần nhất',d.device.statusAt?esc(d.device.statusState)+' · '+esc(age(d.device.statusAt)):no('chưa nhận status'),'statusAt'],\n      ['msgSeq',val('msgSeq'),'msgSeq'],\n      ['Uptime',val('uptimeS',function(v){return esc(dur(v))+' ('+esc(v)+' s)';}),'uptime'],\n      ['Mức hạt (levelPct)',val('levelPct',function(v){return esc(v)+' %';}),'levelPct'],\n      ['Khoảng cách (distanceCm)',val('distanceCm',function(v){return esc(v)+' cm';}),'distanceCm'],\n      ['sensorValid',val('sensorValid'),'sensorValid'],\n      ['lowFood',val('lowFood'),'lowFood'],\n      ['timeSync',tsCell(d,have,val),'timeSync'],\n      ['Firmware (fw)',val('fw'),'fw'],\n      ['RSSI',val('rssi',function(v){return esc(v)+' dBm';}),'rssi'],\n      ['Heap trống (heapFree)',val('heapFree',function(v){return esc(v)+' B';}),'heapFree'],\n      ['Nhiệt độ chip (chipTempC)',val('chipTempC',function(v){return esc(v)+' °C';}),'chipTempC']\n    ];\n    if(d.device.extraKeys&&d.device.extraKeys.length)rows.push(['Khóa khác',esc(d.device.extraKeys.join(', ')),'extra']);\n    return h+kv(rows);\n  }\n  function mqtt(d){\n    var h='<h2>MQTT</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    var b=d.mqtt.broker,state=b?(b.state==='connected'?chip('ok','Đã kết nối'):b.state==='connecting'?chip('amb','Đang kết nối'):chip('bad','Mất kết nối')):no('node MQTT chưa báo trạng thái');\n    var rows=[['Broker',state,'broker'],['Máy chủ',d.mqtt.host?esc(d.mqtt.host):no('chưa đặt MYPET_EMQX_HOST'),'host'],['Client id',d.mqtt.clientId?esc(d.mqtt.clientId):no('chưa đặt MYPET_EMQX_CLIENT_ID'),'clientId']];\n    var t='<table class=\"a2d-table\"><thead><tr><th>'+L('th-topic','Topic')+'</th><th>'+L('th-dir','Hướng')+'</th><th>'+L('th-count','Tin')+'</th><th>'+L('th-rate','Tin/phút')+'</th><th>'+L('th-last','Lần cuối')+'</th></tr></thead><tbody>'+d.mqtt.topics.map(function(x){\n      return '<tr data-topic=\"'+esc(x.name)+'\"><td>'+L('topic.'+x.name,x.topic)+'</td><td>'+esc(x.dir)+'</td><td>'+(x.count===null?'—':esc(x.count))+'</td><td>'+(x.rate===null?'—':esc(x.rate))+'</td><td class=\"age\" data-at=\"'+esc(x.lastAt===null?'':x.lastAt)+'\">'+(x.lastAt===null?'<span class=\"nd\">chưa có</span>':esc(age(x.lastAt)))+(x.retained?' · retained':'')+'</td></tr>';}).join('')+'</tbody></table>';\n    return h+kv(rows)+t;\n  }\n  function db(d){\n    var h='<h2>Cơ sở dữ liệu</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var x=d.db;\n    var j=x.journal?(x.journal.error?no('không đọc được thư mục: '+x.journal.error):esc(x.journal.files)+' tệp · '+esc(x.journal.bytes)+' B'):no('chưa đặt MYPET_MONGO_JOURNAL_DIR');\n    function ev(o,okTxt){return o?(esc(age(o.at))+' · '+(o.ok?okTxt||'ok':chip('bad',o.code||'lỗi'))+(o.action?' · '+esc(o.action):'')):no('chưa có lần nào từ lúc khởi động');}\n    return h+kv([['Kho lịch sử',x.ready?chip('ok','Sẵn sàng'):chip('bad','Chưa sẵn sàng'),'dbReady'],['Tên DB',x.name?esc(x.name):no('chưa đặt MYPET_MONGO_DB'),'dbName'],['Journal',j,'journal'],['Ghi gần nhất',ev(x.lastWrite),'lastWrite'],['Đọc gần nhất',ev(x.lastQuery),'lastQuery'],['Lỗi gần nhất',x.lastError?esc(age(x.lastError.at))+' · '+chip('bad',x.lastError.code)+' · '+esc(x.lastError.action):'<span class=\"nd\">Không có lỗi từ lúc khởi động</span>','lastError'],['Số lần ghi',esc(x.writes),'writes']]);\n  }\n  function nodeRed(d){\n    var h='<h2>Node-RED</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var n=d.node;\n    return h+kv([['Phiên bản',n.red?esc(n.red):no('biến NODE_RED_VERSION không có'),'nrVersion'],['Node.js',esc(n.node),'nodeVer'],['Thời gian chạy',esc(dur(n.uptimeS)),'nrUptime'],['Bộ nhớ (rss)',esc(mb(n.rss)),'rss'],['Heap đang dùng',esc(mb(n.heapUsed))+' / '+esc(mb(n.heapTotal)),'nrHeap'],['Tải (1 phút)',esc(n.load.toFixed(2)),'load']]);\n  }\n  function sockets(d){\n    var h='<h2>Dashboard</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';var s=d.sockets;\n    return h+kv([['Máy đang mở trang',chip(s.count>0?'ok':'amb',String(s.count)),'socketCount'],['Kết nối (đuôi id)',s.list.length?esc(s.list.map(function(x){return '…'+x.id;}).join(', ')):no('chưa có kết nối nào được ghi'),'socketList']]);\n  }\n  function guard(){\n    var u=S.ui,h='<h2>Điều kiện cho ăn</h2>';if(!u)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không'),'canFeed'],['Lý do (guard)',esc(u.gateText),'gateReason'],['Lệnh bị chặn gần nhất',esc(u.blocked),'blocked'],['Đang bận',esc(u.busy),'busy'],['Chưa rõ kết quả',esc(u.unknown),'unknown'],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình','telegram']]);\n  }\n  function raw(d){\n    var h='<h2>Gói tin gần nhất</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    return h+'<div class=\"a2d-rawgrid\">'+['telemetry','status','ack','event'].map(function(k){var v=d.raw[k];var pretty=v;try{pretty=JSON.stringify(JSON.parse(v),null,1);}catch(e){}\n      return '<div><h3>'+L('raw.'+k,k)+'</h3>'+(v?'<pre data-raw=\"'+k+'\">'+esc(pretty)+'</pre>':'<p class=\"nd\">Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)</p>')+'</div>';}).join('')+'</div>';\n  }\n  function cmdlog(d){\n    var h='<h2>Nhật ký lệnh</h2>';if(!d)return h+'<p class=\"a2d-note\">Đang chờ dữ liệu…</p>';\n    if(!d.log.length)return h+'<p class=\"a2d-note\">Chưa có lệnh nào từ lúc khởi động.</p>';\n    function dl(a,b){return (a&&b)?((b-a)/1000).toFixed(1)+' s':'—';}\n    return h+'<table class=\"a2d-table\" id=\"a2d-logtable\"><thead><tr><th>'+L('log.id','requestId')+'</th><th>'+L('log.source','Nguồn')+'</th><th>'+L('log.status','Trạng thái')+'</th><th>'+L('log.sent','Gửi lúc')+'</th><th>'+L('log.accepted','Máy nhận sau')+'</th><th>'+L('log.done','Xong sau')+'</th><th>'+L('log.reason','Lý do')+'</th></tr></thead><tbody>'+d.log.map(function(x){\n      return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.source||'—')+'</td><td>'+esc(x.status||'—')+'</td><td>'+(x.sentAt?clock(x.sentAt):'—')+'</td><td>'+dl(x.sentAt,x.acceptedAt)+'</td><td>'+dl(x.sentAt,x.endAt)+'</td><td>'+esc(x.reason||'—')+'</td></tr>';}).join('')+'</tbody></table>';\n  }\n  function head(){\n    var d=S.dev,t=$('a2d-hstatus');if(!t)return;\n    if(!d){t.textContent='Đang chờ dữ liệu…';return;}\n    var b=d.mqtt.broker;\n    t.textContent='MQTT '+(b?(b.state==='connected'?'đã kết nối':b.state):'chưa rõ')+' · telemetry '+(d.device.telAt?age(d.device.telAt):'chưa có')+' · '+d.sockets.count+' trang đang mở';\n  }\n  function renderResolve(){\n    var sel=$('a2d-select'),opts=S.options||[],html='<option value=\"\">Chọn lệnh</option>'+opts.map(function(o){return '<option value=\"'+esc(o.value)+'\"'+(o.value===S.selected?' selected':'')+'>'+esc(o.label)+'</option>';}).join('');\n    if(S.sig.opts!==html){S.sig.opts=html;sel.innerHTML=html;sel.value=S.selected;}\n    $('a2d-resolvebtn').disabled=!S.selected;\n    $('a2d-resolvetext').textContent=S.resolveText||'';\n    $('a2d-unkn').textContent=opts.length;\n    $('a2d-testbtn').disabled=!(S.ui&&S.ui.canFeed);\n    $('a2d-testbtn').textContent=S.testArm?'Bấm lại để gửi thật':'Thử một cữ theo lịch';\n    // a disabled button cannot take focus, so its wrapper does (keyboard users still reach the explanation); enabled: the button itself\n    ['a2d-resolvebtn','a2d-testbtn'].forEach(function(id){var b=$(id),w=b.parentNode;if(b.disabled)w.setAttribute('tabindex','0');else w.removeAttribute('tabindex');});\n  }\n\n  // ---- tooltip engine: one floating element on <body> (position:fixed, so the card and the dashboard shell cannot clip it) ----\n  var SHOW_DELAY=400,INSTANT_WINDOW=250;\n  var tip={el:null,pending:null,showT:0,visible:false,lastHide:0,hoverEl:null,focusEl:null,node:null,rewriting:false,docOn:false};\n  function tipNode(){var n=document.getElementById('a2d-tip');if(!n){n=document.createElement('div');n.id='a2d-tip';n.className='a2d-tip';n.setAttribute('role','tooltip');document.body.appendChild(n);}tip.node=n;return n;}\n  function hf(t){return t&&t.closest?t.closest('[data-h]'):null;}\n  function target(h){return h.matches('button,select,input,[tabindex]')?h:(h.querySelector('button,select')||h);}\n  function fill(n,text){while(n.firstChild)n.removeChild(n.firstChild);String(text).split('\\n').forEach(function(line){var d=document.createElement('div');d.textContent=line;n.appendChild(d);});}\n  // the cell that holds the value being explained: the tooltip must not sit on top of it\n  function valueEl(h){\n    if(h.tagName==='LABEL')return document.getElementById('a2d-select');\n    var p=h.parentElement;if(!p)return null;\n    if(p.tagName==='DT'||p.tagName==='H3')return p.nextElementSibling;\n    if(p.tagName==='TH'){var tb=p.closest('table');return tb&&tb.tBodies[0]||null;}\n    return null;\n  }\n  function place(h){\n    var n=tip.node;if(!n)return;\n    var r=h.getBoundingClientRect(),w=n.offsetWidth,ht=n.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight,m=8,gap=8;\n    var left=Math.max(m,Math.min(r.left,vw-w-m)),v=valueEl(h),vr=v?v.getBoundingClientRect():null;\n    function hit(t){return !!vr&&left<vr.right&&left+w>vr.left&&t<vr.bottom&&t+ht>vr.top;}\n    var below=r.bottom+gap,above=r.top-gap-ht,up=!!(h.parentElement&&h.parentElement.closest('th,h3'));\n    var c=up?[['up',above],['down',below]]:[['down',below],['up',above]],pick=null,i;\n    for(i=0;i<2&&!pick;i++)if(c[i][1]>=m&&c[i][1]+ht<=vh-m&&!hit(c[i][1]))pick=c[i];\n    for(i=0;i<2&&!pick;i++)if(c[i][1]>=m&&c[i][1]+ht<=vh-m)pick=c[i];\n    if(!pick)pick=['down',Math.max(m,Math.min(below,vh-ht-m))];\n    n.style.left=Math.round(left)+'px';n.style.top=Math.round(pick[1])+'px';n.classList.toggle('up',pick[0]==='up');\n  }\n  function openTip(h,instant){\n    var text=DEV_HELP[h.getAttribute('data-h')];if(!text)return;\n    var n=tipNode();\n    if(tip.el&&tip.el!==h)target(tip.el).removeAttribute('aria-describedby');\n    tip.el=h;tip.pending=null;fill(n,text);n.classList.toggle('instant',!!instant);\n    place(h);void n.offsetWidth;n.classList.add('on');tip.visible=true;\n    target(h).setAttribute('aria-describedby','a2d-tip');\n  }\n  function hideTip(){\n    clearTimeout(tip.showT);tip.showT=0;tip.pending=null;\n    if(tip.el){target(tip.el).removeAttribute('aria-describedby');tip.el=null;}\n    if(tip.visible&&tip.node){tip.node.classList.remove('instant');tip.node.classList.remove('on');tip.visible=false;tip.lastHide=Date.now();}\n  }\n  // first tooltip waits SHOW_DELAY; while one is open (or one just closed) the next shows at once, with no animation\n  function requestTip(h){\n    if(!DEV_HELP[h.getAttribute('data-h')])return;\n    clearTimeout(tip.showT);tip.showT=0;\n    if(tip.visible||Date.now()-tip.lastHide<INSTANT_WINDOW){openTip(h,true);return;}\n    var key=h.getAttribute('data-h');tip.pending=h;\n    tip.showT=setTimeout(function(){tip.showT=0;var t=tip.pending;if(!t)return;if(!t.isConnected&&root)t=root.querySelector('[data-h=\"'+key+'\"]');if(t)openTip(t,false);},SHOW_DELAY);\n  }\n  function onKey(e){if(e.key==='Escape'&&(tip.visible||tip.showT))hideTip();}\n  function onMove(){if(tip.visible&&tip.el&&tip.el.isConnected)place(tip.el);}\n  function tipBind(r){\n    hideTip();tip.hoverEl=tip.focusEl=null;\n    r.addEventListener('mouseover',function(e){var h=hf(e.target);if(!h||h===tip.hoverEl)return;tip.hoverEl=h;requestTip(h);});\n    r.addEventListener('mouseout',function(e){var h=hf(e.target);if(!h||tip.rewriting)return;if(e.relatedTarget&&h.contains(e.relatedTarget))return;if(tip.hoverEl===h)tip.hoverEl=null;if(tip.focusEl===h)return;if(tip.el===h||tip.pending===h)hideTip();});\n    r.addEventListener('focusin',function(e){if(tip.rewriting)return;var h=hf(e.target);if(!h)return;tip.focusEl=h;requestTip(h);});\n    r.addEventListener('focusout',function(e){if(tip.rewriting)return;var h=hf(e.target);if(!h)return;if(tip.focusEl===h)tip.focusEl=null;if(tip.hoverEl===h)return;if(tip.el===h||tip.pending===h)hideTip();});\n    if(!tip.docOn){tip.docOn=true;document.addEventListener('keydown',onKey);document.addEventListener('scroll',onMove,true);window.addEventListener('resize',onMove);}\n  }\n  function tipTeardown(){\n    hideTip();if(tip.docOn){tip.docOn=false;document.removeEventListener('keydown',onKey);document.removeEventListener('scroll',onMove,true);window.removeEventListener('resize',onMove);}\n    var n=document.getElementById('a2d-tip');if(n&&n.parentNode)n.parentNode.removeChild(n);tip.node=null;\n  }\n  function render(){\n    if(!root)return;\n    var d=S.dev;\n    put('a2d-device',device(d));put('a2d-mqtt',mqtt(d));put('a2d-db',db(d));put('a2d-node',nodeRed(d));put('a2d-sockets',sockets(d));put('a2d-guard',guard());put('a2d-raw',raw(d));put('a2d-cmdlog',cmdlog(d));\n    head();renderResolve();\n  }\n  // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.\n  function toTop(el){try{for(var n=el;n&&n!==document;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;}var se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}catch(e){}}\n  function bind(){\n    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;toTop(r);S.sig={};tipBind(r);\n    $('a2d-select').addEventListener('change',function(){S.selected=this.value;if(S.selected)scope.send({stage3:'select',value:S.selected});renderResolve();});\n    $('a2d-resolvebtn').addEventListener('click',function(){if(S.selected)scope.send({stage3:'resolve'});});\n    $('a2d-testbtn').addEventListener('click',function(){\n      if(!(S.ui&&S.ui.canFeed))return;\n      if(!S.testArm){S.testArm=Date.now();setTimeout(function(){S.testArm=0;renderResolve();},5000);renderResolve();return;}\n      S.testArm=0;scope.send({stage3:'test'});renderResolve();\n    });\n    var b=$('a2d-back');if(b)b.setAttribute('href','#!/'+OWNER_TAB);\n    return true;\n  }\n  scope.$watch('msg',function(m){\n    if(!m)return;\n    if(m.a2dev){S.dev=m.a2dev;if(typeof m.a2dev.serverNow==='number')S.offset=m.a2dev.serverNow-Date.now();}\n    else if(m.ui)S.ui=m.ui;\n    else if(m.options){S.options=m.options;if(S.selected&&!S.options.some(function(o){return o.value===S.selected;}))S.selected='';S.resolveText=m.payload||'';}\n    else return;\n    if(bind())render();\n  });\n  var tick=setInterval(function(){if(!document.getElementById('a2d-root')){clearInterval(tick);tipTeardown();return;}if(bind())render();},1000);\n  if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);tipTeardown();});\n})(scope);\n</script>\n",
         "storeOutMessages": false,
         "fwdInMessages": false,
         "resendOnRefresh": true,
         "templateScope": "local",
-        "x": 1500,
-        "y": 1500,
+        "x": 770,
+        "y": 1400,
         "wires": [
             [
-                "s3-dispatch"
+                "lo-a2-dev-template-0"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-tap",
@@ -1892,11 +1957,12 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 1700,
+        "x": 470,
+        "y": 1580,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-owner-feed",
@@ -1910,13 +1976,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 1760,
+        "x": 470,
+        "y": 1340,
         "wires": [
             [
                 "s3-template"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-gate",
@@ -1930,13 +1997,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 500,
-        "y": 1820,
+        "x": 1070,
+        "y": 1340,
         "wires": [
             [
                 "a2-cache"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-cache",
@@ -1950,13 +2018,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 640,
-        "y": 1820,
+        "x": 1370,
+        "y": 1340,
         "wires": [
             [
                 "s3-template"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-uictl",
@@ -1964,13 +2033,14 @@
         "z": "7f3a1b2c9d4e5f61",
         "name": "A2 dashboard sockets",
         "events": "all",
-        "x": 380,
-        "y": 1820,
+        "x": 170,
+        "y": 1340,
         "wires": [
             [
                 "a2-cache"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-toast",
@@ -1984,13 +2054,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 640,
-        "y": 1880,
+        "x": 470,
+        "y": 1400,
         "wires": [
             [
                 "s3-template"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-st-node",
@@ -2002,13 +2073,14 @@
             "in-status",
             "hist-writer"
         ],
-        "x": 380,
-        "y": 1940,
+        "x": 170,
+        "y": 1880,
         "wires": [
             [
                 "a2-st-fn"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-st-fn",
@@ -2022,11 +2094,12 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 640,
-        "y": 1940,
+        "x": 470,
+        "y": 1640,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-dev-tick",
@@ -2045,20 +2118,21 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 130,
-        "y": 2000,
+        "x": 170,
+        "y": 1760,
         "wires": [
             [
                 "a2-dev-model"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-dev-model",
         "type": "function",
         "z": "7f3a1b2c9d4e5f61",
         "name": "A2 developer model",
-        "func": "// A2 developer model (every 2 s). Read-only. Every value comes from flow/global context, process info or the\n// journal directory listing. A missing source is reported as null so the page can say why it has no data.\n// Secrets (broker password, Mongo URI, Telegram token) are never read here.\nconst now=Date.now();\nconst topics=flow.get('a2Topics')||{};\nconst PREFIX='iotmypet27/feeder01/';\nconst topicRows=['telemetry','status','event','ack'].map(n=>{\n  const e=topics[n];\n  return {name:n,topic:PREFIX+n,dir:'nhận',count:e?e.count:0,lastAt:e?e.lastAt:null,retained:e?e.retained:null,rate:e?e.ring.filter(t=>t>=now-60000).length:0};\n});\nconst cmd=flow.get('lastCmd')||null;\ntopicRows.push({name:'cmd',topic:PREFIX+'cmd',dir:'gửi',count:null,lastAt:cmd&&typeof cmd.issuedAt==='number'?cmd.issuedAt:null,retained:null,rate:null});\nconst last=flow.get('lastTelemetry')||null, lst=flow.get('lastStatus')||null;\nconst KNOWN=['state','msgSeq','uptimeS','distanceCm','levelPct','lowFood','sensorValid','timeSync','rssi','fw','heapFree','chipTempC'];\nconst d=(last&&last.data&&typeof last.data==='object')?last.data:{};\nconst fields={};KNOWN.forEach(k=>{fields[k]=Object.prototype.hasOwnProperty.call(d,k)?d[k]:null;});\nconst extraKeys=Object.keys(d).filter(k=>!KNOWN.includes(k)).slice(0,12);\nconst st=global.get('a2St')||{};\nfunction stat(id){const s=st[id];if(!s)return null;const t=String(s.text);\n  const conn=/disconnected/i.test(t)?'disconnected':/connecting/i.test(t)?'connecting':/connected/i.test(t)?'connected':t;\n  return {state:conn,fill:s.fill,at:s.at};}\nconst mqtt=stat('in-telemetry')||stat('in-status');\nconst db=global.get('a2db')||{};\nlet journal=null;\ntry{\n  const dir=env.get('MYPET_MONGO_JOURNAL_DIR');\n  if(dir){const files=fs.readdirSync(dir);let bytes=0;files.forEach(f=>{try{bytes+=fs.statSync(dir+'/'+f).size;}catch(e){}});journal={files:files.length,bytes};}\n}catch(e){journal={error:String(e&&e.code||'ERR')};}\nconst sockets=flow.get('a2Sockets')||{};\nconst pending=flow.get('pending')||{};\nconst acks=flow.get('a2Acks')||{};\nconst log=Object.keys(pending).map(id=>{const p=pending[id]||{},a=acks[id]||{};\n  return {id,source:p.source||null,status:p.status||null,sentAt:p.ts||null,acceptedAt:a.accepted||null,endAt:a.completed||a.rejected||p.timeoutAt||p.resolvedAt||null,reason:p.reason||null};})\n  .sort((x,y)=>(y.sentAt||0)-(x.sentAt||0)).slice(0,12);\nconst mem=proc.memoryUsage();\nlet host=String(env.get('MYPET_EMQX_HOST')||'');host=host?'…'+host.split('.').slice(1).join('.'):null;\nreturn {a2dev:{\n  serverNow:now,\n  mode:env.get('MYPET_DEVICE_MODE')||null,\n  device:{fields,extraKeys,telAt:last?last.at:null,telLive:last?last.live===true:null,statusAt:lst?lst.at:null,statusState:lst?lst.state:null},\n  raw:{telemetry:topics.telemetry?topics.telemetry.raw:null,status:topics.status?topics.status.raw:null,ack:topics.ack?topics.ack.raw:null,event:topics.event?topics.event.raw:null},\n  mqtt:{broker:mqtt,host,clientId:(function(){const c=String(env.get('MYPET_EMQX_CLIENT_ID')||'');if(!c)return null;const i=c.lastIndexOf('-');return '…'+(i>0&&i<c.length-1?c.slice(i):c.slice(-6));})(),topics:topicRows},\n  node:{red:proc.env.NODE_RED_VERSION||null,node:proc.version,uptimeS:Math.round(proc.uptime()),rss:mem.rss,heapUsed:mem.heapUsed,heapTotal:mem.heapTotal,load:os.loadavg()[0]},\n  db:{ready:flow.get('mypetHistoryReady')===true,name:env.get('MYPET_MONGO_DB')||null,journal,lastWrite:db.lastWrite||null,lastQuery:db.lastQuery||null,lastError:db.lastError||null,writes:db.writes||0},\n  sockets:{count:Object.keys(sockets).length,list:Object.keys(sockets).slice(-8).map(k=>({id:k.slice(-6),at:sockets[k].at}))},\n  log\n}};\n",
+        "func": "// A2 developer model (every 2 s). Read-only. Every value comes from flow/global context, process info or the\n// journal directory listing. A missing source is reported as null so the page can say why it has no data.\n// Secrets (broker password, Mongo URI, Telegram token) are never read here.\nconst now=Date.now();\nconst topics=flow.get('a2Topics')||{};\nconst PREFIX='iotmypet27/feeder01/';\nconst topicRows=['telemetry','status','event','ack'].map(n=>{\n  const e=topics[n];\n  return {name:n,topic:PREFIX+n,dir:'nhận',count:e?e.count:0,lastAt:e?e.lastAt:null,retained:e?e.retained:null,rate:e?e.ring.filter(t=>t>=now-60000).length:0};\n});\nconst cmd=flow.get('lastCmd')||null;\ntopicRows.push({name:'cmd',topic:PREFIX+'cmd',dir:'gửi',count:null,lastAt:cmd&&typeof cmd.issuedAt==='number'?cmd.issuedAt:null,retained:null,rate:null});\nconst last=flow.get('lastTelemetry')||null, lst=flow.get('lastStatus')||null;\nconst KNOWN=['state','msgSeq','uptimeS','distanceCm','levelPct','lowFood','sensorValid','timeSync','rssi','fw','heapFree','chipTempC'];\nconst d=(last&&last.data&&typeof last.data==='object')?last.data:{};\nconst fields={};KNOWN.forEach(k=>{fields[k]=Object.prototype.hasOwnProperty.call(d,k)?d[k]:null;});\nconst extraKeys=Object.keys(d).filter(k=>!KNOWN.includes(k)).slice(0,12);\n// timeSync is not a telemetry field in firmware r3 (it is sent in ack payloads). Take the newest boolean seen on any topic.\nlet timeSync=null;\nfunction seenTs(value,source,at){if(typeof value==='boolean'&&typeof at==='number'&&(!timeSync||at>=timeSync.at))timeSync={value,source,at};}\nseenTs(d.timeSync,'telemetry',last?last.at:null);\n['status','ack','event'].forEach(n=>{const e=topics[n];if(!e||typeof e.raw!=='string')return;try{const p=JSON.parse(e.raw);if(p&&typeof p==='object')seenTs(p.timeSync,n,e.lastAt);}catch(x){}});\nconst st=global.get('a2St')||{};\nfunction stat(id){const s=st[id];if(!s)return null;const t=String(s.text);\n  const conn=/disconnected/i.test(t)?'disconnected':/connecting/i.test(t)?'connecting':/connected/i.test(t)?'connected':t;\n  return {state:conn,fill:s.fill,at:s.at};}\nconst mqtt=stat('in-telemetry')||stat('in-status');\nconst db=global.get('a2db')||{};\nlet journal=null;\ntry{\n  const dir=env.get('MYPET_MONGO_JOURNAL_DIR');\n  if(dir){const files=fs.readdirSync(dir);let bytes=0;files.forEach(f=>{try{bytes+=fs.statSync(dir+'/'+f).size;}catch(e){}});journal={files:files.length,bytes};}\n}catch(e){journal={error:String(e&&e.code||'ERR')};}\nconst sockets=flow.get('a2Sockets')||{};\nconst pending=flow.get('pending')||{};\nconst acks=flow.get('a2Acks')||{};\nconst log=Object.keys(pending).map(id=>{const p=pending[id]||{},a=acks[id]||{};\n  return {id,source:p.source||null,status:p.status||null,sentAt:p.ts||null,acceptedAt:a.accepted||null,endAt:a.completed||a.rejected||p.timeoutAt||p.resolvedAt||null,reason:p.reason||null};})\n  .sort((x,y)=>(y.sentAt||0)-(x.sentAt||0)).slice(0,12);\nconst mem=proc.memoryUsage();\nlet host=String(env.get('MYPET_EMQX_HOST')||'');host=host?'…'+host.split('.').slice(1).join('.'):null;\nreturn {a2dev:{\n  serverNow:now,\n  mode:env.get('MYPET_DEVICE_MODE')||null,\n  device:{fields,extraKeys,timeSync,telAt:last?last.at:null,telLive:last?last.live===true:null,statusAt:lst?lst.at:null,statusState:lst?lst.state:null},\n  raw:{telemetry:topics.telemetry?topics.telemetry.raw:null,status:topics.status?topics.status.raw:null,ack:topics.ack?topics.ack.raw:null,event:topics.event?topics.event.raw:null},\n  mqtt:{broker:mqtt,host,clientId:(function(){const c=String(env.get('MYPET_EMQX_CLIENT_ID')||'');if(!c)return null;const i=c.lastIndexOf('-');return '…'+(i>0&&i<c.length-1?c.slice(i):c.slice(-6));})(),topics:topicRows},\n  node:{red:proc.env.NODE_RED_VERSION||null,node:proc.version,uptimeS:Math.round(proc.uptime()),rss:mem.rss,heapUsed:mem.heapUsed,heapTotal:mem.heapTotal,load:os.loadavg()[0]},\n  db:{ready:flow.get('mypetHistoryReady')===true,name:env.get('MYPET_MONGO_DB')||null,journal,lastWrite:db.lastWrite||null,lastQuery:db.lastQuery||null,lastError:db.lastError||null,writes:db.writes||0},\n  sockets:{count:Object.keys(sockets).length,list:Object.keys(sockets).slice(-8).map(k=>({id:k.slice(-6),at:sockets[k].at}))},\n  log\n}};\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2078,13 +2152,14 @@
                 "module": "fs"
             }
         ],
-        "x": 380,
-        "y": 2000,
+        "x": 470,
+        "y": 1520,
         "wires": [
             [
                 "a2-dev-template"
             ]
-        ]
+        ],
+        "g": "grp-7f3a1b-3"
     },
     {
         "id": "a2-db-tap",
@@ -2098,10 +2173,872 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 700,
+        "x": 470,
+        "y": 520,
         "wires": [
             []
-        ]
+        ],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "lo-in-telemetry-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 tap: topic stats + activity",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-tap"
+        ],
+        "x": 1070,
+        "y": 180,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "li-a2-tap",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 tap: topic stats + activity",
+        "l": true,
+        "links": [
+            "lo-in-telemetry-0",
+            "lo-in-event-0",
+            "lo-in-ack-0",
+            "lo-in-status-0"
+        ],
+        "x": 170,
+        "y": 1820,
+        "wires": [
+            [
+                "a2-tap"
+            ]
+        ],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "lo-fn-telemetry-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Read-only dashboard presentation st…",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-mp-ui-model"
+        ],
+        "x": 1070,
+        "y": 120,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "li-mp-ui-model",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Read-only dashboard presentat…",
+        "l": true,
+        "links": [
+            "lo-fn-telemetry-0"
+        ],
+        "x": 170,
+        "y": 1700,
+        "wires": [
+            [
+                "mp-ui-model"
+            ]
+        ],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "lo-in-event-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 tap: topic stats + activity",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-tap"
+        ],
+        "x": 1070,
+        "y": 300,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "lo-fn-event-1",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 toast for owner page, format Tel…",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-toast",
+            "li-fn-telegram"
+        ],
+        "x": 1070,
+        "y": 360,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "li-a2-toast",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 toast for owner page",
+        "l": true,
+        "links": [
+            "lo-fn-event-1",
+            "lo-fn-event-2"
+        ],
+        "x": 170,
+        "y": 1580,
+        "wires": [
+            [
+                "a2-toast"
+            ]
+        ],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "li-fn-telegram",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ format Telegram msg",
+        "l": true,
+        "links": [
+            "lo-fn-event-1",
+            "lo-fn-ack-0"
+        ],
+        "x": 170,
+        "y": 2100,
+        "wires": [
+            [
+                "fn-telegram"
+            ]
+        ],
+        "g": "grp-7f3a1b-4"
+    },
+    {
+        "id": "lo-fn-event-2",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 toast for owner page",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-toast"
+        ],
+        "x": 1070,
+        "y": 420,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "lo-in-ack-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 tap: topic stats + activity",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-tap"
+        ],
+        "x": 1070,
+        "y": 480,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "lo-fn-ack-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ format Telegram msg",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-fn-telegram"
+        ],
+        "x": 1070,
+        "y": 540,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "lo-in-status-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 tap: topic stats + activity",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-tap"
+        ],
+        "x": 1070,
+        "y": 600,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "lo-fn-build-cmd-3",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ reply blocked reason",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-tg-blocked-reply"
+        ],
+        "x": 1670,
+        "y": 880,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "li-tg-blocked-reply",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ reply blocked reason",
+        "l": true,
+        "links": [
+            "lo-fn-build-cmd-3",
+            "lo-emqx-feed-gate-2"
+        ],
+        "x": 170,
+        "y": 2160,
+        "wires": [
+            [
+                "tg-blocked-reply"
+            ]
+        ],
+        "g": "grp-7f3a1b-4"
+    },
+    {
+        "id": "lo-fn-resolve-options-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 Kỹ thuật",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-a2-dev-template"
+        ],
+        "x": 1670,
+        "y": 820,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "li-a2-dev-template",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ A2 Kỹ thuật",
+        "l": true,
+        "links": [
+            "lo-fn-resolve-options-0"
+        ],
+        "x": 170,
+        "y": 1520,
+        "wires": [
+            [
+                "a2-dev-template"
+            ]
+        ],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "lo-mp-ui-tick-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Refresh dispatch availability",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-emqx-refresh-gate"
+        ],
+        "x": 1670,
+        "y": 1460,
+        "wires": [],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "li-emqx-refresh-gate",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Refresh dispatch availability",
+        "l": true,
+        "links": [
+            "lo-mp-ui-tick-0"
+        ],
+        "x": 170,
+        "y": 940,
+        "wires": [
+            [
+                "emqx-refresh-gate"
+            ]
+        ],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "lo-hist-writer-1",
+        "type": "link out",
+        "z": "hist-tab",
+        "name": "→ history UI result, Hopper line and …",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-fn-hist-ui-result",
+            "li-emqx-level-result",
+            "li-a2-db-tap"
+        ],
+        "x": 1070,
+        "y": 120,
+        "wires": [],
+        "g": "grp-hist-t-1"
+    },
+    {
+        "id": "li-fn-hist-ui-result",
+        "type": "link in",
+        "z": "hist-tab",
+        "name": "→ history UI result",
+        "l": true,
+        "links": [
+            "lo-hist-writer-1"
+        ],
+        "x": 170,
+        "y": 340,
+        "wires": [
+            [
+                "fn-hist-ui-result"
+            ]
+        ],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "li-emqx-level-result",
+        "type": "link in",
+        "z": "hist-tab",
+        "name": "→ Hopper line and projection",
+        "l": true,
+        "links": [
+            "lo-hist-writer-1"
+        ],
+        "x": 170,
+        "y": 520,
+        "wires": [
+            [
+                "emqx-level-result"
+            ]
+        ],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "li-a2-db-tap",
+        "type": "link in",
+        "z": "hist-tab",
+        "name": "→ A2 database tap",
+        "l": true,
+        "links": [
+            "lo-hist-writer-1"
+        ],
+        "x": 170,
+        "y": 640,
+        "wires": [
+            [
+                "a2-db-tap"
+            ]
+        ],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "lo-fn-hist-query-0",
+        "type": "link out",
+        "z": "hist-tab",
+        "name": "→ Mongo history writer",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-hist-writer"
+        ],
+        "x": 1670,
+        "y": 460,
+        "wires": [],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "li-hist-writer",
+        "type": "link in",
+        "z": "hist-tab",
+        "name": "→ Mongo history writer",
+        "l": true,
+        "links": [
+            "lo-fn-hist-query-0",
+            "lo-fn-hist-range-query-0",
+            "lo-emqx-level-query-0"
+        ],
+        "x": 170,
+        "y": 180,
+        "wires": [
+            [
+                "hist-writer"
+            ]
+        ],
+        "g": "grp-hist-t-1"
+    },
+    {
+        "id": "lo-fn-hist-range-query-0",
+        "type": "link out",
+        "z": "hist-tab",
+        "name": "→ Mongo history writer",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-hist-writer"
+        ],
+        "x": 1670,
+        "y": 400,
+        "wires": [],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "lo-tg-dispatch-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ build feed cmd",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-fn-build-cmd"
+        ],
+        "x": 1670,
+        "y": 2100,
+        "wires": [],
+        "g": "grp-7f3a1b-4"
+    },
+    {
+        "id": "li-fn-build-cmd",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ build feed cmd",
+        "l": true,
+        "links": [
+            "lo-tg-dispatch-0"
+        ],
+        "x": 170,
+        "y": 1000,
+        "wires": [
+            [
+                "fn-build-cmd"
+            ]
+        ],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "lo-s3-template-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Stage 3 actions",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-s3-dispatch"
+        ],
+        "x": 1670,
+        "y": 1340,
+        "wires": [],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "li-s3-dispatch",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Stage 3 actions",
+        "l": true,
+        "links": [
+            "lo-s3-template-0",
+            "lo-a2-dev-template-0"
+        ],
+        "x": 170,
+        "y": 880,
+        "wires": [
+            [
+                "s3-dispatch"
+            ]
+        ],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "lo-s3-correlate-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Stage 3 Mun",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-s3-template"
+        ],
+        "x": 1670,
+        "y": 760,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "li-s3-template",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Stage 3 Mun",
+        "l": true,
+        "links": [
+            "lo-s3-correlate-0"
+        ],
+        "x": 170,
+        "y": 1400,
+        "wires": [
+            [
+                "s3-template"
+            ]
+        ],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "lo-emqx-feed-gate-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ reply feed request id",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-tg-feed-reply"
+        ],
+        "x": 1670,
+        "y": 940,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "li-tg-feed-reply",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ reply feed request id",
+        "l": true,
+        "links": [
+            "lo-emqx-feed-gate-0"
+        ],
+        "x": 170,
+        "y": 2220,
+        "wires": [
+            [
+                "tg-feed-reply"
+            ]
+        ],
+        "g": "grp-7f3a1b-4"
+    },
+    {
+        "id": "lo-emqx-feed-gate-2",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ reply blocked reason",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-tg-blocked-reply"
+        ],
+        "x": 1670,
+        "y": 1000,
+        "wires": [],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "lo-emqx-level-input-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Persist before MQTT",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-emqx-feed-gate"
+        ],
+        "x": 1070,
+        "y": 240,
+        "wires": [],
+        "g": "grp-7f3a1b-1"
+    },
+    {
+        "id": "li-emqx-feed-gate",
+        "type": "link in",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Persist before MQTT",
+        "l": true,
+        "links": [
+            "lo-emqx-level-input-0"
+        ],
+        "x": 170,
+        "y": 1180,
+        "wires": [
+            [
+                "emqx-feed-gate"
+            ]
+        ],
+        "g": "grp-7f3a1b-2"
+    },
+    {
+        "id": "lo-emqx-level-query-0",
+        "type": "link out",
+        "z": "hist-tab",
+        "name": "→ Mongo history writer",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-hist-writer"
+        ],
+        "x": 1670,
+        "y": 340,
+        "wires": [],
+        "g": "grp-hist-t-2"
+    },
+    {
+        "id": "lo-a2-dev-template-0",
+        "type": "link out",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "→ Stage 3 actions",
+        "mode": "link",
+        "l": true,
+        "links": [
+            "li-s3-dispatch"
+        ],
+        "x": 1670,
+        "y": 1400,
+        "wires": [],
+        "g": "grp-7f3a1b-3"
+    },
+    {
+        "id": "grp-7f3a1b-1",
+        "type": "group",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "1. Nhận dữ liệu từ máy (MQTT vào)",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "in-telemetry",
+            "fn-telemetry",
+            "dbg-telemetry",
+            "in-event",
+            "fn-event",
+            "dbg-event",
+            "in-ack",
+            "fn-ack",
+            "dbg-ack",
+            "in-status",
+            "dbg-status",
+            "fresh-tick",
+            "fn-freshness",
+            "fn-status",
+            "fn-status-age",
+            "mp-chart-value",
+            "link-ack",
+            "emqx-level-input",
+            "lo-in-telemetry-0",
+            "lo-fn-telemetry-0",
+            "lo-in-event-0",
+            "lo-fn-event-1",
+            "lo-fn-event-2",
+            "lo-in-ack-0",
+            "lo-fn-ack-0",
+            "lo-in-status-0",
+            "lo-emqx-level-input-0"
+        ],
+        "x": 14,
+        "y": 60,
+        "w": 1320,
+        "h": 600
+    },
+    {
+        "id": "grp-7f3a1b-2",
+        "type": "group",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "2. Lệnh cho ăn (lịch, nút bấm, guard, MQTT ra)",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "sched-morning",
+            "sched-evening",
+            "fn-build-cmd",
+            "dbg-cmd",
+            "sweep-tick",
+            "fn-sweep",
+            "inject-resolve-refresh",
+            "fn-resolve-options",
+            "fn-resolve",
+            "dbg-resolve",
+            "link-timeout",
+            "link-resolve",
+            "s3-dispatch",
+            "s3-correlate",
+            "s3-range-out",
+            "emqx-feed-gate",
+            "emqx-base-blocked",
+            "emqx-refresh-gate",
+            "emqx-gate-state",
+            "lo-fn-build-cmd-3",
+            "lo-fn-resolve-options-0",
+            "li-emqx-refresh-gate",
+            "li-fn-build-cmd",
+            "li-s3-dispatch",
+            "lo-s3-correlate-0",
+            "lo-emqx-feed-gate-0",
+            "lo-emqx-feed-gate-2",
+            "li-emqx-feed-gate"
+        ],
+        "x": 14,
+        "y": 700,
+        "w": 1920,
+        "h": 540
+    },
+    {
+        "id": "grp-7f3a1b-3",
+        "type": "group",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "3. Dashboard (trang chủ + Kỹ thuật)",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "mp-ui-tick",
+            "mp-ui-model",
+            "s3-theme",
+            "s3-template",
+            "s3-history-in",
+            "a2-dev-template",
+            "a2-tap",
+            "a2-owner-feed",
+            "a2-gate",
+            "a2-cache",
+            "a2-uictl",
+            "a2-toast",
+            "a2-st-node",
+            "a2-st-fn",
+            "a2-dev-tick",
+            "a2-dev-model",
+            "li-a2-tap",
+            "li-mp-ui-model",
+            "li-a2-toast",
+            "li-a2-dev-template",
+            "lo-mp-ui-tick-0",
+            "lo-s3-template-0",
+            "li-s3-template",
+            "lo-a2-dev-template-0"
+        ],
+        "x": 14,
+        "y": 1280,
+        "w": 1920,
+        "h": 720
+    },
+    {
+        "id": "grp-7f3a1b-4",
+        "type": "group",
+        "z": "7f3a1b2c9d4e5f61",
+        "name": "4. Telegram",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "fn-telegram",
+            "http-telegram",
+            "tg-poll-tick",
+            "tg-poll",
+            "tg-getupdates",
+            "tg-dispatch",
+            "tg-menu-tick",
+            "tg-menu",
+            "tg-feed-reply",
+            "tg-blocked-reply",
+            "li-fn-telegram",
+            "li-tg-blocked-reply",
+            "lo-tg-dispatch-0",
+            "li-tg-feed-reply"
+        ],
+        "x": 14,
+        "y": 2040,
+        "w": 1920,
+        "h": 360
+    },
+    {
+        "id": "grp-hist-t-1",
+        "type": "group",
+        "z": "hist-tab",
+        "name": "1. Ghi lịch sử vào MongoDB Atlas",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "hist-writer",
+            "hist-debug",
+            "hist-link-in",
+            "lo-hist-writer-1",
+            "li-hist-writer"
+        ],
+        "x": 14,
+        "y": 60,
+        "w": 1320,
+        "h": 180
+    },
+    {
+        "id": "grp-hist-t-2",
+        "type": "group",
+        "z": "hist-tab",
+        "name": "2. Đọc lịch sử cho dashboard",
+        "style": {
+            "label": true,
+            "stroke": "#999999",
+            "fill": "#f4efe6",
+            "fill-opacity": "0.5",
+            "color": "#3a3a3a"
+        },
+        "nodes": [
+            "fn-hist-query",
+            "fn-hist-ui-result",
+            "hist-ui-tick",
+            "fn-hist-setrange",
+            "fn-hist-range-query",
+            "inject-hist-vn-today",
+            "fn-hist-vn-today",
+            "s3-range-in",
+            "s3-history",
+            "s3-history-out",
+            "emqx-level-query",
+            "emqx-level-result",
+            "a2-db-tap",
+            "li-fn-hist-ui-result",
+            "li-emqx-level-result",
+            "li-a2-db-tap",
+            "lo-fn-hist-query-0",
+            "lo-fn-hist-range-query-0",
+            "lo-emqx-level-query-0"
+        ],
+        "x": 14,
+        "y": 280,
+        "w": 1920,
+        "h": 540
     }
 ]

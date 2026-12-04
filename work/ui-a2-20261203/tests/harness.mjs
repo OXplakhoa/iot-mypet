@@ -557,7 +557,7 @@ import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 await test('flow: every base node outside the delta is deep-equal to the base; changed nodes differ only in the listed fields',async()=>{
   const bp=join(root,'tests','fixtures','base-flow.json'),bt=readFileSync(bp,'utf8');
   assert.equal(createHash('sha256').update(bt).digest('hex'),'6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1');
-  const base=JSON.parse(bt),delta=JSON.parse(readFileSync(join(root,'evidence','delta.json'),'utf8')),cur=new Map(flows.map(n=>[n.id,n]));
+  const base=JSON.parse(bt),delta=JSON.parse(readFileSync(join(root,'evidence','delta.json'),'utf8')),cur=new Map(logical.map(n=>[n.id,n]));
   let same=0;
   for(const b of base){
     if(delta.removed.includes(b.id)){assert.ok(!cur.has(b.id));continue;}
@@ -565,9 +565,9 @@ await test('flow: every base node outside the delta is deep-equal to the base; c
     if(delta.changed.includes(b.id)){const keep=Object.keys(b).filter(k=>!delta.fields[b.id].includes(k));for(const k of keep)assert.deepEqual(n[k],b[k],b.id+'.'+k);for(const k of Object.keys(n))if(!(k in b))assert.fail('new field '+b.id+'.'+k);}
     else{assert.deepEqual(n,b,'unchanged node '+b.id);same++;}
   }
-  assert.equal(same,base.length-delta.changed.length-delta.removed.length);assert.equal(flows.length,base.length+delta.added.length-delta.removed.length);
+  assert.equal(same,base.length-delta.changed.length-delta.removed.length);assert.equal(logical.length,base.length+delta.added.length-delta.removed.length);
   assert.ok(same>=60,'most nodes untouched: '+same);
-  assert.deepEqual(node('s3-template').wires,[['s3-dispatch','a2-gate']],'s3-template -> a2-gate wire added (never straight to a2-cache), s3-dispatch kept');
+  assert.deepEqual(cur.get('s3-template').wires,[['s3-dispatch','a2-gate']],'s3-template -> a2-gate wire added (never straight to a2-cache), s3-dispatch kept');
   assert.ok(delta.fields['s3-template'].includes('wires'));
 });
 // P3
@@ -604,16 +604,206 @@ await test('forecast card is not empty space without a forecast: sparkline from 
   const t=await owner({});assert.equal(await t.page.locator('#a2-fc-forecast svg.a2-spark path').count(),1);assert.match(await q(t,'#a2-fc-forecast'),/Chưa đủ dữ liệu để dự báo/);assert.match(await q(t,'#a2-fc-health'),/Đã chạy 15 phút/);await t.close();
 });
 
+// ======== FIX3: Kỹ thuật tooltips + timeSync ========
+const FULL={extra:{rssi:-61,heapFree:182340,chipTempC:41.5,fw:'r3-20261203',foo:1},state:{telData:{rssi:-61,heapFree:182340,chipTempC:41.5,fw:'r3-20261203',foo:1},pending:{rq9:{status:'timeout',ts:T0-60000,source:'manual',timeoutAt:T0-30000}}},options:[{value:'rq9',label:'rq9 · manual'}]};
+const tipState=t=>t.page.evaluate(()=>{const n=document.getElementById('a2d-tip');if(!n)return {on:false,instant:false,text:'',role:null};const r=n.getBoundingClientRect();return {on:n.classList.contains('on'),instant:n.classList.contains('instant'),text:n.innerText,role:n.getAttribute('role'),rect:{l:r.left,t:r.top,r:r.right,b:r.bottom}};});
+const center=(t,sel)=>t.page.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};},sel);
+const hov=async(t,sel)=>{await t.page.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center'}),sel);const c=await center(t,sel);await t.page.mouse.move(c.x,c.y);};
+await test('tooltips: every label on the Kỹ thuật page has a non-empty tooltip entry (all cards, table headers, topic rows, raw packets, log headers, resolve block)',async()=>{
+  const t=await dev(FULL);
+  const r=await t.page.evaluate(()=>{const H=scope.a2dHelp,miss=[],seen=[];
+    const groups={'#a2d-device dt':16,'#a2d-mqtt dt':3,'#a2d-mqtt th':5,'#a2d-mqtt tbody tr td:first-child':5,'#a2d-db dt':7,'#a2d-node dt':6,'#a2d-sockets dt':2,'#a2d-guard dt':6,'#a2d-raw h3':4,'#a2d-logtable th':7};
+    const counts={};
+    for(const [sel,n] of Object.entries(groups)){const els=[...document.querySelectorAll(sel)];counts[sel]=[els.length,n];
+      els.forEach(e=>{const h=e.querySelector('[data-h]');if(!h||!(H[h.dataset.h]||'').trim())miss.push(sel+': '+e.textContent.trim());else seen.push(h.dataset.h);});}
+    ['#a2d-resolve h2 [data-h]','#a2d-resolve label[data-h]','#a2d-resolve [data-h=resolveBtn]','#a2d-resolve [data-h=testFeed]'].forEach(s=>{const h=document.querySelector(s);if(!h||!(H[h.dataset.h]||'').trim())miss.push(s);else seen.push(h.dataset.h);});
+    return {miss,counts,seen,focusable:[...document.querySelectorAll('.a2d-h[data-h]')].every(e=>e.tabIndex===0)};});
+  assert.deepEqual(r.miss,[]);for(const [sel,[a,b]] of Object.entries(r.counts))assert.equal(a,b,sel+' count');assert.ok(r.focusable,'every label span is keyboard focusable');
+  for(const k of ['mode','state','telAt','statusAt','msgSeq','uptime','levelPct','distanceCm','sensorValid','lowFood','timeSync','fw','rssi','heapFree','chipTempC','broker','th-dir','th-rate','th-last','topic.telemetry','topic.status','topic.event','topic.ack','topic.cmd','dbReady','journal','nrVersion','socketCount','canFeed','gateReason','busy','unknown','telegram','raw.telemetry','raw.status','raw.ack','raw.event','log.id','log.reason','unknownHead','testFeed'])assert.ok(r.seen.includes(k)||k.startsWith('topic.')||k.startsWith('raw.'),'key rendered: '+k);
+  assert.equal(await t.page.locator('#a2d-device [data-h=extra]').count(),1);await t.close();
+});
+await test('tooltips: copy is plain Vietnamese, 1-3 short sentences per line pair, no hostnames, secrets or grams claims; thresholds match firmware r3 (5 cm / 25 cm, 20 / 25 %, 5 %, 5 s, 30 s, 15 s / 45 s)',async()=>{
+  const t=await dev({});const H=await t.page.evaluate(()=>scope.a2dHelp);
+  assert.ok(Object.keys(H).length>=60);
+  for(const [k,v] of Object.entries(H)){assert.ok(typeof v==='string'&&v.trim().length>=20,k+' non-empty');assert.ok(v.split('\n').length<=2,k+' at most two lines');assert.ok(v.length<=430,k+' short enough ('+v.length+')');
+    assert.doesNotMatch(v,/https?:|@|\.(com|net|org|io|asia|vn|dev|cloud|local)\b|emqx|mongodb\+srv|password|mật khẩu|token|secret|api[_-]?key|\bnull null\b/i,k+' no hostname or secret pattern');
+    assert.doesNotMatch(v,/\d\s*(g|gram|gam)(?![\p{L}])/iu,k+' no gram claim');}
+  assert.match(H.levelPct,/ước lượng/);assert.match(H.levelPct,/5 cm/);assert.match(H.levelPct,/25 cm/);assert.match(H.levelPct,/20 %/);assert.match(H.levelPct,/5 %/);assert.match(H.levelPct,/không phải số gram/);
+  assert.match(H.lowFood,/20 %/);assert.match(H.lowFood,/25 %/);assert.match(H.rssi,/−60/);assert.match(H.rssi,/−80/);assert.match(H.chipTempC,/chưa hiệu chuẩn/);assert.match(H.heapFree,/rò bộ nhớ/);
+  assert.match(H['th-rate'],/12 tin\/phút/);assert.match(H['th-rate'],/2 tin\/phút/);assert.match(H.telAt,/5 giây/);assert.match(H.telAt,/15 giây/);assert.match(H.statusAt,/30 giây/);assert.match(H.statusAt,/45 giây/);
+  assert.match(H.journal,/Atlas/);assert.match(H.timeSync,/ack/);assert.match(H.unknown,/30 giây/);await t.close();
+});
+await test('tooltips: role=tooltip, linked with aria-describedby while open (keyboard focus), shown after the delay, closed by Escape and by blur',async()=>{
+  const t=await dev(FULL);const sel='#a2d-device [data-h=distanceCm]';
+  assert.equal(await attr(t,sel,'aria-describedby'),null);assert.equal(await attr(t,sel,'tabindex'),'0');
+  await t.page.focus(sel);await t.run(300);assert.equal((await tipState(t)).on,false,'not yet at 300 ms');await t.run(150);
+  const s=await tipState(t);assert.equal(s.on,true);assert.equal(s.role,'tooltip');assert.match(s.text,/Khoảng cách từ cảm biến siêu âm/);assert.equal(await attr(t,sel,'aria-describedby'),'a2d-tip');
+  await t.page.keyboard.press('Escape');await t.run(10);assert.equal((await tipState(t)).on,false,'Escape closes');assert.equal(await attr(t,sel,'aria-describedby'),null);
+  await t.page.focus('#a2d-device [data-h=rssi]');await t.run(450);assert.equal((await tipState(t)).on,true);assert.match((await tipState(t)).text,/Sóng Wi-Fi tại ESP32/);
+  await t.page.evaluate(()=>document.activeElement.blur());await t.run(10);assert.equal((await tipState(t)).on,false,'blur closes');await t.close();
+});
+await test('tooltips: 400 ms delay for the first one; moving to another label while open (or within 250 ms of closing) shows it instantly with no animation; a long pause brings the delay back; leaving closes it',async()=>{
+  const t=await dev(FULL);const A='#a2d-device [data-h=rssi]',B='#a2d-device [data-h=heapFree]';
+  await hov(t,A);await t.run(399);assert.equal((await tipState(t)).on,false,'399 ms: still hidden');await t.run(2);let s=await tipState(t);assert.equal(s.on,true);assert.equal(s.instant,false,'first show animates');assert.match(s.text,/Sóng Wi-Fi/);
+  await hov(t,B);s=await tipState(t);assert.equal(s.on,true,'switch is immediate');assert.equal(s.instant,true,'switch has no animation');assert.match(s.text,/RAM còn trống/);
+  await t.page.mouse.move(5,5);await t.run(5);assert.equal((await tipState(t)).on,false,'leaving closes at once');
+  await t.run(100);await hov(t,A);s=await tipState(t);assert.equal(s.on,true,'within 250 ms of closing: instant');assert.equal(s.instant,true);
+  await t.page.mouse.move(5,5);await t.run(1000);await hov(t,B);assert.equal((await tipState(t)).on,false,'after a pause the delay is back');await t.run(401);assert.equal((await tipState(t)).on,true);
+  await t.page.keyboard.press('Escape');assert.equal((await tipState(t)).on,false);await t.close();
+});
+await test('tooltips: stay open and keep keyboard focus while the panel is rewritten every second (ages tick)',async()=>{
+  const t=await dev(FULL);const sel='#a2d-device [data-h=telAt]';await t.page.focus(sel);await t.run(450);assert.equal((await tipState(t)).on,true);
+  const first=await t.page.evaluate(s=>{const e=document.querySelector(s);window.__old=e;return e.textContent;},sel);
+  await t.run(3500);assert.equal(await t.page.evaluate(s=>window.__old!==document.querySelector(s),sel),true,'the panel was rebuilt (the age text changed)');
+  assert.equal(await t.page.evaluate(()=>document.activeElement&&document.activeElement.getAttribute('data-h')),'telAt','focus carried over');
+  const s=await tipState(t);assert.equal(s.on,true);assert.equal(await attr(t,sel,'aria-describedby'),'a2d-tip');assert.deepEqual(t.errors,[]);await t.close();
+});
+for(const W of WIDTHS){
+  await test(W+'px tooltips: every label opens a tooltip fully inside the viewport that does not cover the value it explains (screenshot evidence/dev-tooltip.png at 1440)',async()=>{
+    const t=await dev(FULL,{width:W});const n=await t.page.locator('[data-h]').count();assert.equal(n,65,'labels: '+n);const bad=[];
+    for(let i=0;i<n;i++){
+      const info=await t.page.evaluate(i=>{const h=document.querySelectorAll('[data-h]')[i];h.scrollIntoView({block:'center'});const f=h.matches('button,select,[tabindex]')?h:(h.querySelector('button,select')||h);f.focus({preventScroll:true});return {key:h.dataset.h};},i);
+      await t.run(450);
+      const r=await t.page.evaluate(i=>{const h=document.querySelectorAll('[data-h]')[i],n=document.getElementById('a2d-tip'),tr=n.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight;
+        let v=null;const p=h.parentElement;if(h.tagName==='LABEL')v=document.getElementById('a2d-select');else if(p&&(p.tagName==='DT'||p.tagName==='H3'))v=p.nextElementSibling;else if(p&&p.tagName==='TH')v=p.closest('table').tBodies[0];
+        const vr=v&&v.getBoundingClientRect(),hr=h.getBoundingClientRect();const x=(a,b)=>a&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+        return {on:n.classList.contains('on'),inside:tr.left>=0&&tr.top>=0&&tr.right<=vw&&tr.bottom<=vh,width:tr.width,overValue:x(vr,tr),overLabel:x(hr,tr),described:(h.matches('button,select,[tabindex]')?h:h.querySelector('button,select')||h).getAttribute('aria-describedby')};},i);
+      if(!r.on||!r.inside||r.overValue||r.overLabel||r.width>321||r.described!=='a2d-tip')bad.push(info.key+' '+JSON.stringify(r));
+      if(W===1440&&info.key==='distanceCm'){await t.page.screenshot({path:join(root,'evidence','dev-tooltip.png')});}
+      await t.page.keyboard.press('Escape');
+    }
+    assert.equal(bad.length,0,bad.length+' bad: '+bad.slice(0,4).join(' || '));assert.deepEqual(t.errors,[]);await t.close();
+  });
+}
+await test('tooltips: no motion with prefers-reduced-motion; only opacity/transform are animated otherwise (<= 150 ms)',async()=>{
+  const css=node('a2-dev-template').format;const m=css.match(/\.a2d-tip\{[^}]*\}/)[0];assert.match(m,/transition:opacity 80ms[^;]*,transform 80ms/);assert.match(css,/\.a2d-tip\.on\{[^}]*transition:opacity 120ms[^;]*,transform 120ms/);assert.match(css,/prefers-reduced-motion:reduce\)\{\.a2d-tip,\.a2d-tip\.on\{transition:none;transform:none\}/);
+  assert.doesNotMatch(css.match(/<style>[\s\S]*?<\/style>/)[0],/transition:[^;}]*(left|top|width|height)/);
+  const t=await boot(browser,{time:T0,tpl:'a2-dev-template',reduced:true});const d=devScenario({});await t.push(d.m,d.sc.ui);await t.run(50);
+  await t.page.focus('#a2d-device [data-h=rssi]');await t.run(450);assert.equal(await t.page.evaluate(()=>{const n=document.getElementById('a2d-tip'),c=getComputedStyle(n);return c.transitionDuration+'|'+c.transform;}),'0s|none');await t.close();
+});
+await test('tooltips: the disabled test-feed button still explains itself on hover (wrapper receives the pointer); unknown keys render a plain label',async()=>{
+  const d=devScenario({state:{status:'offline',statusStale:true,deviceOnline:false}});const t=await boot(browser,{time:T0,tpl:'a2-dev-template'});await t.push(d.m,d.sc.ui);await t.run(50);
+  assert.equal(await dis(t,'#a2d-testbtn'),true);await hov(t,'#a2d-testbtn');await t.run(450);const s=await tipState(t);assert.equal(s.on,true);assert.match(s.text,/Gửi một lệnh cho ăn thật/);
+  await t.page.keyboard.press('Escape');assert.equal(await t.page.evaluate(()=>{scope.a2dHelp.__tmp=undefined;return document.querySelectorAll('.a2d-h').length>0;}),true);await t.close();
+});
+function tsScenario({ack,status,tel}){
+  const now=T0,sc=scenario({now,telData:tel||{timeSync:undefined}}),T={};
+  if(ack)T.ack={count:1,lastAt:now-180000,retained:false,ring:[now-180000],raw:ack};if(status)T.status={count:1,lastAt:now-30000,retained:false,ring:[now-30000],raw:status};
+  sc.flow.set('a2Topics',T);return {sc,m:devModel({now,flow:sc.flow,global:store(),env:{}})};
+}
+await test('timeSync: shown from ack (or status) with its source and age; newest wins; garbled or truncated payloads ignored; "Chưa có dữ liệu" only when never seen',async()=>{
+  const show=async o=>{const x=tsScenario(o),t=await boot(browser,{time:T0,tpl:'a2-dev-template'});await t.push(x.m,x.sc.ui);await t.run(50);const v=await t.page.evaluate(()=>[...document.querySelectorAll('#a2d-device dt')].find(e=>e.textContent==='timeSync').nextElementSibling.innerText.replace(/\s+/g,' ').trim());await t.close();return {v,m:x.m};};
+  let r=await show({ack:'{"requestId":"r1","status":"completed","reason":"ok","timeSync":true,"msgSeq":9}'});assert.equal(r.v,'true · từ ack, 3 phút 0 giây trước');assert.equal(JSON.stringify(r.m.a2dev.device.timeSync),JSON.stringify({value:true,source:'ack',at:T0-180000}));
+  r=await show({ack:'{"timeSync":true}',status:'{"state":"online","timeSync":false}'});assert.equal(r.v,'false · từ status, 30 giây trước','newest topic wins');
+  r=await show({ack:'{"timeSync":true}',status:'{"state":"online"}'});assert.match(r.v,/^true · từ ack/,'status without the field does not hide the ack value');
+  r=await show({ack:'{"requestId":"r1","timeSync":tr…',status:'not json'});assert.equal(r.v,'Chưa có dữ liệu (firmware chưa gửi)');assert.equal(r.m.a2dev.device.timeSync,null);
+  r=await show({tel:{timeSync:true}});assert.match(r.v,/^true · từ telemetry, 3 giây trước$/,'telemetry still counts when a firmware sends it there');
+  r=await show({});assert.equal(r.v,'Chưa có dữ liệu (firmware chưa gửi)');await 0;
+  const x=tsScenario({ack:'{"timeSync":"yes"}'});assert.equal(x.m.a2dev.device.timeSync,null,'non-boolean ignored');
+});
+
 // ======== static checks of the flow ========
-import {flows} from './lib.mjs';
+import {flows,logical,preLayout,collapse} from './lib.mjs';
+const lnode=id=>logical.find(n=>n.id===id);
 await test('flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code',async()=>{
   const new_=['a2-tap','a2-owner-feed','a2-gate','a2-cache','a2-toast','a2-st-fn','a2-db-tap','a2-dev-model'].map(id=>node(id).func).join('\n')+node('s3-template').format+node('a2-dev-template').format;
   assert.doesNotMatch(new_,/PASSWORD|MONGO_URI|TELEGRAM_BOT_TOKEN|MYPET_EMQX_USER/);
-  assert.equal(flows.length,105);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
+  assert.equal(logical.length,105);assert.equal(node('mytab').order,2);assert.equal(node('a2-tab-dev').name,'Kỹ thuật');
   for(const id of ['emqx-mongo-broker','emqx-mongo-tls','emqx-mongo-store','emqx-feed-gate','a1b2c3d4.ef567894','b10k27test.mq0'])assert.ok(node(id));
   assert.ok(!flows.some(n=>n.id==='toast-alert'||n.id==='toast-recover'));
-  assert.deepEqual(node('mp-ui-model').wires,[['s3-template','a2-dev-template'],[],[]]);assert.ok(node('s3-template').wires[0].includes('a2-gate')&&!node('s3-template').wires[0].includes('a2-cache'));assert.deepEqual(node('a2-gate').wires,[['a2-cache']]);
+  assert.deepEqual(lnode('mp-ui-model').wires,[['s3-template','a2-dev-template'],[],[]]);assert.ok(lnode('s3-template').wires[0].includes('a2-gate')&&!lnode('s3-template').wires[0].includes('a2-cache'));assert.deepEqual(lnode('a2-gate').wires,[['a2-cache']]);
   const ids=new Set(flows.map(n=>n.id));for(const n of flows)for(const w of n.wires||[])for(const x of w)assert.ok(ids.has(x),'dangling '+n.id+'->'+x);
+});
+
+// ======== FIX4: editor layout (groups + link nodes) ========
+const MAIN_TAB='7f3a1b2c9d4e5f61',HIST_TAB='hist-tab',isNew=n=>/^(grp|lo|li)-/.test(n.id);
+// every edge (src,port,dst) -> number of ways to get there with exactly: a direct wire, or one link out -> link in hop
+function edgesOf(fl,viaLinks){
+  const by=new Map(fl.map(n=>[n.id,n])),m=new Map();
+  for(const n of fl){if(isNew(n)||!n.wires)continue;
+    n.wires.forEach((w,port)=>{for(const t of w){
+      const tn=by.get(t);
+      const targets=viaLinks&&tn&&tn.type==='link out'&&t.startsWith('lo-')?tn.links.map(l=>{const li=by.get(l);assert.equal(li.type,'link in');assert.equal(li.wires[0].length,1,'link in has one wire');return li.wires[0][0]}):[t];
+      for(const d of targets){const k=n.id+'|'+port+'|'+d;m.set(k,(m.get(k)||0)+1);}
+    }});}
+  return m;
+}
+await test('layout: graph equivalence - every pre-layout edge (src, port, dst) exists exactly once, as a direct wire or one link out -> link in hop; no extra edge is reachable',async()=>{
+  const pre=edgesOf(preLayout,false),now=edgesOf(flows,true);
+  assert.ok(pre.size>=90,'edges before: '+pre.size);
+  assert.equal(now.size,pre.size,'same number of distinct edges');
+  for(const [k,c] of pre){assert.equal(c,1,'pre edge unique '+k);assert.equal(now.get(k),1,'edge present exactly once: '+k);}
+  for(const k of now.keys())assert.ok(pre.has(k),'extra reachable edge '+k);
+  // a link hop is exactly one: a link in never wires into another link out, and a link out has no wires
+  for(const n of flows.filter(n=>/^l[oi]-/.test(n.id))){
+    if(n.type==='link out'){assert.deepEqual(n.wires,[],'link out has no wires');assert.equal(n.mode,'link');}
+    else{assert.equal(n.type,'link in');assert.equal(n.wires.length,1);assert.ok(!flows.find(x=>x.id===n.wires[0][0]).type.startsWith('link'));}
+  }
+  // collapsing the hops gives back every pre-layout wire list (same targets, same order)
+  const col=new Map(collapse(flows).map(n=>[n.id,n]));
+  for(const b of preLayout)if(b.wires)assert.deepEqual(col.get(b.id).wires,b.wires,'wire order '+b.id);
+});
+await test('layout: delivery - for every source the set of nodes a message can reach (transitively, through link hops) equals the pre-layout set; ports stay separate',async()=>{
+  const by=new Map(flows.map(n=>[n.id,n])),pb=new Map(preLayout.map(n=>[n.id,n]));
+  const reach=(get,start,port)=>{const seen=new Set(),q=[];const push=(id)=>{if(!seen.has(id)){seen.add(id);q.push(id)}};
+    for(const t of (get(start).wires[port]||[]))push(t);
+    while(q.length){const n=get(q.shift());if(n.type==='link out'&&n.id.startsWith('lo-')){n.links.forEach(push);continue}for(const w of n.wires||[])for(const t of w)push(t);}return seen;};
+  let n=0;
+  for(const b of preLayout){if(!b.wires)continue;
+    b.wires.forEach((_,port)=>{
+      const a=reach(id=>pb.get(id),b.id,port),c=reach(id=>by.get(id),b.id,port);
+      const cc=new Set([...c].filter(x=>!isNew(by.get(x))&&!/^l[oi]-/.test(x)));
+      // the pre-layout flow also contains the three existing cross-tab link nodes; compare on non-new ids only
+      assert.deepEqual([...cc].sort(),[...a].sort(),'reach '+b.id+':'+port);n++;});}
+  assert.ok(n>=80,'compared ports: '+n);
+});
+await test('layout: only x, y, g, wires-to-link-nodes and the new grp-/lo-/li- nodes differ from the pre-layout flow (evidence/delta-layout.json agrees)',async()=>{
+  const dl=JSON.parse(readFileSync(join(root,'evidence','delta-layout.json'),'utf8')),pb=new Map(preLayout.map(n=>[n.id,n])),cur=new Map(flows.map(n=>[n.id,n]));
+  assert.equal(dl.pre,createHash('sha256').update(readFileSync(join(root,'evidence','flows-a2-pre-layout.json'))).digest('hex'));
+  for(const b of preLayout){const n=cur.get(b.id);assert.ok(n,'node kept '+b.id);
+    for(const k of new Set([...Object.keys(b),...Object.keys(n)])){if(['x','y','g'].includes(k))continue;
+      if(k==='wires'){assert.equal(n.wires.length,b.wires.length);n.wires.forEach((w,i)=>{const was=new Set(b.wires[i]);for(const t of w)assert.ok(was.has(t)||t.startsWith('lo-'),b.id+' wire '+t);for(const t of b.wires[i])assert.ok(w.includes(t)||w.some(x=>x.startsWith('lo-')),b.id+' lost '+t);});continue;}
+      assert.deepEqual(n[k],b[k],'unchanged field '+b.id+'.'+k);}}
+  const added=flows.filter(n=>!pb.has(n.id));assert.ok(added.length&&added.every(isNew),'only grp-/lo-/li- nodes are new');
+  assert.equal(added.length,dl.nodesAfter-dl.nodesBefore);assert.equal(flows.length,dl.nodesAfter);
+  assert.deepEqual(added.filter(n=>n.type==='group').map(n=>n.id),dl.addedGroups);
+  assert.deepEqual(added.filter(n=>n.type==='link out').map(n=>n.id),dl.addedLinkOut);assert.deepEqual(added.filter(n=>n.type==='link in').map(n=>n.id),dl.addedLinkIn);
+  assert.deepEqual(Object.keys(dl.changedFields).sort(),['g','wires','x','y']);
+  // function code, templates, topics, config nodes and the guard are byte-identical to FIX3
+  for(const b of preLayout.filter(b=>['function','ui_template','mqtt in','mqtt-broker','tls-config','mypet-mongo-feed-gate','mypet-mongo-store','mypet-history-writer-mongo'].includes(b.type)))assert.equal(JSON.stringify({...cur.get(b.id),x:0,y:0,g:0,wires:0}),JSON.stringify({...b,x:0,y:0,g:0,wires:0}),'untouched '+b.id);
+  for(const t of ['link-ack','link-timeout','link-resolve','hist-link-in','s3-range-out','s3-range-in','s3-history-out','s3-history-in'])assert.deepEqual(cur.get(t).links,pb.get(t).links,'cross-tab link unchanged '+t);
+});
+await test('layout: every node on the MyPet and MyPet History tabs belongs to a group, no wire crosses a group boundary, link nodes are named after their target',async()=>{
+  const by=new Map(flows.map(n=>[n.id,n])),groups=flows.filter(n=>n.type==='group');
+  assert.deepEqual(groups.filter(g=>g.z===MAIN_TAB).length,4);assert.equal(groups.filter(g=>g.z===HIST_TAB).length,2);
+  for(const g of groups){assert.match(g.id,/^grp-/);assert.ok(g.name&&g.style.label);for(const id of g.nodes)assert.equal(by.get(id).g,g.id,'g matches group.nodes '+id);}
+  let laid=0;
+  for(const n of flows.filter(n=>[MAIN_TAB,HIST_TAB].includes(n.z)&&n.type!=='group'&&n.x!==undefined)){laid++;
+    const g=by.get(n.g);assert.ok(g&&g.type==='group'&&g.z===n.z,'in a group: '+n.id);
+    assert.ok(n.x>=g.x&&n.x<=g.x+g.w&&n.y>=g.y&&n.y<=g.y+g.h,'inside its group rectangle: '+n.id);
+    for(const w of n.wires||[])for(const t of w)assert.equal(by.get(t).g,n.g,'wire '+n.id+' -> '+t+' crosses a group boundary');}
+  assert.ok(laid>=100,'laid out nodes: '+laid);
+  const rect=g=>[g.x,g.y,g.x+g.w,g.y+g.h];
+  for(const tab of [MAIN_TAB,HIST_TAB]){const gs=groups.filter(g=>g.z===tab);for(const a of gs)for(const b of gs)if(a!==b){const[A,B]=[rect(a),rect(b)];assert.ok(A[2]<=B[0]||B[2]<=A[0]||A[3]<=B[1]||B[3]<=A[1],'groups overlap '+a.id+' '+b.id);}}
+  // no two nodes of a tab sit on the same spot
+  const spots=new Set();for(const n of flows.filter(n=>[MAIN_TAB,HIST_TAB].includes(n.z)&&n.type!=='group'&&n.x!==undefined)){const k=n.z+'|'+n.x+'|'+n.y;assert.ok(!spots.has(k),'overlap '+k);spots.add(k);}
+  for(const li of flows.filter(n=>n.id.startsWith('li-'))){const t=by.get(li.wires[0][0]);{const tn=t.name||t.id;assert.equal(li.name,tn.length>30?'→ '+tn.slice(0,29)+'…':'→ '+tn,'link in named after its target '+li.id);}assert.ok(li.links.length>=1&&li.links.every(l=>by.get(l).links.includes(li.id)),'reciprocal links '+li.id);
+    const srcG=li.links.map(l=>by.get(l).g);assert.ok(srcG.every(g=>g!==li.g),'link in is in the target group, link outs in other groups '+li.id);assert.equal(li.g,t.g);}
+  for(const lo of flows.filter(n=>n.id.startsWith('lo-'))){const src=by.get(lo.id.replace(/^lo-/,'').replace(/-\d+$/,''));assert.equal(lo.g,src.g,'link out sits in the source group '+lo.id);assert.ok(lo.links.every(l=>by.get(l).links.includes(lo.id)));assert.ok(src.wires.some(w=>w.includes(lo.id)));}
+  // link out column is right of everything else in its group, link in column is the left edge
+  for(const g of groups){const ns=g.nodes.map(i=>by.get(i)),maxNon=Math.max(...ns.filter(n=>n.type!=='link out'||!n.id.startsWith('lo-')).map(n=>n.x));for(const n of ns.filter(n=>n.id.startsWith('lo-')))assert.ok(n.x>maxNon,'link out at the right edge '+n.id);const minX=Math.min(...ns.map(n=>n.x));for(const n of ns.filter(n=>n.id.startsWith('li-')))assert.equal(n.x,minX,'link in at the left edge '+n.id);}
+  assert.equal(new Set(flows.map(n=>n.id)).size,flows.length,'ids unique');
+});
+await test('layout: build throws when a node on a laid-out tab is not assigned to a group (new nodes cannot land outside)',async()=>{
+  const {createRequire}=await import('node:module');const {layoutFlow}=createRequire(import.meta.url)('../layout-a2.cjs');
+  const logicalNow=collapse(flows);
+  const again=layoutFlow(logicalNow);assert.equal(JSON.stringify(again),JSON.stringify(flows),'layout is deterministic and reproduces flows-a2.json');
+  assert.doesNotThrow(()=>layoutFlow(logicalNow));
+  const stray=[...logicalNow,{id:'zz-stray',type:'function',z:HIST_TAB,x:1,y:1,wires:[[]]}];
+  // the last hist lane is a catch-all by design; the main tab has to name every node
+  const strayMain=[...logicalNow,{id:'zz-stray',type:'function',z:MAIN_TAB,x:1,y:1,wires:[[]]}];
+  assert.throws(()=>layoutFlow(strayMain),/not assigned to a group: zz-stray/);
+  assert.throws(()=>layoutFlow(flows),/already contains/);
 });
 
 await browser.close();

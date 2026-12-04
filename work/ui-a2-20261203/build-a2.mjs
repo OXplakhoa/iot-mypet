@@ -1,7 +1,7 @@
 // A2 builder: base flow (emqx-mongo-20261203-r3, 93 nodes) -> flows-a2.json. Idempotent, offline.
 // Unchanged nodes are copied as their raw text. Changed nodes are re-serialised; added nodes are appended.
 // Writes evidence/delta.json (added / removed / changed ids and the fields touched).
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {dirname,join} from 'node:path';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {dirname,join} from 'node:path';
 const dir=dirname(fileURLToPath(import.meta.url)),read=n=>readFileSync(join(dir,n),'utf8'),sha=t=>createHash('sha256').update(t).digest('hex');
 const BASE_PATH=join(dir,'tests','fixtures','base-flow.json'); // copy of work/emqx-mongo-20261203-r3/flows-emqx-mongo.json, sha-checked below
 const BASE='6971f51e7cfb66da5bde9c658d1a9b6489254174ae5db50cd94d6a06812b7cf1';
@@ -76,8 +76,24 @@ for(const a of added)parts.push(ser(a));
 const out='[\n    '+parts.join(',\n    ')+'\n]\n';
 JSON.parse(out);
 mkdirSync(join(dir,'evidence'),{recursive:true});
-writeFileSync(join(dir,'flows-a2.json'),out);
 const delta={base:BASE,baseNodes:93,resultNodes:JSON.parse(out).length,added:added.map(a=>a.id),removed:REMOVED,changed:changed.sort(),
   fields:Object.fromEntries(Object.entries(change).filter(([id])=>changed.includes(id)).map(([id,c])=>[id,Object.keys(c)])),dashboardRoutes:{owner:'#!/'+OWNER,dev:'#!/'+DEV}};
 writeFileSync(join(dir,'evidence/delta.json'),JSON.stringify(delta,null,2)+'\n');
-console.log('flows-a2.json',sha(out),'nodes',delta.resultNodes,'changed',changed.length,'added',added.length,'removed',REMOVED.length,'routes',OWNER,DEV);
+
+// ---- editor layout (FIX4): groups + link nodes, cosmetic only. Unchanged nodes keep their raw text.
+const {layoutFlow}=createRequire(import.meta.url)('./layout-a2.cjs');
+const pre=JSON.parse(out),laid=layoutFlow(pre);
+const rawById=new Map(slices(out).map(([a,b])=>{const t=out.slice(a,b);return [JSON.parse(t).id,t]}));
+const preById=new Map(pre.map(n=>[n.id,n]));
+const final='[\n    '+laid.map(n=>{const p=preById.get(n.id);return p&&JSON.stringify(p)===JSON.stringify(n)?rawById.get(n.id):ser(n)}).join(',\n    ')+'\n]\n';
+JSON.parse(final);
+writeFileSync(join(dir,'flows-a2.json'),final);
+const L=JSON.parse(final);
+const KEYS=['x','y','g','wires'];
+const ldelta={pre:sha(out),nodesBefore:pre.length,nodesAfter:L.length,
+  addedGroups:L.filter(n=>n.type==='group').map(n=>n.id),addedLinkOut:L.filter(n=>n.id.startsWith('lo-')).map(n=>n.id),addedLinkIn:L.filter(n=>n.id.startsWith('li-')).map(n=>n.id),
+  changedFields:{},changedNodes:0};
+for(const n of L){const p=preById.get(n.id);if(!p)continue;const ks=[...new Set([...Object.keys(p),...Object.keys(n)])].filter(k=>JSON.stringify(p[k])!==JSON.stringify(n[k]));if(ks.length){ldelta.changedNodes++;for(const k of ks)ldelta.changedFields[k]=(ldelta.changedFields[k]||0)+1;if(ks.some(k=>!KEYS.includes(k)))throw Error('layout touched '+n.id+': '+ks)}}
+ldelta.linkPairs=ldelta.addedLinkOut.length;ldelta.crossGroupEdgesReplaced=L.filter(n=>n.id.startsWith('lo-')).reduce((a,n)=>a+n.links.length,0);
+writeFileSync(join(dir,'evidence/delta-layout.json'),JSON.stringify(ldelta,null,2)+'\n');
+console.log('flows-a2.json',sha(final),'nodes',L.length,'(pre-layout',pre.length+', sha '+sha(out).slice(0,8)+')','changed',changed.length,'added',added.length,'removed',REMOVED.length,'link out',ldelta.addedLinkOut.length,'link in',ldelta.addedLinkIn.length,'groups',ldelta.addedGroups.length,'routes',OWNER,DEV);

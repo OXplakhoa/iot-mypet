@@ -180,6 +180,14 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   `iot-nodered-pre-a2`. Kiểm: `/ui` 200, `/settings` 401, EMQX connected, history ready, máy online r3, guard "Sẵn sàng".
   Stage đã tắt để chỉ production ra lệnh cho feeder01. Chưa cho ăn trên production (người dùng đi ngủ). Lịch 18:00
   sẽ phát lệnh thật tới ESP32. Evidence `evidence/dashboard-a2-20261204/CONTROL_A2_PROMOTION.json`.
+  **04/12 15:44 — ĐÃ PROMOTE FIX3 + FIX4** theo duyệt của người dùng ("Đồng ý promote"). FIX3: 65 tooltip giải thích
+  chỉ số trang Kỹ thuật (ngưỡng lấy từ firmware r3/flow), `timeSync` đọc từ ack. FIX4: flow chia 4 khu (MyPet) + 2 khu
+  (History), 22 link out/16 link in thay 25 dây chéo khu, build tự xếp và báo lỗi nếu node không thuộc khu nào. Implement
+  Sonnet, Review Opus `REVIEW_A2_R4.md` **PASS** (0 P0–P2, 6 P3), harness 84/84, kiểm độc lập 97/97 cạnh tương đương.
+  Production `b700516a…` → `858147db…`, backup `/Users/khoado/IoT_MyPet_backups/a2-fix34-prod-*`. Kiểm sau promote:
+  `/ui` 200, `/settings` 401, EMQX + Atlas sẵn sàng, telemetry qua link node về dashboard, máy online, guard sẵn sàng.
+  Stage chạy device mode song song bị bộ phân loại an toàn chặn (production đang điều khiển máy) → chỉ kiểm tooltip trên
+  Node-RED tạm không có cloud. Chưa có lệnh cho ăn nào chạy qua flow mới tại thời điểm ghi.
   P3 mới: ô `timeSync` trang Kỹ thuật đọc từ telemetry nhưng firmware chỉ gửi trong status/ack → luôn "Chưa có dữ liệu".
 - **D-35, người dùng xác nhận 03/12 tối:** chọn layout **A2 "Sân khấu máy"**; máy chỉ mô phỏng, không ghi tên linh kiện;
   bảng lịch sử rõ; biểu đồ có tooltip; thêm tính năng cho chủ; trang dev thành route riêng, chỉ hiện thông số phần cứng

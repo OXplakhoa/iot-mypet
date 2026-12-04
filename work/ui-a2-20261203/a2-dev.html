@@ -1,3 +1,15 @@
+<style>
+.a2d-h{cursor:help;border-bottom:1px dotted currentColor}
+.a2d-h:hover,.a2d-h:focus-visible{border-bottom-style:solid}
+.a2d-hw{display:inline-block;cursor:help}
+.a2d-hw button:disabled{pointer-events:none}
+.a2d-tip{box-sizing:border-box;position:fixed;left:0;top:0;z-index:2147483000;width:max-content;max-width:320px;padding:10px 12px;border-radius:8px;background:#17140F;color:#F6F1E7;border:1px solid #4A4338;box-shadow:0 16px 40px -12px rgba(23,20,15,.45);font:400 12.5px/19px 'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-4px);transform-origin:top left;transition:opacity 80ms ease-out,transform 80ms ease-out,visibility 0s linear 80ms}
+.a2d-tip.up{transform:translateY(4px);transform-origin:bottom left}
+.a2d-tip.on{opacity:1;visibility:visible;transform:none;transition:opacity 120ms cubic-bezier(.2,.8,.2,1),transform 120ms cubic-bezier(.2,.8,.2,1),visibility 0s}
+.a2d-tip div+div{margin-top:4px;color:#CFC7B6}
+.a2d-tip.instant,.a2d-tip.instant.on{transition:none}
+@media (prefers-reduced-motion:reduce){.a2d-tip,.a2d-tip.on{transition:none;transform:none}}
+</style>
 <div class="a2d" id="a2d-root">
 <header class="a2-head"><div class="a2-wrap">
   <span class="a2-wordmark">MyPet</span>
@@ -17,16 +29,16 @@
     <section class="a2d-panel wide" id="a2d-raw" aria-label="Gói tin gần nhất"></section>
     <section class="a2d-panel wide" id="a2d-cmdlog" aria-label="Nhật ký lệnh"></section>
     <section class="a2d-panel wide" id="a2d-resolve" aria-label="Lệnh chưa rõ kết quả">
-      <h2>Lệnh chưa rõ kết quả: <span id="a2d-unkn">0</span></h2>
+      <h2><span class="a2d-h" tabindex="0" data-h="unknownHead">Lệnh chưa rõ kết quả</span>: <span id="a2d-unkn">0</span></h2>
       <p class="a2d-note">Chỉ xác nhận sau khi kiểm tra thiết bị. Không gửi lại lệnh.</p>
       <div class="a2d-row">
-        <label for="a2d-select">Chọn requestId</label>
+        <label for="a2d-select" class="a2d-h" tabindex="0" data-h="resolvePick">Chọn requestId</label>
         <select id="a2d-select"><option value="">Chọn lệnh</option></select>
-        <button type="button" id="a2d-resolvebtn" disabled>Tôi đã kiểm tra thiết bị</button>
+        <span class="a2d-hw" data-h="resolveBtn" tabindex="0"><button type="button" id="a2d-resolvebtn" disabled>Tôi đã kiểm tra thiết bị</button></span>
       </div>
       <p class="a2d-note" id="a2d-resolvetext"></p>
       <div class="a2d-row">
-        <button type="button" id="a2d-testbtn" disabled>Thử một cữ theo lịch</button>
+        <span class="a2d-hw" data-h="testFeed" tabindex="0"><button type="button" id="a2d-testbtn" disabled>Thử một cữ theo lịch</button></span>
         <span class="a2d-note" id="a2d-testnote">Gửi một lệnh cho ăn thật theo kiểu "theo lịch". Bấm hai lần để xác nhận.</span>
       </div>
     </section>
@@ -40,6 +52,76 @@
   function $(id){return root&&root.querySelector('#'+id);}
   var S={ui:null,dev:null,options:[],selected:'',resolveText:'',offset:0,testArm:0,sig:{}};
   var NODATA_FW='Chưa có dữ liệu (firmware chưa gửi)';
+  // Tooltip copy for the Kỹ thuật page, keyed by metric id (data-h on the label). Line 1 = what it is, line 2 = how to judge it.
+  // A key that is missing here simply renders a plain label with no tooltip.
+  var DEV_HELP={
+  "mode":"Node-RED đang nối với ESP32 thật (device) hay với máy giả lập (MOCK).\nMOCK: số liệu và lệnh cho ăn không đến thiết bị thật, chỉ để thử giao diện.",
+  "state":"Trạng thái điều khiển do ESP32 báo trong telemetry.\nIDLE là rảnh; FEEDING là cửa đang mở (khoảng 0,8 giây mỗi lần cho ăn); FAULT là cảm biến hoặc bộ điều khiển cửa lỗi, khi đó app chặn cho ăn.",
+  "telAt":"Lúc Node-RED nhận gói telemetry gần nhất (giờ Việt Nam).\nESP32 gửi mỗi 5 giây; quá 15 giây app coi mức hạt là cũ và chặn cho ăn. Bản lưu (retained) là bản broker giữ lại, chưa chắc là số đo mới.",
+  "statusAt":"Gói status ESP32 gửi mỗi 30 giây để báo còn sống (online); khi mất kết nối, broker tự phát offline.\nQuá 45 giây không thấy gói mới thì app coi máy offline.",
+  "msgSeq":"Số thứ tự gói tin do ESP32 tự đếm, tăng 1 cho mỗi gói telemetry, status, ack hoặc event.\nTăng đều là bình thường. Nhảy cóc: có gói chưa tới đây (mạng chập chờn). Về số nhỏ: máy vừa khởi động lại.",
+  "uptime":"Thời gian ESP32 đã chạy từ lần bật hoặc khởi động lại gần nhất.\nTự về 0 khi mất điện hoặc reset; nếu giá trị này cứ nhỏ lại liên tục thì máy đang tự khởi động lại.",
+  "levelPct":"Mức hạt ước lượng theo %, suy ra từ khoảng cách đo.\n100 % khi mặt hạt cách cảm biến 5 cm, 0 % khi cách 25 cm. Dưới 20 % là sắp hết hạt; từ 5 % trở xuống app chặn cho ăn. Đây là ước lượng, không phải số gram.",
+  "distanceCm":"Khoảng cách từ cảm biến siêu âm HC-SR04 đến mặt hạt, đơn vị cm.\nCàng xa càng ít hạt: 5 cm là đầy, 25 cm là cạn. Là null khi lần đo lỗi (sensorValid = false).",
+  "sensorValid":"true khi lần đo mới nhất dùng được.\nfalse khi cảm biến không phản hồi hoặc ngoài tầm đo, hoặc bộ điều khiển cửa (PCA9685) không trả lời. Khi false app không hiện mức hạt và chặn cho ăn.",
+  "lowFood":"Cờ sắp hết hạt do ESP32 tính.\nBật khi mức dưới 20 % và chỉ tắt khi lên lại từ 25 % trở lên (để không nhấp nháy quanh ngưỡng). lowFood bật chưa chặn cho ăn; chỉ chặn khi mức từ 5 % trở xuống.",
+  "timeSync":"ESP32 đã lấy được giờ thật qua NTP hay chưa.\nFirmware r3 chỉ gửi trường này trong gói ack, nên giá trị là của gói gần nhất có trường này (kèm nguồn và tuổi). Chưa true thì máy từ chối lệnh cho ăn với lý do no_time_sync vì không kiểm tra được hạn lệnh.",
+  "fw":"Mã phiên bản firmware do ESP32 tự báo (bản bench hiện tại là r3-20261203).\nDùng để chắc máy đang chạy đúng bản vừa nạp. Chỉ firmware r3 trở lên mới gửi trường này.",
+  "rssi":"Sóng Wi-Fi tại ESP32, đơn vị dBm, càng gần 0 càng mạnh.\nTrên −60 là tốt, −60 đến −75 là được, dưới −80 dễ rớt mạng. Chỉ gửi khi Wi-Fi đang nối.",
+  "heapFree":"RAM còn trống của ESP32, đơn vị byte.\nDao động nhẹ là bình thường; nếu giảm dần theo thời gian là dấu hiệu rò bộ nhớ.",
+  "chipTempC":"Nhiệt độ bên trong chip ESP32, °C.\nCảm biến chưa hiệu chuẩn, chỉ để xem xu hướng, không phải nhiệt độ phòng.",
+  "extra":"Các khóa lạ trong telemetry mà trang này chưa biết tên.\nThường là trường mới của firmware; xem giá trị thật trong khung Gói tin gần nhất.",
+  "broker":"Kết nối từ Node-RED tới broker MQTT, nơi ESP32 và Node-RED trao đổi tin.\nĐã kết nối là bình thường. Mất kết nối thì không nhận được telemetry, và lệnh cho ăn bị bỏ chứ không xếp hàng chờ.",
+  "host":"Máy chủ broker, đã che bớt phần đầu.\nChỉ để nhận ra đang nối đúng broker.",
+  "clientId":"Tên định danh của Node-RED trên broker, chỉ hiện phần đuôi.\nHai chương trình dùng chung một client id sẽ đá nhau liên tục; nếu thấy kết nối chập chờn không rõ lý do thì kiểm tra điều này.",
+  "th-topic":"Tên kênh MQTT. ESP32 dùng chung một tiền tố cho cả năm kênh.",
+  "th-dir":"nhận: Node-RED nhận từ ESP32.\ngửi: Node-RED gửi xuống ESP32 (chỉ kênh cmd).",
+  "th-count":"Số tin Node-RED đã nhận trên kênh này từ lần khởi động gần nhất; về 0 khi Node-RED khởi động lại.\nKênh cmd là kênh gửi nên không đếm (—).",
+  "th-rate":"Số tin nhận được trong 60 giây gần nhất.\nTelemetry gửi mỗi 5 giây nên khoảng 12 tin/phút; status mỗi 30 giây nên khoảng 2 tin/phút. ack và event chỉ có khi có sự việc nên thường là 0. Telemetry thấp hơn hẳn 12 nghĩa là mạng hoặc ESP32 có vấn đề.",
+  "th-last":"Lúc nhận tin gần nhất trên kênh, tính từ bây giờ.\nCó chữ retained là bản broker giữ lại, chưa chắc là tin mới. Telemetry quá 15 giây hoặc status quá 45 giây là cũ.",
+  "topic.telemetry":"Số đo định kỳ 5 giây từ ESP32: mức hạt, khoảng cách, trạng thái, RSSI, heap, nhiệt độ chip. Broker giữ lại bản cuối (retained).",
+  "topic.status":"Nhịp sống mỗi 30 giây (online). Khi ESP32 mất kết nối, broker tự phát offline. Broker giữ lại bản cuối (retained).",
+  "topic.event":"Sự việc ESP32 báo khi xảy ra, không định kỳ: sắp hết hạt (low_food_enter), đã đổ thêm (low_food_recovered), lỗi cảm biến (sensor_fault), cho ăn xong (feed_completed).",
+  "topic.ack":"Phản hồi của ESP32 cho từng lệnh cho ăn, không định kỳ: accepted (đã nhận), completed (chạy xong) hoặc rejected (từ chối, kèm lý do).",
+  "topic.cmd":"Kênh Node-RED gửi lệnh cho ăn xuống ESP32.\nCột Lần cuối là lúc lệnh gần nhất được gửi đi, không phải lúc máy nhận.",
+  "dbReady":"Kho lịch sử (MongoDB Atlas) đã sẵn sàng ghi và đọc lịch sử bữa ăn chưa.\nChưa sẵn sàng thì app chặn nút cho ăn vì không ghi lại được kết quả.",
+  "dbName":"Tên cơ sở dữ liệu đang dùng, để chắc là đang ghi đúng môi trường (stage hay production).",
+  "journal":"Sổ ghi cục bộ trên máy chủ Node-RED: các bản ghi chờ đẩy lên Atlas khi mất mạng.\nTheo dõi xu hướng: số tệp và dung lượng cứ tăng liên tục nghĩa là Atlas đang không nhận ghi.",
+  "lastWrite":"Lần ghi gần nhất vào kho lịch sử và kết quả (ok hoặc mã lỗi), tính từ lúc Node-RED khởi động.",
+  "lastQuery":"Lần đọc gần nhất từ kho lịch sử (ví dụ khi trang chủ tải lịch bữa ăn) và kết quả, tính từ lúc Node-RED khởi động.",
+  "lastError":"Lỗi gần nhất khi ghi hoặc đọc kho lịch sử, kèm mã lỗi và thao tác.\nKhông có lỗi nghĩa là chưa có lỗi nào từ lúc khởi động. Lỗi cũ mà các lần ghi sau đều ok thì thường là sự cố thoáng qua.",
+  "writes":"Số lần ghi vào kho lịch sử từ lúc Node-RED khởi động, cả thành công lẫn lỗi.\nMỗi lệnh cho ăn tạo vài lần ghi (gửi, nhận, xong).",
+  "nrVersion":"Phiên bản Node-RED đang chạy máy chủ này.",
+  "nodeVer":"Phiên bản Node.js mà Node-RED đang chạy trên đó.",
+  "nrUptime":"Node-RED đã chạy bao lâu từ lần khởi động gần nhất.\nMọi bộ đếm trên trang này (số tin, tin/phút, nhật ký lệnh, lỗi DB) tính từ lúc đó.",
+  "rss":"Tổng RAM tiến trình Node-RED chiếm trên máy chủ.\nTăng đều nhiều giờ mà không bao giờ giảm là dấu hiệu rò bộ nhớ.",
+  "nrHeap":"Bộ nhớ JavaScript đang dùng / đã cấp cho Node-RED.\nDao động theo chu kỳ dọn rác là bình thường; đang dùng sát số đã cấp trong thời gian dài thì sắp thiếu bộ nhớ.",
+  "load":"Tải CPU trung bình 1 phút của máy chủ (load average).\nThấp hơn số lõi CPU là thoải mái; cao hơn số lõi kéo dài là máy đang quá tải.",
+  "socketCount":"Số trang dashboard đang mở kết nối tới Node-RED, kể cả trang này.\n0 nghĩa là không ai đang xem; số lớn bất thường có thể là tab bị bỏ quên.",
+  "socketList":"Đuôi mã kết nối của từng trang đang mở, để phân biệt các tab. Không phải địa chỉ mạng.",
+  "canFeed":"Nút Cho ăn trên trang chủ có bấm được không.\nChỉ là Có khi mọi điều kiện bên dưới đều đạt. Server vẫn kiểm tra lại khi nhận lệnh.",
+  "gateReason":"Điều kiện đầu tiên không đạt, xét theo thứ tự: máy online, không có lệnh chưa rõ kết quả, không có lệnh đang chạy, telemetry mới (trong 15 giây), cảm biến tốt và không FAULT, mức hạt trên 5 %, kho lịch sử sẵn sàng.\nSẵn sàng cho ăn nghĩa là đạt hết.",
+  "blocked":"Lệnh cho ăn bị server từ chối gần nhất và lý do, tính từ lúc Node-RED khởi động.\nDấu — nghĩa là chưa có lệnh nào bị chặn.",
+  "busy":"true khi có lệnh đang chờ phản hồi (pending hoặc accepted) hoặc máy báo FEEDING.\nTrong lúc này không gửi lệnh mới. Lệnh quá hạn không còn tính là bận mà chuyển thành chưa rõ kết quả.",
+  "unknown":"Số lệnh cho ăn đã quá hạn (30 giây hạn lệnh cộng 15 giây dung sai) mà không nhận được ack cuối.\nKhông biết máy đã cho ăn hay chưa, nên khi lớn hơn 0 mọi lệnh mới bị chặn; xem mục Lệnh chưa rõ kết quả bên dưới.",
+  "telegram":"Thông báo Telegram đã được cấu hình trên máy chủ hay chưa.\nChỉ cho biết đã cài đặt, không chứng minh tin nhắn gửi được.",
+  "raw.telemetry":"JSON thô của gói telemetry cuối cùng Node-RED nhận (cắt ở 1500 ký tự).\nĐối chiếu với các dòng ở card Thiết bị.",
+  "raw.status":"JSON thô của gói status cuối cùng (state online hoặc offline, uptimeS, msgSeq).",
+  "raw.ack":"JSON thô của ack cuối cùng: requestId, status, reason, state, levelPct, timeSync, msgSeq.\nreason là lý do máy chấp nhận hoặc từ chối lệnh.",
+  "raw.event":"JSON thô của event cuối cùng: tên sự việc, levelPct, requestId nếu có, msgSeq.",
+  "log.id":"Mã định danh một lệnh cho ăn do Node-RED sinh. ack của ESP32 mang cùng mã này để ghép lệnh với phản hồi.\nBảng giữ tối đa 12 lệnh gần nhất.",
+  "log.source":"manual: bấm tay trên trang. schedule: lịch tự động lúc 07:00 và 18:00.",
+  "log.status":"Kết quả hiện tại: pending (chờ), accepted (máy đã nhận, đang chạy), completed (xong), rejected (máy từ chối), timeout (quá hạn, chưa rõ kết quả).\nHậu tố _after_timeout: ack tới trễ sau khi đã quá hạn. resolved_unknown: bạn đã xác nhận tay.",
+  "log.sent":"Giờ Việt Nam lúc Node-RED gửi lệnh đi.",
+  "log.accepted":"Thời gian từ lúc gửi đến lúc ESP32 báo accepted.\nThường vài giây; lệnh có hạn 30 giây, quá hạn máy sẽ từ chối với lý do expired.",
+  "log.done":"Thời gian từ lúc gửi đến lúc có kết quả cuối (completed, rejected hoặc timeout).\nLệnh cho ăn thành công cần thêm khoảng 0,8 giây cửa mở.",
+  "log.reason":"ok là thành công. Lý do từ chối: no_time_sync (chưa có giờ), expired (lệnh quá hạn), duplicate (trùng mã), device_not_idle (máy đang bận hoặc lỗi), sensor_invalid, food_level_at_or_below_5_percent (hết hạt), malformed (lệnh sai định dạng), servo_write_failed (cửa không nhận lệnh).",
+  "unknownHead":"Số lệnh cho ăn quá hạn mà chưa biết máy đã chạy hay chưa.\nChỉ xác nhận sau khi nhìn thiết bị thật; app không tự gửi lại để tránh cho ăn hai lần.",
+  "resolvePick":"Chọn lệnh quá hạn cần xác nhận. Danh sách chỉ gồm các lệnh đang chưa rõ kết quả.",
+  "resolveBtn":"Ghi nhận là bạn đã kiểm tra thiết bị cho lệnh đã chọn, để gỡ chặn.\nKhông gửi lại lệnh và không đổi kết quả thật của máy.",
+  "testFeed":"Gửi một lệnh cho ăn thật theo kiểu theo lịch, để thử cả đường lệnh. Bấm hai lần để xác nhận.\nNút sáng chỉ khi điều kiện cho ăn đều đạt; máy sẽ mở cửa thật khoảng 0,8 giây."
+  };
+  scope.a2dHelp=DEV_HELP;
   function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function now(){return Date.now()+S.offset;}
   function p2(n){return (n<10?'0':'')+n;}
@@ -49,73 +131,89 @@
   function mb(b){return (b/1048576).toFixed(1)+' MB';}
   function no(reason){return '<span class="nd">Chưa có dữ liệu ('+esc(reason)+')</span>';}
   function chip(c,t){return '<span class="a2d-chip '+c+'">'+esc(t)+'</span>';}
-  function kv(rows){return '<dl class="a2d-kv">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';}
+  function L(k,t){return k&&DEV_HELP[k]?'<span class="a2d-h" tabindex="0" data-h="'+k+'">'+esc(t)+'</span>':esc(t);}
+  function kv(rows){return '<dl class="a2d-kv">'+rows.map(function(r){return '<dt>'+L(r[2],r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>';}
   function selecting(el){var q=window.getSelection&&window.getSelection();return !!(q&&!q.isCollapsed&&q.anchorNode&&el.contains(q.anchorNode));}
   // a panel is rewritten only when its text changed, and never while the developer has text selected inside it (copying raw JSON)
-  function put(id,html){var el=$(id);if(!el)return;if(S.sig[id]!==html&&!selecting(el)){S.sig[id]=html;el.innerHTML=html;}}
+  function put(id,html){var el=$(id);if(!el)return;if(S.sig[id]!==html&&!selecting(el)){S.sig[id]=html;rewrite(el,html);}}
+  // Panels are rebuilt when their text changes (ages tick every second). Keyboard focus, the hover target and an open tooltip are
+  // carried over to the new node with the same data-h so the tooltip does not vanish or lose focus under the reader.
+  function keyIn(el,n){return n&&n.getAttribute&&el.contains(n)?n.getAttribute('data-h'):null;}
+  function rewrite(el,html){
+    var ae=document.activeElement,fk=keyIn(el,ae&&ae.closest?ae.closest('[data-h]'):null),hk=keyIn(el,tip.hoverEl),tk=keyIn(el,tip.el),pk=keyIn(el,tip.pending);
+    tip.rewriting=true;el.innerHTML=html;
+    function f(k){return k?el.querySelector('[data-h="'+k+'"]'):null;}
+    if(fk){var nf=f(fk);if(nf){try{(nf.matches('button,select,[tabindex]')?nf:nf.querySelector('button,select')||nf).focus({preventScroll:true});}catch(e){}tip.focusEl=nf;}else tip.focusEl=null;}
+    if(hk)tip.hoverEl=f(hk);
+    if(pk)tip.pending=f(pk);
+    tip.rewriting=false;
+    if(tk){var nt=f(tk);if(nt){tip.el=nt;target(nt).setAttribute('aria-describedby','a2d-tip');if(tip.visible)place(nt);}else hideTip();}
+  }
   function fwWhy(){return S.dev&&String(S.dev.mode||'').toLowerCase()==='mock'?'thiết bị giả lập chưa gửi':'firmware chưa gửi';}
 
+  // timeSync is not in telemetry: firmware r3 sends it in ack payloads. Show the newest value seen on any topic with its source.
+  function tsCell(d,have,val){var ts=d.device.timeSync;if(ts&&typeof ts.value==='boolean')return esc(ts.value)+' · từ '+esc(ts.source)+(ts.at?', '+esc(age(ts.at)):'');return val('timeSync');}
   function device(d){
     var h='<h2>Thiết bị</h2>';
     if(!d){return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';}
     var f=d.device.fields,have=d.device.telAt!==null;
     function val(k,fmt,reason){var v=f[k];if(v===null||v===undefined)return have?no(reason||fwWhy()):no('chưa nhận telemetry');return fmt?fmt(v):esc(v);}
     var rows=[
-      ['Chế độ máy',d.mode?(String(d.mode).toLowerCase()==='mock'?chip('amb','MOCK')+' máy giả lập, không phải ESP32 thật':chip('ok',String(d.mode))):no('chưa đặt MYPET_DEVICE_MODE')],
-      ['Trạng thái (state)',val('state')],
-      ['Telemetry gần nhất',have?esc(age(d.device.telAt))+' · '+clock(d.device.telAt)+' · '+(d.device.telLive?'trực tiếp':'bản lưu (retained)'):no('chưa nhận telemetry')],
-      ['Status gần nhất',d.device.statusAt?esc(d.device.statusState)+' · '+esc(age(d.device.statusAt)):no('chưa nhận status')],
-      ['msgSeq',val('msgSeq')],
-      ['Uptime',val('uptimeS',function(v){return esc(dur(v))+' ('+esc(v)+' s)';})],
-      ['Mức hạt (levelPct)',val('levelPct',function(v){return esc(v)+' %';})],
-      ['Khoảng cách (distanceCm)',val('distanceCm',function(v){return esc(v)+' cm';})],
-      ['sensorValid',val('sensorValid')],
-      ['lowFood',val('lowFood')],
-      ['timeSync',val('timeSync')],
-      ['Firmware (fw)',val('fw')],
-      ['RSSI',val('rssi',function(v){return esc(v)+' dBm';})],
-      ['Heap trống (heapFree)',val('heapFree',function(v){return esc(v)+' B';})],
-      ['Nhiệt độ chip (chipTempC)',val('chipTempC',function(v){return esc(v)+' °C';})]
+      ['Chế độ máy',d.mode?(String(d.mode).toLowerCase()==='mock'?chip('amb','MOCK')+' máy giả lập, không phải ESP32 thật':chip('ok',String(d.mode))):no('chưa đặt MYPET_DEVICE_MODE'),'mode'],
+      ['Trạng thái (state)',val('state'),'state'],
+      ['Telemetry gần nhất',have?esc(age(d.device.telAt))+' · '+clock(d.device.telAt)+' · '+(d.device.telLive?'trực tiếp':'bản lưu (retained)'):no('chưa nhận telemetry'),'telAt'],
+      ['Status gần nhất',d.device.statusAt?esc(d.device.statusState)+' · '+esc(age(d.device.statusAt)):no('chưa nhận status'),'statusAt'],
+      ['msgSeq',val('msgSeq'),'msgSeq'],
+      ['Uptime',val('uptimeS',function(v){return esc(dur(v))+' ('+esc(v)+' s)';}),'uptime'],
+      ['Mức hạt (levelPct)',val('levelPct',function(v){return esc(v)+' %';}),'levelPct'],
+      ['Khoảng cách (distanceCm)',val('distanceCm',function(v){return esc(v)+' cm';}),'distanceCm'],
+      ['sensorValid',val('sensorValid'),'sensorValid'],
+      ['lowFood',val('lowFood'),'lowFood'],
+      ['timeSync',tsCell(d,have,val),'timeSync'],
+      ['Firmware (fw)',val('fw'),'fw'],
+      ['RSSI',val('rssi',function(v){return esc(v)+' dBm';}),'rssi'],
+      ['Heap trống (heapFree)',val('heapFree',function(v){return esc(v)+' B';}),'heapFree'],
+      ['Nhiệt độ chip (chipTempC)',val('chipTempC',function(v){return esc(v)+' °C';}),'chipTempC']
     ];
-    if(d.device.extraKeys&&d.device.extraKeys.length)rows.push(['Khóa khác',esc(d.device.extraKeys.join(', '))]);
+    if(d.device.extraKeys&&d.device.extraKeys.length)rows.push(['Khóa khác',esc(d.device.extraKeys.join(', ')),'extra']);
     return h+kv(rows);
   }
   function mqtt(d){
     var h='<h2>MQTT</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
     var b=d.mqtt.broker,state=b?(b.state==='connected'?chip('ok','Đã kết nối'):b.state==='connecting'?chip('amb','Đang kết nối'):chip('bad','Mất kết nối')):no('node MQTT chưa báo trạng thái');
-    var rows=[['Broker',state],['Máy chủ',d.mqtt.host?esc(d.mqtt.host):no('chưa đặt MYPET_EMQX_HOST')],['Client id',d.mqtt.clientId?esc(d.mqtt.clientId):no('chưa đặt MYPET_EMQX_CLIENT_ID')]];
-    var t='<table class="a2d-table"><thead><tr><th>Topic</th><th>Hướng</th><th>Tin</th><th>Tin/phút</th><th>Lần cuối</th></tr></thead><tbody>'+d.mqtt.topics.map(function(x){
-      return '<tr data-topic="'+esc(x.name)+'"><td>'+esc(x.topic)+'</td><td>'+esc(x.dir)+'</td><td>'+(x.count===null?'—':esc(x.count))+'</td><td>'+(x.rate===null?'—':esc(x.rate))+'</td><td class="age" data-at="'+esc(x.lastAt===null?'':x.lastAt)+'">'+(x.lastAt===null?'<span class="nd">chưa có</span>':esc(age(x.lastAt)))+(x.retained?' · retained':'')+'</td></tr>';}).join('')+'</tbody></table>';
+    var rows=[['Broker',state,'broker'],['Máy chủ',d.mqtt.host?esc(d.mqtt.host):no('chưa đặt MYPET_EMQX_HOST'),'host'],['Client id',d.mqtt.clientId?esc(d.mqtt.clientId):no('chưa đặt MYPET_EMQX_CLIENT_ID'),'clientId']];
+    var t='<table class="a2d-table"><thead><tr><th>'+L('th-topic','Topic')+'</th><th>'+L('th-dir','Hướng')+'</th><th>'+L('th-count','Tin')+'</th><th>'+L('th-rate','Tin/phút')+'</th><th>'+L('th-last','Lần cuối')+'</th></tr></thead><tbody>'+d.mqtt.topics.map(function(x){
+      return '<tr data-topic="'+esc(x.name)+'"><td>'+L('topic.'+x.name,x.topic)+'</td><td>'+esc(x.dir)+'</td><td>'+(x.count===null?'—':esc(x.count))+'</td><td>'+(x.rate===null?'—':esc(x.rate))+'</td><td class="age" data-at="'+esc(x.lastAt===null?'':x.lastAt)+'">'+(x.lastAt===null?'<span class="nd">chưa có</span>':esc(age(x.lastAt)))+(x.retained?' · retained':'')+'</td></tr>';}).join('')+'</tbody></table>';
     return h+kv(rows)+t;
   }
   function db(d){
     var h='<h2>Cơ sở dữ liệu</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var x=d.db;
     var j=x.journal?(x.journal.error?no('không đọc được thư mục: '+x.journal.error):esc(x.journal.files)+' tệp · '+esc(x.journal.bytes)+' B'):no('chưa đặt MYPET_MONGO_JOURNAL_DIR');
     function ev(o,okTxt){return o?(esc(age(o.at))+' · '+(o.ok?okTxt||'ok':chip('bad',o.code||'lỗi'))+(o.action?' · '+esc(o.action):'')):no('chưa có lần nào từ lúc khởi động');}
-    return h+kv([['Kho lịch sử',x.ready?chip('ok','Sẵn sàng'):chip('bad','Chưa sẵn sàng')],['Tên DB',x.name?esc(x.name):no('chưa đặt MYPET_MONGO_DB')],['Journal',j],['Ghi gần nhất',ev(x.lastWrite)],['Đọc gần nhất',ev(x.lastQuery)],['Lỗi gần nhất',x.lastError?esc(age(x.lastError.at))+' · '+chip('bad',x.lastError.code)+' · '+esc(x.lastError.action):'<span class="nd">Không có lỗi từ lúc khởi động</span>'],['Số lần ghi',esc(x.writes)]]);
+    return h+kv([['Kho lịch sử',x.ready?chip('ok','Sẵn sàng'):chip('bad','Chưa sẵn sàng'),'dbReady'],['Tên DB',x.name?esc(x.name):no('chưa đặt MYPET_MONGO_DB'),'dbName'],['Journal',j,'journal'],['Ghi gần nhất',ev(x.lastWrite),'lastWrite'],['Đọc gần nhất',ev(x.lastQuery),'lastQuery'],['Lỗi gần nhất',x.lastError?esc(age(x.lastError.at))+' · '+chip('bad',x.lastError.code)+' · '+esc(x.lastError.action):'<span class="nd">Không có lỗi từ lúc khởi động</span>','lastError'],['Số lần ghi',esc(x.writes),'writes']]);
   }
   function nodeRed(d){
     var h='<h2>Node-RED</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var n=d.node;
-    return h+kv([['Phiên bản',n.red?esc(n.red):no('biến NODE_RED_VERSION không có')],['Node.js',esc(n.node)],['Thời gian chạy',esc(dur(n.uptimeS))],['Bộ nhớ (rss)',esc(mb(n.rss))],['Heap đang dùng',esc(mb(n.heapUsed))+' / '+esc(mb(n.heapTotal))],['Tải (1 phút)',esc(n.load.toFixed(2))]]);
+    return h+kv([['Phiên bản',n.red?esc(n.red):no('biến NODE_RED_VERSION không có'),'nrVersion'],['Node.js',esc(n.node),'nodeVer'],['Thời gian chạy',esc(dur(n.uptimeS)),'nrUptime'],['Bộ nhớ (rss)',esc(mb(n.rss)),'rss'],['Heap đang dùng',esc(mb(n.heapUsed))+' / '+esc(mb(n.heapTotal)),'nrHeap'],['Tải (1 phút)',esc(n.load.toFixed(2)),'load']]);
   }
   function sockets(d){
     var h='<h2>Dashboard</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';var s=d.sockets;
-    return h+kv([['Máy đang mở trang',chip(s.count>0?'ok':'amb',String(s.count))],['Kết nối (đuôi id)',s.list.length?esc(s.list.map(function(x){return '…'+x.id;}).join(', ')):no('chưa có kết nối nào được ghi')]]);
+    return h+kv([['Máy đang mở trang',chip(s.count>0?'ok':'amb',String(s.count)),'socketCount'],['Kết nối (đuôi id)',s.list.length?esc(s.list.map(function(x){return '…'+x.id;}).join(', ')):no('chưa có kết nối nào được ghi'),'socketList']]);
   }
   function guard(){
     var u=S.ui,h='<h2>Điều kiện cho ăn</h2>';if(!u)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
-    return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không')],['Lý do (guard)',esc(u.gateText)],['Lệnh bị chặn gần nhất',esc(u.blocked)],['Đang bận',esc(u.busy)],['Chưa rõ kết quả',esc(u.unknown)],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình']]);
+    return h+kv([['Cho ăn được',u.canFeed?chip('ok','Có'):chip('bad','Không'),'canFeed'],['Lý do (guard)',esc(u.gateText),'gateReason'],['Lệnh bị chặn gần nhất',esc(u.blocked),'blocked'],['Đang bận',esc(u.busy),'busy'],['Chưa rõ kết quả',esc(u.unknown),'unknown'],['Telegram',u.telegramConfigured?'đã cấu hình':'chưa cấu hình','telegram']]);
   }
   function raw(d){
     var h='<h2>Gói tin gần nhất</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
     return h+'<div class="a2d-rawgrid">'+['telemetry','status','ack','event'].map(function(k){var v=d.raw[k];var pretty=v;try{pretty=JSON.stringify(JSON.parse(v),null,1);}catch(e){}
-      return '<div><h3>'+k+'</h3>'+(v?'<pre data-raw="'+k+'">'+esc(pretty)+'</pre>':'<p class="nd">Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)</p>')+'</div>';}).join('')+'</div>';
+      return '<div><h3>'+L('raw.'+k,k)+'</h3>'+(v?'<pre data-raw="'+k+'">'+esc(pretty)+'</pre>':'<p class="nd">Chưa có dữ liệu (chưa nhận tin nào trên topic này từ lúc Node-RED khởi động)</p>')+'</div>';}).join('')+'</div>';
   }
   function cmdlog(d){
     var h='<h2>Nhật ký lệnh</h2>';if(!d)return h+'<p class="a2d-note">Đang chờ dữ liệu…</p>';
     if(!d.log.length)return h+'<p class="a2d-note">Chưa có lệnh nào từ lúc khởi động.</p>';
     function dl(a,b){return (a&&b)?((b-a)/1000).toFixed(1)+' s':'—';}
-    return h+'<table class="a2d-table" id="a2d-logtable"><thead><tr><th>requestId</th><th>Nguồn</th><th>Trạng thái</th><th>Gửi lúc</th><th>Máy nhận sau</th><th>Xong sau</th><th>Lý do</th></tr></thead><tbody>'+d.log.map(function(x){
+    return h+'<table class="a2d-table" id="a2d-logtable"><thead><tr><th>'+L('log.id','requestId')+'</th><th>'+L('log.source','Nguồn')+'</th><th>'+L('log.status','Trạng thái')+'</th><th>'+L('log.sent','Gửi lúc')+'</th><th>'+L('log.accepted','Máy nhận sau')+'</th><th>'+L('log.done','Xong sau')+'</th><th>'+L('log.reason','Lý do')+'</th></tr></thead><tbody>'+d.log.map(function(x){
       return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.source||'—')+'</td><td>'+esc(x.status||'—')+'</td><td>'+(x.sentAt?clock(x.sentAt):'—')+'</td><td>'+dl(x.sentAt,x.acceptedAt)+'</td><td>'+dl(x.sentAt,x.endAt)+'</td><td>'+esc(x.reason||'—')+'</td></tr>';}).join('')+'</tbody></table>';
   }
   function head(){
@@ -132,6 +230,71 @@
     $('a2d-unkn').textContent=opts.length;
     $('a2d-testbtn').disabled=!(S.ui&&S.ui.canFeed);
     $('a2d-testbtn').textContent=S.testArm?'Bấm lại để gửi thật':'Thử một cữ theo lịch';
+    // a disabled button cannot take focus, so its wrapper does (keyboard users still reach the explanation); enabled: the button itself
+    ['a2d-resolvebtn','a2d-testbtn'].forEach(function(id){var b=$(id),w=b.parentNode;if(b.disabled)w.setAttribute('tabindex','0');else w.removeAttribute('tabindex');});
+  }
+
+  // ---- tooltip engine: one floating element on <body> (position:fixed, so the card and the dashboard shell cannot clip it) ----
+  var SHOW_DELAY=400,INSTANT_WINDOW=250;
+  var tip={el:null,pending:null,showT:0,visible:false,lastHide:0,hoverEl:null,focusEl:null,node:null,rewriting:false,docOn:false};
+  function tipNode(){var n=document.getElementById('a2d-tip');if(!n){n=document.createElement('div');n.id='a2d-tip';n.className='a2d-tip';n.setAttribute('role','tooltip');document.body.appendChild(n);}tip.node=n;return n;}
+  function hf(t){return t&&t.closest?t.closest('[data-h]'):null;}
+  function target(h){return h.matches('button,select,input,[tabindex]')?h:(h.querySelector('button,select')||h);}
+  function fill(n,text){while(n.firstChild)n.removeChild(n.firstChild);String(text).split('\n').forEach(function(line){var d=document.createElement('div');d.textContent=line;n.appendChild(d);});}
+  // the cell that holds the value being explained: the tooltip must not sit on top of it
+  function valueEl(h){
+    if(h.tagName==='LABEL')return document.getElementById('a2d-select');
+    var p=h.parentElement;if(!p)return null;
+    if(p.tagName==='DT'||p.tagName==='H3')return p.nextElementSibling;
+    if(p.tagName==='TH'){var tb=p.closest('table');return tb&&tb.tBodies[0]||null;}
+    return null;
+  }
+  function place(h){
+    var n=tip.node;if(!n)return;
+    var r=h.getBoundingClientRect(),w=n.offsetWidth,ht=n.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight,m=8,gap=8;
+    var left=Math.max(m,Math.min(r.left,vw-w-m)),v=valueEl(h),vr=v?v.getBoundingClientRect():null;
+    function hit(t){return !!vr&&left<vr.right&&left+w>vr.left&&t<vr.bottom&&t+ht>vr.top;}
+    var below=r.bottom+gap,above=r.top-gap-ht,up=!!(h.parentElement&&h.parentElement.closest('th,h3'));
+    var c=up?[['up',above],['down',below]]:[['down',below],['up',above]],pick=null,i;
+    for(i=0;i<2&&!pick;i++)if(c[i][1]>=m&&c[i][1]+ht<=vh-m&&!hit(c[i][1]))pick=c[i];
+    for(i=0;i<2&&!pick;i++)if(c[i][1]>=m&&c[i][1]+ht<=vh-m)pick=c[i];
+    if(!pick)pick=['down',Math.max(m,Math.min(below,vh-ht-m))];
+    n.style.left=Math.round(left)+'px';n.style.top=Math.round(pick[1])+'px';n.classList.toggle('up',pick[0]==='up');
+  }
+  function openTip(h,instant){
+    var text=DEV_HELP[h.getAttribute('data-h')];if(!text)return;
+    var n=tipNode();
+    if(tip.el&&tip.el!==h)target(tip.el).removeAttribute('aria-describedby');
+    tip.el=h;tip.pending=null;fill(n,text);n.classList.toggle('instant',!!instant);
+    place(h);void n.offsetWidth;n.classList.add('on');tip.visible=true;
+    target(h).setAttribute('aria-describedby','a2d-tip');
+  }
+  function hideTip(){
+    clearTimeout(tip.showT);tip.showT=0;tip.pending=null;
+    if(tip.el){target(tip.el).removeAttribute('aria-describedby');tip.el=null;}
+    if(tip.visible&&tip.node){tip.node.classList.remove('instant');tip.node.classList.remove('on');tip.visible=false;tip.lastHide=Date.now();}
+  }
+  // first tooltip waits SHOW_DELAY; while one is open (or one just closed) the next shows at once, with no animation
+  function requestTip(h){
+    if(!DEV_HELP[h.getAttribute('data-h')])return;
+    clearTimeout(tip.showT);tip.showT=0;
+    if(tip.visible||Date.now()-tip.lastHide<INSTANT_WINDOW){openTip(h,true);return;}
+    var key=h.getAttribute('data-h');tip.pending=h;
+    tip.showT=setTimeout(function(){tip.showT=0;var t=tip.pending;if(!t)return;if(!t.isConnected&&root)t=root.querySelector('[data-h="'+key+'"]');if(t)openTip(t,false);},SHOW_DELAY);
+  }
+  function onKey(e){if(e.key==='Escape'&&(tip.visible||tip.showT))hideTip();}
+  function onMove(){if(tip.visible&&tip.el&&tip.el.isConnected)place(tip.el);}
+  function tipBind(r){
+    hideTip();tip.hoverEl=tip.focusEl=null;
+    r.addEventListener('mouseover',function(e){var h=hf(e.target);if(!h||h===tip.hoverEl)return;tip.hoverEl=h;requestTip(h);});
+    r.addEventListener('mouseout',function(e){var h=hf(e.target);if(!h||tip.rewriting)return;if(e.relatedTarget&&h.contains(e.relatedTarget))return;if(tip.hoverEl===h)tip.hoverEl=null;if(tip.focusEl===h)return;if(tip.el===h||tip.pending===h)hideTip();});
+    r.addEventListener('focusin',function(e){if(tip.rewriting)return;var h=hf(e.target);if(!h)return;tip.focusEl=h;requestTip(h);});
+    r.addEventListener('focusout',function(e){if(tip.rewriting)return;var h=hf(e.target);if(!h)return;if(tip.focusEl===h)tip.focusEl=null;if(tip.hoverEl===h)return;if(tip.el===h||tip.pending===h)hideTip();});
+    if(!tip.docOn){tip.docOn=true;document.addEventListener('keydown',onKey);document.addEventListener('scroll',onMove,true);window.addEventListener('resize',onMove);}
+  }
+  function tipTeardown(){
+    hideTip();if(tip.docOn){tip.docOn=false;document.removeEventListener('keydown',onKey);document.removeEventListener('scroll',onMove,true);window.removeEventListener('resize',onMove);}
+    var n=document.getElementById('a2d-tip');if(n&&n.parentNode)n.parentNode.removeChild(n);tip.node=null;
   }
   function render(){
     if(!root)return;
@@ -142,7 +305,7 @@
   // A freshly shown tab starts at the top: the dashboard keeps the previous tab's scroll position in its scroll container.
   function toTop(el){try{for(var n=el;n&&n!==document;n=n.parentElement){if(n.scrollTop)n.scrollTop=0;}var se=document.scrollingElement;if(se&&se.scrollTop)se.scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}catch(e){}}
   function bind(){
-    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;toTop(r);S.sig={};
+    var r=document.getElementById('a2d-root');if(!r)return false;if(r===root)return true;root=r;toTop(r);S.sig={};tipBind(r);
     $('a2d-select').addEventListener('change',function(){S.selected=this.value;if(S.selected)scope.send({stage3:'select',value:S.selected});renderResolve();});
     $('a2d-resolvebtn').addEventListener('click',function(){if(S.selected)scope.send({stage3:'resolve'});});
     $('a2d-testbtn').addEventListener('click',function(){
@@ -161,7 +324,7 @@
     else return;
     if(bind())render();
   });
-  var tick=setInterval(function(){if(!document.getElementById('a2d-root')){clearInterval(tick);return;}if(bind())render();},1000);
-  if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);});
+  var tick=setInterval(function(){if(!document.getElementById('a2d-root')){clearInterval(tick);tipTeardown();return;}if(bind())render();},1000);
+  if(scope.$on)scope.$on('$destroy',function(){clearInterval(tick);tipTeardown();});
 })(scope);
 </script>

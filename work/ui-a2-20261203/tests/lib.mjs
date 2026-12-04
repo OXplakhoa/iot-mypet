@@ -3,6 +3,17 @@
 import {readFileSync} from 'node:fs';import vm from 'node:vm';import {fileURLToPath} from 'node:url';import {dirname,join,resolve} from 'node:path';
 export const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const flows=JSON.parse(readFileSync(join(root,'flows-a2.json'),'utf8'));
+export const preLayout=JSON.parse(readFileSync(join(root,'evidence','flows-a2-pre-layout.json'),'utf8'));
+// FIX4: the editor layout adds groups and link out/in pairs. `logical` is the flow with those removed again (link hops collapsed
+// into direct wires, x/y/g taken from the pre-layout file) so the older content tests keep asserting exactly what they did.
+export function collapse(fl,pre=preLayout){
+  const by=new Map(fl.map(n=>[n.id,n])),pb=new Map(pre.map(n=>[n.id,n])),isNew=n=>/^(grp|lo|li)-/.test(n.id);
+  const expand=t=>{const n=by.get(t);if(!n||!/^lo-/.test(t))return [t];return n.links.flatMap(l=>by.get(l).wires[0])};
+  return fl.filter(n=>!isNew(n)).map(n=>{const c=JSON.parse(JSON.stringify(n)),p=pb.get(n.id);
+    if(c.wires)c.wires=c.wires.map(w=>[...new Set(w.flatMap(expand))]);
+    for(const k of ['x','y','g']){if(p&&k in p)c[k]=p[k];else delete c[k]}return c});
+}
+export const logical=collapse(flows);
 export const node=id=>{const n=flows.find(x=>x.id===id);if(!n)throw Error('no node '+id);return n};
 export const VN=7*3600000;
 export const at=(d,hh,mm=0,ss=0)=>Date.UTC(2026,11,d,hh,mm,ss)-VN;   // VN wall clock on 2026-12-dd -> epoch ms

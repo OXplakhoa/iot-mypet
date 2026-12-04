@@ -1,0 +1,213 @@
+{
+ "review": "A2 R4",
+ "date": "2026-12-04",
+ "verdict": "PASS",
+ "candidateSha": "858147db3f52427e50f96ef2c639599b869edf0ed954c3151ffb45738b6efa4b",
+ "productionSha": "b700516a32fe92706483fde1335137ab1298e08458060b0bcf7726893b66b53a",
+ "preLayoutSha": "3ef455ebebcc7a252cd9c281255c7aaad0c7574f669f9d3936c9d5a172c3b72d",
+ "npmTest": "HARNESS: 84 passed, 0 failed",
+ "rebuildReproducesSha": true,
+ "independentEquivalence": {
+  "counts": {
+   "A": 105,
+   "B": 149,
+   "L": 105
+  },
+  "idsUniqueB": true,
+  "removed": [],
+  "newTypes": {
+   "link out": 22,
+   "link in": 16,
+   "group": 6
+  },
+  "newIdsNotPrefixed": [],
+  "edgesA": 97,
+  "edgesB": 97,
+  "multisetDiff": [],
+  "orderDiff": [],
+  "cfgDiff": {
+   "a2-dev-template": [
+    "format"
+   ],
+   "a2-dev-model": [
+    "func"
+   ]
+  },
+  "wireChangedNoLink": [],
+  "linkProblems": [],
+  "problems": [],
+  "loOverTarget": [],
+  "preexistingLinks": [
+   {
+    "id": "link-ack",
+    "type": "link out",
+    "same": true
+   },
+   {
+    "id": "link-timeout",
+    "type": "link out",
+    "same": true
+   },
+   {
+    "id": "link-resolve",
+    "type": "link out",
+    "same": true
+   },
+   {
+    "id": "hist-link-in",
+    "type": "link in",
+    "same": true
+   },
+   {
+    "id": "s3-range-out",
+    "type": "link out",
+    "mode": "link",
+    "same": true
+   },
+   {
+    "id": "s3-range-in",
+    "type": "link in",
+    "same": true
+   },
+   {
+    "id": "s3-history-out",
+    "type": "link out",
+    "mode": "link",
+    "same": true
+   },
+   {
+    "id": "s3-history-in",
+    "type": "link in",
+    "same": true
+   }
+  ],
+  "groups": [
+   {
+    "id": "grp-7f3a1b-1",
+    "z": "7f3a1b2c9d4e5f61",
+    "name": "1. Nhận dữ liệu từ máy (MQTT vào)",
+    "n": 27,
+    "x": 14,
+    "y": 60,
+    "w": 1320,
+    "h": 600
+   },
+   {
+    "id": "grp-7f3a1b-2",
+    "z": "7f3a1b2c9d4e5f61",
+    "name": "2. Lệnh cho ăn (lịch, nút bấm, guard, MQTT ra)",
+    "n": 28,
+    "x": 14,
+    "y": 700,
+    "w": 1920,
+    "h": 540
+   },
+   {
+    "id": "grp-7f3a1b-3",
+    "z": "7f3a1b2c9d4e5f61",
+    "name": "3. Dashboard (trang chủ + Kỹ thuật)",
+    "n": 24,
+    "x": 14,
+    "y": 1280,
+    "w": 1920,
+    "h": 720
+   },
+   {
+    "id": "grp-7f3a1b-4",
+    "z": "7f3a1b2c9d4e5f61",
+    "name": "4. Telegram",
+    "n": 14,
+    "x": 14,
+    "y": 2040,
+    "w": 1920,
+    "h": 360
+   },
+   {
+    "id": "grp-hist-t-1",
+    "z": "hist-tab",
+    "name": "1. Ghi lịch sử vào MongoDB Atlas",
+    "n": 5,
+    "x": 14,
+    "y": 60,
+    "w": 1320,
+    "h": 180
+   },
+   {
+    "id": "grp-hist-t-2",
+    "z": "hist-tab",
+    "name": "2. Đọc lịch sử cho dashboard",
+    "n": 19,
+    "x": 14,
+    "y": 280,
+    "w": 1920,
+    "h": 540
+   }
+  ],
+  "gMemberBad": [],
+  "ungrouped": [],
+  "crossGroupWires": [],
+  "groupOverlap": [],
+  "nodesOutsideGroupBox": [],
+  "cfgDiffVsPreLayout": {},
+  "tabs": [
+   {
+    "id": "f6f2187d.f17ca8",
+    "label": "flow_01"
+   },
+   {
+    "id": "7f3a1b2c9d4e5f61",
+    "label": "MyPet"
+   },
+   {
+    "id": "hist-tab",
+    "label": "MyPet History"
+   }
+  ],
+  "nodesWithUnknownZ": [],
+  "nodesNoZ": [
+   "b10k27test.mq0:mqtt-broker",
+   "a7tabenv.01:ui_tab",
+   "b7groupth.02:ui_group",
+   "fbeedbf068738124:ui_base",
+   "mytab:ui_tab",
+   "a1b2c3d4.ef567891:tls-config",
+   "a1b2c3d4.ef567894:mqtt-broker",
+   "s3-group:ui_group",
+   "emqx-mongo-broker:mqtt-broker",
+   "emqx-mongo-tls:tls-config",
+   "emqx-mongo-store:mypet-mongo-store",
+   "a2-tab-dev:ui_tab",
+   "a2-group-dev:ui_group"
+  ],
+  "nodesNoZ_A": [
+   "b10k27test.mq0:mqtt-broker",
+   "a7tabenv.01:ui_tab",
+   "b7groupth.02:ui_group",
+   "fbeedbf068738124:ui_base",
+   "mytab:ui_tab",
+   "a1b2c3d4.ef567891:tls-config",
+   "a1b2c3d4.ef567894:mqtt-broker",
+   "s3-group:ui_group",
+   "emqx-mongo-broker:mqtt-broker",
+   "emqx-mongo-tls:tls-config",
+   "emqx-mongo-store:mypet-mongo-store",
+   "a2-tab-dev:ui_tab",
+   "a2-group-dev:ui_group"
+  ]
+ },
+ "nodeRedSource": "work/history-s3b2-20261026/node_modules/@node-red (5.0.8): nodes/core/common/60-link.js, runtime/lib/flows/util.js:336-359, runtime/lib/nodes/Node.js, runtime/lib/flows/Flow.js:813-859",
+ "findings": {
+  "P0": [],
+  "P1": [],
+  "P2": [],
+  "P3": [
+   "tooltip a11y: pointer-events none, describedby after delay, 1s refocus",
+   "history group 2 label clipped in editor",
+   "unlabelled pre-existing link nodes",
+   "Recovered Nodes tab origin unconfirmed (pre-existing)",
+   "12 tin/phut slightly high during FEEDING",
+   "msg._event + 2 ticks per link hop (info)"
+  ]
+ },
+ "sideEffects": "npm test rewrote evidence/shots/*.png, evidence/dev-tooltip.png, evidence/harness-result.txt in the review copy (25 manifest lines); no source changed"
+}

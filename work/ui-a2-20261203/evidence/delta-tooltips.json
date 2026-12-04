@@ -1,0 +1,18 @@
+{
+  "pre": "b700516a32fe92706483fde1335137ab1298e08458060b0bcf7726893b66b53a",
+  "post": "3ef455ebebcc7a252cd9c281255c7aaad0c7574f669f9d3936c9d5a172c3b72d",
+  "nodes": [
+    105,
+    105
+  ],
+  "added": [],
+  "removed": [],
+  "changed": {
+    "a2-dev-template": [
+      "format"
+    ],
+    "a2-dev-model": [
+      "func"
+    ]
+  }
+}

@@ -66,6 +66,21 @@ PASS P3: nice bar ticks (13 meals -> 0 5 10, top 15), mobile keeps Loại under 
 PASS P3 dev: no-data reason follows the mode; raw JSON keeps the developer's text selection; panels are not rewritten when nothing changed
 PASS hero reads as one unit at 1440; steps line up with the button; Cho Mun comes before history and charts
 PASS forecast card is not empty space without a forecast: sparkline from stored samples; Sức khỏe máy shows uptime
+PASS tooltips: every label on the Kỹ thuật page has a non-empty tooltip entry (all cards, table headers, topic rows, raw packets, log headers, resolve block)
+PASS tooltips: copy is plain Vietnamese, 1-3 short sentences per line pair, no hostnames, secrets or grams claims; thresholds match firmware r3 (5 cm / 25 cm, 20 / 25 %, 5 %, 5 s, 30 s, 15 s / 45 s)
+PASS tooltips: role=tooltip, linked with aria-describedby while open (keyboard focus), shown after the delay, closed by Escape and by blur
+PASS tooltips: 400 ms delay for the first one; moving to another label while open (or within 250 ms of closing) shows it instantly with no animation; a long pause brings the delay back; leaving closes it
+PASS tooltips: stay open and keep keyboard focus while the panel is rewritten every second (ages tick)
+PASS 1440px tooltips: every label opens a tooltip fully inside the viewport that does not cover the value it explains (screenshot evidence/dev-tooltip.png at 1440)
+PASS 390px tooltips: every label opens a tooltip fully inside the viewport that does not cover the value it explains (screenshot evidence/dev-tooltip.png at 1440)
+PASS tooltips: no motion with prefers-reduced-motion; only opacity/transform are animated otherwise (<= 150 ms)
+PASS tooltips: the disabled test-feed button still explains itself on hover (wrapper receives the pointer); unknown keys render a plain label
+PASS timeSync: shown from ack (or status) with its source and age; newest wins; garbled or truncated payloads ignored; "Chưa có dữ liệu" only when never seen
 PASS flow: base fields untouched; owner route is #!/1 and dev route #!/2; no secrets in new code
+PASS layout: graph equivalence - every pre-layout edge (src, port, dst) exists exactly once, as a direct wire or one link out -> link in hop; no extra edge is reachable
+PASS layout: delivery - for every source the set of nodes a message can reach (transitively, through link hops) equals the pre-layout set; ports stay separate
+PASS layout: only x, y, g, wires-to-link-nodes and the new grp-/lo-/li- nodes differ from the pre-layout flow (evidence/delta-layout.json agrees)
+PASS layout: every node on the MyPet and MyPet History tabs belongs to a group, no wire crosses a group boundary, link nodes are named after their target
+PASS layout: build throws when a node on a laid-out tab is not assigned to a group (new nodes cannot land outside)
 
-HARNESS: 69 passed, 0 failed
+HARNESS: 84 passed, 0 failed
