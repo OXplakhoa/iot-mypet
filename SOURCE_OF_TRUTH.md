@@ -166,6 +166,14 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   Firmware r3 (rssi, heapFree, chipTempC, fw) **chưa flash**: 133/133 test host, Opus PASS WITH INFO, được flash có giám
   sát. Đã push `ca85ab8`, `c26b892` lên GitHub. **Chưa production.** Stage hiện chạy MOCK; trước khi nối ESP32 thật phải
   chuyển lại device mode. Báo cáo: `evidence/dashboard-a2-20261204/BAO_CAO_SANG_04-12.md`.
+  **Bench r3 sáng 04/12 (người dùng có mặt, chỉ USB):** flash r3 từ `work/fw-port-20261203-r3/` (manifest khớp,
+  secrets local chép vào bản build ở scratchpad, Flash 71.5 %), hash verified. Board vào Wi-Fi, NTP synced, EMQX
+  connected. Mock tắt; stage tạo lại ở **device mode** (`/data/journal-device`, flow A2 `b700516a…`); container MOCK cũ
+  giữ tên `mypet-stage-nodered-mock-old` để rollback. Telemetry có `fw` r3-20261203, `rssi` −53/−54, `heapFree` ~200 KB,
+  `chipTempC` 51.7 → 52.2 (không kẹt 53.3). Lúc đầu cảm biến đo 247 cm → 0 %, guard chặn đúng; người dùng chỉnh lại →
+  2.1 cm / 100 %. Bấm "Cho Mun ăn ngay" một lần: `mx8i9vleg7kb4r` manual **completed** sau 1.2 s, event
+  feed_completed, Atlas ghi ok, state về IDLE. Người dùng **tận mắt thấy servo quay rồi cổng đóng** (04/12). Chưa đo gram.
+  P3 mới: ô `timeSync` trang Kỹ thuật đọc từ telemetry nhưng firmware chỉ gửi trong status/ack → luôn "Chưa có dữ liệu".
 - **D-35, người dùng xác nhận 03/12 tối:** chọn layout **A2 "Sân khấu máy"**; máy chỉ mô phỏng, không ghi tên linh kiện;
   bảng lịch sử rõ; biểu đồ có tooltip; thêm tính năng cho chủ; trang dev thành route riêng, chỉ hiện thông số phần cứng
   hiện có (không mua cảm biến mới). Cho phép push GitHub và treo máy làm qua đêm, để máy chạy khi xong.
