@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04T12:09+07:00",
+  "approval": "User: 'Đồng ý promote', DB choice 'Dùng chung mypet_stage'",
+  "production_container": "iot-nodered (127.0.0.1:1880, volume node_red_data, restart unless-stopped)",
+  "flow_before_sha256_prefix": "605ad4000a3bbccb",
+  "flow_after_sha256_prefix": "b700516a32fe9270",
+  "flow_source": "work/ui-a2-20261203/flows-a2.json",
+  "backup": "/Users/khoado/IoT_MyPet_backups/a2-prod-20261204-120800 (node_red_data.tgz + container inspect, mode 600)",
+  "rollback_container": "iot-nodered-pre-a2 (old config, stopped)",
+  "runtime_changes": ["mongo history package + deps copied from stage volume", "journal dir /data/journal-prod mode 700", "env: EMQX + Atlas (DB mypet_stage, client id iotmypet27-nodered-prod), Telegram kept, MYPET_DEVICE_MODE=device"],
+  "checks": {"ui": 200, "settings_admin": 401, "emqx": "connected", "history": "ready journal=0", "device": "online, fw r3-20261203, level 100%", "guard": "Sẵn sàng cho ăn", "telegram": "configured; one getUpdates 'no response' at start, not repeated"},
+  "not_done": ["no feed on production (user asleep)", "grams not measured"],
+  "stage": "mypet-stage-nodered stopped so only production commands feeder01"
+}

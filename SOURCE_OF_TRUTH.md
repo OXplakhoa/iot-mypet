@@ -173,6 +173,13 @@ Prompt chuyển việc đã soạn sẵn ở [SESSION_PROMPTS.md](SESSION_PROMPT
   `chipTempC` 51.7 → 52.2 (không kẹt 53.3). Lúc đầu cảm biến đo 247 cm → 0 %, guard chặn đúng; người dùng chỉnh lại →
   2.1 cm / 100 %. Bấm "Cho Mun ăn ngay" một lần: `mx8i9vleg7kb4r` manual **completed** sau 1.2 s, event
   feed_completed, Atlas ghi ok, state về IDLE. Người dùng **tận mắt thấy servo quay rồi cổng đóng** (04/12). Chưa đo gram.
+  **04/12 12:09 — ĐÃ PROMOTE A2** theo duyệt của người dùng ("Đồng ý promote", DB "Dùng chung mypet_stage").
+  Production `iot-nodered` (127.0.0.1:1880) chuyển từ broker local/SQLite sang EMQX Cloud + Atlas: flow `605ad400…` →
+  `b700516a…`, chép module Mongo từ volume stage, journal `/data/journal-prod` (700), env cloud + Telegram giữ nguyên,
+  client id `iotmypet27-nodered-prod`. Backup `/Users/khoado/IoT_MyPet_backups/a2-prod-*`; container cũ giữ tên
+  `iot-nodered-pre-a2`. Kiểm: `/ui` 200, `/settings` 401, EMQX connected, history ready, máy online r3, guard "Sẵn sàng".
+  Stage đã tắt để chỉ production ra lệnh cho feeder01. Chưa cho ăn trên production (người dùng đi ngủ). Lịch 18:00
+  sẽ phát lệnh thật tới ESP32. Evidence `evidence/dashboard-a2-20261204/CONTROL_A2_PROMOTION.json`.
   P3 mới: ô `timeSync` trang Kỹ thuật đọc từ telemetry nhưng firmware chỉ gửi trong status/ack → luôn "Chưa có dữ liệu".
 - **D-35, người dùng xác nhận 03/12 tối:** chọn layout **A2 "Sân khấu máy"**; máy chỉ mô phỏng, không ghi tên linh kiện;
   bảng lịch sử rõ; biểu đồ có tooltip; thêm tính năng cho chủ; trang dev thành route riêng, chỉ hiện thông số phần cứng
