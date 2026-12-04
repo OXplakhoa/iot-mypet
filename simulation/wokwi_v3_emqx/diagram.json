@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "IoT Pet Feeder Team 27",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic", "top": -200, "left": -150, "attrs": { "distance": "15" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": 30, "left": 210, "attrs": { "horn": "single" } },
+    { "type": "wokwi-pushbutton", "id": "button1", "top": 40, "left": -250, "attrs": { "color": "green", "label": "FEED" } },
+    { "type": "wokwi-pushbutton", "id": "faultButton", "top": 130, "left": -250, "attrs": { "color": "red", "label": "FAULT" } },
+    { "type": "wokwi-led", "id": "faultLed", "top": 105, "left": 300, "attrs": { "color": "red", "label": "FAULT" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 150, "left": 215, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:D27", "ultrasonic:TRIG", "green", [] ],
+    [ "esp:D5", "ultrasonic:ECHO", "yellow", [] ],
+    [ "esp:VIN", "ultrasonic:VCC", "red", [] ],
+    [ "esp:GND.1", "ultrasonic:GND", "black", [] ],
+    [ "esp:D23", "servo1:PWM", "orange", [] ],
+    [ "esp:VIN", "servo1:V+", "red", [] ],
+    [ "esp:GND.1", "servo1:GND", "black", [] ],
+    [ "esp:D25", "button1:1.l", "blue", [] ],
+    [ "button1:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "faultButton:1.l", "purple", [] ],
+    [ "faultButton:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:D2", "r1:1", "gray", [] ],
+    [ "r1:2", "faultLed:A", "gray", [] ],
+    [ "faultLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}

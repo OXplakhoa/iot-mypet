@@ -1,5 +1,8 @@
 # Wiring / đấu dây
 
+> **Cập nhật 04/12/2026:** phần kiến trúc, topic MQTT và đấu dây hiện hành nằm ở `docs/KIEN_TRUC_4_TANG_HIEN_TAI.md` (EMQX Cloud, Node-RED Dashboard A2, PCA9685). Nội dung dưới đây là bản cũ, giữ để đối chiếu.
+
+
 ## Wokwi / firmware hiện tại
 
 | Chức năng | ESP32 pin | Ghi chú |
