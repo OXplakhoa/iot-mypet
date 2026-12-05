@@ -1,10 +1,12 @@
-#include <ESP32Servo.h>
+#include <Wire.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <ArduinoMqttClient.h>
 #include <ArduinoJson.h>
 
-#include "ca_cert.h"  // generated locally (provision.sh fw-header); see ca_cert.h.example
+#include "ca_cert.h"  // Public trust anchor from the EMQX deployment.
+#include "secrets.h"  // Local Wi-Fi and MQTT configuration.
+#include "pca9685_servo.h"
 #include "feed_controller.h"
 #include "cmd_parser.h"
 #include "mqtt_outbox.h"
@@ -15,11 +17,8 @@
 // + Wi-Fi + NTP + MQTT over TLS uplink (telemetry/event/status)
 // + downlink (cmd) with requestId dedup, expiry, correlated ACK.
 //
-// Design decisions (SOURCE_OF_TRUTH.md D-13/D-14/D-15, REVIEW_LOCAL.md):
-// - Private laptop Mosquitto 2.1.2, TLS-only port 8883, per-role auth + ACL.
-//   No public test broker in the shipped configuration.
-// - TLS: WiFiClientSecure + embedded private CA (ca_cert.h, generated locally),
-//   connect by DNS hostname matching cert SAN; setInsecure is never used.
+// D-33: EMQX Cloud Serverless, TLS-only port 8883, per-role auth and ACL.
+// Connect by hostname using the deployment's public CA and the synced clock.
 // - NEVER publish a retained message on .../cmd, and retained deliveries
 //   received on .../cmd are IGNORED before actuation (C-B03).
 // - No catch-up schedule on device; no local scheduler at all (Node-RED owns it).
@@ -29,18 +28,22 @@
 // TIME-CRITICAL PATH (F-04/F-05/F-17):
 //   The servo open->close window contains NO transport work at all:
 //     * every publish goes through mqtt_outbox.h (RAM copy only);
-//     * mqttClient.poll() is skipped while FEEDING (no socket read, no nested
-//       callback, no QoS1 wait);
+//     * MQTT callbacks stage commands. Only the main loop can dispatch them,
+//       after poll/subscribe/PUBACK waits have returned;
+//     * the loop skips Wi-Fi and MQTT work while FEEDING;
 //     * the close deadline is computed by FeedController::tick(), which is pure
 //       computation plus the servo write.
 //   The same controller/outbox/parser code is compiled and driven on the host by
 //   evidence/W07/test-firmware.cpp, so the timing guarantees are asserted there.
 
 // ---------- Week-2 device config (unchanged) ----------
-constexpr uint8_t TRIG_PIN = 18;
-constexpr uint8_t ECHO_PIN = 19;
-constexpr uint8_t SERVO_PIN = 23;
-constexpr uint8_t BUTTON_PIN = 27;
+// Real wiring (verified 30/11 and 02/12/2026): HC-SR04 TRIG=27 ECHO=5; servo on
+// PCA9685 (I2C 0x40, SDA 21 / SCL 22) channel 0. No push buttons are wired.
+constexpr uint8_t TRIG_PIN = 27;
+constexpr uint8_t ECHO_PIN = 5;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
+constexpr uint8_t BUTTON_PIN = 25;
 constexpr uint8_t FAULT_BUTTON_PIN = 26;
 constexpr uint8_t FAULT_LED_PIN = 2;
 
@@ -58,28 +61,15 @@ constexpr unsigned long BUTTON_DEBOUNCE_MS = 35;
 constexpr unsigned long ECHO_TIMEOUT_US = 30000;
 
 // ---------- Network config ----------
-constexpr char WIFI_SSID[] = "Wokwi-GUEST";
-constexpr char WIFI_PASS[] = "";
-// Broker endpoint via build flags (-DMQTT_HOST='"name"' etc.); defaults are the
-// private laptop broker. Empty MQTT_PASS fails closed (auth denied).
-#ifdef MQTT_HOST_OVERRIDE
-constexpr char MQTT_HOST[] = MQTT_HOST_OVERRIDE;
-#else
-constexpr char MQTT_HOST[] = "mypet-mqtt";
-#endif
-#ifndef MQTT_PORT
-#define MQTT_PORT 8883
-#endif
-#ifdef MQTT_USER_OVERRIDE
-constexpr char MQTT_USER[] = MQTT_USER_OVERRIDE;
-#else
-constexpr char MQTT_USER[] = "feeder01";
-#endif
-#ifdef MQTT_PASS_OVERRIDE
-constexpr char MQTT_PASS[] = MQTT_PASS_OVERRIDE;
-#else
-constexpr char MQTT_PASS[] = "";
-#endif
+constexpr auto &WIFI_SSID = MYPET_WIFI_SSID;
+constexpr auto &WIFI_PASS = MYPET_WIFI_PASSWORD;
+constexpr auto &MQTT_HOST = MYPET_MQTT_HOST;
+constexpr auto &MQTT_USER = MYPET_MQTT_USER;
+constexpr auto &MQTT_PASS = MYPET_MQTT_PASSWORD;
+constexpr uint16_t MQTT_PORT = 8883;
+static_assert(sizeof(WIFI_SSID) > 1, "Configure Wi-Fi in local secrets.h");
+static_assert(sizeof(MQTT_HOST) > 1 && sizeof(MQTT_USER) > 1 && sizeof(MQTT_PASS) > 1,
+              "Configure EMQX in local secrets.h");
 constexpr char DEVICE_ID[] = "feeder01";
 
 constexpr char TOPIC_TELEMETRY[] = "iotmypet27/feeder01/telemetry";
@@ -87,6 +77,9 @@ constexpr char TOPIC_EVENT[] = "iotmypet27/feeder01/event";
 constexpr char TOPIC_STATUS[] = "iotmypet27/feeder01/status";
 constexpr char TOPIC_CMD[] = "iotmypet27/feeder01/cmd";
 constexpr char TOPIC_ACK[] = "iotmypet27/feeder01/ack";
+
+// Firmware version reported in telemetry (diagnostic only).
+constexpr char FW_VERSION[] = "r3-20261203";
 
 constexpr unsigned long TELEMETRY_INTERVAL_MS = 5000;
 constexpr unsigned long STATUS_INTERVAL_MS = 30000;
@@ -107,7 +100,13 @@ mypet::FeedController controller;
 using Outbox = mypet::MqttOutbox<OUTBOX_CAPACITY, OUTBOX_TOPIC_LEN, OUTBOX_PAYLOAD_LEN>;
 Outbox outbox;
 
-Servo feederServo;
+mypet::Pca9685Servo feederServo;
+bool pcaOk = false;
+// Gate state unknown (a write was not ACKed): the close is retried every loop
+// iteration and cleared only on ACK.
+bool needClose = false;
+unsigned long lastHoldMs = 0;
+constexpr unsigned long HOLD_INTERVAL_MS = 5000;
 
 float distanceCm = 0.0f;
 bool lowFood = false;
@@ -130,6 +129,8 @@ mypet::RetryGate wifiRetry;
 mypet::RetryGate mqttRetry;
 unsigned long msgSeq = 0;
 unsigned long localFeedSeq = 0;
+mypet::ParsedCommand pendingMqttCommand;
+bool mqttCommandPending = false;
 
 const char *stateName(mypet::DeviceState value) {
   switch (value) {
@@ -194,12 +195,37 @@ void buildLevel(char *out, size_t outLen) {
   }
 }
 
-void hookServoWrite(int deg) {
-  if (deg == SERVO_OPEN_DEG) {
-    feederServo.write(SERVO_OPEN_DEG);
-  } else {
-    feederServo.write(SERVO_CLOSED_DEG);
+bool hookServoWrite(int deg) {
+  // The closed angle is held after the cycle; the servo is never released.
+  const int angle = (deg == SERVO_OPEN_DEG) ? SERVO_OPEN_DEG : SERVO_CLOSED_DEG;
+  const bool ok = feederServo.write(angle);
+  if (!ok) {
+    pcaOk = false;      // FAULT via updateSensor(); no feeding while the gate is unknown
+    needClose = true;   // retried every loop() until ACKed
+  } else if (angle == SERVO_CLOSED_DEG) {
+    needClose = false;
+    lastHoldMs = millis();
   }
+  return ok;
+}
+
+// Runs every loop(): retry an un-ACKed close immediately, and re-hold the
+// closed angle every HOLD_INTERVAL_MS while IDLE (corrects a chip reset).
+// hold() never releases the servo and re-initialises the chip if it lost config.
+void serviceGate(unsigned long nowMs) {
+  if (needClose) {
+    if (feederServo.hold(SERVO_CLOSED_DEG)) {
+      needClose = false;
+      pcaOk = true;
+      lastHoldMs = nowMs;
+      Serial.println("GATE close ACKed after retry");
+    }
+    return;
+  }
+  if (controller.state() == mypet::DeviceState::FEEDING) return;
+  if (nowMs - lastHoldMs < HOLD_INTERVAL_MS) return;
+  lastHoldMs = nowMs;
+  if (pcaOk && !feederServo.hold(SERVO_CLOSED_DEG)) pcaOk = false;  // FAULT via updateSensor()
 }
 
 void hookLog(const char *line) {
@@ -244,22 +270,36 @@ void hookEmitAck(const char *requestId, const char *status, const char *reason,
 }
 
 void queueTelemetry() {
+  if (!mqttReady()) return;
+  // F1: diagnostic reads (RSSI, heap, temperature sensor) never run while the gate is open.
+  if (controller.state() == mypet::DeviceState::FEEDING) return;
   char payload[OUTBOX_PAYLOAD_LEN];
   char level[16];
   char distance[16];
+  char diag[96];
   buildLevel(level, sizeof(level));
   if (controller.sensorValid()) {
     snprintf(distance, sizeof(distance), "%.1f", distanceCm);
   } else {
     snprintf(distance, sizeof(distance), "null");
   }
+  // Extra diagnostics, appended after the original keys. rssi only while Wi-Fi is up.
+  // chipTempC is the uncalibrated internal ESP32 sensor, not ambient temperature.
+  int n = 0;
+  if (WiFi.status() == WL_CONNECTED) {
+    n = snprintf(diag, sizeof(diag), ",\"rssi\":%d", static_cast<int>(WiFi.RSSI()));
+  }
+  snprintf(diag + n, sizeof(diag) - n,
+           ",\"heapFree\":%lu,\"chipTempC\":%.1f,\"fw\":\"%s\"",
+           static_cast<unsigned long>(ESP.getFreeHeap()),
+           static_cast<double>(temperatureRead()), FW_VERSION);
   msgSeq++;
   snprintf(payload, sizeof(payload),
            "{\"distanceCm\":%s,\"levelPct\":%s,\"sensorValid\":%s,"
-           "\"lowFood\":%s,\"state\":\"%s\",\"msgSeq\":%lu,\"uptimeS\":%lu}",
+           "\"lowFood\":%s,\"state\":\"%s\",\"msgSeq\":%lu,\"uptimeS\":%lu%s}",
            distance, level, controller.sensorValid() ? "true" : "false",
            lowFood ? "true" : "false", stateName(controller.state()), msgSeq,
-           millis() / 1000UL);
+           millis() / 1000UL, diag);
   queueMessage(TOPIC_TELEMETRY, payload, true, 1);  // retained: last-known
 }
 
@@ -299,7 +339,15 @@ void printTelemetry() {
 
 void updateSensor() {
   float measured = 0.0f;
-  const bool valid = readDistance(measured);
+  // A PCA9685 that does not ACK means the gate cannot be driven: report FAULT
+  // (no feeding). Re-probe each cycle; on recovery the gate is driven closed.
+  // A pending close is retried by serviceGate() instead.
+  if (!pcaOk && !needClose && feederServo.hold(SERVO_CLOSED_DEG)) {
+    pcaOk = true;
+    lastHoldMs = millis();
+  }
+  const bool sensorOk = readDistance(measured);
+  const bool valid = sensorOk && pcaOk && !needClose;
   float level = 0.0f;
   if (valid) {
     distanceCm = measured;
@@ -310,7 +358,8 @@ void updateSensor() {
   controller.setSensorSample(valid, level);
 
   if (!valid) {
-    Serial.println("EVENT sensor_fault reason=echo_timeout_or_out_of_range");
+    Serial.println(pcaOk ? "EVENT sensor_fault reason=echo_timeout_or_out_of_range"
+                         : "EVENT sensor_fault reason=pca9685_no_ack");
     printTelemetry();
     return;
   }
@@ -359,12 +408,26 @@ void onMqttMessage(int messageSize) {
     Serial.println("CMD malformed_json");
     return;  // no requestId to ACK; counted as malformed
   }
-  controller.handleCommand(parsed.requestId, parsed.actionOk ? "feed" : nullptr,
-                           parsed.issuedAt, parsed.ttlMs, timeSynced,
-                           nowEpochMs(), millis());
+  // ArduinoMqttClient invokes this callback from poll(), including polls inside
+  // subscribe() and endMessage(). Never open the servo on that call stack.
+  if (mqttCommandPending) {
+    if (parsed.requestIdOk && strcmp(pendingMqttCommand.requestId, parsed.requestId) != 0) {
+      hookEmitAck(parsed.requestId, "rejected", mypet::reason::kDeviceNotIdle, false);
+    }
+    return;
+  }
+  pendingMqttCommand = parsed;
+  mqttCommandPending = true;
 }
 
-int64_t nowEpochMs();
+void dispatchMqttCommand() {
+  if (!mqttCommandPending) return;
+  mqttCommandPending = false;
+  const auto &cmd = pendingMqttCommand;
+  controller.handleCommand(cmd.requestId, cmd.actionOk ? "feed" : nullptr,
+                           cmd.issuedAt, cmd.ttlMs, timeSynced,
+                           nowEpochMs(), millis());
+}
 
 void requestFeedLocal(unsigned long nowMs) {
   char localId[mypet::FeedController::kRequestIdMax];
@@ -472,6 +535,16 @@ void ensureMqtt() {
   mqttClient.endWill();
   if (mqttClient.connect(MQTT_HOST, MQTT_PORT)) {
     Serial.println("NET mqtt connected");
+    // Do not turn status or telemetry queued during the old session into live evidence.
+    const int queued = outbox.count();
+    for (int i = 0; i < queued; ++i) {
+      Outbox::Item item;
+      if (!outbox.peek(item)) break;
+      outbox.pop();
+      if (strcmp(item.topic, TOPIC_TELEMETRY) != 0 && strcmp(item.topic, TOPIC_STATUS) != 0) {
+        outbox.enqueue(item.topic, item.payload, item.retain, item.qos);
+      }
+    }
     mqttClient.subscribe(TOPIC_CMD, 1);
     queueStatus("online");  // birth message
     hookEmitEvent("online", nullptr);
@@ -486,7 +559,9 @@ void ensureMqtt() {
 // open->close window.
 void drainOutbox() {
   Outbox::Item item;
-  while (outbox.peek(item)) {
+  // A poll during PUBACK wait may stage a command. Dispatch it before any
+  // subsequent publish can block.
+  while (!mqttCommandPending && outbox.peek(item)) {
     mqttClient.beginMessage(item.topic, item.retain, item.qos);
     mqttClient.print(item.payload);
     mqttClient.endMessage();
@@ -503,9 +578,11 @@ void setup() {
   pinMode(FAULT_BUTTON_PIN, INPUT_PULLUP);
   pinMode(FAULT_LED_PIN, OUTPUT);
 
-  feederServo.setPeriodHertz(50);
-  feederServo.attach(SERVO_PIN, 500, 2400);
-  feederServo.write(SERVO_CLOSED_DEG);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
+  // No pulse is emitted until now: init the chip, then drive the closed angle
+  // once (the gate must be closed at start).
+  pcaOk = feederServo.begin(SERVO_CLOSED_DEG);  // one transfer, one pulse; no full-off first
+  lastHoldMs = millis();
 
   mypet::ControllerHooks hooks;
   hooks.servoWrite = hookServoWrite;
@@ -513,6 +590,10 @@ void setup() {
   hooks.emitAck = hookEmitAck;
   hooks.log = hookLog;
   controller.begin(hooks, FEED_OPEN_MS);
+  if (!pcaOk) {
+    Serial.println("EVENT sensor_fault reason=pca9685_no_ack");
+    controller.setSensorSample(false, 0.0f);  // FAULT before any feed can start
+  }
 
   WiFi.mode(WIFI_STA);
   configTime(0, 0, "pool.ntp.org", "time.nist.gov");
@@ -540,22 +621,23 @@ void loop() {
   updateFaultButton(nowMs);
   // Close the servo on schedule. Pure computation: no socket, no publish.
   controller.tick(nowMs);
+  serviceGate(nowMs);
 
   if (nowMs - lastSensorReadMs >= SENSOR_INTERVAL_MS) {
     lastSensorReadMs = nowMs;
     updateSensor();
   }
 
-  ensureWifi();
-  if (WiFi.status() == WL_CONNECTED) {
-    ensureNtp();
-    // C-B05/F-05/F-17: while FEEDING we never connect, never poll (no socket
-    // read, no nested callback) and never publish. updateFeeding-equivalent
-    // work happened above, before this block.
-    if (controller.state() != mypet::DeviceState::FEEDING) {
+  // F-05/F-17: calls that can block or enter MQTT callbacks come before
+  // command dispatch and only run with the gate closed.
+  if (controller.state() != mypet::DeviceState::FEEDING) {
+    ensureWifi();
+    if (WiFi.status() == WL_CONNECTED) {
+      ensureNtp();
       ensureMqtt();
-      if (mqttReady()) {
-        mqttClient.poll();
+      if (!mqttCommandPending && mqttReady()) mqttClient.poll();
+      dispatchMqttCommand();
+      if (controller.state() != mypet::DeviceState::FEEDING && mqttReady()) {
         drainOutbox();
         if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS) {
           lastTelemetryMs = nowMs;
@@ -565,6 +647,7 @@ void loop() {
           lastStatusMs = nowMs;
           queueStatus("online");
         }
+        dispatchMqttCommand();
       }
     }
   }

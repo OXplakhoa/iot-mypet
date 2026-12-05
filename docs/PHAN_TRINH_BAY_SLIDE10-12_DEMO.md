@@ -1,71 +1,82 @@
-# Phần trình bày của bạn: slide 10 → 12 + demo (05/12/2026)
+# Phần của bạn: slide 10 → 12 + demo (05/12/2026)
 
-Slide 10 và 12 đã sửa trực tiếp trên Canva (04/12 ~23:45). Tổng thời gian: slide khoảng 2 phút, demo khoảng 8 phút.
+Bản "nói chuyện": giọng mềm, có câu hỏi mở và chỗ dừng. Nắm ý in đậm, phần còn lại nói theo cách của bạn.
+*(dừng)* = ngừng 1–2 giây · *(chỉ)* = chỉ vào slide/máy · *(hỏi)* = câu hỏi mở, tự trả lời sau 1 nhịp.
 
-## Slide 10 — "Mô phỏng ổn định · kiểm thử có thể lặp lại" (~40 s)
+Slide 10 và 12 đã sửa trên Canva. Thời gian: slide ~2 phút 30, demo ~8 phút.
 
-> "Nhóm kiểm thử ở ba mức. Thứ nhất, **133 test firmware** chạy trên máy tính: máy trạng thái, chống lệnh trùng,
-> lệnh hết hạn, các ngưỡng mức hạt. Thứ hai, **112 test** cho dashboard, Node-RED và lịch cho ăn, chạy bằng trình
-> duyệt thật. Thứ ba là thử trên ESP32 thật hôm 04/12: cho ăn bằng nút thì máy báo xong sau khoảng 1,3 giây; cữ 18:00
-> theo lịch cũng xong sau 1,3 giây; lịch do chủ tự đặt lúc 23:03 và 23:13 thì **mỗi cữ đúng một lệnh**, không trùng.
-> Khi cảm biến mất tín hiệu, máy chuyển FAULT và hệ thống tự khoá cho ăn. Mô phỏng Wokwi cũng chạy qua broker EMQX
-> thật và nhận lệnh như mạch thật."
+## Slide 10 — "Kiểm thử có thể lặp lại" (~50 s)
 
-Nếu thầy hỏi "test chạy bằng gì": firmware: code C++ của ESP32 được biên dịch và chạy trên máy tính với Arduino giả lập (`work/fw-port-20261203-r3/tests`, chạy bằng `python3 tests/run-fw-port-tests.py`);
-dashboard dùng `npm test` trong `work/ui-a2-20261203` (Chromium thật + AngularJS thật). Có thể chạy lại ngay trên laptop.
+> "Dạ, phần của em là: **làm sao tụi em biết hệ thống này chạy đúng?** *(dừng)*
+> Tụi em kiểm ở ba lớp. *(chỉ thẻ cam)* Lớp đầu tiên là **133 bài test cho firmware** — code của ESP32 được chạy thử
+> ngay trên máy tính, để thử những tình huống khó tạo bằng tay: lệnh bị gửi trùng, lệnh đến trễ, hạt sắp hết.
+> *(chỉ thẻ thứ hai)* Lớp thứ hai là **112 bài test cho dashboard, Node-RED và lịch cho ăn**, chạy trên trình duyệt thật.
+> *(chỉ danh sách bên trái)* Nhưng test trên máy tính thì vẫn là… trên máy tính. Nên lớp thứ ba là thử trên **ESP32
+> thật**, ngay hôm qua. Bấm cho ăn — khoảng 1,3 giây sau máy báo xong. Cữ 18:00 theo lịch — cũng vậy.
+> *(chỉ thẻ '1 lệnh / cữ')* Và con số em thích nhất là cái này: tối qua tụi em đặt hai cữ lúc 23:03 và 23:13, **mỗi
+> cữ đúng một lệnh, không thừa không thiếu.** *(hỏi)* Nghe thì hiển nhiên, nhưng hệ thống kiểm tra giờ bốn lần mỗi
+> phút — nếu không có khoá chống trùng, Mun đã được ăn bốn lần rồi. *(cười)*"
 
-## Slide 11 — "Phần cứng · Bench 04/12" (~40 s)
+## Slide 11 — "Phần cứng · Bench 04/12" (~50 s)
 
-> "Đây là gói tin thật lấy từ trang Kỹ thuật. Ô telemetry: `distanceCm`, `levelPct`, `state` IDLE, `msgSeq` — máy
-> gửi mỗi 5 giây. Ô ack: `status: completed` — máy báo đã cho ăn xong. Bảng nhật ký: mỗi lệnh có `requestId`, có mốc
-> nhận và mốc xong."
+> "Còn đây là bằng chứng thật — *(chỉ)* ảnh chụp từ trang Kỹ thuật lúc máy đang chạy.
+> Ô này là telemetry: khoảng cách, phần trăm hạt, trạng thái 'IDLE' tức là đang rảnh. Ô này là ack — máy nói
+> 'completed', tức là đã cho ăn xong. Và bảng dưới là nhật ký: mỗi lệnh có một mã riêng, có giờ nhận, giờ xong.
+> *(dừng)* Nhưng em muốn kể thầy một chuyện. *(chậm lại)* Lúc 6 giờ chiều hôm qua, máy báo 'completed' — mà servo
+> thì **không quay**. Vì servo bị đặt nằm sai tư thế, kẹt lại.
+> *(hỏi)* Vậy 'completed' nghĩa là gì? — Nghĩa là firmware **đã gửi tín hiệu mở cửa** đủ thời gian. Nó **không chứng
+> minh hạt đã rơi.** Bài học này dẫn thẳng tới slide cuối của tụi em."
 
-Câu chuyện thật nên kể (dẫn sang slide 12):
-> "Có một bài học: cữ 18:00 hôm 04/12 máy báo *completed* nhưng servo bị kẹt vì đặt sai tư thế. Ack chỉ chứng minh
-> firmware đã phát xung điều khiển, **không chứng minh hạt đã rơi**. Vì vậy nhóm ghi rõ giới hạn này."
+## Slide 12 — "Đánh giá trung thực" (~50 s)
 
-## Slide 12 — "Đánh giá trung thực" (~40 s)
+> "Nên tụi em muốn đánh giá thật thà. *(chỉ thẻ xanh)* Đã làm được: dữ liệu đi hai chiều qua đủ bốn tầng, lệnh được
+> bảo vệ hai lớp, có dashboard và bot, và chủ tự đặt lịch cho ăn được.
+> *(chỉ thẻ đen)* Còn giới hạn: **máy chưa đo được gam** — tụi em định lượng bằng thời gian mở cửa 0,8 giây. Node-RED
+> đang chạy trên laptop, nên laptop tắt là lịch dừng. Dây cảm biến dễ lỏng khi máy rung. Và mới thử ở quy mô bàn thí
+> nghiệm.
+> *(chỉ thẻ cam)* Hướng tiếp theo cũng từ chính những giới hạn đó: gắn **cân loadcell** để đo gam thật, đưa Node-RED lên
+> Raspberry Pi hoặc máy chủ, bot báo khi lỡ bữa, và cập nhật firmware từ xa.
+> *(dừng, quay về phía máy)* Nói nhiều rồi — giờ mời thầy và các bạn xem máy chạy thật nhé."
 
-> "Đạt: luồng hai chiều đủ bốn tầng, bảo vệ hai lớp ở Node-RED và firmware, dashboard cùng Telegram bot, và lịch cho
-> ăn do chủ tự đặt số cữ, giờ từng cữ. Giới hạn: **chưa đo được gam** — máy định lượng bằng thời gian mở cửa 0,8 giây;
-> Node-RED đang chạy trên laptop nên laptop tắt là lịch dừng; dây cảm biến dễ lỏng khi rung; mới thử ở quy mô bàn thí
-> nghiệm. Hướng tiếp: gắn loadcell để đo gam, chuyển Node-RED lên Raspberry Pi hoặc VPS, bot báo khi lỡ bữa, cập nhật
-> firmware từ xa có ký số. Em xin phép demo."
+## Demo (~8 phút)
 
-## Demo (~8 phút) — chuẩn bị theo `docs/CHAY_DEMO_05-12.md` mục 0–1
+Chuẩn bị trước giờ (tab **Chạy demo**): Docker chạy, dashboard "Đã kết nối", mức hạt trên 25 %, Telegram mở sẵn, laptop
+cắm sạc, **không gập máy**. Cầm sẵn một tấm bìa.
 
-Trước giờ: Docker chạy, `http://localhost:1880/ui` hiện "Đã kết nối", mức hạt > 25 %, Telegram mở sẵn trên điện thoại,
-laptop cắm sạc và **không gập máy**.
-
-| # | Làm | Nói ngắn |
+| # | Làm | Nói |
 |---|---|---|
-| 1 | Chỉ header "Đã kết nối" + % hạt | "Telemetry thật, 5 giây một lần." |
-| 2 | Đưa bìa lại gần / ra xa cảm biến | "Khoảng cách đổi → % đổi: chiều lên." |
-| 3 | Bấm **Cho Mun ăn ngay**, chỉ servo | "Gửi lệnh → Máy đã nhận → Đã cho ăn; Telegram cũng báo: chiều xuống." |
-| 4 | Telegram gõ `/feed` | "Kênh thứ hai, cùng cổng kiểm tra." |
-| 5 | Bìa ra xa → dưới 20 % | "Cảnh báo sắp hết hạt." |
-| 6 | Bìa xa hơn → ≤ 5 %, bấm cho ăn | "Nút khoá có lý do — guard chặn." |
-| 7 | Trả mức hạt về bình thường, **Sửa lịch → + Thêm bữa** cách hiện tại 2–3 phút → Lưu | "Chủ tự đặt lịch; tới giờ máy tự cho ăn đúng một lần." |
-| 8 | Mở trang **Kỹ thuật** trong lúc chờ | "Gói tin MQTT thô: telemetry, cmd có requestId, issuedAt, ttlMs." |
-| 9 | Cữ lịch chạy | "Lệnh do lịch tạo, lịch sử ghi 'Theo lịch'." |
-| 10 | Rút điện ESP32 | "Mất điện đột ngột: tối đa ~45 giây sau broker phát LWT → 'Mất kết nối'." |
-| 11 | Cắm lại | "Tự kết nối lại." |
+| 1 | Chỉ góc trên "Đã kết nối" và con số % | "Đây là Mun lúc này — đang online, còn [xx] % hạt. Con số này cứ 5 giây lại cập nhật một lần." |
+| 2 | Đưa bìa lại gần, rồi ra xa cảm biến | "Em giả làm mặt hạt nhé. *(đưa lại gần)* Đầy lên… *(ra xa)* vơi đi. Thầy thấy số nhảy theo chưa ạ? Đây là chiều đi lên." |
+| 3 | Bấm **Cho Mun ăn ngay**, chỉ vào servo | "Giờ chiều đi xuống. Em bấm… *(chỉ servo)* cửa mở, đóng. *(chỉ màn hình)* Gửi lệnh, máy đã nhận, đã cho ăn — và điện thoại em cũng vừa rung." |
+| 4 | Gõ `/feed` trên Telegram, giơ điện thoại | "Đang ở ngoài đường thì sao? Nhắn cho bot một chữ thôi." |
+| 5 | Đưa bìa ra xa, xuống dưới 20 % | "Giả sử hạt sắp hết… *(chờ)* đây, cảnh báo hiện trên dashboard, Telegram cũng báo." |
+| 6 | Đưa xa hơn nữa (≤ 5 %), bấm cho ăn | "Còn nếu gần như hết hẳn mà vẫn bấm? *(bấm)* Hệ thống không cho — và nói rõ vì sao." |
+| 7 | Trả bìa về, bấm **Sửa lịch → + Thêm bữa** cách hiện tại 2–3 phút → Lưu | "Giờ em đặt thêm một bữa, hai phút nữa. Mình cứ để đó, lát nó tự chạy." |
+| 8 | Mở trang **Kỹ thuật** | "Trong lúc chờ, đây là phần 'bên trong': gói tin MQTT thật. Lệnh cho ăn có mã riêng, có giờ gửi, có hạn 30 giây." |
+| 9 | Tới giờ, chỉ servo | "*(nhìn đồng hồ)* Tới giờ rồi… *(servo quay)* Không ai bấm cả — lịch tự chạy, và chỉ đúng một lần." |
+| 10 | Rút dây điện ESP32 | "Cuối cùng, chuyện xấu nhất: mất điện. *(rút)* Mình chờ chút… broker cần khoảng nửa phút mới chắc là máy mất thật. *(khi hiện)* Đây — 'Mất kết nối', nút cho ăn cũng tự khoá." |
+| 11 | Cắm lại | "Cắm lại… và máy tự kết nối lại, không cần làm gì thêm. Phần demo của tụi em tới đây là hết, em cảm ơn thầy và các bạn đã lắng nghe ạ." |
 
-Lưu ý khi demo lịch: phải **thêm** cữ mới, cách cữ khác ít nhất 30 phút; đừng dời cữ vừa chạy sang phút sau (máy sẽ
-cho ăn thêm một lần). Demo xong: xoá cữ thử, để lại 07:00 và 18:00.
+Lưu ý khi demo lịch: **thêm** cữ mới, cách cữ khác ít nhất 30 phút; đừng dời cữ vừa chạy sang phút sau (máy sẽ cho ăn
+thêm một lần). Demo xong: xoá cữ thử, để lại 07:00 và 18:00.
 
-## 6 câu thầy dễ hỏi nhất trong phần của bạn
+Nếu có gì trục trặc, nói nhẹ nhàng: *"Đây đúng là lý do tụi em làm phần kiểm tra trạng thái — thầy thấy hệ thống đang
+báo …"* rồi xem bảng sự cố ở tab **Chạy demo**.
 
-1. **"Completed có nghĩa là hạt đã rơi chưa?"** — Chưa. Chỉ nghĩa là firmware đã mở cửa 0,8 s rồi đóng. Muốn biết hạt
-   rơi cần loadcell (hướng phát triển).
-2. **"Mỗi cữ đúng một lệnh, làm sao chắc?"** — Bộ hẹn giờ kiểm tra mỗi 15 giây nhưng có khoá "ngày + giờ cữ" lưu trong
-   file; đã chạy rồi thì bỏ qua, kể cả khi Node-RED khởi động lại. Thử thật 23:03 và 23:13: mỗi cữ đúng 1 lệnh.
-3. **"Mất mạng giữa chừng thì sao?"** — Không có ack sau 45 giây → "chưa rõ kết quả", **không tự gửi lại** để tránh cho
-   ăn hai lần.
-4. **"Sao rút điện không báo ngay?"** — Broker chỉ biết thiết bị mất khi hết keepalive (30 s, cộng thời gian chờ), rồi
-   mới phát LWT.
-5. **"Lịch nằm ở đâu, sao không để ESP32 giữ?"** — Ở Node-RED (middleware). Đổi lịch không cần nạp lại firmware, và
-   mọi lệnh theo lịch đều qua cùng cổng kiểm tra như lệnh bấm tay.
-6. **"Nếu laptop tắt?"** — Lịch dừng, máy không tự cho ăn (đã ghi ở giới hạn); hướng sửa là chạy Node-RED trên Pi/VPS.
+## 6 câu thầy dễ hỏi trong phần của bạn
 
-Toàn bộ 20 câu hỏi về MQTT, payload, Node-RED, Wokwi: `docs/GOI_ON_TAP_BAO_VE.md` mục 10.
+1. **"Completed nghĩa là hạt đã rơi chưa?"** — "Dạ chưa ạ. Nó chỉ nghĩa là firmware đã mở cửa 0,8 giây rồi đóng. Muốn
+   biết hạt rơi thật thì cần cân loadcell — đó là hướng phát triển của tụi em."
+2. **"Sao chắc mỗi cữ chỉ một lệnh?"** — "Bộ hẹn giờ kiểm tra mỗi 15 giây, nhưng có một 'khoá' ghi ngày và giờ cữ vào
+   file. Cữ nào chạy rồi thì bỏ qua, kể cả khi Node-RED khởi động lại. Tối qua thử 23:03 và 23:13, mỗi cữ đúng một
+   lệnh."
+3. **"Mất mạng giữa chừng thì sao?"** — "45 giây không có trả lời thì ghi 'chưa rõ', và không tự gửi lại — vì có thể
+   máy đã cho ăn rồi, gửi lại là ăn hai lần."
+4. **"Sao rút điện không báo ngay?"** — "Vì broker phải chờ hết thời gian keepalive mới chắc là máy mất thật, rồi mới
+   phát tin 'offline' thay cho máy — đó là LWT."
+5. **"Sao lịch để ở Node-RED mà không để ESP32 giữ?"** — "Để đổi lịch không cần nạp lại firmware, và để lệnh theo lịch
+   cũng đi qua đúng cổng kiểm tra như lệnh bấm tay."
+6. **"Laptop tắt thì sao?"** — "Thì lịch dừng ạ — tụi em đã ghi ở phần giới hạn. Hướng sửa là chạy Node-RED trên
+   Raspberry Pi hoặc máy chủ chạy suốt."
+
+20 câu đầy đủ về MQTT, payload, Node-RED, Wokwi: tab **Ôn tập**, mục 10.

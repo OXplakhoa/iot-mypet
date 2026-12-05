@@ -1,9 +1,0 @@
-<div class="mp-root mp-level">
- <div class="mp-row"><span class="mp-label">Lượng hạt trong thùng</span><span class="mp-chip" ng-class="msg.ui.fresh ? 'good' : 'warn'">{{msg.ui.fresh ? 'Dữ liệu mới' : 'Dữ liệu chưa cập nhật'}}</span></div>
- <div ng-if="msg.levelValid"><div class="mp-number">{{msg.level}}<small> %</small></div>
- <div class="mp-meter" ng-class="msg.level <= 5 ? 'bad' : (msg.level < 20 ? 'warn' : '')" role="progressbar" aria-label="Mức hạt ước tính" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{msg.level}}"><span style="width:{{msg.level}}%"></span></div>
- <div class="mp-scale"><span>Hết hạt</span><span>Đầy thùng</span></div><p class="mp-note">{{msg.level <= 5 ? 'Hạt gần cạn. Châm thêm hạt trước khi cho ăn.' : (msg.level < 20 ? 'Sắp hết hạt. Bạn nên chuẩn bị châm thêm.' : 'Mức hạt đang ở ngưỡng bình thường.')}}</p></div>
- <div ng-if="!msg.levelValid" class="mp-error" ng-class="!msg.ui.hasTelemetry ? 'empty' : ''">{{msg.ui.hasTelemetry ? 'Không đọc được mức hạt' : 'Chờ dữ liệu đầu tiên'}}</div>
- <p ng-if="!msg.levelValid" class="mp-note">{{msg.ui.hasTelemetry ? 'Kiểm tra cảm biến và kết nối. Chưa có số liệu hợp lệ để hiển thị.' : 'Bật thiết bị và kiểm tra kết nối MQTT để bắt đầu theo dõi.'}}</p>
- <p class="mp-note">{{msg.ui.ageText || 'Chưa nhận dữ liệu'}}. Mức % ước tính theo chiều cao hạt, chưa phải khối lượng.</p>
-</div>

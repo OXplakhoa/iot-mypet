@@ -1,6 +1,6 @@
 # IMPLEMENT report: Wokwi v3 EMQX (04/12/2026)
 
-Slice: simulation/wokwi_v3_emqx/, derived from work/fw-port-20261203-r3 (copied, unmodified headers).
+Slice: simulation/wokwi_v3_emqx/, derived from firmware (copied, unmodified headers).
 Changes vs r3 (main.cpp -> sketch.ino): compile switch MYPET_SIM_DIRECT_SERVO (ESP32Servo on GPIO23 instead of
 PCA9685); Wi-Fi hard-coded Wokwi-GUEST/""/channel 6 (no Wi-Fi secrets); MQTT client id feeder01-wokwi-<rand16> instead
 of fixed iotmypet27-feeder01; fw "r3-20261203-wokwi"; extra boot Serial lines; Wire.begin only on PCA path.

@@ -623,3 +623,14 @@ Phân loại ca kẹt trên mẫu hạt thật:
 4. **Review:** sau một checkpoint implement cố định, đối chiếu với brief, quyết định đã chốt, test và bằng chứng. Phân biệt lỗi code, lỗi mô phỏng, rủi ro phần cứng chưa kiểm chứng và thiếu bằng chứng. Không tự sửa cùng file với implement.
 
 Mỗi session đọc file này lúc bắt đầu và khi nhận lượt mới, rồi trả về: **quyết định đề xuất hoặc file đã sửa, lệnh/test thực chạy, kết quả, giới hạn, và việc còn mở**. Chỉ session control nhập quyết định mới vào bảng D-xx khi người dùng xác nhận. Không commit/push, mua linh kiện hay đổi kiến trúc lớn nếu người dùng chưa yêu cầu.
+
+## Dọn repo 05/12/2026 (sau buổi bảo vệ)
+
+Người dùng yêu cầu dọn repo cho gọn và chuyên nghiệp. Bản đang chạy được chuyển ra khỏi `work/`:
+`work/fw-port-20261203-r3/pet_feeder_esp32` → `firmware/pet_feeder_esp32`, `…/tests` → `firmware/tests`;
+`work/ui-a2-20261203` → `nodered/dashboard`; `work/emqx-mongo-20261123-r2` → `nodered/mongo-history` (bỏ script build
+và bản vá cũ, fixture test giữ trong `tests/fixtures/`); báo cáo implement → `docs/reports/`. Đã xoá khỏi Git: các vòng
+`work/` cũ, firmware V2 cũ, `nodered/` 24/10, `tests/`, `mosquitto/`, `prototypes/`, `.pi/`, task `.agent` cũ, handoff
+gốc cũ. Các đường dẫn `work/...` trong nhật ký bên trên là lịch sử, xem lại bằng Git trước commit dọn dẹp. Sau khi
+chuyển: firmware host tests pass, Mongo history 20/20, dashboard harness 112/112, `npm run build` cho ra
+`flows-a2.json` giống hệt byte.

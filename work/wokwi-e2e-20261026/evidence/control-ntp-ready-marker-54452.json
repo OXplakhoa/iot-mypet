@@ -1,7 +1,0 @@
-{
-  "ntpSynced": true,
-  "observedAtUtc": "2026-10-27T02:31:05.355067+00:00",
-  "source": "Current Wokwi Serial NET ntp synced; automatically recorded by Control launcher",
-  "project": "/Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-22847-yield10",
-  "serialLog": "control-wokwi-20261027-54452-yield10.log"
-}

@@ -13,7 +13,32 @@ Lịch tự đặt (FIX5) đã lên máy thật 04/12 23:00 và đã thử thậ
 - Wi-Fi: ESP32 chỉ biết Wi-Fi đã nạp trong `secrets.h`. **Nếu ở trường không có Wi-Fi đó**, phát hotspot từ điện thoại
   với đúng tên/mật khẩu đó (2,4 GHz), hoặc nạp lại firmware với Wi-Fi mới (mục 6) trước giờ demo.
 
+### Dùng 4G điện thoại thay Wi-Fi trường (khuyên dùng)
+
+- **Được, và ổn định hơn Wi-Fi trường.** ESP32 và laptop không nói chuyện trực tiếp, cả hai chỉ cần ra Internet để tới
+  EMQX. Lưu lượng rất nhỏ (telemetry vài trăm byte mỗi 5 giây).
+- Cách nhanh nhất, **không cần nạp lại firmware**: đổi tên hotspot và mật khẩu hotspot trên điện thoại **giống hệt** Wi-Fi
+  đang nạp trong ESP32 (Wi-Fi nhà bạn). ESP32 sẽ tưởng là Wi-Fi nhà và tự vào.
+- iPhone: Cài đặt → Điểm truy cập cá nhân → bật **Tối đa hoá tương thích** (để phát 2,4 GHz — ESP32 không bắt được 5 GHz).
+  Tên hotspot của iPhone là tên máy: Cài đặt → Cài đặt chung → Giới thiệu → Tên.
+- Laptop vào hotspot đó hoặc Wi-Fi trường đều được.
+- Thử ngay ở nhà trước: tắt Wi-Fi nhà, bật hotspot → trong ~20 giây dashboard phải "Đã kết nối".
+- Nếu không muốn đổi tên hotspot: sửa `MYPET_WIFI_SSID`/`MYPET_WIFI_PASSWORD` trong `secrets.h` thật (bạn tự sửa, không gửi cho ai)
+  rồi nhờ Control nạp lại (mục 6).
+- **Wokwi không liên quan Wi-Fi trường**: ESP32 ảo dùng mạng ảo Wokwi-GUEST; thứ phải dán vào tab `secrets.h` của Wokwi là
+  **thông tin EMQX**, không phải Wi-Fi.
+
+### Mở sẵn trước giờ (Control đã mở trên Brave sáng 05/12)
+
+1. Trang chủ `http://localhost:1880/ui/#!/1` · 2. Trang Kỹ thuật `…/ui/#!/2` · 3. Editor Node-RED `http://localhost:1880`
+   (đăng nhập, mở tab **MyPet**, bấm biểu tượng con bọ bên phải để mở khung **Debug**) · 4. Console EMQX Cloud (đăng nhập)
+   · 5. Wokwi (đăng nhập) · 6. GitHub file firmware r3 · 7. Artifact tài liệu này. VS Code mở sẵn `main.cpp` r3 ở dòng
+   150. MQTTX đã mở. Bảng "thầy hỏi gì → mở trang nào": tab **Ôn tập**, mục 8.
+
 ## 1. Khởi động (khoảng 3 phút)
+
+Tóm lại: **chỉ cần Docker đang chạy + laptop có mạng + cắm điện cho mô hình**. ESP32 tự vào Wi-Fi, tự đồng bộ giờ, tự nối
+EMQX; không phải bấm gì trên mạch. Lịch tự chạy, không cần bấm gì trên dashboard.
 
 1. Mở Docker Desktop, chờ chạy. Kiểm tra Node-RED:
    ```bash
@@ -56,6 +81,14 @@ Sau mục 10 nhớ đặt lại lịch về giờ thật (ví dụ 07:00 và 18:
   chia sẻ project khi còn mật khẩu), bấm Play. **Giữ tab Wokwi luôn hiển thị**: ẩn tab là mô phỏng dừng.
 - Kéo thanh khoảng cách của HC-SR04 để đổi % hạt; nút đỏ FAULT giả lập cảm biến hỏng; Stop để giả lập mất điện.
 - Demo xong: Stop, xoá thông tin trong tab `secrets.h`, cắm lại ESP32 thật.
+- **Không có nút "chuyển sang mô phỏng"** trong Node-RED hay dashboard: Node-RED không phân biệt máy thật hay Wokwi, nó chỉ
+  thấy "feeder01" gửi tin lên EMQX. Đổi qua lại chỉ bằng: rút điện máy thật → Play Wokwi (và ngược lại: Stop Wokwi → cắm
+  máy thật).
+- Cho đỡ cực khi dán: **chuẩn bị sẵn từ sáng** một project Wokwi đã có đủ file code + `diagram.json`, tab `secrets.h` để
+  giá trị giả (lưu được vì không có mật khẩu). Tới lúc demo chỉ dán 3 dòng `MYPET_MQTT_HOST/USER/PASSWORD` từ file
+  `secrets.h` thật trên laptop, bấm Play. Demo xong xoá 3 dòng đó, không bấm Save khi còn mật khẩu.
+- Nếu thầy chỉ muốn **xem** mạch và code mô phỏng (không cần chạy): mở project, chỉ sơ đồ + `sketch.ino` dòng 193, không
+  cần dán gì.
 
 ## 4. Nếu có sự cố
 

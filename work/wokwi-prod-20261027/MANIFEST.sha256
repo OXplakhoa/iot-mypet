@@ -1,7 +1,0 @@
-06949fb536a5e0363969538c315e9d15ab0cb65950e9cd01cccc1f7ed1c75601  work/wokwi-prod-20261027/README.md
-5ac62cacfd93d8c453c5e70d907282a4ef1eb2d53f501680634f28fd767be912  work/wokwi-prod-20261027/prepare-production-wokwi.mjs
-7d69edd0afae11e26223714da12cb0f28b407650f8ae81e7fbb26d44696c197f  work/wokwi-prod-20261027/run-wokwi-prod.sh
-2edf40ed9b2c3b1acadf829dd69bd5fa59f15d6b09249443342eb19530985828  work/wokwi-prod-20261027/check-production-db.sh
-1f38acb3959157dc66baff75e70c62919e1e10ce40f6880059eeff4041f47618  work/wokwi-prod-20261027/evidence/production-baseline.json
-13ca963c15440da301fe9d43140af44361ee17e38e19d99be1d984e4e00b30fb  work/wokwi-prod-20261027/evidence/tunnel-blocker.txt
-87ac86c14523410142e108b9be2a234a48ed2fe352920f08f151ec8aa0c16d81  work/wokwi-prod-20261027/evidence/production-live-state.json

@@ -1,8 +1,0 @@
-Stage dashboard /ui verified visually at 2026-10-26 ~17:56 local:
-- Lịch sử cân group visible under MyPet tab.
-- Hôm nay: 1 cữ · 9.0 g · thiếu 0
-- 7 ngày: 1 cữ · 9.0 g · thiếu 0 · late 0
-- UNKNOWN: timeout 0 · resolved 0
-- Daily table row: 2026-10-26 | 1 | 9.0 | 0 | 0
-- Hourly table row: 2026-10-26 17 | 1 | 9.0 | 0
-- Refresh button visible.

@@ -1,37 +1,90 @@
-# IoT Pet Feeder #27
+# IoT MyPet #27 — Máy cho thú cưng ăn điều khiển từ xa
 
-Đồ án 10 tuần về máy cấp hạt khô cho thú cưng theo lệnh/lịch và cảnh báo mức hạt. Nhóm ưu tiên mô phỏng có thể chạy và giải thích được; phần cứng thật là nhánh dùng thử có theo dõi và chỉ làm khi bản mô phỏng ổn định.
+Đồ án IoT 10 tuần. Máy cho ăn dùng ESP32 đo mức hạt bằng HC-SR04, mở cửa bằng servo. Máy nói chuyện với Node-RED qua
+MQTT trên EMQX Cloud, có dashboard web và Telegram bot. Hệ thống đã chạy trên ESP32 thật và trên mô phỏng Wokwi
+(bảo vệ 05/12/2026).
 
-## Bắt đầu từ đâu
-
-| Việc cần làm | File chính |
-|---|---|
-| Vào một session mới; xem quyết định và việc tiếp theo | `SOURCE_OF_TRUTH.md`, `AGENTS.md` |
-| Chuyển việc cho grill, implement, review | `SESSION_PROMPTS.md` |
-| Hiểu yêu cầu giảng viên | `references/Danh_sach_58_de_tai_IoT_Ke_hoach_10_tuan_60h.xlsx`, `docs/DOI_CHIEU_YEU_CAU_GIANG_VIEN.md` |
-| Hiểu bài toán, use case, mô hình và BOM | `docs/WEEK1_BASELINE.md` |
-| Xem task và tiêu chí nghiệm thu | `.agent/tasks/iot-pet-feeder/TASK.md` |
-| Xem phần đã chạy thật và lỗi mở | `.agent/tasks/iot-pet-feeder/STATUS.md`, `REVIEW.md` |
-| Làm code bằng Pi | `PI_CODE_SESSION.md`, `firmware/pet_feeder_esp32/README.md` |
-| Xem simulation Tuần 2 trước khi chuyển local | `simulation/wokwi_week2/` |
-| Làm PPT và script | `outputs/iot-pet-presentation/` |
-
-## Trạng thái hiện tại
-
-Đã có tài liệu thiết kế tuần 1, project code local dạng PlatformIO và bản mô phỏng Tuần 2. Build, Wokwi CLI và 7/7 ca T2 đã có log ngày 25/09; người dùng báo đã trực tiếp quan sát servo/LED trên Wokwi ngày 27/09, nhưng chưa lưu clip vào `evidence/`. HX711, MQTT, Node-RED và phần cứng thật chưa triển khai. Xem `SOURCE_OF_TRUTH.md`, `STATUS.md` và `REVIEW.md` để biết ranh giới bằng chứng và việc tiếp theo.
-
-## Mở Pi control session
-
-Trong thư mục này:
-
-```bash
-pi --name "iot-pet-feeder-control" @PI_CODE_SESSION.md "Đọc task packet và điều phối slice S1 — Local simulation."
+```mermaid
+flowchart LR
+  ESP["ESP32 + HC-SR04 + servo<br/>(firmware r3)"] -- "telemetry · status · event · ack" --> EMQX["EMQX Cloud<br/>MQTT/TLS 8883"]
+  EMQX --> NR["Node-RED<br/>lịch · guard · ACK"]
+  NR -- "cmd" --> EMQX -- "cmd" --> ESP
+  NR <--> DB["MongoDB Atlas<br/>lịch sử"]
+  NR <--> UI["Dashboard web"]
+  NR <--> TG["Telegram bot"]
 ```
 
-Với các session `grill`, `implement`, `review`, người dùng tự chuyển prompt do control soạn. Mỗi session đọc `SOURCE_OF_TRUTH.md` trước task packet. Chỉ cập nhật `STATUS.md`, bảng test và slide theo đúng mức bằng chứng; quan sát thuật lại phải ghi rõ nguồn. Các quyết định đổi controller, sensor, bảng chân hoặc hợp đồng MQTT cần ghi lý do và tác động.
+## Cấu trúc thư mục
 
-## Kết quả cần nộp
+| Thư mục | Nội dung |
+|---|---|
+| [`firmware/pet_feeder_esp32/`](firmware/pet_feeder_esp32/) | Firmware ESP32 (PlatformIO), bản r3 đang chạy trên máy thật |
+| [`firmware/tests/`](firmware/tests/) | Test firmware chạy trên máy tính (g++): controller, vòng lặp, PCA9685 |
+| [`firmware/tools/`](firmware/tools/) | Sketch chẩn đoán phần cứng: `sonar_live`, `servo_once`, `pin_check` |
+| [`nodered/dashboard/`](nodered/dashboard/) | Flow Node-RED production (`flows-a2.json`), mã nguồn dashboard, lịch cho ăn, script build và 112 test |
+| [`nodered/mongo-history/`](nodered/mongo-history/) | Node Node-RED tự viết: ghi lệnh vào MongoDB trước khi gửi MQTT, lưu và đọc lịch sử |
+| [`simulation/`](simulation/) | Wokwi: `wokwi_v3_emqx` (bản hiện hành, nối EMQX thật), `wokwi_v2`, `wokwi_week2` (giữ làm mốc Tuần 2), và mock ESP32 bằng Python |
+| [`docs/`](docs/) | Kiến trúc, thiết kế, BOM, kịch bản demo, gói ôn tập bảo vệ; `docs/reports/` là báo cáo từng phần |
+| [`evidence/`](evidence/) | Bằng chứng kiểm thử theo tuần: log, ảnh giao diện, kết quả bench |
+| [`.agent/tasks/`](.agent/tasks/) | Task packet, trạng thái và review của các phần gần nhất |
 
-Simulation hoạt động; source firmware; sơ đồ 4 tầng và wiring; topic/payload MQTT; Node-RED flow; dashboard/điều khiển từ xa; video bình thường và cảnh báo/lỗi; báo cáo; slide/poster. Hardware thật là phần bonus tối đa 5 điểm. Xem rubric và checklist gốc trong workbook của giảng viên để kiểm tra trước nghiệm thu.
+## Đọc gì trước
 
-Không lưu token Wokwi, mật khẩu Wi-Fi, credential HiveMQ hoặc Telegram trong source và tài liệu chia sẻ.
+| Muốn biết | Mở |
+|---|---|
+| Kiến trúc 4 tầng, topic MQTT, đấu dây | [`docs/KIEN_TRUC_4_TANG_HIEN_TAI.md`](docs/KIEN_TRUC_4_TANG_HIEN_TAI.md) |
+| Cách chạy demo (máy thật và Wokwi) | [`docs/CHAY_DEMO_05-12.md`](docs/CHAY_DEMO_05-12.md) |
+| Giải thích MQTT, QoS, ACK, LWT, từng field gói tin | [`docs/GOI_ON_TAP_BAO_VE.md`](docs/GOI_ON_TAP_BAO_VE.md) |
+| Quyết định, mốc và giới hạn bằng chứng | [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) |
+
+## MQTT
+
+Gốc topic là `iotmypet27/feeder01/`. QoS 1 cho mọi topic, TLS cổng 8883, mỗi bên một tài khoản, ACL giới hạn topic.
+
+| Topic | Chiều | Retain | Nội dung |
+|---|---|---|---|
+| `telemetry` | ESP32 → | có | Khoảng cách, % hạt, trạng thái, mỗi 5 s |
+| `status` | ESP32 → | có | `online` mỗi 30 s; `offline` do broker phát (LWT) |
+| `event` | ESP32 → | không | `low_food`, `sensor_fault`, `feed_completed`… |
+| `ack` | ESP32 → | không | `accepted` → `completed` / `rejected` + lý do, theo `requestId` |
+| `cmd` | → ESP32 | **không bao giờ** | Lệnh cho ăn có `requestId` và hạn 30 s |
+
+## Chạy và kiểm thử
+
+Firmware (cần `src/secrets.h` và `src/ca_cert.h` tạo từ file `.example`; hai file này không đưa lên Git):
+
+```bash
+pio run -d firmware/pet_feeder_esp32 -t upload
+```
+
+```bash
+python3 firmware/tests/run-fw-port-tests.py
+```
+
+Node-RED dashboard và node MongoDB:
+
+```bash
+cd nodered/dashboard && npm install && npm run build && npm test
+```
+
+```bash
+cd nodered/mongo-history && npm install && npm test
+```
+
+Mô phỏng: xem [`simulation/wokwi_v3_emqx/README.md`](simulation/wokwi_v3_emqx/README.md).
+Chỉ chạy **một** trong hai, máy thật hoặc Wokwi, vì cả hai cùng đóng vai `feeder01`.
+
+## Giới hạn đã biết
+
+- Định lượng bằng thời gian mở cửa (0,8 s), **chưa đo gam**. Hướng tiếp theo là gắn cân loadcell.
+- Node-RED chạy trên laptop, nên laptop tắt thì lịch dừng.
+- Dây HC-SR04 dạng jumper dễ lỏng khi máy rung, cần hàn lại.
+- `ack completed` chỉ chứng minh firmware đã phát xung mở cửa, không chứng minh hạt đã rơi.
+
+## Bảo mật
+
+Không commit mật khẩu Wi-Fi, tài khoản EMQX, chuỗi kết nối MongoDB hay token Telegram. Các file `secrets.h`, `.env` và
+`flows_cred*.json` đã nằm trong `.gitignore`. Cấu hình mẫu nằm ở `secrets.h.example` và `ENV.example`.
+
+Lịch sử phát triển trước khi dọn repo (các vòng `work/<ngày>`, broker Mosquitto cũ, prototype giao diện) vẫn còn
+trong lịch sử Git, trước commit dọn dẹp ngày 05/12/2026.

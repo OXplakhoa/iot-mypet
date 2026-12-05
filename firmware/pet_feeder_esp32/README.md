@@ -110,3 +110,12 @@ certificate broker, hoặc đồng hồ chưa đồng bộ nên lỗi chứng th
   `observer`).
 - Chạy và ghi bằng chứng thật cho từng ca; ca nào chưa chạy thì ghi rõ "Not run", không
   suy ra kết quả từ log hay từ log của Tuần 2.
+
+## Telemetry chẩn đoán (r3)
+
+Telemetry (`.../telemetry`) có thêm 4 khóa nối sau `uptimeS`: `rssi` (dBm, int, chỉ khi Wi-Fi đang
+kết nối), `heapFree` (byte, `ESP.getFreeHeap()`), `chipTempC` (1 chữ số thập phân, từ
+`temperatureRead()`) và `fw` (chuỗi phiên bản, hiện `r3-20261203`). `chipTempC` là cảm biến nội của
+ESP32 cổ điển, không hiệu chuẩn: **ước lượng, không phải nhiệt độ môi trường**. Các giá trị này chỉ
+được đọc khi cổng đóng (quy tắc F1); khóa và nhịp gửi cũ không đổi. Payload ~173 byte (r2: ~108 byte),
+dưới giới hạn 256 byte của outbox.

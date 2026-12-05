@@ -1,8 +1,0 @@
-{
-  "scope": "trial userDir dependencies; Node-RED itself runs from candidate S3B.2 node_modules",
-  "node_red": "5.0.8",
-  "node_red_node_sqlite": "2.0.1",
-  "sqlite3": "6.0.1",
-  "sqlite_embedded": "3.52.0",
-  "install": "npm install --prefix <temp-userdir> --no-save --no-audit --no-fund --loglevel=info --cache <temp-cache> node-red-node-sqlite@2.0.1 sqlite3@6.0.1"
-}

@@ -1,8 +1,0 @@
-{
-  "ntpSynced": true,
-  "observedAtUtc": "2026-10-27T02:16:01.648679+00:00",
-  "source": "Control observed NET ntp synced in live Wokwi Serial; same feeder-13394 simulation process remains running. NTP true persists until reboot per firmware.",
-  "wokwiProcess": "87086 /Users/khoado/.wokwi/bin/wokwi-cli-0.29.1 /Users/khoado/Library/Caches/iot-mypet/wokwi-e2e-build/feeder-13394 --timeout 300000",
-  "firstObservedLocal": "2026-10-27T09:14:40+07:00",
-  "notFirmwareTimeBypass": true
-}

@@ -2,8 +2,8 @@
 
 Tài liệu này thay phần kiến trúc trong `docs/DOI_CHIEU_YEU_CAU_GIANG_VIEN.md` và `docs/WEEK1_BASELINE.md`
 (các bản đó còn ghi HiveMQ Cloud, FlowFuse Dashboard, broker nội bộ — đã cũ). Mọi số liệu dưới đây đọc từ
-firmware r3 (`work/fw-port-20261203-r3/pet_feeder_esp32/src/main.cpp`) và flow production
-(`work/ui-a2-20261203/flows-a2.json`, sha `858147db…`, promote 04/12 15:44).
+firmware r3 (`firmware/pet_feeder_esp32/src/main.cpp`) và flow production
+(`nodered/dashboard/flows-a2.json`, sha `858147db…`, promote 04/12 15:44).
 
 Ảnh dùng cho báo cáo Word: `evidence/dashboard-a2-20261204/anh-giao-dien/08-kien-truc-4-tang.png`.
 

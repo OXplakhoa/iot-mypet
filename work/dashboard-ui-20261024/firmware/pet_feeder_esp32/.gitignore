@@ -1,8 +1,0 @@
-.pio/
-.vscode/
-secrets.h
-include/secrets.h
-*.log
-# Generated locally by mosquitto/scripts/provision.sh fw-header; contains the
-# private CA certificate (public material, but local-only by policy).
-src/ca_cert.h

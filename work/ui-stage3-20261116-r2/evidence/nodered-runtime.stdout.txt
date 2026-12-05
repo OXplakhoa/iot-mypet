@@ -1,9 +1,0 @@
-PASS runtime is Node-RED 5.0.8 (production reports 5.0.8)
-PASS click: message into fn-build-cmd equals base btn-feed fields; requestId returned to the same token and socket
-PASS concurrent Telegram feed first: Telegram is ignored, the click gets its own block reason
-PASS click first, Telegram second: click keeps its requestId, Telegram block never reaches the page
-PASS two dashboard clients in the same tick: each token gets its own outcome
-PASS schedule and test-schedule messages produce nothing for the page
-PASS offline click is blocked in fn-build-cmd and the page is told why
-PASS invalid token: command path unchanged, nothing stored, nothing returned
-NODE-RED RUNTIME: 8 PASS / 0 FAIL

@@ -1,9 +1,0 @@
-{
-  "exitCode": 0,
-  "wallSeconds": 38.8,
-  "expectedSerial": "MYPET_WOKWI_SMOKE_OK",
-  "seen": true,
-  "firmwareOnly": true,
-  "cliVersion": "0.29.1",
-  "scope": "minimal Arduino serial smoke; no MQTT; no feed"
-}

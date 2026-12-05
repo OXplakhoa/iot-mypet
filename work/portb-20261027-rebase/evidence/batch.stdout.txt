@@ -1,7 +1,0 @@
-PASS default ledger expected
-PASS default query includes range-rows in expected and qs
-PASS default expected includes rows
-PASS range >48h keeps rows and skips hourly
-PASS ledger maps source/NULL/notes
-PASS ledger failure keeps last-known rows and error
-{"status":"PASS","checks":6}

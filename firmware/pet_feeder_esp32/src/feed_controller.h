@@ -47,6 +47,7 @@ inline constexpr const char* kExpired = "expired";
 inline constexpr const char* kDeviceNotIdle = "device_not_idle";
 inline constexpr const char* kSensorInvalid = "sensor_invalid";
 inline constexpr const char* kFoodLevelBlocked = "food_level_at_or_below_5_percent";
+inline constexpr const char* kServoWriteFailed = "servo_write_failed";
 inline constexpr const char* kOk = "ok";
 }  // namespace reason
 
@@ -64,7 +65,8 @@ struct NumValue {
 
 // Callbacks supplied by the firmware (or by the host test stubs).
 struct ControllerHooks {
-  void (*servoWrite)(int deg) = nullptr;
+  // Returns false when the actuator write was not ACKed (gate state unknown).
+  bool (*servoWrite)(int deg) = nullptr;
   void (*emitEvent)(const char* event, const char* requestId) = nullptr;
   void (*emitAck)(const char* requestId, const char* status, const char* reason,
                   bool duplicate) = nullptr;
@@ -167,7 +169,7 @@ class FeedController {
       return gate;
     }
     remember(requestId);
-    startCycle(requestId, true, nowMs);
+    if (!startCycle(requestId, true, nowMs)) return reason::kServoWriteFailed;
     return "";
   }
 
@@ -179,12 +181,11 @@ class FeedController {
       return false;
     }
     remember(localRequestId);
-    startCycle(localRequestId, false, nowMs);
-    return true;
+    return startCycle(localRequestId, false, nowMs);
   }
 
   // ---- cycle --------------------------------------------------------------
-  void startCycle(const char* requestId, bool remote, uint32_t nowMs) {
+  bool startCycle(const char* requestId, bool remote, uint32_t nowMs) {
     strncpy(activeRequestId_, requestId, kRequestIdMax - 1);
     activeRequestId_[kRequestIdMax - 1] = '\0';
     activeRemote_ = remote;
@@ -193,11 +194,23 @@ class FeedController {
     if (remote && hooks_.emitAck) {
       hooks_.emitAck(activeRequestId_, "accepted", reason::kOk, false);
     }
-    if (hooks_.servoWrite) hooks_.servoWrite(kServoOpenDeg);
+    if (hooks_.servoWrite && !hooks_.servoWrite(kServoOpenDeg)) {
+      // The open write was not ACKed: no cycle, FAULT, never "completed".
+      // The firmware hook keeps retrying the close until it is ACKed.
+      state_ = DeviceState::FAULT;
+      log("ACTION failed servo_write_failed");
+      if (remote && hooks_.emitAck) {
+        hooks_.emitAck(activeRequestId_, "rejected", reason::kServoWriteFailed, false);
+      }
+      activeRequestId_[0] = '\0';
+      activeRemote_ = false;
+      return false;
+    }
     feedingStartedMs_ = nowMs;
     lastTickMs_ = nowMs;
     state_ = DeviceState::FEEDING;
     log("ACTION accepted servo=open");
+    return true;
   }
 
   // Pure timing step: closes the servo exactly once, at the deadline.
@@ -206,7 +219,17 @@ class FeedController {
     lastTickMs_ = nowMs;
     if (state_ != DeviceState::FEEDING) return false;
     if (nowMs - feedingStartedMs_ < feedOpenMs_) return false;
-    if (hooks_.servoWrite) hooks_.servoWrite(kServoClosedDeg);
+    if (hooks_.servoWrite && !hooks_.servoWrite(kServoClosedDeg)) {
+      // Close not ACKed: gate state unknown -> FAULT, no completed/feed_completed.
+      state_ = DeviceState::FAULT;
+      log("ACTION failed servo_write_failed");
+      if (activeRemote_ && hooks_.emitAck) {
+        hooks_.emitAck(activeRequestId_, "rejected", reason::kServoWriteFailed, false);
+      }
+      activeRequestId_[0] = '\0';
+      activeRemote_ = false;
+      return false;
+    }
     state_ = sensorValid_ ? DeviceState::IDLE : DeviceState::FAULT;
     log("ACTION completed servo=closed");
     if (hooks_.emitEvent) hooks_.emitEvent("feed_completed", activeRequestId_);

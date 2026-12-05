@@ -1,8 +1,0 @@
-Real dashboard /ui verified at 2026-10-26 18:03 local:
-- MyPet tab opened; history group visible.
-- Hôm nay: 0 cữ · 0.0 g · thiếu 0
-- 7 ngày: 0 cữ · 0.0 g · thiếu 0 · late 0
-- UNKNOWN: timeout 0 · resolved 0
-- Daily table: "Chưa có dữ liệu 7 ngày."
-- Hourly table: "Chưa có dữ liệu hôm nay."
-- Refresh button visible; no feed button clicked.

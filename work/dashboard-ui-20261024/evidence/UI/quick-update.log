@@ -1,1 +1,0 @@
-Quick patch 41 changed/new nodes. Baseline from supplied TUAN8 ZIP. Telegram function, HTTP output, broker and TLS config unchanged byte-for-byte. Merged67nodes; every wire valid. All final non-Telegram functions match tested full export.

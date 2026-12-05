@@ -1,2 +1,0 @@
-{"status":"PASS","checks":16,"failures":0,"wifi_begins_60s":13,"mqtt_connects":3}
-{"static_checks":"PASS","main_matches_v2_sketch":true,"week2_unchanged":true}

@@ -1,8 +1,0 @@
-Test ID,Input/Action,Expected result,Actual result,Status,Evidence
-T2-01,Set HC-SR04 to 5 cm,levelPct about 100 and state IDLE,Observed 5.1 cm levelPct 99.7 state IDLE,Pass,evidence/W02/T2-01-level-full-20260925.log
-T2-02,Set HC-SR04 to 15 cm,levelPct about 50 and state IDLE,Observed 15.2 cm levelPct 49.1 state IDLE,Pass,evidence/W02/T2-02-level-mid-20260925.log
-T2-03,Set HC-SR04 to 22 cm,levelPct about 15 and lowFood true,Observed 22.3 cm levelPct ~13.5 EVENT low_food_enter lowFood true IDLE,Pass,evidence/W02/T2-03-low-food-20260925.log
-T2-04,Set HC-SR04 to 24 cm then press FEED,Request rejected because level is at or below 5 percent,Observed 24.3 cm levelPct 3.5 FEED rejected reason food_level_at_or_below_5_percent,Pass,evidence/W02/T2-04-reject-empty-20260925.log
-T2-05,Press red FAULT button or send x in Serial Monitor,Sensor becomes invalid and state becomes FAULT; onboard LED turns on,Sent x: forceSensorFault true EVENT sensor_fault sensorValid false state FAULT GPIO D2=1 LED on,Pass,evidence/W02/T2-05-fault-20260925.log
-T2-06,Set distance to 15 cm and press FEED,Servo opens once then closes and returns to IDLE,FEED accepted then ACTION completed servo closed back to IDLE,Pass,evidence/W02/T2-06-feed-cycle-20260925.log
-T2-07,Hold FEED button,Only one feed cycle is created for one press,Held FEED through full cycle: exactly 1 accepted and 1 completed 0 rejected,Pass,evidence/W02/T2-07-single-press-20260925.log

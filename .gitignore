@@ -49,3 +49,6 @@ outputs/
 
 # Wokwi v3 (EMQX) local credentials
 simulation/wokwi_v3_emqx/secrets.h
+
+# Claude Code local settings
+.claude/
