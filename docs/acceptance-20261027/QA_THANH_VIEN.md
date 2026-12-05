@@ -1,6 +1,6 @@
 # Q&A theo thành viên
 
-## Phan Hoài Tân — Device
+## Thành viên 1 — Device
 
 1. **Vì sao servo không chứng minh gram?** Servo chỉ quay cửa 800 ms; không có load cell/HX711
    trong cycle hiện tại. ACK completed là chu kỳ điều khiển, không phải khối lượng hạt.
@@ -9,7 +9,7 @@
    cửa sổ mở→đóng.
 4. **Wokwi khác hardware gì?** RTC giả lập chạy chậm, không có tải cơ khí/nguồn thật; phải đo thật.
 
-## Dương Minh Nghĩa — Network/Middleware
+## Thành viên 2 — Network/Middleware
 
 1. **TLS/auth/ACL?** 8883 TLS bắt buộc; feeder01 chỉ ghi 4 uplink/read cmd; nodered chỉ read
    uplink/write cmd; không anonymous.
@@ -18,7 +18,7 @@
    completed_after_timeout; operator resolve UNKNOWN.
 4. **Schedule?** UTC crontab 00:00/11:00 → 07:00/18:00 VN; laptop tắt thì mất cữ, không xả bù.
 
-## Đỗ Hoàng Anh Khoa — Application/Docs
+## Thành viên 3 — Application/Docs
 
 1. **Vì sao `—`?** Không có HX711; `dispensed_g=NULL`; UI hiển thị thiếu số đo, không 0 g.
 2. **Port A vs Port B?** Port A aggregate ngày/giờ, không schema; Port B ledger từng cữ + source,

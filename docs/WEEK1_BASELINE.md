@@ -91,9 +91,9 @@ Không mua toàn bộ hạng mục nâng cấp mặc định. Quyết định d�
 
 | Thành viên | Vai trò chính | Việc kiểm tra chéo |
 |---|---|---|
-| Phan Hoài Tân — 2001230792 — nhóm trưởng | Device: Wokwi, HC-SR04, servo, firmware, wiring và hiệu chỉnh | Thử dashboard và đối chiếu log MQTT |
-| Dương Minh Nghĩa — 2001230559 | Network/Middleware: topic, HiveMQ, Node-RED, lịch và log | Chạy lại ca thử firmware; đối chiếu dữ liệu trên dashboard |
-| Đỗ Hoàng Anh Khoa — 2001230395 | Application và tài liệu: dashboard, test E2E, PPT, báo cáo, video | Tự chạy lại mô phỏng; kiểm tra cơ cấu cùng thành viên Device |
+| Thành viên 1 (nhóm trưởng) | Device: Wokwi, HC-SR04, servo, firmware, wiring và hiệu chỉnh | Thử dashboard và đối chiếu log MQTT |
+| Thành viên 2 | Network/Middleware: topic, HiveMQ, Node-RED, lịch và log | Chạy lại ca thử firmware; đối chiếu dữ liệu trên dashboard |
+| Thành viên 3 | Application và tài liệu: dashboard, test E2E, PPT, báo cáo, video | Tự chạy lại mô phỏng; kiểm tra cơ cấu cùng thành viên Device |
 
 Đây là phân công **đề xuất để lập kế hoạch**. Khi nhóm chốt vai trò thực tế, cập nhật bảng này và slide tương ứng. Mỗi thành viên vẫn cần giải thích được toàn bộ kiến trúc và tự chạy một kịch bản demo.
 
